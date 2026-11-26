@@ -1,6 +1,92 @@
 [
-  { "message": "`undefined` type is not supported", "severity": "type-error" },
-  { "message": "`undefined` type is not supported", "severity": "type-error" },
-  { "message": "may be 'undefined'", "severity": "type-error" },
-  { "message": "may be 'undefined'", "severity": "type-error" }
+  {
+    "message": "Narrow it, or pass `gd.orNull(c)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 15
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.count)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 37
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.other)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 38
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.other)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 39
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.count)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 40
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.count)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 41
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.other)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 42
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.count)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 47
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.count)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 48
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.count)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 49
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.flag)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 50
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.count)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 51
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(this.count)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 52
+  },
+  {
+    "message": "gd.orNull() takes exactly one argument",
+    "severity": "error",
+    "line": 61
+  },
+  {
+    "message": "`undefined` type is not supported",
+    "severity": "type-error",
+    "line": 64
+  },
+  {
+    "message": "`undefined` type is not supported",
+    "severity": "type-error",
+    "line": 65
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(v)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 68
+  },
+  {
+    "message": "Narrow it, or pass `gd.orNull(v2)` where `null` is accepted",
+    "severity": "type-error",
+    "line": 69
+  }
 ]

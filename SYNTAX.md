@@ -20,7 +20,7 @@ Renaming or deleting a `.ts` leaves the old `.gd` behind: delete it (and its `.g
 
 1. Edit `.ts`.
 2. `npx tstogd convert` — converts, regenerates typings, checks everything; non-zero exit on error. Run it also after changing scenes, resources, autoloads, groups or addons: types come from them. A running `watch` does this on save (addons: only at start), but still run `convert` at the end.
-3. Fix by label, all at `.ts` positions: `[TS]` type checker, `[CONV]` no GDScript equivalent (that `.gd` is NOT rewritten, the old one stays), `[GD]` Godot rejected the output. `[ADDON]` warnings are third-party, ignore. If Godot isn't found, the `[GD]` check is skipped with a warning: set `godotPath` in `tstogd.json` or `GODOT_PATH`.
+3. Fix by label, all at `.ts` positions: `[TS]` type checker, `[CONV]` no GDScript equivalent (that `.gd` is NOT rewritten, the old one stays), `[GD]` Godot rejected the output. `[ADDON]` warnings are third-party, ignore. `[GD] Could not find` a class you just added: run `godot --headless --path <folder of project.godot> --import`, then `convert` again. If Godot isn't found, the `[GD]` check is skipped with a warning: set `godotPath` in `tstogd.json` or `GODOT_PATH`.
 
 Don't silence errors with `any`, `as any`, `@ts-ignore`: the types mirror the engine. Other commands and flags: `npx tstogd --help`, `npx tstogd <command> --help`.
 
@@ -150,8 +150,8 @@ export class Player extends CharacterBody2D {
 ## Types
 
 - `int`, `float`, `bool`, `string` (lowercase; `String(x)` is the cast). `number` = `float`. Always annotate ints as `int`.
-- `T[]` → `Array[T]`. `Dictionary<K, V>` → `Dictionary`. Function type → `Callable`. Interfaces, unions, `any`, aliases of objects: checked in TS, untyped in GD.
-- Only `null`, never `undefined`. Optional parameter or field: `x: Node | null = null`, not `x?: Node`. A value type `| null` (`int | null`) becomes untyped.
+- `T[]` → `Array[T]`; `T[][]` → `Array[Array]`, so a row of a literal is untyped: assigning it to a `T[]` variable or parameter fails at runtime. `Dictionary<K, V>` → `Dictionary`. Function type → `Callable`. Interfaces, unions, `any`, aliases of objects: checked in TS, untyped in GD.
+- Only `null`, never `undefined`. Optional parameter: `x: Node | null = null`, not `x?: Node`. A value type `| null` (`int | null`) becomes untyped. `x?: T` is typed like `T | null` (`x?: int` → untyped `var x`); drop the `?` for a typed field. Every `undefined` is `null` in GDScript; narrow with `!= null`. An argument may not be `undefined`: narrow it, or pass `gd.orNull(x)` (`T | null`).
 - Engine properties and returns that are objects are often `T | null`: narrow with `!== null`, or `!` when certain.
 - Fields need an initializer: value type → its default; object set by the editor or in `_ready` → `name!: T`; may be absent → `T | null = null`.
 - Engine-class enums (`Node.ProcessMode`) are typed `int`; global ones keep their name: `Key.KEY_A`, `Error.OK`, `Variant.Type.TYPE_INT`.
@@ -181,7 +181,7 @@ export class Player extends CharacterBody2D {
 
 ## Errors → write instead
 
-- `a ?? b`, `a || b` as a value → `a !== null ? a : b`; as a boolean → `bool(a || b)`. `a?.b` → null check.
+- `a ?? b`, `a || b` as a value → `a != null ? a : b`; as a boolean → `bool(a || b)`. `a?.b` → null check.
 - Destructuring, `...spread` in calls / literals → separate statements, `gd.ops.add`, `dict.merged()`. Rest parameters are fine.
 - `for (let i = 0; ...)` works, but a second one with `let i` in the same block is a Godot error → `for (let i of range(n))`.
 - `for...in` → `for (let k of dict.keys())`. Iterating a dictionary or a string directly is a type error.
@@ -194,7 +194,7 @@ export class Player extends CharacterBody2D {
 
 ## Silent traps (nothing reports these)
 
-- `int / int` truncates. Make one side float: `a / 2.0`, `float(a) / b`. `%` is int-only; use `fmod`.
+- `int / int` truncates. Make one side float: `a / 2.0`, `float(a) / b`. A `float | null` is untyped, so after `x = 5` it divides as int: assign `5.0`. `%` is int-only; use `fmod`.
 - `switch` is type-strict on numbers: a `number` / `float` subject never matches `case 1:`. Switch on `int`, an enum or a string.
 - Lambdas copy captured locals: assigning an outer `let` inside one is lost. Use a field, array or dictionary.
 - Value types copy on assignment: `let p = this.position; p.x = 1` doesn't move the node; assign it back. Arrays and dictionaries are shared.

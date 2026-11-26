@@ -40,6 +40,19 @@ These live at the top level (not under `gd.*`) but are part of the helper surfac
 | `NodePath(s)`         | Constructs a GDScript `NodePath`. Round-trips as `^"..."` shorthand.                                                                |
 | `TSOnly<T>`           | Type-level only — stripped at conversion. Use to mark types that have no GD counterpart and must not survive into the emitted code. |
 
+## `undefined` as `null` (`gd.orNull`)
+
+Every `undefined` is `null` in GDScript: an unset `?` field, an omitted `?` parameter, a missing key. `gd.orNull(x)` says so to TypeScript: it turns `T | undefined` into `T | null` and emits `x` itself. An argument may not be `undefined`, since a parameter default would apply in TypeScript. Where the parameter takes `null`, `gd.orNull` passes the value as `null`; otherwise narrow it first:
+
+```typescript
+target?: Node2D;
+speed?: float;
+move(speed: float | null = 5) {}
+
+print(gd.orNull(this.target)); // print(self.target)
+this.move(gd.orNull(this.speed)); // self.move(self.speed): null when unset, not 5
+```
+
 ## Callbacks of any arity (`gd.AnyArity`)
 
 GDScript doesn't ignore extra arguments, so a callback must [take every argument it is called with](/typescript-to-gdscript/guide/functions-and-lambdas/#every-argument-must-have-a-parameter). A library that reads `get_argument_count()` and passes that many can say so with `gd.AnyArity<F>`: a function with fewer parameters than `F` is accepted, while parameter and result types are still checked.
@@ -325,7 +338,8 @@ Rules:
 
 - `gd.getset()` requires **both** `get` and `set` keys (a converter error is raised otherwise). Either may be set to `null` to fall back to GDScript's default backing-field read/write — at least one must be non-null.
 - You **cannot mix** inline arrow-function bodies with function-reference form in a single `gd.getset()` call. Same restriction applies to GDScript — mixing inline `get:` bodies with `get = fn_name` is rejected.
-- A `value` default can only be combined with inline bodies, not with function-reference form.
+- A `value` default works with both forms (`var c: int = 5: get = get_c`). The setter does not run for it.
+- The GDScript type is the written one, and `unknown` or `any` leaves the `var` untyped. With no written type, it comes from the setter's parameter, or from `value` when the getter returns the property itself: any other getter may return something else.
 
 ```typescript
 // `set: null` — only a custom getter; GDScript uses its default setter.

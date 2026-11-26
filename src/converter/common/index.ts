@@ -448,7 +448,8 @@ function typedArrayGdType(
     className,
     registry,
   );
-  return elementType ? `Array[${elementType}]` : 'Array';
+  if (!elementType) return 'Array';
+  return `Array[${elementType.startsWith('Array[') ? 'Array' : elementType}]`;
 }
 
 /**

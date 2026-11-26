@@ -1,12 +1,15 @@
 import ts from 'typescript';
 import { classifyInRhsType, isArrayLikeType } from './diagnostics.ts';
-import { tryEmitGdAs, tryEmitGdIs } from './gd-cast.ts';
+import { tryEmitGdAs, tryEmitGdIs, tryEmitGdOrNull } from './gd-cast.ts';
 import {
   tryEmitGdUnspellableGlobal,
   tryEmitGdDict,
   tryEmitGdOps,
 } from './gd-helpers.ts';
-import { typeContainsUndefined } from './parameters.ts';
+import {
+  checkUndefinedArguments,
+  typeContainsUndefined,
+} from './parameters.ts';
 import { isPlainObjectType, isAssignmentTarget } from './access-rewrite.ts';
 import {
   getOwnClassName,
@@ -19,13 +22,14 @@ import { gdClassSpelling, resolvedDeclarations } from '../common/gd-names.ts';
 import { godotClassName } from '../../typings/type-mapping.ts';
 import { effectiveParent } from './effective-parent.ts';
 import { emitLambda } from './lambda.ts';
+import { emitTemplateExpression } from './template.ts';
+import { checkCallbackArity } from './callback-arity.ts';
 import { VOID_OPERATOR_ERROR } from './void-value.ts';
 import {
   binaryOperator,
   emitIncrement,
   unaryOperator,
 } from './operator-tokens.ts';
-import { checkCallbackArity } from './callback-arity.ts';
 
 // ---- Main Expression Emitter ----
 
@@ -137,6 +141,7 @@ export function emitExpression(
 
   // New expression -> ClassName.new()
   if (ts.isNewExpression(node)) {
+    checkUndefinedArguments(t, node);
     const className = t.emitExpression(node.expression);
     const args =
       node.arguments?.map((a) => t.emitExpression(a)).join(', ') ?? '';
@@ -592,30 +597,7 @@ export function emitCallExpression(
 
   checkPromiseUsedAsValue(t, node);
 
-  // Check each argument for `undefined` in its type.
-  // Skip literal `undefined` -- already caught by emitExpression's identifier check.
-  // Skip class field accesses -- their `undefined` maps to `null` in GDScript.
-  const checker = t.ctx.checker;
-  for (const arg of node.arguments) {
-    if (ts.isIdentifier(arg) && arg.text === 'undefined') continue;
-    const argType = checker.getTypeAtLocation(arg);
-    if (typeContainsUndefined(argType)) {
-      // Class fields (PropertyDeclaration) are nullable in GDScript, not undefined
-      if (ts.isPropertyAccessExpression(arg)) {
-        const sym = checker.getSymbolAtLocation(arg.name);
-        const isClassField =
-          sym?.getDeclarations()?.some((d) => ts.isPropertyDeclaration(d)) ??
-          false;
-        if (isClassField) continue;
-      }
-      t.addDiagnostic(
-        arg,
-        'type-error',
-        `Argument '${arg.getText(t.ctx.sourceFile)}' may be 'undefined', ` +
-          `which is not supported in GDScript. Use 'null' instead.`,
-      );
-    }
-  }
+  checkUndefinedArguments(t, node);
 
   // The `gd.*` helpers re-emit their operands from the AST and return a
   // string of their own, so they have to be tried BEFORE the arguments
@@ -633,6 +615,8 @@ export function emitCallExpression(
       tryEmitGdIs(t, node, obj, method) ??
       // gd.typeof(value) -> typeof(value)
       tryEmitGdUnspellableGlobal(t, node, obj, method) ??
+      // gd.orNull(value) -> value
+      tryEmitGdOrNull(t, node, obj, method) ??
       // gd.dict([[key, value], ...]) -> {key: value, ...}
       tryEmitGdDict(t, node, obj, method) ??
       // gd.ops.add/sub/mul/div/eq/ne/gt/gte/lt/lte/plus/minus -> operator
@@ -916,23 +900,6 @@ export function emitStringLiteral(
 
 export function escapeGdString(text: string): string {
   return text.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-}
-
-// ---- Template Literals ----
-
-export function emitTemplateExpression(
-  t: TransformerDelegate,
-  node: ts.TemplateExpression,
-): string {
-  let result = `"${t.escapeGdString(node.head.text)}"`;
-  for (const span of node.templateSpans) {
-    const expr = t.emitExpression(span.expression);
-    result += ` + str(${expr})`;
-    if (span.literal.text) {
-      result += ` + "${t.escapeGdString(span.literal.text)}"`;
-    }
-  }
-  return result;
 }
 
 // ---- Multi-line Dict ----

@@ -246,6 +246,20 @@ declare const gd: {
     type: abstract new (...args: any[]) => U,
   ): T extends U ? U : U | null;
 
+  /**
+   * The value with `undefined` read as `null`, which is what GDScript has for
+   * it: an unset `?` field, an omitted `?` parameter and a missing key are
+   * all `null` in the `.gd`. Emits the value itself. An argument may not be
+   * `undefined`, since a parameter default would apply in TypeScript: use it
+   * to pass such a value where the parameter takes `null`.
+   *
+   * @example
+   * print(gd.orNull(this.target));
+   * // move(speed: float | null = 5)
+   * this.move(gd.orNull(this.speed)); // null when unset, not 5
+   */
+  orNull<T>(value: T | undefined): T | null;
+
   /** GDScript `is` check for primitive types (int, float, bool, String). Use `instanceof` for class types. */
   is(value: unknown, type: typeof int): value is int;
   is(value: unknown, type: typeof float): value is float;

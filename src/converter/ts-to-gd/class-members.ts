@@ -145,15 +145,21 @@ export function visitPropertyDeclaration(
   // are declared via a paired `namespace ClassName { export const X = ... }`
   // block instead — that lifts into `const X = ...` inside the GD class.
 
-  // `x?: T` starts empty, like `x: T | null = null`.
-  const toGdType = node.questionToken ? nullableGdType : tsTypeNodeToGdType;
-  const gdType = toGdType(
+  // `x?: T` starts unset, which GDScript can only say with `null`: it follows
+  // `x: T | null`, so a value type goes out untyped. Typing it instead started
+  // it at the zero value, which then travelled with every copy where
+  // TypeScript had `undefined`.
+  const typeArgs = [
     node.type,
     t.ctx.checker,
     t.ctx.sourceFile,
     t.currentClassName,
     t.ctx.registry,
-  );
+  ] as const;
+  let gdType = tsTypeNodeToGdType(...typeArgs);
+  if (node.questionToken && gdType && gdType !== 'Variant') {
+    gdType = nullableGdType(...typeArgs);
+  }
 
   const staticPrefix = isStatic ? 'static ' : '';
   let decl = `${staticPrefix}var ${name}`;

@@ -1,6 +1,11 @@
 import ts from 'typescript';
 import type { TransformerDelegate } from './transformer-types.ts';
-import { effectiveNode, isSourceGrouped } from './effective-parent.ts';
+import {
+  effectiveNode,
+  isDelimitedSlot,
+  isReceiver,
+  isSourceGrouped,
+} from './effective-parent.ts';
 
 // ---- gd.as / gd.is ----
 //
@@ -18,62 +23,6 @@ import { effectiveNode, isSourceGrouped } from './effective-parent.ts';
 //   is `(count / total) as float` (0.0 for 1 and 2, where the TS meant
 //   0.5), and `w if c else v as int` casts the whole ternary. So it is
 //   bare only in a slot delimited on both sides.
-
-/**
- * True when the position a node effectively occupies is delimited on
- * both sides in the emitted GDScript, so nothing around it can take
- * part in the node's own operator. Anything not listed gets grouped —
- * redundant parentheses are never wrong, a regrouped cast silently is.
- */
-function isDelimitedSlot(position: ts.Node): boolean {
-  const p = position.parent;
-  if (!p) return true;
-  if (
-    ts.isVariableDeclaration(p) ||
-    ts.isPropertyDeclaration(p) ||
-    ts.isParameter(p) ||
-    ts.isPropertyAssignment(p)
-  ) {
-    return p.initializer === position;
-  }
-  if (
-    ts.isReturnStatement(p) ||
-    ts.isExpressionStatement(p) ||
-    ts.isArrayLiteralExpression(p) ||
-    ts.isIfStatement(p) ||
-    ts.isWhileStatement(p) ||
-    ts.isDoStatement(p) ||
-    ts.isSwitchStatement(p) ||
-    ts.isForOfStatement(p) ||
-    // A template span is emitted inside `str(...)`.
-    ts.isTemplateSpan(p)
-  ) {
-    return true;
-  }
-  if (ts.isCallExpression(p) || ts.isNewExpression(p)) {
-    return p.expression !== position;
-  }
-  if (ts.isElementAccessExpression(p)) return p.argumentExpression === position;
-  if (ts.isBinaryExpression(p)) {
-    const op = p.operatorToken.kind;
-    const isAssignment =
-      op >= ts.SyntaxKind.FirstAssignment && op <= ts.SyntaxKind.LastAssignment;
-    return isAssignment && p.right === position;
-  }
-  return false;
-}
-
-/** True for the receiver of `.`, `[]` or `()`. */
-function isReceiver(position: ts.Node): boolean {
-  const p = position.parent;
-  return (
-    !!p &&
-    (ts.isPropertyAccessExpression(p) ||
-      ts.isElementAccessExpression(p) ||
-      ts.isCallExpression(p)) &&
-    p.expression === position
-  );
-}
 
 /**
  * Group an `as` / `is` expression where GDScript would otherwise
@@ -112,24 +61,33 @@ function groupCast(
  * literal (emitted as `"" + str(a) + …`), `gd.as` / `gd.is`, every
  * prefix operator — `!` is emitted as `not`, which binds looser than
  * comparison, and `-`, `+`, `~` bind looser than `is`, so `-n is int`
- * reads `-(n is int)` — and a lambda, whose body runs to the end of the
- * line: `func(): return 1 as Callable` casts the `1`.
+ * reads `-(n is int)` — `await`, whose operand runs through `.`, `[]` and
+ * `()` (`await f().position` awaits the property), and a lambda, whose
+ * body runs to the end of the line: `func(): return 1 as Callable` casts
+ * the `1`.
  */
 function splicesUnsafely(node: ts.Expression): boolean {
   let inner = node;
-  while (
-    ts.isNonNullExpression(inner) ||
-    ts.isAsExpression(inner) ||
-    ts.isSatisfiesExpression(inner) ||
-    ts.isTypeAssertionExpression(inner)
-  ) {
-    inner = inner.expression;
+  for (;;) {
+    if (
+      ts.isNonNullExpression(inner) ||
+      ts.isAsExpression(inner) ||
+      ts.isSatisfiesExpression(inner) ||
+      ts.isTypeAssertionExpression(inner)
+    ) {
+      inner = inner.expression;
+    } else if (isOrNullCall(inner) && inner.arguments.length === 1) {
+      inner = inner.arguments[0]!;
+    } else {
+      break;
+    }
   }
   if (
     ts.isBinaryExpression(inner) ||
     ts.isConditionalExpression(inner) ||
     ts.isTemplateExpression(inner) ||
     ts.isPrefixUnaryExpression(inner) ||
+    ts.isAwaitExpression(inner) ||
     ts.isArrowFunction(inner) ||
     ts.isFunctionExpression(inner)
   ) {
@@ -143,6 +101,48 @@ function splicesUnsafely(node: ts.Expression): boolean {
     callee.expression.text === 'gd' &&
     (callee.name.text === 'as' || callee.name.text === 'is')
   );
+}
+
+/** A `gd.orNull(...)` call, the one predicate for it. */
+export function isOrNullCall(node: ts.Expression): node is ts.CallExpression {
+  if (!ts.isCallExpression(node)) return false;
+  const callee = node.expression;
+  return (
+    ts.isPropertyAccessExpression(callee) &&
+    ts.isIdentifier(callee.expression) &&
+    callee.expression.text === 'gd' &&
+    callee.name.text === 'orNull'
+  );
+}
+
+/**
+ * `gd.orNull(value)` -> `value`. It only tells TypeScript what GDScript
+ * already has: every `undefined` the dialect can produce is `null` in the
+ * `.gd`. The call groups its argument in TypeScript, so an argument that
+ * an operator around it could split (`gd.orNull(c ? a : b) === null`) is
+ * parenthesized unless the call fills a slot delimited on both sides.
+ * Returns null if this is not a gd.orNull call.
+ */
+export function tryEmitGdOrNull(
+  t: TransformerDelegate,
+  node: ts.CallExpression,
+  obj: ts.Expression,
+  method: string,
+): string | null {
+  if (!ts.isIdentifier(obj) || obj.text !== 'gd' || method !== 'orNull') {
+    return null;
+  }
+  if (node.arguments.length !== 1) {
+    t.addDiagnostic(node, 'error', 'gd.orNull() takes exactly one argument');
+    return 'null';
+  }
+  const value = node.arguments[0]!;
+  const text = t.emitExpression(value);
+  const bare =
+    !splicesUnsafely(value) ||
+    isSourceGrouped(node) ||
+    isDelimitedSlot(effectiveNode(node));
+  return bare ? text : `(${text})`;
 }
 
 /** An operand spliced into an operator the helper builds itself. */

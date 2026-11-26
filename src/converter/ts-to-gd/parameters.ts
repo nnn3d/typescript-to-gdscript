@@ -1,5 +1,6 @@
 import ts from 'typescript';
 import { tsTypeNodeToGdType } from '../common/index.ts';
+import { isOrNullCall } from './gd-cast.ts';
 import { isGdClassType, isGdVariantType } from './diagnostics.ts';
 import type { TransformerDelegate } from './transformer-types.ts';
 
@@ -35,6 +36,37 @@ export function typeContainsUndefined(type: ts.Type): boolean {
     return type.types.some((u) => !!(u.flags & ts.TypeFlags.Undefined));
   }
   return false;
+}
+
+/**
+ * Report each argument of a call or `new` that may be `undefined`. A
+ * parameter may have a default, which TypeScript would use for
+ * `undefined` where GDScript passes `null`, and which function receives
+ * the value is not provable at the call (`bind`, `Callable.call`,
+ * `emit_signal`, an override, a reassigned variable). So `undefined` may
+ * not reach an argument at all: everywhere else it already is `null`.
+ * Skips literal `undefined`, which `emitExpression` already reports, a
+ * spread, and the argument of `gd.orNull(x)`, the way out.
+ */
+export function checkUndefinedArguments(
+  t: TransformerDelegate,
+  node: ts.CallExpression | ts.NewExpression,
+): void {
+  if (isOrNullCall(node)) return;
+  const checker = t.ctx.checker;
+  for (const arg of node.arguments ?? []) {
+    if (ts.isSpreadElement(arg)) continue;
+    if (ts.isIdentifier(arg) && arg.text === 'undefined') continue;
+    if (!typeContainsUndefined(checker.getTypeAtLocation(arg))) continue;
+    const text = arg.getText(t.ctx.sourceFile);
+    t.addDiagnostic(
+      arg,
+      'type-error',
+      `Argument '${text}' may be 'undefined': a parameter default would ` +
+        `apply in TypeScript, GDScript passes \`null\`. Narrow it, or ` +
+        `pass \`gd.orNull(${text})\` where \`null\` is accepted.`,
+    );
+  }
 }
 
 /**

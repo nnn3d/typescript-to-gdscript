@@ -54,3 +54,62 @@ export function isSourceGrouped(node: ts.Node): boolean {
   }
   return false;
 }
+
+/** True for the receiver of `.`, `[]` or `()`; pass an {@link effectiveNode}. */
+export function isReceiver(position: ts.Node): boolean {
+  const p = position.parent;
+  return (
+    !!p &&
+    (ts.isPropertyAccessExpression(p) ||
+      ts.isElementAccessExpression(p) ||
+      ts.isCallExpression(p)) &&
+    p.expression === position
+  );
+}
+
+/**
+ * True when the position a node effectively occupies is delimited on
+ * both sides in the emitted GDScript, so nothing around it can take
+ * part in the node's own operator. Anything not listed gets grouped —
+ * redundant parentheses are never wrong, a regrouped
+ * expression silently is.
+ */
+export function isDelimitedSlot(position: ts.Node): boolean {
+  const p = position.parent;
+  if (!p) return true;
+  if (
+    ts.isVariableDeclaration(p) ||
+    ts.isPropertyDeclaration(p) ||
+    ts.isParameter(p) ||
+    ts.isPropertyAssignment(p)
+  ) {
+    return p.initializer === position;
+  }
+  if (
+    ts.isReturnStatement(p) ||
+    ts.isExpressionStatement(p) ||
+    ts.isArrayLiteralExpression(p) ||
+    ts.isIfStatement(p) ||
+    ts.isWhileStatement(p) ||
+    ts.isDoStatement(p) ||
+    ts.isSwitchStatement(p) ||
+    ts.isForOfStatement(p) ||
+    // A template span is emitted inside `str(...)`.
+    ts.isTemplateSpan(p)
+  ) {
+    return true;
+  }
+  if (ts.isCallExpression(p) || ts.isNewExpression(p)) {
+    return p.expression !== position;
+  }
+  // A lambda that does not end its slot is parenthesized as a whole.
+  if (ts.isArrowFunction(p)) return p.body === position;
+  if (ts.isElementAccessExpression(p)) return p.argumentExpression === position;
+  if (ts.isBinaryExpression(p)) {
+    const op = p.operatorToken.kind;
+    const isAssignment =
+      op >= ts.SyntaxKind.FirstAssignment && op <= ts.SyntaxKind.LastAssignment;
+    return isAssignment && p.right === position;
+  }
+  return false;
+}

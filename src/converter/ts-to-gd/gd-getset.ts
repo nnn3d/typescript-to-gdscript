@@ -21,13 +21,14 @@
  * Type resolution order (see `resolveGetsetType`):
  *   1. Explicit `gd.getset<T>({...})` type argument
  *   2. Property declaration's own annotation (`name: T = ...`)
+ *   (a written type ends the search; `typeof x` is resolved by the checker)
  *   3. `set` callback parameter type (via call signature)
- *   4. `value` expression's type (numeric literal → `int` / `float`
+ *   4. `value` expression's type, when the getter returns the field (numeric literal → `int` / `float`
  *      from source text; else `typeToString` + widening)
  */
 
 import ts from 'typescript';
-import { tsTypeNodeToGdType } from '../common/index.ts';
+import { isReferenceType, tsTypeNodeToGdType } from '../common/index.ts';
 import { engineTypeName } from '../common/gd-names.ts';
 import type { TransformerDelegate } from './transformer-types.ts';
 
@@ -116,22 +117,14 @@ export function visitGdGetsetProperty(
 
   const usingRefForm = getIsRef || setIsRef;
 
-  if (usingRefForm && valueExpr) {
-    t.addDiagnostic(
-      call,
-      'error',
-      '`gd.getset()`: `value` default cannot be used with function-reference `get`/`set`.',
-    );
-    return;
-  }
-
   // Resolve type annotation
   const gdType = resolveGetsetType(
     call,
     node,
-    setExpr,
-    setIsNull,
+    getIsNull ? null : getExpr,
+    setIsNull ? null : setExpr,
     valueExpr,
+    name,
     t,
   );
   const typePart = gdType ? `: ${gdType}` : '';
@@ -223,36 +216,37 @@ export function visitGdGetsetProperty(
   t.emitter.dedent();
 }
 
-/** Resolve type for gd.getset: generic arg > property annotation > set param > value inference */
+/**
+ * Resolve type for gd.getset: generic arg > property annotation > set param >
+ * value inference. A WRITTEN type ends the search even when GDScript has no
+ * name for it: `unknown` says the type is not known, and guessing one from
+ * the value gave `var g: int = 5` for a getter returning 2.5, cutting every
+ * read to an int.
+ */
 function resolveGetsetType(
   call: ts.CallExpression,
   node: ts.PropertyDeclaration,
-  setExpr: ts.Expression | undefined,
-  setIsNull: boolean,
+  getExpr: ts.Expression | null | undefined,
+  setExpr: ts.Expression | null | undefined,
   valueExpr: ts.Expression | undefined,
+  name: string,
   t: TransformerDelegate,
 ): string | null {
+  const written = call.typeArguments?.[0] ?? node.type;
+  if (written) {
+    const gdType = tsTypeNodeToGdType(
+      written,
+      t.ctx.checker,
+      t.ctx.sourceFile,
+      t.currentClassName,
+      t.ctx.registry,
+    );
+    // `typeof <expr>` names no type of its own; the checker knows what it is.
+    if (gdType || !ts.isTypeQueryNode(written)) return gdType;
+    return provableGdType(t.ctx.checker.getTypeFromTypeNode(written), node, t);
+  }
   let gdType: string | null = null;
-
-  if (call.typeArguments && call.typeArguments.length > 0) {
-    gdType = tsTypeNodeToGdType(
-      call.typeArguments[0]!,
-      t.ctx.checker,
-      t.ctx.sourceFile,
-      t.currentClassName,
-      t.ctx.registry,
-    );
-  }
-  if (!gdType && node.type) {
-    gdType = tsTypeNodeToGdType(
-      node.type,
-      t.ctx.checker,
-      t.ctx.sourceFile,
-      t.currentClassName,
-      t.ctx.registry,
-    );
-  }
-  if (!gdType && setExpr && !setIsNull) {
+  if (setExpr) {
     const setType = t.ctx.checker.getTypeAtLocation(setExpr);
     const sigs = setType.getCallSignatures();
     if (sigs.length > 0 && sigs[0]!.parameters.length > 0) {
@@ -267,7 +261,8 @@ function resolveGetsetType(
       }
     }
   }
-  if (!gdType && valueExpr) {
+  // The value is what reading gives only when nothing else is returned.
+  if (!gdType && valueExpr && returnsItself(getExpr, name)) {
     if (ts.isNumericLiteral(valueExpr)) {
       const raw = valueExpr.getText(t.ctx.sourceFile);
       gdType = raw.includes('.') ? 'float' : 'int';
@@ -320,6 +315,18 @@ function provableGdType(
     .typeToString(nonNull, node, ts.TypeFormatFlags.NoTruncation)
     .trim();
 
+  // Only an object-typed GD variable holds `null`, so `int | null` has no
+  // GD type (the rule `tsTypeNodeToGdType` applies to a written union).
+  const gdType = provableName(name, nonNull, t);
+  if (!gdType || nonNull === type || !t.ctx.registry) return gdType;
+  return isReferenceType(gdType, t.ctx.registry) ? gdType : null;
+}
+
+function provableName(
+  name: string,
+  nonNull: ts.Type,
+  t: TransformerDelegate,
+): string | null {
   if (name === 'number') return 'float';
   if (name === 'boolean') return 'bool';
   if (name === 'string') return 'String';
@@ -333,6 +340,32 @@ function provableGdType(
   return (
     engineTypeName(name, symbol?.getDeclarations() ?? [], t.ctx.registry) ??
     null
+  );
+}
+
+/**
+ * True when reading the property gives its stored value: no getter, or an
+ * inline one that only returns `this.<name>`.
+ */
+function returnsItself(
+  getExpr: ts.Expression | null | undefined,
+  name: string,
+): boolean {
+  if (!getExpr) return true;
+  if (!ts.isArrowFunction(getExpr) && !ts.isFunctionExpression(getExpr)) {
+    return false;
+  }
+  let body: ts.Node = getExpr.body;
+  if (ts.isBlock(body)) {
+    const only = body.statements.length === 1 ? body.statements[0] : null;
+    if (!only || !ts.isReturnStatement(only) || !only.expression) return false;
+    body = only.expression;
+  }
+  while (ts.isParenthesizedExpression(body)) body = body.expression;
+  return (
+    ts.isPropertyAccessExpression(body) &&
+    body.expression.kind === ts.SyntaxKind.ThisKeyword &&
+    body.name.text === name
   );
 }
 

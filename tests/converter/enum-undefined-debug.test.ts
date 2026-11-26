@@ -46,7 +46,7 @@ describe('enum values should not trigger typeContainsUndefined', () => {
       '    this.set_state(GC.GameState.PRE_LEVEL);',
       '  }',
       '  set_state(new_state: GC.GameState) {',
-      '    this._exit_state(this.game_state);',
+      '    if (this.game_state != null) this._exit_state(this.game_state);',
       '    this.game_state = new_state;',
       '    this._enter_state(this.game_state);',
       '  }',

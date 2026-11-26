@@ -103,6 +103,55 @@ export class GetsetTest extends Node {
     set: null,
   });
 
+  // A default with function references: the setter doesn't run for it.
+  m: int = gd.getset({
+    value: 5,
+    get: this.get_c,
+    set: this.set_c,
+  });
+
+  // A written type that GDScript has no name for stays untyped: the value's
+  // type is not the getter's. This is what GD-to-TS writes for such a getter.
+  o: unknown = gd.getset<unknown>({
+    value: this.e,
+    get: () => {
+      return 'text';
+    },
+    set: null,
+  });
+
+  // With no written type, the value gives the type only when the getter
+  // returns the field.
+  p = gd.getset({
+    value: 5,
+    get: () => {
+      return 2.5;
+    },
+    set: null,
+  });
+
+  // What GD-to-TS writes for `var r = e` with a getter returning the field:
+  // `typeof` is resolved, and the `int` behind it reads as `float`.
+  r: typeof this.e = gd.getset({
+    value: this.e,
+    get: () => {
+      return this.r;
+    },
+    set: null,
+  });
+
+  // `typeof` names the type of an expression, which a value type `| null`
+  // has none for in GDScript.
+  maybe: int | null = null;
+
+  q: typeof this.maybe = gd.getset({
+    value: this.maybe,
+    get: () => {
+      return this.q;
+    },
+    set: null,
+  });
+
   get_c(): int {
     return 10;
   }

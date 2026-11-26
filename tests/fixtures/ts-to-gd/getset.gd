@@ -28,7 +28,7 @@ var e: int:
 	set(value):
 		e = value
 
-var f: float = self.e:
+var f = self.e:
 	get:
 		return f
 
@@ -67,6 +67,36 @@ var tint = {
 var l = self.tint:
 	get:
 		return l
+
+# A default with function references: the setter doesn't run for it.
+var m: int = 5:
+	get = get_c, set = set_c
+
+# A written type that GDScript has no name for stays untyped: the value's
+# type is not the getter's. This is what GD-to-TS writes for such a getter.
+var o = self.e:
+	get:
+		return "text"
+
+# With no written type, the value gives the type only when the getter
+# returns the field.
+var p = 5:
+	get:
+		return 2.5
+
+# What GD-to-TS writes for `var r = e` with a getter returning the field:
+# `typeof` is resolved, and the `int` behind it reads as `float`.
+var r: float = self.e:
+	get:
+		return r
+
+# `typeof` names the type of an expression, which a value type `| null`
+# has none for in GDScript.
+var maybe = null
+
+var q = self.maybe:
+	get:
+		return q
 
 func get_c() -> int:
 	return 10

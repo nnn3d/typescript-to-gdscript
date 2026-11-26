@@ -62,7 +62,7 @@ A type hint goes into the `.gd` only when GDScript has that type: Godot classes 
 
 GDScript has only `null`, so `undefined` is an error. Mark a value that may be empty with `| null` and give it `null`, like `weapon` above. For an optional parameter, write `who: Node | null = null` rather than `who?: Node`.
 
-In GDScript only objects (nodes, resources, your classes) can be `null`. So `count: int | null = null` becomes an untyped `var count = null`: an `int`, `String`, `Vector2`, typed array or enum variable can't hold `null`.
+In GDScript only objects (nodes, resources, your classes) can be `null`. So `count: int | null = null` becomes an untyped `var count = null`: an `int`, `String`, `Vector2`, typed array or enum variable can't hold `null`. A field `count?: int` is the same: it goes out as an untyped `var count`, which starts at `null`. TypeScript's `undefined` is `null` in GDScript, so `this.count === null` is `true` until it is set; test it with `!= null`, which TypeScript also reads as "not `undefined`". To pass it as an argument, narrow it or wrap it: `print(gd.orNull(this.count))`. When the field should keep its type, drop the `?`: `count: int = 0`.
 
 ## Fields without an initializer
 

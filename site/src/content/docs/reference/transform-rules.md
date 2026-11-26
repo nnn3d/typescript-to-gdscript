@@ -394,7 +394,7 @@ A type annotation (`x: T`, `func f() -> T`, `var x: T`) is only emitted when `T`
 | Godot class (`Node`, `Node2D`, …)                                                                       | emitted           | Recognised by name from the class registry.                                                                                                                                                                                                                                                                                                   |
 | Godot value type (`Vector2`, `Color`, …)                                                                | emitted           | Registry constructor / global-enum names.                                                                                                                                                                                                                                                                                                     |
 | User `class_name` class (`class Foo`)                                                                   | emitted           | Resolved via the TS checker — incl. classes imported from another file.                                                                                                                                                                                                                                                                       |
-| `T[]` / `Array<T>`                                                                                      | `Array[T]`        | Both spellings are the same type. When `T` has no GD type of its own, a plain `Array`.                                                                                                                                                                                                                                                        |
+| `T[]` / `Array<T>`                                                                                      | `Array[T]`        | Both spellings are the same type. When `T` has no GD type of its own, a plain `Array`. GDScript has no nested typed arrays, so `T[][]` becomes `Array[Array]`.                                                                                                                                                                                |
 | `enum` that resolves to an enum decl                                                                    | emitted           | TS `enum E`, Godot global enums (`Key`), and inner enums the checker resolves to a declaration.                                                                                                                                                                                                                                               |
 | String or boolean literal type (`'a' \| 'b'`, `` `id_${string}` ``, `keyof T`, `true`, an alias of one) | `String` / `bool` | Typed as its base type. Number literals (`1 \| 2`) are omitted: they don't say whether they are an `int` or a `float`, and a `float` hint would stop `match` from hitting integer cases. With `null` in the union the hint is dropped, as for any value type.                                                                                 |
 | `object`, an `interface`, a `type` alias                                                                | **omitted**       | No GDScript equivalent — these became bogus `: object` / `: MyInterface` annotations before. A name the typings declare is the exception: `bool`, `Callable` and `StringName` are aliases on the TS side but real GD types, so they are emitted. Your own `type Color = …` still drops, unless it stands for strings or booleans (row above). |
@@ -417,7 +417,9 @@ hp: int = 0; // a value type: write the default GDScript uses anyway
 cached: Node | null = null; // may really be absent
 ```
 
-An optional field (`x?: T`) starts as `null`, so it keeps its type only when `T` is a class: `target?: Node2D` becomes `var target: Node2D`, `count?: int` an untyped `var count`.
+An optional field (`x?: T`) starts unset, which GDScript says with `null`, so it is typed like `x: T | null`: `target?: Node2D` becomes `var target: Node2D`, and `count?: int` becomes an untyped `var count`, since an `int` can't hold `null`. So every `undefined` the dialect can produce is `null` in GDScript: an unset `?` field, an omitted `?` parameter, a missing key. There `x === null` is `true` for an unset `x?:`. To narrow such a value, test `== null` / `!= null`: TypeScript drops both `null` and `undefined` then, while `=== null` leaves `undefined` in the type. For a field that keeps its type, drop the `?`: `speed: float = 5`, or `target!: Node2D`. An `@export` needs that too: untyped, it gets a `Variant` editor in the inspector. Arithmetic on an untyped `var` follows the value inside: a `float | null` that was given `5` divides as an `int`.
+
+An argument that may be `undefined` is an error. A parameter may have a default, which TypeScript would use for `undefined` while GDScript passes `null`, and the call can't always tell which function gets the value (`bind`, `emit_signal`, an override). Narrow the value first, or pass `gd.orNull(x)` where the parameter takes `null`: it turns `T | undefined` into `T | null` and emits `x` itself, so `print(gd.orNull(this.target))` becomes `print(self.target)`.
 
 The `!` is TypeScript-only and disappears from the `.gd`. The `@onready` line type-checks as written only with [scene typings](/typescript-to-gdscript/reference/typings/), which type `get_node('Sprite2D')` from the scene as a `Sprite2D`. Without them `get_node` returns `Node | null`, which a `Sprite2D` field rejects under `strict`. These are the forms [GD → TS migration](/typescript-to-gdscript/guide/migrating-from-gdscript/) produces too, so hand-written and migrated code read alike.
 
@@ -890,6 +892,8 @@ let s = `${name}! has ${count} items`;
 var s = "" + str(name) + "! has " + str(count) + " items"
 ```
 
+Inside a larger expression the template is put in parentheses, so that a method or an operator applies to the whole string: `` `a${x}`.to_upper() `` becomes `("a" + str(x)).to_upper()`.
+
 Verbose, but GDScript has no native f-strings. If you need cleaner output, use `String.format` from the GDScript side via `gd.eval`.
 
 ## GD-side shorthand literals (GD → TS only)
@@ -1001,14 +1005,15 @@ The converter rejects TS features that have no faithful GDScript equivalent. Eac
 
 ### Type-system restrictions
 
-| Pattern                                                                                                | Rejected because                                                                           |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| **`undefined` type or value** — `x: undefined`, `let x = undefined`                                    | GDScript has only `null`. Use `null` everywhere.                                           |
-| **Optional parameter that may be `undefined`** — `x?: T` used where the body would receive `undefined` | Same reason — `undefined` is forbidden at the value level. Use `x: T \| null = null`.      |
-| **String-valued enum members** — `enum E { A = "alpha" }`                                              | GDScript enums are integers.                                                               |
-| **Explicit `Promise<T>` annotation outside an `async` return**                                         | GDScript has no `Promise` runtime — the type can only describe an `async` method's return. |
-| **Promise value used without `await`**                                                                 | Storing or passing a coroutine result as a value has no GDScript equivalent.               |
-| **`Promise.then` / `.catch` / `.finally`**                                                             | No GDScript equivalent — use `await` and try/catch-like flow.                              |
+| Pattern                                                                                                           | Rejected because                                                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`undefined` type or value** — `x: undefined`, `let x = undefined`                                               | GDScript has only `null`. Use `null` everywhere.                                                                                                 |
+| **An argument that may be `undefined`** — `print(this.target)` with `target?: Node2D`                             | A parameter default would apply in TypeScript, GDScript passes `null`. Narrow it first, or pass `gd.orNull(x)` where the parameter takes `null`. |
+| **A callback that takes fewer arguments than it is called with** — `signal.connect(() => …)` on a `Signal<[int]>` | GDScript fails such a call at runtime, where TypeScript ignores the extra argument. Use `(_x) => …`, or drop it: `(() => …).unbind(1)`.          |
+| **String-valued enum members** — `enum E { A = "alpha" }`                                                         | GDScript enums are integers.                                                                                                                     |
+| **Explicit `Promise<T>` annotation outside an `async` return**                                                    | GDScript has no `Promise` runtime — the type can only describe an `async` method's return.                                                       |
+| **Promise value used without `await`**                                                                            | Storing or passing a coroutine result as a value has no GDScript equivalent.                                                                     |
+| **`Promise.then` / `.catch` / `.finally`**                                                                        | No GDScript equivalent — use `await` and try/catch-like flow.                                                                                    |
 
 ### `in` operator
 
@@ -1033,6 +1038,6 @@ Use `gd.dict()` when you need a Dictionary with non-string keys (variables, comp
 
 - Must include **both** `get` and `set` keys (set either to `null` to fall back to GDScript's default backing-field accessor). At least one must be non-null.
 - **Cannot mix** inline arrow-function bodies with the function-reference form (`get: this.get_x`) in a single call. GDScript itself rejects mixing `get:` bodies with `get = fn_name`.
-- A `value:` default is only valid alongside inline bodies, not the function-reference form.
+- A `value:` default works with both forms. The setter does not run for it.
 
 Full helper reference: [`gd` namespace](/typescript-to-gdscript/reference/gd-helpers/#getters-and-setters).
