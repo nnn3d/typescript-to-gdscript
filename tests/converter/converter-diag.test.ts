@@ -10,8 +10,10 @@ import {
 import { join, basename } from 'path';
 import ts from 'typescript';
 import { tmpdir } from 'os';
+import { NOISE_CODES } from '../../src/checker/ts-diagnostics.js';
 
 const FIXTURES_DIR = join(__dirname, '..', 'fixtures', 'converter-diag');
+const TYPINGS_DIR = join(__dirname, '..', '..', 'typings');
 const TMP_DIR = join(tmpdir(), '__tmp__' + Math.random().toString(36));
 
 afterEach(() => {
@@ -41,17 +43,39 @@ interface ExpectedDiagnostic {
   column?: number;
 }
 
+/**
+ * First line of a fixture about types: it is converted with the Godot
+ * typings loaded, as in a project, must have no TypeScript error of its own,
+ * and has its `type-error`s listed exhaustively too.
+ */
+const TYPED = '// @godot-typings';
+
 function convert(code: string, filename: string) {
   mkdirSync(TMP_DIR, { recursive: true });
   const filePath = join(TMP_DIR, filename);
   writeFileSync(filePath, code);
-  const program = ts.createProgram([filePath], {
-    target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.Node16,
-    moduleResolution: ts.ModuleResolutionKind.Node16,
-    strict: true,
-    noEmit: true,
-  });
+  const typed = code.startsWith(TYPED);
+  const program = ts.createProgram(
+    typed ? [filePath, join(TYPINGS_DIR, 'index.d.ts')] : [filePath],
+    {
+      target: ts.ScriptTarget.ES2022,
+      module: ts.ModuleKind.Node16,
+      moduleResolution: ts.ModuleResolutionKind.Node16,
+      strict: true,
+      noEmit: true,
+      ...(typed ? { noLib: true, types: [] } : {}),
+    },
+  );
+  if (typed) {
+    const errors = program
+      .getSemanticDiagnostics(program.getSourceFile(filePath))
+      .filter((d) => !NOISE_CODES.has(d.code))
+      .map((d) => {
+        const { line } = d.file!.getLineAndCharacterOfPosition(d.start!);
+        return `${line + 1}: ${ts.flattenDiagnosticMessageText(d.messageText, ' ')}`;
+      });
+    expect(errors, `${filename} has TypeScript errors`).toEqual([]);
+  }
   return convertTsToGd({ filePath, rootDir: TMP_DIR, program });
 }
 
@@ -81,7 +105,12 @@ describe('Converter Diagnostics: Fixture-based tests', () => {
       // leftover check below catches it.
       const unmatched = [...diagnostics];
       const significant = (list: typeof diagnostics) =>
-        list.filter((d) => d.severity === 'error' || d.severity === 'warning');
+        list.filter(
+          (d) =>
+            d.severity === 'error' ||
+            d.severity === 'warning' ||
+            (d.severity === 'type-error' && tsSource.startsWith(TYPED)),
+        );
 
       for (const exp of expected) {
         const i = unmatched.findIndex(

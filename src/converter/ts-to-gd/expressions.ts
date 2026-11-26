@@ -25,6 +25,7 @@ import {
   emitIncrement,
   unaryOperator,
 } from './operator-tokens.ts';
+import { checkCallbackArity } from './callback-arity.ts';
 
 // ---- Main Expression Emitter ----
 
@@ -32,6 +33,8 @@ export function emitExpression(
   t: TransformerDelegate,
   node: ts.Expression,
 ): string {
+  checkCallbackArity(t, node);
+
   // `super` is a name GDScript has too, in both the call and the
   // receiver position, and it goes out as written — a bare `super()`
   // included. Whether anything answers it (a parent `_init`, a method

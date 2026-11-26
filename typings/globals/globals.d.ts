@@ -163,6 +163,34 @@ interface PromiseConstructor {
 /** @deprecated GDScript has no Promise object. Use `await` instead. */
 declare var Promise: PromiseConstructor;
 
+// ─── Callable ───────────────────────────────────────────────
+
+/**
+ * Arguments `bind` takes without knowing which parameters they land in: the
+ * function's optional parameters or its open rest decide that at the call.
+ * A function with neither has none, its typed overloads say it all.
+ */
+type _GDLooseBind<A extends any[]> =
+  A extends Required<A> ? _GDOpenRest<A> : { [K in keyof A]?: any };
+type _GDOpenRest<A extends any[]> = A extends []
+  ? []
+  : A extends [any, ...infer R]
+    ? _GDOpenRest<R>
+    : any[];
+
+/**
+ * Parameters of an unbound callable: its own, then the dropped ones. With an
+ * optional parameter which is which depends on the call, so only the required
+ * ones and as many as are dropped are certain.
+ */
+type _GDUnbound<A extends any[], Dropped extends any[]> =
+  A extends Required<A>
+    ? [...A, ...Dropped]
+    : [..._GDRequiredHead<A>, ...Dropped, ...any[]];
+type _GDRequiredHead<A extends any[]> = A extends [infer H, ...infer R]
+  ? [H, ..._GDRequiredHead<R>]
+  : [];
+
 // ─── await signal ───────────────────────────────────────────
 
 /**

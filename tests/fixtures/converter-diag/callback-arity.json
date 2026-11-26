@@ -1,0 +1,197 @@
+[
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 22
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 23
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 25
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 42
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 52
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 55
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 59
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 64
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 70
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 71
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 72
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 73
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 75
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 76
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 78
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 83
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 89
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 94
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 96
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 97
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 98
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 99
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 100
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 103
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 110
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 116
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 117
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 121
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 130
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 135
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 137
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 142
+  },
+  {
+    "message": "takes at most 0 arguments but is called with 1",
+    "severity": "type-error",
+    "line": 143
+  },
+  {
+    "message": "takes at most 1 argument but is called with 2",
+    "severity": "type-error",
+    "line": 148
+  },
+  {
+    "message": "may take fewer arguments than the 2 it is called with",
+    "severity": "type-error",
+    "line": 190
+  },
+  {
+    "message": "may take fewer arguments than the 2 it is called with",
+    "severity": "type-error",
+    "line": 191
+  },
+  {
+    "message": "may take fewer arguments than the 2 it is called with",
+    "severity": "type-error",
+    "line": 192
+  },
+  {
+    "message": "may take fewer arguments than the 2 it is called with",
+    "severity": "type-error",
+    "line": 193
+  },
+  {
+    "message": "may take fewer arguments than the 1 it is called with",
+    "severity": "type-error",
+    "line": 196
+  }
+]

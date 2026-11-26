@@ -64,6 +64,10 @@ declare const __ops_minus: unique symbol;
 
 declare const __variant_converts: unique symbol;
 
+// ─── Callable arity ──────────────────────────────────────────────
+
+declare const __any_arity: unique symbol;
+
 // ─── Operator Type Dispatch ───────────────────────────────────
 
 /**
@@ -88,6 +92,17 @@ type OpResult<S extends symbol, L, R> = _ExtractRet<OpEntries<S, L>, R>;
 /** Extract unary operator return type */
 type _ExtractUnaryRet<U> = U extends { ret: infer Ret } ? Ret : never;
 type UnaryOpResult<S extends symbol, L> = _ExtractUnaryRet<OpEntries<S, L>>;
+
+declare namespace gd {
+  /**
+   * A function of type `F` that may take fewer arguments than `F` passes. Its
+   * caller reads `get_argument_count()` and passes that many: GDScript does
+   * not ignore extra arguments. Call it as a `Callable`.
+   */
+  type AnyArity<F extends (...args: any[]) => any> = F & {
+    readonly [__any_arity]?: never;
+  };
+}
 
 declare const gd: {
   /**

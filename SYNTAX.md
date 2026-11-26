@@ -175,7 +175,7 @@ export class Player extends CharacterBody2D {
 
 ## Functions, coroutines
 
-- `func` in a class → method; `(x: int) => ...` → lambda. Nested `function` is not supported. `this.method` is a `Callable`; calling a stored function adds `.call()` itself. `bind` appends arguments at the end.
+- `func` in a class → method; `(x: int) => ...` → lambda. Nested `function` is not supported. `this.method` is a `Callable`; calling a stored function adds `.call()` itself. `bind` appends arguments at the end. A callback must declare every argument it is called with (`(_x) => ...`, not `() => ...`), or drop the last `n`: `f.unbind(n)`. Only a caller that reads `get_argument_count()` may take shorter ones: type them `gd.AnyArity<(a: A, b: B) => R>`, call as a `Callable`.
 - Uses `await` → `async`. Return type `Promise<T>` → `-> T`. Await a coroutine or call it as a bare statement; storing, passing, returning it unawaited is an error, and so are `.then`, `new Promise`, `Promise.all`.
 - `await signal` gives `null`, the single argument, or an array of them.
 
@@ -200,6 +200,7 @@ export class Player extends CharacterBody2D {
 - Value types copy on assignment: `let p = this.position; p.x = 1` doesn't move the node; assign it back. Arrays and dictionaries are shared.
 - Truthiness is GDScript's: empty array / dictionary / string, `0`, zero vector and freed object are falsy.
 - `s.length` without `()` is a `Callable`, not a number. Same for any method.
+- A function in an untyped variable or a `Callable` must take exactly the arguments it gets: one too many fails at runtime.
 - A missing `super()` skips your parent's constructor.
 
 ## Escape hatches (last resort)

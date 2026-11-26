@@ -166,7 +166,19 @@ declare interface CallableFunction extends Function {
   arg4: L4,
   arg5: L5,
   ): (...args: Init) => R;
-  bind(...args: any[]): Callable;
+  bind<A extends any[]>(
+  this: (...args: A) => any,
+  ...bound: _GDLooseBind<A>
+  ): Callable;
+  bind(
+  arg1: any,
+  arg2: any,
+  arg3: any,
+  arg4: any,
+  arg5: any,
+  arg6: any,
+  ...args: any[]
+  ): Callable;
   bindv<F>(this: F, args: []): F;
   bindv<Init extends any[], L, R>(
   this: (...args: [...Init, L]) => R,
@@ -198,6 +210,22 @@ declare interface CallableFunction extends Function {
   peer_id: int,
   ...args: A
   ): void;
-  unbind<F>(this: F, argcount: int): F;
+  unbind<A extends any[], R>(
+  this: (...args: A) => R,
+  argcount: 1,
+  ): (...args: _GDUnbound<A, [any]>) => R;
+  unbind<A extends any[], R>(
+  this: (...args: A) => R,
+  argcount: 2,
+  ): (...args: _GDUnbound<A, [any, any]>) => R;
+  unbind<A extends any[], R>(
+  this: (...args: A) => R,
+  argcount: 3,
+  ): (...args: _GDUnbound<A, [any, any, any]>) => R;
+  unbind<A extends any[], R>(
+  this: (...args: A) => R,
+  argcount: int,
+  ): (...args: any[]) => R;
+  unbind(argcount: int): (...args: any[]) => any;
 }
 declare interface NewableFunction extends Function {}

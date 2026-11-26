@@ -120,6 +120,18 @@ func _on_slot_chosen(slot: int):
 
 The bound result is typed too: `_on_slot_chosen.bind(2)` takes no arguments, which is what `pressed` expects, and `bind('two')` would be an error. More on connecting in [Signals](/typescript-to-gdscript/guide/signals/).
 
+## Every argument must have a parameter
+
+TypeScript lets a function ignore arguments, GDScript doesn't: calling it with one too many fails, and Godot only notices when the call happens. So the converter reports it. Name the argument you don't need with a leading `_`, or drop it with `unbind`:
+
+```typescript
+timer_changed: Signal<[int]> = gd.signal<[int]>();
+
+this.timer_changed.connect(() => this.refresh()); // error: called with 1 argument
+this.timer_changed.connect((_left) => this.refresh());
+this.timer_changed.connect(this.refresh.unbind(1));
+```
+
 ## `map`, `filter` and friends
 
 Godot's array methods that take a function, such as `map`, `filter`, `any` and `sort_custom`, take an arrow function, which becomes a lambda; see [Arrays and dictionaries](/typescript-to-gdscript/guide/arrays-and-dictionaries/#arrays).

@@ -309,6 +309,7 @@ export function tsTypeNodeToGdType(
     if (name === 'int' || name === 'float') return name;
     if (name === 'TSOnly') return null;
     if (name === 'Signal') return 'Signal';
+    if (name === 'gd.AnyArity') return 'Callable';
     // `Promise<T>` is a TS-only async wrapper. GDScript's `await` resumes with
     // the raw value, so for type purposes `Promise<T>` ≡ `T`. Unwrap and recurse.
     // `Promise` (no arg) and `Promise<void>` degrade to no return type.

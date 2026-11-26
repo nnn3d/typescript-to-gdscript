@@ -40,6 +40,31 @@ These live at the top level (not under `gd.*`) but are part of the helper surfac
 | `NodePath(s)`         | Constructs a GDScript `NodePath`. Round-trips as `^"..."` shorthand.                                                                |
 | `TSOnly<T>`           | Type-level only — stripped at conversion. Use to mark types that have no GD counterpart and must not survive into the emitted code. |
 
+## Callbacks of any arity (`gd.AnyArity`)
+
+GDScript doesn't ignore extra arguments, so a callback must [take every argument it is called with](/typescript-to-gdscript/guide/functions-and-lambdas/#every-argument-must-have-a-parameter). A library that reads `get_argument_count()` and passes that many can say so with `gd.AnyArity<F>`: a function with fewer parameters than `F` is accepted, while parameter and result types are still checked.
+
+```typescript
+export type Handler = gd.AnyArity<(damage: int, from: Node) => void>;
+
+run(handler: Handler, damage: int, from: Node) {
+  let fn = handler as Callable;
+  switch (fn.get_argument_count()) {
+    case 0:
+      fn.call();
+    case 1:
+      fn.call(damage);
+    default:
+      fn.call(damage, from);
+  }
+}
+
+this.run(() => print('hit'), 5, this);
+this.run((damage) => print(damage), 5, this);
+```
+
+Calling the value directly, binding it, or passing it where a plain function type is expected is an error: nothing says how many arguments it takes. A function with a rest parameter reports only the parameters before it, so it is called with those alone.
+
 ## Typed dictionary literals (`gd.dict`)
 
 A normal TypeScript object literal `{ "key": value }` converts to a GDScript dictionary literal — but TS object-literal keys are always string-coerced, so non-string keys (variables holding `StringName`, `Vector2`, an object reference, …) lose their identity.
