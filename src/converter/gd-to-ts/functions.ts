@@ -61,6 +61,9 @@ export function emitFunction(
   isAbstract = false,
 ): string {
   const name = node.childForFieldName('name')?.text ?? 'unknown';
+  // The grammar has a constructor node for a script's own `_init` only; an
+  // inner class's comes as a function.
+  if (name === '_init') return emitConstructor(node, ctx);
   const paramsNode = node.childForFieldName('parameters');
   const returnTypeNode = node.childForFieldName('return_type');
   const bodyNode = node.childForFieldName('body');

@@ -318,7 +318,7 @@ f: typeof this.e = gd.getset({
 
 When the type comes from the value expression rather than from a written annotation, only a primitive or an engine type survives — so an `int` member yields `float`, because TypeScript spells `int` and `float` alike and only the written annotation tells them apart. Anything else is dropped, leaving a plain `var`: your own types, and arrays of any kind (Godot's `Array[T]` is invariant, so a guessed element type would be rejected outright rather than converted). Annotate the property (or pass `gd.getset<T>`) when you want a specific type.
 
-When the value expression is not typeof-able (a literal like `10`, a call, an operator expression, etc.) and there's no GDScript type annotation, the fallback is `unknown` by default, or `any` when `--unsafe-use-any` is passed to `initial-convert-gd-to-ts`.
+Without a GDScript type annotation, a `get = fn` getter gives its function's return type. The value's type is taken only when reading the property gives the value back: with no getter, or one that just returns the property; any other getter may return something else. When the value expression is not typeof-able either (a literal like `10`, a call, an operator expression, etc.), the fallback is `unknown` by default, or `any` when `--unsafe-use-any` is passed to `initial-convert-gd-to-ts`, also as the type argument: `gd.getset<unknown>({ … })`.
 
 ## Type checking (`is`)
 

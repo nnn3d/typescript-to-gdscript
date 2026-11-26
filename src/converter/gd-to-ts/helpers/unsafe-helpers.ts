@@ -59,6 +59,24 @@ export function findParentMethodSignature(
 }
 
 /**
+ * True when a type names a type parameter: one the method or its class
+ * declares, which an override written elsewhere cannot see.
+ */
+function mentionsTypeParameter(
+  typeNode: ts.Node,
+  checker: ts.TypeChecker,
+): boolean {
+  if (ts.isIdentifier(typeNode)) {
+    const symbol = checker.getSymbolAtLocation(typeNode);
+    return !!symbol && (symbol.flags & ts.SymbolFlags.TypeParameter) !== 0;
+  }
+  return !!ts.forEachChild(
+    typeNode,
+    (child) => mentionsTypeParameter(child, checker) || undefined,
+  );
+}
+
+/**
  * Collect TS7006 errors on parameters of methods that override inherited
  * methods, and produce type-annotation insertion fixes using the parent's
  * parameter types.
@@ -127,6 +145,7 @@ export function collectExtendsTypeFixes(
       // resolve them to `number`).
       let typeText: string;
       if (parentParamDecl.type) {
+        if (mentionsTypeParameter(parentParamDecl.type, checker)) continue;
         typeText = parentParamDecl.type.getText(
           parentParamDecl.getSourceFile(),
         );
