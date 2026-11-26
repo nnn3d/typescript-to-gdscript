@@ -27,6 +27,8 @@ declare module "./test_addon" {
   }
 }
 
+import * as ScriptModule from "./test_addon";
+
 declare global {
   interface __addons_TestAddon_test_addonGd__Trees {}
 
@@ -40,6 +42,9 @@ declare global {
     has_node(path: NodePath): boolean;
     get_child(idx: int, include_internal?: boolean): Node;
     get_parent<N extends Node = Node>(): N;
+  }
+  namespace TestAddon {
+    export import AddonState = ScriptModule.TestAddon.AddonState;
   }
 
   interface GodotScripts {

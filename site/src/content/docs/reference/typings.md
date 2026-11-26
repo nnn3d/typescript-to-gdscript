@@ -159,6 +159,10 @@ UIDs are read from Godot's own metadata — the `.tscn`/`.tres` header, the `.gd
 
 - **Static fields on instances**: class static members (enums, etc.) accessible on instances via `StaticProps`
 
+- **Namespace types**: with `generateGlobalClassTypes`, enums, inner classes and types of a class's namespace are reachable through the global class (`Player.State`), no import needed
+
+- **Generic classes**: a script class can have type parameters. Looked up by its path (a scene node, an autoload, `GodotScripts[...]`) it gets the defaults you declared, and `any` for a parameter without one, because a scene can't say which types to use
+
 - **Non-Node scripts excluded**: scripts that don't extend Node (e.g. `extends Resource`) skip tree navigation typings (ScriptTree, `get_node` overrides, `__Trees` interface) since they have no scene tree context
 
 ## `tstogd generate-addon-typings`

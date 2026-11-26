@@ -8,10 +8,9 @@ import {
 import { SyntaxType } from '../parser/godot-resource/types.ts';
 import {
   absPathToResPath,
-  findAssetFiles,
   resolveResourceUid,
-  ASSET_EXTENSION_MAP,
 } from './scene-utils.ts';
+import { findAssetFiles, ASSET_EXTENSION_MAP } from './project-files.ts';
 
 /**
  * Writes `_resources.d.ts`: a `GodotResources` entry, under its `res://` path

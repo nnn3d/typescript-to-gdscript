@@ -30,10 +30,15 @@ export function isAmbient(d: ts.Declaration): boolean {
  * True when the user's own code declares this name, so Godot's meaning
  * for it does not apply. A name that resolves nowhere is not the
  * user's — it just means the typings are not loaded.
+ *
+ * A type parameter is never Godot's, even declared in a `.d.ts`: the
+ * generated typings of a generic script repeat its parameters, and the
+ * name (`Key`, `Node`) may also be the engine's.
  */
 export function isUserDeclared(
   declarations: readonly ts.Declaration[],
 ): boolean {
+  if (declarations.some(ts.isTypeParameterDeclaration)) return true;
   return declarations.length > 0 && !declarations.some(isAmbient);
 }
 

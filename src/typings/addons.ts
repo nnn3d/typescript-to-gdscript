@@ -17,14 +17,14 @@ import { findAddonGdFiles } from '../cli/helpers.ts';
 import { ProjectCache } from '../cache/index.ts';
 import type { TransformDiagnostic } from '../converter/common/index.ts';
 import { isInside, pathKey } from '../utils/path-key.ts';
-import { generateScriptTypingContent } from './content-generators.ts';
+import { generateScriptTypingContent } from './script-typing-content.ts';
 import {
   absPathToResPath,
   scriptResPathToOutputFile,
   computeTsImport,
-  scanTsFilesForClasses,
   resolveResourceUid,
 } from './scene-utils.ts';
+import { scanTsFilesForClasses } from './script-scan.ts';
 import type { ScriptInfo } from './scene-utils.ts';
 import {
   emitAddonDeclarations,
@@ -317,6 +317,8 @@ export function generateAddonTypings(options: GenerateAddonTypingsOptions): Gene
         classInfo.extendsNode,
         true,
         gdUid,
+        classInfo.typeParameters,
+        classInfo.namespaceTypes,
       );
 
       const tempPath = resolve(tempDir, outputFile);

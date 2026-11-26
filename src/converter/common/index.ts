@@ -418,15 +418,21 @@ export function nullableGdType(
     className,
     registry,
   );
-  const isEnum = !!(
-    checker.getTypeFromTypeNode(typeNode).flags & ts.TypeFlags.EnumLike
-  );
-  return gdType && registry && !isEnum && isReferenceType(gdType, registry)
-    ? gdType
-    : null;
+  if (!gdType || !registry) return null;
+  const type = checker.getTypeFromTypeNode(typeNode);
+  if (type.flags & ts.TypeFlags.EnumLike) return null;
+  // A dotted name is an inner class or an enum, which only the checker tells.
+  const isReference = gdType.includes('.')
+    ? !!((type.symbol?.flags ?? 0) & ts.SymbolFlags.Class)
+    : isReferenceType(gdType, registry);
+  return isReference ? gdType : null;
 }
 
-/** `Array[T]` for an element type GDScript can name, else a plain `Array`. */
+/**
+ * `Array[T]` for an element type GDScript can name, else a plain `Array`.
+ * GDScript has no nested typed collections, so an array of arrays stops at
+ * `Array[Array]`.
+ */
 function typedArrayGdType(
   element: ts.TypeNode,
   checker: ts.TypeChecker,

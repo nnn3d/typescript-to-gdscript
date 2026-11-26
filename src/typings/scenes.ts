@@ -7,19 +7,17 @@ import { ProjectCache } from '../cache/index.ts';
 import { parseScene } from './scene-parser.ts';
 import {
   generateSceneTypingContent,
-  generateScriptTypingContent,
   generateIndexTypingContent,
   resolveConnections,
 } from './content-generators.ts';
+import { generateScriptTypingContent } from './script-typing-content.ts';
 import {
   absPathToResPath,
   sceneResPathToOutputFile,
   scriptResPathToOutputFile,
   computeTsImport,
-  scanTsFilesForClasses,
   tsScriptResPath,
   parseAutoloads,
-  findSceneFiles,
   resolveResourceUid,
   resolveSignalHandlers,
   collectAllSignalHandlers,
@@ -28,6 +26,8 @@ import {
   type ScriptClassInfo,
   type AutoloadEntry,
 } from './scene-utils.ts';
+import { scanTsFilesForClasses } from './script-scan.ts';
+import { findSceneFiles } from './project-files.ts';
 import { writeResourcesTyping } from './resource-types.ts';
 
 // ─── Re-exports (public API — other files import from scenes.ts) ───
@@ -187,6 +187,8 @@ export function generateTypings(options: GenerateTypingsOptions): string[] {
       classInfo.extendsNode,
       generateGlobal,
       gdUid,
+      classInfo.typeParameters,
+      classInfo.namespaceTypes,
     );
 
     mkdirSync(dirname(outputPath), { recursive: true });
@@ -305,6 +307,8 @@ export function generateFileTypings(
         classInfo.extendsNode,
         options.generateGlobalClassTypes ?? false,
         gdUid,
+        classInfo.typeParameters,
+        classInfo.namespaceTypes,
       );
 
       const outputPath = resolve(outputDir, outputFile);
