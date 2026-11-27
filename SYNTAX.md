@@ -137,7 +137,7 @@ export class Player extends CharacterBody2D {
 }
 ```
 
-- One `export class` per file, explicit `extends` (`extends RefCounted` if none; Godot `Object` as a type or base is `GodotObject`). Top level may also hold imports, `type`, `interface` and the same-name namespace; nothing else.
+- One `export class` per file, explicit `extends` (`extends RefCounted` if none; Godot `Object` as a type or base is `GodotObject`). Top level may also hold imports, `type`, `interface`, `declare …` (erased, like types) and the same-name namespace; nothing else. A file without `export class` may hold only imports, types and `declare`.
 - `_FileName` class (PascalCase of the file name) = script without `class_name`. Import it by name; `extends _Name` becomes a path extends.
 - Imports: named only, no extension, relative (a shared package by its name).
 - Members always through `this.`, constants/enums/statics through the class name (`Player.MAX_HP`; inherited engine ones `Node.PROCESS_MODE_INHERIT`).

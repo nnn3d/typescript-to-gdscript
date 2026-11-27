@@ -1,0 +1,4 @@
+[
+  { "message": "has no `export class`", "severity": "error" },
+  { "message": "has no `export class`", "severity": "error" }
+]

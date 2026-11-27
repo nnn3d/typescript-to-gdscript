@@ -19,7 +19,11 @@
  */
 
 import ts from 'typescript';
-import { gdHeritageText, renamedAwayBaseError } from '../common/gd-names.ts';
+import {
+  gdHeritageText,
+  hasDeclareModifier,
+  renamedAwayBaseError,
+} from '../common/gd-names.ts';
 import { tsTypeNodeToGdType } from '../common/index.ts';
 import type { ImportEntry } from './imports.ts';
 import type { TransformerDelegate } from './transformer-types.ts';
@@ -347,8 +351,8 @@ export function emitFileScopeNamespace(
   // namespaces become no-ops. This preserves source position (merged
   // content appears where the user wrote the first block) and avoids
   // duplicate output.
-  const sf = node.getSourceFile();
-  const firstMatch = sf.statements.find(
+  const fileStatements = codeStatements(node.getSourceFile().statements);
+  const firstMatch = fileStatements.find(
     (s): s is ts.ModuleDeclaration =>
       ts.isModuleDeclaration(s) &&
       ts.isIdentifier(s.name) &&
@@ -357,7 +361,7 @@ export function emitFileScopeNamespace(
   if (firstMatch !== node) return;
 
   const mergedStatements: ts.Statement[] = [];
-  for (const s of sf.statements) {
+  for (const s of fileStatements) {
     if (
       ts.isModuleDeclaration(s) &&
       ts.isIdentifier(s.name) &&
@@ -365,7 +369,7 @@ export function emitFileScopeNamespace(
       s.body &&
       ts.isModuleBlock(s.body)
     ) {
-      mergedStatements.push(...s.body.statements);
+      mergedStatements.push(...codeStatements(s.body.statements));
     }
   }
 
@@ -408,19 +412,30 @@ function collectNamespacesByName(
   statements: readonly ts.Statement[],
 ): Map<string, ts.Statement[]> {
   const byName = new Map<string, ts.Statement[]>();
-  for (const stmt of statements) {
+  for (const stmt of codeStatements(statements)) {
     if (!ts.isModuleDeclaration(stmt)) continue;
     const nsName = ts.isIdentifier(stmt.name) ? stmt.name.text : '';
     if (!nsName) continue;
     if (!stmt.body || !ts.isModuleBlock(stmt.body)) continue;
+    const members = codeStatements(stmt.body.statements);
     const existing = byName.get(nsName);
     if (existing) {
-      existing.push(...stmt.body.statements);
+      existing.push(...members);
     } else {
-      byName.set(nsName, [...stmt.body.statements]);
+      byName.set(nsName, members);
     }
   }
   return byName;
+}
+
+/**
+ * The statements that produce GDScript: everything but `declare …`,
+ * which TypeScript erases as it does a type. Every walk that lifts or
+ * collects members goes through this, so an ambient namespace, class or
+ * `export declare const` neither emits nor counts as content.
+ */
+function codeStatements(statements: readonly ts.Statement[]): ts.Statement[] {
+  return statements.filter((s) => !hasDeclareModifier(s));
 }
 
 /**
@@ -564,7 +579,7 @@ export function collectLiftedNames(
   // given statement list. No recursion into nested namespaces — those
   // names lift into a DIFFERENT inner class, not this one.
   const collectDirectMembers = (statements: readonly ts.Statement[]): void => {
-    for (const stmt of statements) {
+    for (const stmt of codeStatements(statements)) {
       if (ts.isVariableStatement(stmt)) {
         for (const decl of stmt.declarationList.declarations) {
           if (decl.name && ts.isIdentifier(decl.name)) {
@@ -596,7 +611,7 @@ export function collectLiftedNames(
   // merge, so the collision check needs to see all their members too.
   // Nested modules inside each matching namespace are NOT traversed
   // (their names lift into a DIFFERENT inner class, not this one).
-  for (const stmt of sf.statements) {
+  for (const stmt of codeStatements(sf.statements)) {
     if (!ts.isModuleDeclaration(stmt)) continue;
     const nsName = ts.isIdentifier(stmt.name) ? stmt.name.text : '';
     if (nsName !== scriptName) continue;

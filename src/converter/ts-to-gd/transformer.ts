@@ -9,6 +9,11 @@ import { GDScriptEmitter } from './emitter.ts';
 import type { TransformerDelegate } from './transformer-types.ts';
 import { emitClassHeader, emitClassMembers } from './class-body.ts';
 import { collectLiftedNames, emitFileScopeNamespace } from './file-scope.ts';
+import { hasDeclareModifier } from '../common/gd-names.ts';
+import {
+  isErasedFileStatement,
+  reportCodeWithoutScriptClass,
+} from './erased-statements.ts';
 import { emitParameters as emitParametersImpl } from './parameters.ts';
 import {
   emitExpressionAsStatement as emitExpressionAsStatementImpl,
@@ -380,7 +385,9 @@ export class TsToGdTransformer implements TransformerDelegate {
     // the file. Non-exported file-scope classes are inner-class lifts
     // (handled inside the namespace dispatch in `file-scope.ts`), not
     // duplicate script-class candidates.
-    const classDecls = sf.statements.filter(ts.isClassDeclaration);
+    const classDecls = sf.statements
+      .filter(ts.isClassDeclaration)
+      .filter((c) => !hasDeclareModifier(c));
     const exportedClasses = classDecls.filter((c) =>
       c.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword),
     );
@@ -395,11 +402,9 @@ export class TsToGdTransformer implements TransformerDelegate {
     }
     const scriptClass = exportedClasses[0];
     if (!scriptClass) {
-      // No exported class — nothing to convert. The file may only
-      // re-export types/interfaces, or it may genuinely be empty.
-      // We don't error here because some files (e.g. type-only modules)
-      // are intentionally class-less; the typings layer flags missing
-      // script classes when they're actually consumed.
+      // No script to emit into: fine for a types-only module, an error
+      // for any code that would otherwise vanish.
+      reportCodeWithoutScriptClass(sf, this);
       return;
     }
 
@@ -430,19 +435,7 @@ export class TsToGdTransformer implements TransformerDelegate {
     // statement triggers body emission; file-scope lifts inside the
     // script-class-paired namespace flow through `emitFileScopeNamespace`.
     for (const statement of sf.statements) {
-      if (ts.isImportDeclaration(statement)) continue;
-      if (
-        ts.isTypeAliasDeclaration(statement) ||
-        ts.isInterfaceDeclaration(statement)
-      ) {
-        continue;
-      }
-      if (
-        ts.isExportDeclaration(statement) ||
-        ts.isExportAssignment(statement)
-      ) {
-        continue;
-      }
+      if (isErasedFileStatement(statement)) continue;
       if (ts.isClassDeclaration(statement)) {
         if (statement === scriptClass) {
           emitClassMembers(statement, this);

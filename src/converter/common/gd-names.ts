@@ -6,13 +6,23 @@ import {
   sanitizeClassName,
 } from '../../typings/type-mapping.ts';
 
+/** True when `node` itself carries the `declare` modifier. */
+export function hasDeclareModifier(node: ts.Node): boolean {
+  return (
+    ts.canHaveModifiers(node) &&
+    (ts
+      .getModifiers(node)
+      ?.some((m) => m.kind === ts.SyntaxKind.DeclareKeyword) ??
+      false)
+  );
+}
+
 /**
  * True when nothing in the converted program declares the binding — it
- * is read out of a `.d.ts`, or written `declare` at the top level of a
- * `.ts` (a declaration nested in a `declare global` / `declare module`
- * block is NOT detected; `ts.getCombinedModifierFlags` walks only the
- * variable-statement chain, and the flag that would catch it is
- * internal to TypeScript).
+ * is read out of a `.d.ts`, or sits under a `declare` in a `.ts`
+ * (`declare const x`, a member of `declare global { … }` or
+ * `declare namespace`). The parent walk is how that is found: the flag
+ * TypeScript keeps for an ambient context is internal.
  *
  * In this dialect that answers "is this the engine's or the user's".
  * An ambient declaration describes something GDScript already provides
@@ -20,10 +30,11 @@ import {
  * in code that is being converted.
  */
 export function isAmbient(d: ts.Declaration): boolean {
-  return (
-    d.getSourceFile().isDeclarationFile ||
-    (ts.getCombinedModifierFlags(d) & ts.ModifierFlags.Ambient) !== 0
-  );
+  if (d.getSourceFile().isDeclarationFile) return true;
+  for (let n: ts.Node | undefined = d; n; n = n.parent) {
+    if (hasDeclareModifier(n)) return true;
+  }
+  return false;
 }
 
 /**

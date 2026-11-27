@@ -17,6 +17,7 @@ import {
   ANONYMOUS_ADDON_CLASS_NAME,
   isAnonymousClassName,
 } from '../converter/common/index.ts';
+import { hasDeclareModifier } from '../converter/common/gd-names.ts';
 
 /**
  * Check if a class declaration extends Node (directly or transitively).
@@ -132,7 +133,11 @@ export function scanTsFilesForClasses(
     // detected here.
     const fileScopeEnums: EnumInfo[] = [];
     const fileScopeInnerClasses: InnerClassInfo[] = [];
-    for (const stmt of sourceFile.statements) {
+    // `declare …` emits no GDScript, so it is no part of the script.
+    const statements = sourceFile.statements.filter(
+      (s) => !hasDeclareModifier(s),
+    );
+    for (const stmt of statements) {
       if (ts.isEnumDeclaration(stmt)) {
         const members: EnumMemberInfo[] = [];
         let autoValue = 0;
@@ -168,7 +173,7 @@ export function scanTsFilesForClasses(
       }
     }
 
-    for (const statement of sourceFile.statements) {
+    for (const statement of statements) {
       if (!ts.isClassDeclaration(statement) || !statement.name) continue;
       const className = statement.name.text;
 

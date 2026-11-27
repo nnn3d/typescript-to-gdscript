@@ -69,6 +69,11 @@ const EXPECTED_ERRORS = new Map<string, string[]>([
     'super-engine-base',
     ['Cannot call the parent class\' virtual function "_init()"'],
   ],
+  // `declare` promises a name GDScript provides; this project has none.
+  [
+    'ambient-declarations',
+    ['Function "ambient_fixture_hook()" not found in base self.'],
+  ],
 ]);
 
 /**
