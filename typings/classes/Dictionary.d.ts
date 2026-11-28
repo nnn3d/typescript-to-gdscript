@@ -25,143 +25,147 @@
  *   d.get(someStr);      // unknown  (fallback)
  *   d.keys();            // Array<string>
  *   d["x"] = "no";       // ERROR    (index signature enforces value type)
+ *
+ * The generator then widens every `this` here (and adds one to every other
+ * method) to `this: T & _NotGodotObject`, so Godot objects cannot call them —
+ * see src/typings/dictionary-guard.ts. Only methods may be declared here.
  */
 declare interface Object {
   /**
    * Assigns elements of another `dictionary` into the dictionary. Resizes the dictionary to match `dictionary`. Performs type conversions if the dictionary is typed.
    */
-  assign(dictionary: Dictionary): void;
+  assign<T>(this: T & _NotGodotObject, dictionary: Dictionary): void;
   /** Clears the dictionary, removing all entries from it. */
-  clear(): void;
+  clear<T>(this: T & _NotGodotObject): void;
   /**
    * Returns a new copy of the dictionary.
    * By default, a **shallow** copy is returned: all nested {@link Array}, {@link Dictionary}, and {@link Resource} keys and values are shared with the original dictionary. Modifying any of those in one dictionary will also affect them in the other.
    * If `deep` is `true`, a **deep** copy is returned: all nested arrays and dictionaries are also duplicated (recursively). Any {@link Resource} is still shared with the original dictionary, though.
    */
-  duplicate<T>(this: T, deep?: boolean): T;
+  duplicate<T>(this: T & _NotGodotObject, deep?: boolean): T;
   /**
    * Duplicates this dictionary, deeply, like {@link duplicate} when passing `true`, with extra control over how subresources are handled.
    * `deep_subresources_mode` must be one of the values from {@link Resource.DeepDuplicateMode}. By default, only internal resources will be duplicated (recursively).
    */
-  duplicate_deep(deep_subresources_mode?: int): Dictionary;
+  duplicate_deep<T>(this: T & _NotGodotObject, deep_subresources_mode?: int): Dictionary;
   /**
    * Removes the dictionary entry by key, if it exists. Returns `true` if the given `key` existed in the dictionary, otherwise `false`.
    * **Note:** Do not erase entries while iterating over the dictionary. You can iterate over the {@link keys} array instead.
    */
-  erase<T, K extends keyof T>(this: T, key: K): boolean;
-  erase(key: unknown): boolean;
+  erase<T, K extends keyof T>(this: T & _NotGodotObject, key: K): boolean;
+  erase<T>(this: T & _NotGodotObject, key: unknown): boolean;
   /**
    * Finds and returns the first key whose associated value is equal to `value`, or `null` if it is not found.
    * **Note:** `null` is also a valid key. If inside the dictionary, {@link find_key} may give misleading results.
    */
-  find_key<T>(this: T, value: T[keyof T]): keyof T | null;
-  find_key(value: unknown): unknown;
+  find_key<T>(this: T & _NotGodotObject, value: T[keyof T]): keyof T | null;
+  find_key<T>(this: T & _NotGodotObject, value: unknown): unknown;
   /**
    * Returns the corresponding value for the given `key` in the dictionary. If the `key` does not exist, returns `default`, or `null` if the parameter is omitted.
    * **Note:** If the `default` argument is computationally expensive or has unwanted side effects, consider using the {@link has} method instead:
    */
-  get<T, K extends keyof T>(this: T, key: K, default_?: T[K]): T[K];
-  get(key: unknown, default_?: unknown): unknown;
+  get<T, K extends keyof T>(this: T & _NotGodotObject, key: K, default_?: T[K]): T[K];
+  get<T>(this: T & _NotGodotObject, key: unknown, default_?: unknown): unknown;
   /**
    * Gets a value and ensures the key is set. If the `key` exists in the dictionary, this behaves like {@link get}. Otherwise, the `default` value is inserted into the dictionary and returned.
    */
-  get_or_add<T, K extends keyof T>(this: T, key: K, default_?: T[K]): T[K];
-  get_or_add(key: unknown, default_?: unknown): unknown;
+  get_or_add<T, K extends keyof T>(this: T & _NotGodotObject, key: K, default_?: T[K]): T[K];
+  get_or_add<T>(this: T & _NotGodotObject, key: unknown, default_?: unknown): unknown;
   /**
    * Returns the built-in {@link Variant} type of the typed dictionary's keys as a {@link Variant.Type} constant. If the keys are not typed, returns {@link TYPE_NIL}. See also {@link is_typed_key}.
    */
-  get_typed_key_builtin(): int;
+  get_typed_key_builtin<T>(this: T & _NotGodotObject): int;
   /**
    * Returns the **built-in** class name of the typed dictionary's keys, if the built-in {@link Variant} type is {@link TYPE_OBJECT}. Otherwise, returns an empty {@link StringName}. See also {@link is_typed_key} and {@link Object.get_class}.
    */
-  get_typed_key_class_name(): string;
+  get_typed_key_class_name<T>(this: T & _NotGodotObject): string;
   /**
    * Returns the {@link Script} instance associated with this typed dictionary's keys, or `null` if it does not exist. See also {@link is_typed_key}.
    */
-  get_typed_key_script(): unknown;
+  get_typed_key_script<T>(this: T & _NotGodotObject): unknown;
   /**
    * Returns the built-in {@link Variant} type of the typed dictionary's values as a {@link Variant.Type} constant. If the values are not typed, returns {@link TYPE_NIL}. See also {@link is_typed_value}.
    */
-  get_typed_value_builtin(): int;
+  get_typed_value_builtin<T>(this: T & _NotGodotObject): int;
   /**
    * Returns the **built-in** class name of the typed dictionary's values, if the built-in {@link Variant} type is {@link TYPE_OBJECT}. Otherwise, returns an empty {@link StringName}. See also {@link is_typed_value} and {@link Object.get_class}.
    */
-  get_typed_value_class_name(): string;
+  get_typed_value_class_name<T>(this: T & _NotGodotObject): string;
   /**
    * Returns the {@link Script} instance associated with this typed dictionary's values, or `null` if it does not exist. See also {@link is_typed_value}.
    */
-  get_typed_value_script(): unknown;
+  get_typed_value_script<T>(this: T & _NotGodotObject): unknown;
   /**
    * Returns `true` if the dictionary contains an entry with the given `key`.
    * In GDScript, this is equivalent to the `in` operator:
    * **Note:** This method returns `true` as long as the `key` exists, even if its corresponding value is `null`.
    */
-  has<T, K extends keyof T>(this: T, key: K): boolean;
-  has(key: unknown): boolean;
+  has<T, K extends keyof T>(this: T & _NotGodotObject, key: K): boolean;
+  has<T>(this: T & _NotGodotObject, key: unknown): boolean;
   /** Returns `true` if the dictionary contains all keys in the given `keys` array. */
-  has_all(keys: Array<unknown>): boolean;
+  has_all<T>(this: T & _NotGodotObject, keys: Array<unknown>): boolean;
   /**
    * Returns a hashed 32-bit integer value representing the dictionary contents.
    * **Note:** Dictionaries with the same entries but in a different order will not have the same hash.
    * **Note:** Dictionaries with equal hash values are *not* guaranteed to be the same, because of hash collisions. On the contrary, dictionaries with different hash values are guaranteed to be different.
    */
-  hash(): int;
+  hash<T>(this: T & _NotGodotObject): int;
   /** Returns `true` if the dictionary is empty (its size is `0`). See also {@link size}. */
-  is_empty(): boolean;
+  is_empty<T>(this: T & _NotGodotObject): boolean;
   /**
    * Returns `true` if the dictionary is read-only. See {@link make_read_only}. Dictionaries are automatically read-only if declared with `const` keyword.
    */
-  is_read_only(): boolean;
+  is_read_only<T>(this: T & _NotGodotObject): boolean;
   /** Returns `true` if the dictionary is typed the same as `dictionary`. */
-  is_same_typed(dictionary: Dictionary): boolean;
+  is_same_typed<T>(this: T & _NotGodotObject, dictionary: Dictionary): boolean;
   /** Returns `true` if the dictionary's keys are typed the same as `dictionary`'s keys. */
-  is_same_typed_key(dictionary: Dictionary): boolean;
+  is_same_typed_key<T>(this: T & _NotGodotObject, dictionary: Dictionary): boolean;
   /** Returns `true` if the dictionary's values are typed the same as `dictionary`'s values. */
-  is_same_typed_value(dictionary: Dictionary): boolean;
+  is_same_typed_value<T>(this: T & _NotGodotObject, dictionary: Dictionary): boolean;
   /**
    * Returns `true` if the dictionary is typed. Typed dictionaries can only store keys/values of their associated type and provide type safety for the `[]` operator. Methods of typed dictionary still return {@link Variant}.
    */
-  is_typed(): boolean;
+  is_typed<T>(this: T & _NotGodotObject): boolean;
   /** Returns `true` if the dictionary's keys are typed. */
-  is_typed_key(): boolean;
+  is_typed_key<T>(this: T & _NotGodotObject): boolean;
   /** Returns `true` if the dictionary's values are typed. */
-  is_typed_value(): boolean;
+  is_typed_value<T>(this: T & _NotGodotObject): boolean;
   /** Returns the list of keys in the dictionary. */
-  keys<T>(this: T): Array<keyof T>;
+  keys<T>(this: T & _NotGodotObject): Array<keyof T>;
   /**
    * Makes the dictionary read-only, i.e. disables modification of the dictionary's contents. Does not apply to nested content, e.g. content of nested dictionaries.
    */
-  make_read_only(): void;
+  make_read_only<T>(this: T & _NotGodotObject): void;
   /**
    * Adds entries from `dictionary` to this dictionary. By default, duplicate keys are not copied over, unless `overwrite` is `true`.
    * **Note:** {@link merge} is *not* recursive. Nested dictionaries are considered as keys that can be overwritten or not depending on the value of `overwrite`, but they will never be merged together.
    */
-  merge(dictionary: Dictionary, overwrite?: boolean): void;
+  merge<T>(this: T & _NotGodotObject, dictionary: Dictionary, overwrite?: boolean): void;
   /**
    * Returns a copy of this dictionary merged with the other `dictionary`. By default, duplicate keys are not copied over, unless `overwrite` is `true`. See also {@link merge}.
    * This method is useful for quickly making dictionaries with default values:
    */
-  merged<T>(this: T, dictionary: T, overwrite?: boolean): T;
+  merged<T>(this: T & _NotGodotObject, dictionary: T, overwrite?: boolean): T;
   /**
    * Returns `true` if the two dictionaries contain the same keys and values, inner {@link Dictionary} and {@link Array} keys and values are compared recursively.
    */
-  recursive_equal(dictionary: Dictionary, recursion_count: int): boolean;
+  recursive_equal<T>(this: T & _NotGodotObject, dictionary: Dictionary, recursion_count: int): boolean;
   /**
    * Sets the value of the element at the given `key` to the given `value`. Returns `true` if the value is set successfully. Fails and returns `false` if the dictionary is read-only, or if `key` and `value` don't match the dictionary's types. This is the same as using the `[]` operator (`dict[key] = value`).
    */
-  set<T, K extends keyof T>(this: T, key: K, value: T[K]): boolean;
-  set(key: unknown, value: unknown): boolean;
+  set<T, K extends keyof T>(this: T & _NotGodotObject, key: K, value: T[K]): boolean;
+  set<T>(this: T & _NotGodotObject, key: unknown, value: unknown): boolean;
   /**
    * Returns the number of entries in the dictionary. Empty dictionaries (`{ }`) always return `0`. See also {@link is_empty}.
    */
-  size(): int;
+  size<T>(this: T & _NotGodotObject): int;
   /**
    * Sorts the dictionary in ascending order, by key. The final order is dependent on the "less than" (`<`) comparison between keys.
    * This method ensures that the dictionary's entries are ordered consistently when {@link keys} or {@link values} are called, or when the dictionary needs to be converted to a string through {@link @GlobalScope.str} or {@link JSON.stringify}.
    */
-  sort(): void;
+  sort<T>(this: T & _NotGodotObject): void;
   /** Returns the list of values in this dictionary. */
-  values<T>(this: T): Array<T[keyof T]>;
+  values<T>(this: T & _NotGodotObject): Array<T[keyof T]>;
 
   // Operator overloads
   [__ops_ne]: { right: Dictionary; ret: boolean };
@@ -170,6 +174,11 @@ declare interface Object {
   [__variant_converts]: Dictionary;
 }
 
+declare const __godot_object: unique symbol;
+/** GodotObject is not a Dictionary: Dictionary methods take a `this` that rejects Godot objects. */
+interface _NotGodotObject {
+  readonly [__godot_object]?: never;
+}
 /**
  * Override: Dictionary typed surface.
  *

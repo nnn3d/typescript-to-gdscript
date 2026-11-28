@@ -361,6 +361,8 @@ Object literals become GDScript dictionaries. Shorthand properties keep the same
 
 Spread, methods and accessors are errors: a dictionary has no form for them, and dropping one would leave it short of keys. To merge, call `merged()` on a `Dictionary`. To store a function, write `{ m: () => 1 }`.
 
+Dictionary methods (`keys()`, `values()`, `clear()`, ...) work on any object literal or `Dictionary`, but calling one on a Godot object is a type error: in GDScript a `Node` has no `keys()`. Your own classes can still declare members with those names, such as a `values()` method or a `keys` field.
+
 ## Primitive types — case mapping
 
 Lowercase TypeScript primitive names map to GDScript's PascalCase value-type names. The aliases live in the `gd` global typings — you just write the lowercase form in TS.

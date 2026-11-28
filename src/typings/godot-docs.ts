@@ -35,9 +35,12 @@ import {
   generateGlobalScopeDeclaration,
   generateGDScriptDeclaration,
   generateNumberOperatorOverloads,
-  computeDictOnlyOverrides,
   collectAllDictMembers,
 } from './global-generator.ts';
+import {
+  guardDictionaryMethods,
+  notGodotObjectDeclarations,
+} from './dictionary-guard.ts';
 import {
   loadOverrides,
   loadGlobalOverrides,
@@ -175,9 +178,6 @@ export function generateGodotDocsTypings(
     }
   }
 
-  // Compute Dictionary-only member names that no Object subclass defines.
-  const dictOnlyOverrides = computeDictOnlyOverrides(classes);
-
   // Collect all Dictionary members for value type anti-dict overrides
   const allDictMembers = collectAllDictMembers(classes);
 
@@ -257,6 +257,11 @@ export function generateGodotDocsTypings(
       if (override) {
         declaration = applyOverride(declaration, override);
       }
+      // Dictionary's methods live on the global `Object`; guard each one so
+      // it rejects Godot objects (see dictionary-guard.ts).
+      if (name === 'Dictionary') {
+        declaration = guardDictionaryMethods(declaration);
+      }
 
       fileLines.push(declaration);
       fileLines.push('');
@@ -270,6 +275,7 @@ export function generateGodotDocsTypings(
       }
       // Dictionary → Object interface + Dictionary<K,V> type alias + constructor
       if (name === 'Dictionary') {
+        fileLines.push(notGodotObjectDeclarations());
         // DictionaryTypedMethods (the typed method signatures) and
         // DictionaryConstructor come from the override system
         // (typings-overrides/dictionary.d.ts). DictionaryKeyMethods is derived
@@ -403,18 +409,7 @@ export function generateGodotDocsTypings(
       }
       ancestor = ancestorCls.inherits;
     }
-    // Dict-only overrides on Object add `name: never` properties — any descendant
-    // must not generate a setter/getter method with the same name.
-    if (name !== 'Object' && dictOnlyOverrides) {
-      for (const n of dictOnlyOverrides) inheritedMemberNames.add(n);
-    }
-
-    var classDecl = generateClassDeclaration(
-      cls,
-      typeCtx,
-      name === 'Object' ? dictOnlyOverrides : undefined,
-      inheritedMemberNames,
-    );
+    var classDecl = generateClassDeclaration(cls, typeCtx, inheritedMemberNames);
 
     // Apply overrides if available (by TS class name)
     const className = sanitizeClassName(name);

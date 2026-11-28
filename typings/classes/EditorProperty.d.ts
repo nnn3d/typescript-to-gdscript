@@ -49,6 +49,7 @@ declare class EditorProperty extends Container {
   set_name_split_ratio(value: float): void;
   get_name_split_ratio(): float;
   set_read_only(value: boolean): void;
+  is_read_only(): boolean;
   set_selectable(value: boolean): void;
   is_selectable(): boolean;
   set_use_folding(value: boolean): void;

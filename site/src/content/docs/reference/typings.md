@@ -309,6 +309,8 @@ declare class Node {
 
 This is exactly how the bundled defaults work — see [`typings-overrides/`](https://github.com/nnn3d/typescript-to-gdscript/blob/master/typings-overrides) for real examples: [`array.d.ts`](https://github.com/nnn3d/typescript-to-gdscript/blob/master/typings-overrides/array.d.ts), [`dictionary.d.ts`](https://github.com/nnn3d/typescript-to-gdscript/blob/master/typings-overrides/dictionary.d.ts), [`node.d.ts`](https://github.com/nnn3d/typescript-to-gdscript/blob/master/typings-overrides/node.d.ts), [`packed-scene.d.ts`](https://github.com/nnn3d/typescript-to-gdscript/blob/master/typings-overrides/packed-scene.d.ts), and more. A special [`_globals.d.ts`](https://github.com/nnn3d/typescript-to-gdscript/blob/master/typings-overrides/_globals.d.ts) overrides **global functions** (the `@GlobalScope` free functions like `load`, `preload`, `str`) the same way.
 
+An override of `interface Object` (Dictionary's methods, which every object literal has) may only declare methods. The generator gives each of them a `this` parameter that rejects Godot objects, so `node.keys()` stays an error. A method that declares its own `this` must type it as one of its type parameters (`keys<T>(this: T): Array<keyof T>`). Anything else, a property included, stops the generator with an error.
+
 #### 2. `non-nullable.json` — opt members out of `T | null`
 
 By default every reference-typed return is widened to `T | null` (see [Nullable reference types](#nullable-reference-types)). When a method _never_ returns null in practice, list it in `non-nullable.json` to keep its return type strict. The format is `ClassName → [methodName, …]`:

@@ -408,30 +408,5 @@ declare class GodotObject {
    */
   static readonly NOTIFICATION_EXTENSION_RELOADED: int;
 
-  // Override Dictionary-only methods from Object interface with never.
-  // Only methods that no Godot subclass uses are overridden here.
-  /** @deprecated GodotObject is not a Dictionary */ assign: never;
-  /** @deprecated GodotObject is not a Dictionary */ find_key: never;
-  /** @deprecated GodotObject is not a Dictionary */ get_or_add: never;
-  /** @deprecated GodotObject is not a Dictionary */ get_typed_key_builtin: never;
-  /** @deprecated GodotObject is not a Dictionary */ get_typed_key_class_name: never;
-  /** @deprecated GodotObject is not a Dictionary */ get_typed_key_script: never;
-  /** @deprecated GodotObject is not a Dictionary */ get_typed_value_builtin: never;
-  /** @deprecated GodotObject is not a Dictionary */ get_typed_value_class_name: never;
-  /** @deprecated GodotObject is not a Dictionary */ get_typed_value_script: never;
-  /** @deprecated GodotObject is not a Dictionary */ has_all: never;
-  /** @deprecated GodotObject is not a Dictionary */ hash: never;
-  /** @deprecated GodotObject is not a Dictionary */ is_read_only: never;
-  /** @deprecated GodotObject is not a Dictionary */ is_same_typed: never;
-  /** @deprecated GodotObject is not a Dictionary */ is_same_typed_key: never;
-  /** @deprecated GodotObject is not a Dictionary */ is_same_typed_value: never;
-  /** @deprecated GodotObject is not a Dictionary */ is_typed: never;
-  /** @deprecated GodotObject is not a Dictionary */ is_typed_key: never;
-  /** @deprecated GodotObject is not a Dictionary */ is_typed_value: never;
-  /** @deprecated GodotObject is not a Dictionary */ keys: never;
-  /** @deprecated GodotObject is not a Dictionary */ make_read_only: never;
-  /** @deprecated GodotObject is not a Dictionary */ merged: never;
-  /** @deprecated GodotObject is not a Dictionary */ recursive_equal: never;
-  /** @deprecated GodotObject is not a Dictionary */ sort: never;
-  /** @deprecated GodotObject is not a Dictionary */ values: never;
+  readonly [__godot_object]: true;
 }

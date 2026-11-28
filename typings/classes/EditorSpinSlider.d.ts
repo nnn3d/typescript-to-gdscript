@@ -41,6 +41,7 @@ declare class EditorSpinSlider extends Range {
   set_label(value: string | NodePath): void;
   get_label(): string;
   set_read_only(value: boolean): void;
+  is_read_only(): boolean;
   set_suffix(value: string | NodePath): void;
   get_suffix(): string;
 

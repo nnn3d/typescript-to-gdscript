@@ -48,7 +48,7 @@ class DictionaryTest extends Node {
     obj.has_method('test');
     obj.get_instance_id();
     obj._get_property_list();
-    // @ts-expect-error — keys() is Dictionary-only, overridden with never on GodotObject
+    // @ts-expect-error — keys() is a Dictionary method; its `this` rejects Godot objects
     obj.keys();
   }
 
@@ -60,7 +60,7 @@ class DictionaryTest extends Node {
     obj.has_method('test');
     obj.get_instance_id();
     obj._get_property_list();
-    // @ts-expect-error — values() is Dictionary-only, overridden with never on GodotObject
+    // @ts-expect-error — values() is a Dictionary method; its `this` rejects Godot objects
     obj.values();
   }
 
@@ -132,20 +132,20 @@ class GodotObjectMethodsTest extends RefCounted {
   }
 
   test_dictionary_only_methods_blocked() {
-    // Dictionary-only methods are overridden with never on GodotObject
-    // @ts-expect-error — keys() is never
+    // Dictionary methods reject a Godot object as `this` (dictionary-inheritance.ts covers subclasses)
+    // @ts-expect-error — keys() is a Dictionary method
     this.keys();
 
-    // @ts-expect-error — values() is never
+    // @ts-expect-error — values() is a Dictionary method
     this.values();
 
-    // @ts-expect-error — has_all() is never
+    // @ts-expect-error — has_all() is a Dictionary method
     this.has_all([]);
 
-    // @ts-expect-error — merged() is never
+    // @ts-expect-error — merged() is a Dictionary method
     this.merged(Dictionary());
 
-    // @ts-expect-error — find_key() is never
+    // @ts-expect-error — find_key() is a Dictionary method
     this.find_key('value');
   }
 

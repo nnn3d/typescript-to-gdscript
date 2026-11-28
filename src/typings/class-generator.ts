@@ -1,4 +1,5 @@
 import { gdDocToPlain, type GodotClassXml, type GodotMethodXml, type GodotOperatorXml } from './godot-registry.ts';
+import { godotObjectBrandMember } from './dictionary-guard.ts';
 import {
   godotTypeToTs,
   isNullableGodotType,
@@ -228,7 +229,6 @@ export function emitOperatorOverloads(operators: GodotOperatorXml[], ctx: TypeCo
 export function generateClassDeclaration(
   cls: GodotClassXml,
   ctx: TypeContext,
-  dictOnlyOverrides?: Set<string>,
   /** All explicit method names from ancestor classes (to avoid setter/getter conflicts) */
   inheritedMethodNames?: Set<string>,
 ): string {
@@ -331,24 +331,11 @@ export function generateClassDeclaration(
     lines.push(...emitOperatorOverloads(cls.operators, ctx));
   }
 
-  // For GodotObject: override Dictionary-only methods from Object interface with never
-  if (
-    cls.name === 'Object' &&
-    dictOnlyOverrides &&
-    dictOnlyOverrides.size > 0
-  ) {
+  // GodotObject's brand: the Dictionary methods on the global `Object`
+  // interface reject it as `this` (see dictionary-guard.ts).
+  if (cls.name === 'Object') {
     lines.push('');
-    lines.push(
-      '  // Override Dictionary-only methods from Object interface with never.',
-    );
-    lines.push(
-      '  // Only methods that no Godot subclass uses are overridden here.',
-    );
-    for (const name of [...dictOnlyOverrides].sort()) {
-      lines.push(
-        `  /** @deprecated GodotObject is not a Dictionary */ ${name}: never;`,
-      );
-    }
+    lines.push(godotObjectBrandMember());
   }
 
   lines.push('}');

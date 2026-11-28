@@ -77,6 +77,7 @@ src/
   typings/
     godot-registry.ts    # GodotClassRegistry + XML parsing + version detection
     godot-docs.ts        # generateGodotDocsTypings: per-class .d.ts + registry JSON
+    dictionary-guard.ts  # `guardDictionaryMethods`: the `this` guard on every method of the global `Object` (Dictionary) interface, plus the `GodotObject` brand it rejects
     scenes.ts            # generateTypings: parses .tscn/.tres for get_node/get_parent/GodotResources + emits per-script `.gd.d.ts` with `declare global { class <Name> extends ScriptClass { … } }` (shadow class — a `@see import(…)` JSDoc links each shadow back to its real .ts source)
     content-generators.ts  # Renders the `.tscn.d.ts`, resource and `_index.d.ts` content; resolves scene signal connections
     script-typing-content.ts  # `generateScriptTypingContent`: renders the `.gd.d.ts` body (shadow class + namespace for enums / inner classes; a generic class's type parameters). Reads per-class info from `scanTsFilesForClasses` (scene-utils.ts).
@@ -213,7 +214,7 @@ tests/
   - Packed array types get `[Symbol.iterator](): IterableIterator<ItemType>` (item type inferred from `append(value: T)` method signature) for typed `for (const x of arr)` loops
   - `Array` interface: `[__variant_converts]` includes all Packed array types (from XML constructors); `ArrayConstructor` has `<T>(from_: PackedXArray): Array<T>` call signatures (no `new`) and its own `readonly prototype: Array<unknown>`, written by the `Array` branch of `godot-docs.ts`, which builds this constructor interface by hand, so `value instanceof Array` narrows like the other value types instead of leaving `{}` — pinned by `test_instanceof_narrowing` in `tests/typings/type-checks/arrays.ts`
   - `GodotArray` removed (use `Array()` call syntax instead of `new GodotArray()`)
-  - `Dictionary<K, V>` generics: typed `get()`, `set()`, `keys()`, `values()`, etc. via override file. Untyped `Dictionary` defaults to `<unknown, unknown>`. `{}` literals keep Dictionary methods via `Object` interface
+  - `Dictionary<K, V>` generics: typed `get()`, `set()`, `keys()`, `values()`, etc. via override file. Untyped `Dictionary` defaults to `<unknown, unknown>`. `{}` literals keep Dictionary methods via `Object` interface. Each of them takes a `this` that rejects Godot objects (`GodotObject`'s `[__godot_object]` brand), so `node.keys()` is an error while script classes may declare members of those names freely (`dictionary-guard.ts`)
   - `Dictionary` and `Callable` constructors and static methods generated from Godot XML docs via shared `generateConstructorInterface()` — call syntax (no `new`)
   - `StringName` emitted as `type StringName = String` (identical API in GDScript)
   - `NodePath` has its own variant type interface + constructor (not mapped to `string`)

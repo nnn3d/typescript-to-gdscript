@@ -255,52 +255,6 @@ export function generateNumberOperatorOverloads(
 // ─── Dictionary helpers ──────────────────────────────────────────
 
 /**
- * Computes Dictionary member names that no class in the Object hierarchy defines.
- * These are safe to override with `never` on GodotObject to block Dictionary API leaking
- * through the Object interface to all Godot classes.
- */
-export function computeDictOnlyOverrides(
-  classes: Map<string, GodotClassXml>,
-): Set<string> {
-  const dictClass = classes.get('Dictionary');
-  if (!dictClass) return new Set();
-
-  // Collect all Dictionary member names (methods + properties)
-  const dictMembers = new Set<string>();
-  for (const m of dictClass.methods) dictMembers.add(m.name);
-  for (const p of dictClass.properties) dictMembers.add(p.name);
-
-  // Collect all member names used by any class that inherits from Object
-  const objectSubclassMembers = new Set<string>();
-  for (const [name, cls] of classes) {
-    if (
-      name === 'Object' ||
-      name === 'Dictionary' ||
-      name.startsWith('@') ||
-      SKIP_CLASSES.has(name)
-    )
-      continue;
-    if (!cls.inherits) continue; // no parent — not in Object hierarchy
-    for (const m of cls.methods) objectSubclassMembers.add(m.name);
-    for (const p of cls.properties) objectSubclassMembers.add(p.name);
-  }
-
-  // Also exclude names that Object itself defines (they'd conflict)
-  const objectClass = classes.get('Object');
-  if (objectClass) {
-    for (const m of objectClass.methods) objectSubclassMembers.add(m.name);
-    for (const p of objectClass.properties) objectSubclassMembers.add(p.name);
-  }
-
-  // Dictionary-only = in Dictionary but not in any Object-hierarchy class
-  const result = new Set<string>();
-  for (const name of dictMembers) {
-    if (!objectSubclassMembers.has(name)) result.add(name);
-  }
-  return result;
-}
-
-/**
  * Collects all Dictionary interface member names (methods + properties).
  * Used to override them with `never` on value type interfaces, preventing
  * Dictionary methods from leaking through the TS Object interface.

@@ -22,6 +22,10 @@
  *   d.get(someStr);      // unknown  (fallback)
  *   d.keys();            // Array<string>
  *   d["x"] = "no";       // ERROR    (index signature enforces value type)
+ *
+ * The generator then widens every `this` here (and adds one to every other
+ * method) to `this: T & _NotGodotObject`, so Godot objects cannot call them —
+ * see src/typings/dictionary-guard.ts. Only methods may be declared here.
  */
 interface Object {
   get<T, K extends keyof T>(this: T, key: K, default_?: T[K]): T[K];
