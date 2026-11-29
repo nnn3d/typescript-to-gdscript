@@ -148,7 +148,7 @@ export function emitSetgetVariable(
     const typeText = extractGdTypeName(typeNode) ?? 'Variant';
     tsType =
       escapeSelfClassType(
-        gdTypeToTs(typeText, ctx.registry, ctx.userClasses),
+        gdTypeToTs(typeText, ctx.registry, ctx.userClasses, ctx.unsafeUseAny),
         ctx,
       ) ?? (ctx.unsafeUseAny ? 'any' : 'unknown');
   } else if (getNode?.type === SyntaxType.Getter) {

@@ -1,5 +1,5 @@
 export class Match extends Node {
-  x: any;
+  x: unknown;
   TYPE_FLOAT = "float";
   TYPE_STRING = "string";
   TYPE_ARRAY = "array";

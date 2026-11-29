@@ -3,6 +3,7 @@ export class DictGenerics extends Node {
   untyped: Dictionary = {};
   simple: Dictionary<string, int> = {};
   name_keys: Dictionary<string, Node2D> = {};
+  by_variant: Dictionary<unknown, int> = {"a": 1};
 
   process(data: Dictionary<string, int>): Dictionary<int, string> {
     let local: Dictionary<string, Node2D> = {};

@@ -210,6 +210,7 @@ export function gdTypeToTs(
   gdType: string,
   registry?: GodotClassRegistry,
   userClasses?: ReadonlyMap<string, UserClassInfo>,
+  unsafeUseAny = false,
 ): string | null {
   switch (gdType) {
     case 'int':
@@ -230,13 +231,15 @@ export function gdTypeToTs(
       return 'Dictionary';
     case 'null':
       return 'null';
+    // A Variant holds anything, so reading one needs a check: `unknown`,
+    // like every other type GD→TS cannot name (`any` with --unsafe-use-any).
     case 'Variant':
-      return 'any';
+      return unsafeUseAny ? 'any' : 'unknown';
     default:
       // Array[T] -> Array<T>
       if (gdType.startsWith('Array[')) {
         const inner = gdType.slice(6, -1);
-        const tsInner = gdTypeToTs(inner, registry, userClasses);
+        const tsInner = gdTypeToTs(inner, registry, userClasses, unsafeUseAny);
         return `Array<${tsInner ?? inner}>`;
       }
       // Dictionary[K, V] -> Dictionary<K, V>
@@ -244,10 +247,10 @@ export function gdTypeToTs(
         const inner = gdType.slice(11, -1);
         const [key, value] = splitTopLevelTypeArgs(inner);
         const tsKey = key
-          ? (gdTypeToTs(key, registry, userClasses) ?? key)
+          ? (gdTypeToTs(key, registry, userClasses, unsafeUseAny) ?? key)
           : 'unknown';
         const tsValue = value
-          ? (gdTypeToTs(value, registry, userClasses) ?? value)
+          ? (gdTypeToTs(value, registry, userClasses, unsafeUseAny) ?? value)
           : 'unknown';
         return `Dictionary<${tsKey}, ${tsValue}>`;
       }

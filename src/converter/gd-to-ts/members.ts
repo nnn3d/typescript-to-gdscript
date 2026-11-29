@@ -12,7 +12,11 @@ import { emitBody } from './statements.ts';
 import { widenInType } from './functions.ts';
 import { emitSetgetVariable } from './setget.ts';
 import { escapeTsBindingName } from './identifiers.ts';
-import { firstSyntaxChild, typeSourceText } from './syntax-children.ts';
+import {
+  firstSyntaxChild,
+  syntaxChildren,
+  typeSourceText,
+} from './syntax-children.ts';
 
 // ─── Comments ─────────────────────────────────────────────────
 
@@ -96,7 +100,12 @@ export function emitSignalParamTypes(
       const rawType = typeNode ? typeSourceText(typeNode) : '';
       const baseType = typeNode
         ? escapeSelfClassType(
-            gdTypeToTs(rawType, ctx.registry, ctx.userClasses),
+            gdTypeToTs(
+              rawType,
+              ctx.registry,
+              ctx.userClasses,
+              ctx.unsafeUseAny,
+            ),
             ctx,
           )
         : 'any';
@@ -178,8 +187,41 @@ export function emitClassVariable(
     );
   }
 
+  const fieldType = typeNode
+    ? typeAnnotation
+    : (untypedFieldType(valueNode, ctx) ?? typeAnnotation);
   const init = valueNode ? ` = ${emitExpr(valueNode, ctx)}` : '';
-  return `${decorators}  ${staticPrefix}${name}${typeAnnotation}${init};`;
+  return `${decorators}  ${staticPrefix}${name}${fieldType}${init};`;
+}
+
+/**
+ * The annotation for an untyped field whose initializer TypeScript would
+ * type too narrowly. A GD untyped `var` is a Variant: `var a = null` still
+ * takes anything later (same fallback as a `= null` parameter in
+ * `emitParams`, functions.ts), and `var a = []` / `var d = {}` would be
+ * `never[]` / `{}` — they get the type an explicit `: Array` /
+ * `: Dictionary` gets instead.
+ */
+function untypedFieldType(
+  valueNode: SyntaxNode | null,
+  ctx: GdToTsContext,
+): string | null {
+  if (valueNode?.type === SyntaxType.Null) {
+    return `: ${ctx.unsafeUseAny ? 'any' : 'unknown'}`;
+  }
+  const emptyCollection =
+    (valueNode?.type === SyntaxType.Array ||
+      valueNode?.type === SyntaxType.Dictionary) &&
+    syntaxChildren(valueNode).length === 0;
+  if (!emptyCollection) return null;
+  const gdType = valueNode.type === SyntaxType.Array ? 'Array' : 'Dictionary';
+  const tsType = gdTypeToTs(
+    gdType,
+    ctx.registry,
+    ctx.userClasses,
+    ctx.unsafeUseAny,
+  );
+  return tsType ? `: ${tsType}` : null;
 }
 
 // GD class-body `const X = ...` declarations are lifted into the
@@ -240,7 +282,7 @@ export function emitTypeAnnotation(
     );
     if (qualified) return `: ${qualified}`;
     const tsType = escapeSelfClassType(
-      gdTypeToTs(inner, ctx.registry, ctx.userClasses),
+      gdTypeToTs(inner, ctx.registry, ctx.userClasses, ctx.unsafeUseAny),
       ctx,
     );
     return tsType ? `: ${tsType}` : '';
@@ -249,7 +291,7 @@ export function emitTypeAnnotation(
   const qualified = qualifyClassType(raw, ctx.classTypeNames, ctx.className);
   if (qualified) return `: ${qualified}`;
   const tsType = escapeSelfClassType(
-    gdTypeToTs(raw, ctx.registry, ctx.userClasses),
+    gdTypeToTs(raw, ctx.registry, ctx.userClasses, ctx.unsafeUseAny),
     ctx,
   );
   return tsType ? `: ${tsType}` : '';

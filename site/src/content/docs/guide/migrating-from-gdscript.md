@@ -86,6 +86,7 @@ After converting, tstogd type-checks the new files and patches the most common m
 - **Math on value types** becomes `gd.ops` calls, because TypeScript can't add two `Vector2`s with `+`.
 - **Implicit conversions**, such as a `Vector2` passed where a `Vector2i` is expected, become explicit `gd.as(value, Vector2i)`.
 - **Nullable types:** object-typed fields, parameters and return values become `T | null` where `null` can get in. An object field with no value gets `= null`, and one set in `_ready()` gets a `!`.
+- **Untyped defaults:** a field or parameter with no type that starts as `null` is typed `unknown`, because it can hold anything later. A field that starts as an empty `[]` or `{}` becomes an `Array` or `Dictionary`, since TypeScript would otherwise allow nothing to be added to it. A `Variant` annotation becomes `unknown` (`any` with `--unsafe-use-any`).
 - **Imports** are added for the other classes of yours that a file uses.
 
 For a looser first pass, add `--unsafe-use-any`. It uses `any` for types it can't work out and adds `!` wherever TypeScript says a value may be `null`. You get fewer errors, but also fewer checks, so fixing the types is the better long-term choice.

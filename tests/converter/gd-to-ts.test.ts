@@ -808,3 +808,20 @@ describe('GD to TS: globals TypeScript cannot spell', () => {
     );
   });
 });
+
+describe('GD to TS: untyped `= null` field with --unsafe-use-any', () => {
+  it('types it and Variant as any, and leaves empty collections alone', () => {
+    const result = convertGdToTs({
+      source:
+        'extends Node\n\nvar a = null\nstatic var s = null\nvar e = []\nvar w: Variant\n',
+      filePath: join(tmpdir(), 'null_any.gd'),
+      registry,
+      unsafeUseAny: true,
+    });
+    expect(result.code).toContain('  a: any = null;');
+    expect(result.code).toContain('  static s: any = null;');
+    expect(result.code).toContain('  e: Array<any> = [];');
+    // a Variant annotation follows the flag too
+    expect(result.code).toContain('  w: any;');
+  });
+});

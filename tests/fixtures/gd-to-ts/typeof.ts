@@ -1,5 +1,5 @@
 export class TypeofRoundTrip extends Node {
-  describe(value: any): string {
+  describe(value: unknown): string {
     let kind: Variant.Type = gd.typeof(value);
     if (kind === Variant.Type.TYPE_INT) {
       return "int";

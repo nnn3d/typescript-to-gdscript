@@ -44,7 +44,7 @@ export class LineContinuations extends LineContinuationsBase {
     print(twice);
   }
 
-  in_match(x: any): string {
+  in_match(x: unknown): string {
     gd.match(x, [
       (rest) => ({
         match: [1, rest],
