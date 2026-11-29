@@ -1,3 +1,18 @@
+## [0.1.15](https://github.com/nnn3d/typescript-to-gdscript/compare/v0.1.14...v0.1.15) (2026-11-29)
+
+### Features
+
+* **ts-to-gd:** erase declare statements and reject code in files without a script class ([54774bb](https://github.com/nnn3d/typescript-to-gdscript/commit/54774bba21a3f4bfc7d2b817045b9e5d18ac694b))
+* **ts-to-gd:** report callbacks that take fewer arguments than they are called with ([75eb918](https://github.com/nnn3d/typescript-to-gdscript/commit/75eb918c93477176a0ddfc5170027ee357b3cbae))
+
+### Bug Fixes
+
+* **gd-to-ts:** stop typing untyped fields as null or never and variant as any ([002f462](https://github.com/nnn3d/typescript-to-gdscript/commit/002f462f903d3fdb0fb5d0c42cc590f28b9aab04))
+* **gd-to-ts:** type getset variables by their getter and keep inner-class constructors ([dc19e08](https://github.com/nnn3d/typescript-to-gdscript/commit/dc19e0893ba5e9582b103042f25c0866cf55b516))
+* **ts-to-gd:** group template literals and type optional fields like T | null ([da3a8db](https://github.com/nnn3d/typescript-to-gdscript/commit/da3a8db85ca202518ca046c86626eb944a56128b))
+* **typings:** declare generic script classes and their namespace types ([fa8f5f3](https://github.com/nnn3d/typescript-to-gdscript/commit/fa8f5f3eefdd6ed20e5a9ad96555526a612d0ab6))
+* **typings:** guard dictionary methods by this instead of hiding their names on godot objects ([9f1dd1e](https://github.com/nnn3d/typescript-to-gdscript/commit/9f1dd1e2a743879361a16bdb0eb17177a49edb7e))
+* **typings:** let an untyped dictionary hold any keys ([9cae3e9](https://github.com/nnn3d/typescript-to-gdscript/commit/9cae3e933135062aa2efb181a922fe23e3a7dbd5))
 ## [0.1.14](https://github.com/nnn3d/typescript-to-gdscript/compare/v0.1.13...v0.1.14) (2026-11-25)
 
 ### Features
