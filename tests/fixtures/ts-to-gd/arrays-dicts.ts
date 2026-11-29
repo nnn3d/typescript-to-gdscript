@@ -45,4 +45,23 @@ export class MyClass extends Node {
 
     dict["score"] = 9001;
   }
+
+  // A plain Dictionary holds any keys; reads become .get() as for any dictionary
+  test_untyped_dictionary() {
+    let stats: Dictionary = { hp: 10 };
+    stats["mp"] = 5;
+    let hp = stats["hp"];
+    let mp = stats.mp;
+    stats = { hp: 0, dead: true };
+    print(hp, mp, stats);
+  }
+
+  // Keys of any type, typed values: reads become .get() too
+  test_any_key_dictionary(n: Node) {
+    let scores: Dictionary<unknown, int> = { a: 1 };
+    scores["b"] = 2;
+    let a = scores["a"];
+    let fromNode = scores.get(n);
+    print(a, fromNode);
+  }
 }

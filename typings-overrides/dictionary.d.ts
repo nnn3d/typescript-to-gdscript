@@ -4,9 +4,12 @@
  * `DictionaryTypedMethods<K, V>` is the single source of truth for the
  * key/value-typed access methods. The generator derives `DictionaryKeyMethods`
  * from it — `Omit<Object, keyof DictionaryTypedMethods> & DictionaryTypedMethods`
- * — so the method-name list lives only here. Because the typed methods are
- * all-`unknown` when K = V = unknown, a bare `Dictionary`
- * (= DictionaryKeyMethods<unknown, unknown>) still accepts `{}` literals.
+ * — so the method-name list lives only here. A bare `Dictionary` is
+ * `UntypedDictionary` (generated): these methods plus a string/number index
+ * signature, so literals with any keys fit it. The generator emits this
+ * interface as a TYPE ALIAS (and `DictionaryKeyMethods` as one): only an
+ * object-literal type gets an implicit index signature, which a typed
+ * dictionary needs to fit a bare `Dictionary`.
  */
 interface DictionaryTypedMethods<K = unknown, V = unknown> {
   get(key: K, default_?: V): V;

@@ -22,8 +22,10 @@ import {
 /**
  * True when the value has to be a typed-key dictionary. Read from the
  * checker, not the diagnostic's wording, which changes across TypeScript
- * versions and locales. A bare `Dictionary` is the same interface, but
- * `{}` fits that one and draws no diagnostic to get here.
+ * versions and locales. `DictionaryKeyMethods` is a type alias of an
+ * intersection, which has no symbol of its own: it is named by its alias. A
+ * bare `Dictionary` is `UntypedDictionary`, which `{}` fits, so it draws no
+ * diagnostic to get here.
  */
 function expectsKeyMethodsDictionary(
   checker: ts.TypeChecker,
@@ -33,7 +35,9 @@ function expectsKeyMethodsDictionary(
   if (!type) return false;
   const parts = type.isUnion() ? type.types : [type];
   return parts.some(
-    (part) => part.getSymbol()?.getName() === 'DictionaryKeyMethods',
+    (part) =>
+      (part.aliasSymbol ?? part.getSymbol())?.getName() ===
+      'DictionaryKeyMethods',
   );
 }
 

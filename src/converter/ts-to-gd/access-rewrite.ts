@@ -24,8 +24,11 @@ import type { GodotClassRegistry } from '../../typings/godot-registry.ts';
  * generated GDScript.
  *
  * Deliberately conservative: anything unprovable (any/unknown/error
- * types, type parameters, mixed unions, intersections) returns false
- * so the caller falls back to the legacy optionality-based behavior.
+ * types, type parameters, mixed unions) returns false so the caller falls
+ * back to the legacy optionality-based behavior. An intersection qualifies
+ * only when every part does: a value of `A & B` is one value of both types,
+ * so if each is a plain object (a Dictionary in GD), so is the whole — the
+ * typings' `AnyKeyDictionary<V>` is one.
  */
 export function isPlainObjectType(
   type: ts.Type,
@@ -49,6 +52,13 @@ function isPlainObjectConstituent(
   checker: ts.TypeChecker,
   registry?: GodotClassRegistry,
 ): boolean {
+  if (type.isIntersection()) {
+    const alias = type.aliasSymbol?.getName();
+    if (alias === 'Dictionary' || alias === 'TSOnly') return false;
+    return type.types.every((part) =>
+      isPlainObjectConstituent(part, checker, registry),
+    );
+  }
   // Only structural object types qualify. Excludes any/unknown/error,
   // primitives, enums, and type parameters (all unprovable or wrong).
   if (!(type.flags & ts.TypeFlags.Object)) return false;
@@ -69,9 +79,12 @@ function isPlainObjectConstituent(
     type.getSymbol()?.getName(),
   ].filter((n): n is string => !!n);
   for (const name of names) {
-    // `Dictionary` keeps its existing (optionality-based) semantics —
-    // the user explicitly opted into Godot Dictionary typing. `TSOnly`
-    // wraps TS-only values that never reach GD.
+    // A type NAMED `Dictionary` keeps its existing (optionality-based)
+    // semantics. The typings' own `Dictionary` never arrives under that name:
+    // it resolves to `UntypedDictionary` (an interface, rewritten like any
+    // plain object), an index-signature object, or `DictionaryKeyMethods` (an
+    // intersection, rejected above). `TSOnly` wraps TS-only values that never
+    // reach GD.
     if (name === 'Dictionary' || name === 'TSOnly') return false;
     // Godot engine types are NOT plain objects even though our typings
     // declare many of them as interfaces (value types like Vector2 have

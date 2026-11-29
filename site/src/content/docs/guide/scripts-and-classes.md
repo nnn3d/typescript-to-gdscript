@@ -71,10 +71,10 @@ Types don't count toward the one class. Declare `type` aliases and `interface`s 
 ```ts
 export type DamageKind = 'fire' | 'ice' | 'physical';
 
-export interface Hit {
+export type Hit = {
   damage: int;
   kind: DamageKind;
-}
+};
 
 export class Weapon extends Node2D {
   damage: int = 10;

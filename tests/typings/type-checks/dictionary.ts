@@ -106,6 +106,133 @@ class DictionaryTest extends Node {
   }
 }
 
+// ─── Untyped Dictionary: any literal, any string/number index ─────────
+
+type HitShape = { damage: int; crit: boolean };
+interface HitInterface {
+  damage: int;
+  crit: boolean;
+}
+type VersionShape = { major: int; minor: int };
+
+class UntypedDictionaryTest extends Node {
+  store: Dictionary = {};
+
+  test_literals_and_index(d: Dictionary) {
+    // A bare Dictionary holds any keys: literals with keys are assignable
+    let named: Dictionary = { hp: 10, name: 'x' };
+    let numbered: Dictionary = { 1: 'one' };
+    this.store = { hp: 10 };
+    d.merge({ extra: true });
+
+    // Index reads and writes are allowed and typed unknown
+    d['k'] = 1;
+    d[2] = 'two';
+    let v: unknown = d['k'];
+
+    // Methods keep working
+    d.set('k', 1);
+    let ks: Array<unknown> = d.keys();
+    print(named, numbered, v, ks);
+  }
+
+  // Typed dictionaries and type-alias shapes are Dictionaries too, as in GDScript
+  test_typed_and_shapes_fit(byNode: Dictionary<Node, int>, typed: Dictionary<string, int>, hit: HitShape) {
+    this.take(byNode);
+    this.store.merge(byNode);
+    this.take(typed);
+    this.take(hit);
+    let info = Engine.get_version_info() as VersionShape;
+    let nodes: Array<Node> = byNode.keys();
+    print(info, nodes);
+  }
+
+  // An untyped Dictionary does not pass for a typed one (Godot refuses it at runtime)
+  test_untyped_is_not_typed(d: Dictionary) {
+    // @ts-expect-error — untyped into a typed dictionary
+    let typed: Dictionary<string, int> = d;
+    print(typed);
+  }
+
+  // KNOWN LIMIT: TypeScript gives an `interface` no implicit index signature,
+  // so a value typed by one does not fit a plain Dictionary. Use a `type`.
+  test_interface_shape_does_not_fit(hit: HitInterface, d: Dictionary) {
+    // @ts-expect-error — interface shapes need `type` to pass as a Dictionary
+    this.take(hit);
+    // ...and a Dictionary does not cast to one either
+    // @ts-expect-error — `as` an interface shape
+    let cast = d as HitInterface;
+    print(cast);
+  }
+
+  take(d: Dictionary): void {
+    print(d);
+  }
+
+  test_still_not_a_godot_object(n: Node) {
+    // @ts-expect-error — a Godot object is not a Dictionary
+    let bad: Dictionary = n;
+    print(bad);
+  }
+
+  // Values that are no dictionary at all
+  test_not_dictionaries(item: Item) {
+    // @ts-expect-error — a number
+    let a: Dictionary = 5;
+    // @ts-expect-error — a value type
+    let b: Dictionary = Vector2(1, 2);
+    // @ts-expect-error — a class instance is an Object, not a Dictionary
+    let c: Dictionary = item;
+    print(a, b, c);
+  }
+
+  // Keys of any type (a GD `Variant` key): literals and string reads like a
+  // string-keyed dictionary, values typed, and any key through the methods
+  test_any_keys(n: Node, byAny: Dictionary<any, int>) {
+    let byUnknown: Dictionary<unknown, int> = { a: 1 };
+    let empty: Dictionary<unknown, int> = {};
+    let i: int = byUnknown['a'];
+    let g: int = byUnknown.get(Vector2(1, 2));
+    byUnknown.set(n, 2);
+    // @ts-expect-error — a key may be anything, not only a string or number
+    let keys: Array<string | number> = byUnknown.keys();
+    // @ts-expect-error — the value type is checked
+    byUnknown.set('b', 'x');
+    let fromAny: int = byAny.get(n);
+    print(empty, i, g, keys, fromAny);
+  }
+
+  // `any` values read as `unknown`, like a bare Dictionary
+  test_any_values(both: Dictionary<any, any>) {
+    // @ts-expect-error — values need a check
+    let j: int = both['a'];
+    let k: unknown = both['a'];
+    print(j, k);
+  }
+
+  // gd.dict into a typed dictionary of unknown values still checks its keys
+  test_gd_dict_keys(n: Node) {
+    let mixed: Dictionary = gd.dict([
+      [n, 1],
+      ['k', 2],
+    ]);
+    // @ts-expect-error — a node key in a string-keyed dictionary
+    let strings: Dictionary<string, int> = gd.dict([[n, 1]]);
+    // any key, typed values
+    let anyKey: Dictionary<unknown, int> = gd.dict([
+      [n, 1],
+      ['k', 2],
+    ]);
+    // @ts-expect-error — the value type is checked
+    let badValue: Dictionary<unknown, int> = gd.dict([[n, 'x']]);
+    print(mixed, strings, anyKey, badValue);
+  }
+}
+
+class Item {
+  amount: int = 1;
+}
+
 // ─── GodotObject / RefCounted methods ───────────────────────
 
 class GodotObjectMethodsTest extends RefCounted {

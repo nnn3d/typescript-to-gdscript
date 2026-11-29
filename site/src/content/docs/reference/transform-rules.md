@@ -148,6 +148,8 @@ export abstract class Player extends CharacterBody2D {
     let maybe: { v?: int } = {};
     let val = maybe.v; // → maybe.get("v")
     let hp = stats.hp; // → stats.get("hp")
+    let raw: Dictionary = { hp: 100 }; // a plain Dictionary reads the same way
+    let level = raw['level']; // → raw.get("level"), typed unknown
     stats.hp = 50; // → stats.hp = 50
 
     // Strings, StringName, NodePath
@@ -307,6 +309,10 @@ func _process(delta: float):
 	var maybe = {}
 	var val = maybe.get("v")
 	var hp = stats.get("hp")
+	var raw: Dictionary = {
+		"hp": 100,
+	}
+	var level = raw.get("level")
 	stats.hp = 50
 	# Strings, StringName, NodePath
 	var greet = "Hi " + str(self.name) + "!"

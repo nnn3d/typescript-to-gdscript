@@ -443,12 +443,19 @@ interface Promise<T> {
  * other key a `DictionaryKeyMethods` surface; `keyof` tells the index
  * forms apart (a string index also admits numbers, so the pattern alone
  * cannot), and a surface is read last because an index type matches its
- * pattern too.
+ * pattern too. A dictionary of any keys (`UntypedDictionary`,
+ * `AnyKeyDictionary<V>`) is tested first, by its brand: its index signature
+ * makes `keyof` string too, but it holds any key. Assignability can't pick
+ * it out — a `Dictionary<string, unknown>` accepts an untyped one as well.
  */
-type GdDictEntry<D> = string extends keyof D
-  ? [string, D[keyof D]]
-  : number extends keyof D
-    ? [number, D[keyof D]]
-    : D extends DictionaryKeyMethods<infer K, infer V>
-      ? [K, V]
-      : [unknown, unknown];
+type GdDictEntry<D> = typeof __any_key_dictionary extends keyof D
+  ? D extends { [key: string]: infer V }
+    ? [unknown, V]
+    : [unknown, unknown]
+  : string extends keyof D
+    ? [string, D[keyof D]]
+    : number extends keyof D
+      ? [number, D[keyof D]]
+      : D extends DictionaryKeyMethods<infer K, infer V>
+        ? [K, V]
+        : [unknown, unknown];

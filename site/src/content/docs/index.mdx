@@ -21,10 +21,10 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 ```ts scene
 export type Element = 'fire' | 'ice' | 'poison';
 
-export interface Hit {
+export type Hit = {
   damage: int;
   element: Element;
-}
+};
 
 export class Health extends Node {
   health_changed = gd.signal<[new_health: int, element: Element]>();

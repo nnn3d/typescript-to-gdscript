@@ -185,11 +185,14 @@ interface _NotGodotObject {
  * `DictionaryTypedMethods<K, V>` is the single source of truth for the
  * key/value-typed access methods. The generator derives `DictionaryKeyMethods`
  * from it — `Omit<Object, keyof DictionaryTypedMethods> & DictionaryTypedMethods`
- * — so the method-name list lives only here. Because the typed methods are
- * all-`unknown` when K = V = unknown, a bare `Dictionary`
- * (= DictionaryKeyMethods<unknown, unknown>) still accepts `{}` literals.
+ * — so the method-name list lives only here. A bare `Dictionary` is
+ * `UntypedDictionary` (generated): these methods plus a string/number index
+ * signature, so literals with any keys fit it. The generator emits this
+ * interface as a TYPE ALIAS (and `DictionaryKeyMethods` as one): only an
+ * object-literal type gets an implicit index signature, which a typed
+ * dictionary needs to fit a bare `Dictionary`.
  */
-interface DictionaryTypedMethods<K = unknown, V = unknown> {
+type DictionaryTypedMethods<K = unknown, V = unknown> = {
   get(key: K, default_?: V): V;
   get_or_add(key: K, default_?: V): V;
   set(key: K, value: V): boolean;
@@ -204,13 +207,30 @@ interface DictionaryTypedMethods<K = unknown, V = unknown> {
   merged(dictionary: Dictionary<K, V>, overwrite?: boolean): Dictionary<K, V>;
   duplicate(deep?: boolean): Dictionary<K, V>;
 }
-interface DictionaryKeyMethods<K = unknown, V = unknown>
-  extends Omit<Object, keyof DictionaryTypedMethods>,
-    DictionaryTypedMethods<K, V> {}
+type DictionaryKeyMethods<K = unknown, V = unknown> = Omit<
+  Object,
+  keyof DictionaryTypedMethods
+> &
+  DictionaryTypedMethods<K, V>;
+declare const __any_key_dictionary: unique symbol;
+interface UntypedDictionary extends DictionaryKeyMethods {
+  [key: string]: unknown;
+  [key: number]: unknown;
+  readonly [__any_key_dictionary]?: never;
+}
+type AnyKeyDictionary<V> = DictionaryKeyMethods<unknown, V> & {
+  [key: string]: V;
+  [key: number]: V;
+  readonly [__any_key_dictionary]?: never;
+};
 type Dictionary<K = unknown, V = unknown> =
-  [K] extends [string | number]
-    ? { [P in K & (string | number)]: V }
-    : DictionaryKeyMethods<K, V>;
+  unknown extends K
+    ? unknown extends V
+      ? UntypedDictionary
+      : AnyKeyDictionary<V>
+    : [K] extends [string | number]
+      ? { [P in K & (string | number)]: V }
+      : DictionaryKeyMethods<K, V>;
 /**
  * Override: DictionaryConstructor — generic call signatures so
  * `Dictionary<K, V>()` yields a typed dictionary. (Inference from a contextual

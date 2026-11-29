@@ -21,6 +21,8 @@ typings/
 
 The `generate-gdscript-global-typings` command outputs the generated `classes/`, `godot-class-registry.json` to `--output-dir`. It also copies the bundled static `globals/` folder and `index.d.ts` from the installed package's `typings/` into `--output-dir` (skipped when `--output-dir` _is_ the package's own bundled folder, e.g. when re-running `yarn generate:godot-typings` in the source tree).
 
+A plain `Dictionary` (no type arguments) is `UntypedDictionary`: the dictionary methods plus a string / number index signature of `unknown`, so it accepts literals with any keys and `d["key"]`, and every typed `Dictionary<K, V>` and object-literal type fits it. A value typed by an `interface` does not, and a `Dictionary` does not cast to one with `as`: TypeScript gives interfaces no implicit index signature, so describe dictionary shapes with `type`. A `Dictionary<unknown, V>` or `Dictionary<any, V>` (keys of any type, a GD `Variant` key) is `AnyKeyDictionary<V>`: it takes literals and `d["key"]` like a string-keyed dictionary, and `get` / `set` take a key of any type with values of type `V`. Type errors name the bare type `UntypedDictionary` where the code says `Dictionary`. `Dictionary<K, V>` with string or number keys is an index-signature object; with any other key type it offers only the typed methods (`get`, `set`, `keys`, …).
+
 Value types (Vector2, Color, etc.), `Dictionary`, and `Callable` use call syntax constructors (no `new`). `Dictionary` and `Callable` constructors and static methods are generated from Godot XML docs via a shared `generateConstructorInterface()` utility.
 
 ### Global enums

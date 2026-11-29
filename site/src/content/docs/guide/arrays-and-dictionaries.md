@@ -83,7 +83,9 @@ func take_hit(damage: int):
 	print(self.stats.get("name"), " has ", self.stats.get("hp"), " hp")
 ```
 
-The same goes for anything typed with an `interface` or an object type: in GDScript it is a dictionary, so its reads become `.get()` too. Instances of classes keep plain dot access.
+The same goes for anything typed with an object type or a plain `Dictionary`: in GDScript it is a dictionary, so its reads become `.get()` too. Instances of classes keep plain dot access. A plain `Dictionary` takes any string or number keys, and its values are `unknown` until you check them. `Dictionary<unknown, int>` (GDScript's `Dictionary[Variant, int]`) takes keys of any type and types its values.
+
+Describe a dictionary's shape with `type Hit = { … }` rather than an `interface`. TypeScript gives an interface no index signature, so a value typed by one does not pass for a plain `Dictionary`, and a `Dictionary` does not cast to one with `as`.
 
 ## Typed dictionaries
 

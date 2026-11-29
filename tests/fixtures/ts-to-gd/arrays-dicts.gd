@@ -39,3 +39,27 @@ func test_dictionaries():
 	}
 	var player_name = dict.get("name")
 	dict["score"] = 9001
+
+# A plain Dictionary holds any keys; reads become .get() as for any dictionary
+func test_untyped_dictionary():
+	var stats: Dictionary = {
+		"hp": 10,
+	}
+	stats["mp"] = 5
+	var hp = stats.get("hp")
+	var mp = stats.get("mp")
+	stats = {
+		"hp": 0,
+		"dead": true,
+	}
+	print(hp, mp, stats)
+
+# Keys of any type, typed values: reads become .get() too
+func test_any_key_dictionary(n: Node):
+	var scores: Dictionary = {
+		"a": 1,
+	}
+	scores["b"] = 2
+	var a = scores.get("a")
+	var fromNode = scores.get(n)
+	print(a, fromNode)

@@ -40,9 +40,9 @@ Names are Godot's, snake_case: `append`, `size()`, `length()`, `to_upper()`, `pr
 // import { _Hud } from './hud';       `_` class: const _Hud = preload("res://...")
 // import type { T } from './types';   erased
 
-export interface Hit {
+export type Hit = {
   damage: int;
-}
+};
 
 // const, enum and inner classes live here, all exported, same name as the class
 export namespace Player {
@@ -161,7 +161,7 @@ export class Player extends CharacterBody2D {
 
 - Value types are called, no `new`: `Vector2(1, 2)`, `Color.RED`, `Array()`, `Dictionary<Vector2i, Node>()`, `PackedByteArray([1])`. Objects use `new`.
 - Operators on non-numbers: `gd.ops.add|sub|mul|div|rem|plus|minus(...)`, also for joining arrays (`gd.ops.add(a, b)`) and compound assignment (`this.position = gd.ops.add(this.position, v)`). `===` works on all types, by content (`is_same(a, b)` for identity).
-- `{ a: 1 }` and anything typed by an interface is a `Dictionary`: reads become `.get("a")` (`null` if missing), writes stay `o.a = 1`. Class instances keep dot access.
+- `{ a: 1 }` and anything typed by an object type is a `Dictionary`: reads become `.get("a")` (`null` if missing), writes stay `o.a = 1`. Class instances keep dot access. Declare dictionary shapes with `type X = {…}`, not `interface`: an interface value does not fit a plain `Dictionary`. A plain `Dictionary` reads `unknown`.
 - Non-string keys: `gd.dict<Vector2i, string>([[Vector2i.UP, 'n']])` (keys: names, literals, members only), then `.get()` / `.set()`.
 - Strings: `'x' + str(n)` or a template (`'x' + 1` type-checks, Godot rejects it). Formatting: `s.format([...])`; there is no `%`.
 - `StringName('a')` = `&"a"`, `NodePath('a')` = `^"a"`. A plain string is accepted as `StringName`; `get_node` takes a string, a `NodePath` property needs `NodePath(...)`.
