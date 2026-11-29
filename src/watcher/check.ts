@@ -29,6 +29,7 @@ import {
 export interface CheckRunnerDeps {
   tsDir: string;
   gdDir: string;
+  gdSubdir?: string;
   projectRoot: string;
   lib?: boolean;
   externalPackages?: ResolvedExternalPackage[];
@@ -170,6 +171,7 @@ export class CheckRunner {
     return collectProjectDiagnostics({
       tsDir: this.deps.tsDir,
       gdDir: this.deps.gdDir,
+      gdSubdir: this.deps.gdSubdir,
       projectRoot: this.deps.projectRoot,
       lib: this.deps.lib,
       externalPackages: this.deps.externalPackages,
@@ -242,6 +244,7 @@ export class CheckRunner {
         cache: this.deps.cache,
         tsDir: this.deps.tsDir,
         gdDir: this.deps.gdDir,
+        gdSubdir: this.deps.gdSubdir,
         projectRoot: this.deps.projectRoot,
         lib: this.deps.lib,
         externalPackages: this.deps.externalPackages,

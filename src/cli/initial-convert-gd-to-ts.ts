@@ -6,6 +6,7 @@ import { injectMissingImportsForProject } from '../converter/gd-to-ts/inject-imp
 import { runTsHelpers } from '../converter/gd-to-ts/ts-helpers.ts';
 import { collectAllSignalHandlers, findSceneFiles } from '../typings/scenes.ts';
 import { resolveConfig, resolveRegistry } from '../config/index.ts';
+import { gdToTsPath } from '../config/gd-paths.ts';
 import { ProjectCache } from '../cache/index.ts';
 import { debugLog, resolveFiles, generateAllTypings } from './helpers.ts';
 import { printDiagnostics } from '../checker/index.ts';
@@ -19,6 +20,10 @@ export function registerInitialConvertGdToTsCommand(program: Command): void {
     .argument('[files...]', 'GDScript files or glob patterns to convert')
     .option('--ts-dir <dir>', 'TypeScript output directory')
     .option('--gd-dir <dir>', 'GDScript source directory')
+    .option(
+      '--gd-subdir <name>',
+      'Read .gd from this subfolder of each module folder (instead of --gd-dir)',
+    )
     .option('--root-dir <dir>', 'Root directory', '.')
     .option(
       '--registry <path>',
@@ -45,6 +50,7 @@ export function registerInitialConvertGdToTsCommand(program: Command): void {
           rootDir: opts.rootDir,
           tsDir: opts.tsDir,
           gdDir: opts.gdDir,
+          gdSubdir: opts.gdSubdir,
         },
       });
 
@@ -94,9 +100,15 @@ export function registerInitialConvertGdToTsCommand(program: Command): void {
       // silently clobber hand-edited TypeScript.
       const skippedExistingFiles: Array<{ tsPath: string; gdPath: string }> =
         [];
+      // `.gd` with no `.ts` place in this layout (a hand-written script in a
+      // module folder under `gdSubdir`): skipped, an error when named explicitly.
+      const unmappedFiles: string[] = [];
       for (const { source, filePath } of projectSources) {
-        const relPath = relative(cfg.gdDir, filePath);
-        const outputPath = resolve(cfg.tsDir, relPath.replace(/\.gd$/, '.ts'));
+        const outputPath = gdToTsPath(filePath, cfg);
+        if (!outputPath) {
+          unmappedFiles.push(filePath);
+          continue;
+        }
 
         // Skip BEFORE conversion: don't waste work re-parsing, and don't
         // surface diagnostics for a file we won't touch (those would be
@@ -153,6 +165,7 @@ export function registerInitialConvertGdToTsCommand(program: Command): void {
       injectMissingImportsForProject(convertedFiles, projectSources, registry, {
         generateGlobalClassTypes: cfg.converterOptions.generateGlobalClassTypes,
         tsConfigPath: cfg.tsconfig ? resolve(cfg.tsconfig) : undefined,
+        layout: cfg,
       });
 
       // Generate class typings + scene typings + addon typings from the converted TS files
@@ -204,6 +217,22 @@ export function registerInitialConvertGdToTsCommand(program: Command): void {
         );
       }
 
-      if (hasErrors || skippedExistingFiles.length > 0) process.exit(1);
+      const explicit = files.length > 0;
+      if (unmappedFiles.length > 0) {
+        const tag = explicit ? '[ERROR]' : '[WARN]';
+        const where = cfg.gdSubdir
+          ? `outside a "${cfg.gdSubdir}" folder`
+          : `outside ${relative(process.cwd(), cfg.gdDir) || '.'}`;
+        console.error(
+          `${tag} Skipped ${unmappedFiles.length} .gd file(s) ${where} (no .ts place for them):`,
+        );
+        for (const f of unmappedFiles)
+          console.error(`  ${relative(process.cwd(), f)}`);
+      }
+
+      const unmappedIsError = explicit && unmappedFiles.length > 0;
+      if (hasErrors || skippedExistingFiles.length > 0 || unmappedIsError) {
+        process.exit(1);
+      }
     });
 }

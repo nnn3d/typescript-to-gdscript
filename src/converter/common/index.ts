@@ -41,8 +41,10 @@ export interface TransformContext {
    * relative paths into the GDScript output tree.
    */
   tsDir: string;
-  /** GDScript output root — sibling of {@link tsDir}. */
+  /** GDScript output root (equals {@link tsDir} in the `gdSubdir` layout). */
   gdDir: string;
+  /** Subfolder of each `.ts` folder that holds its `.gd`; see `tsToGdPath`. */
+  gdSubdir?: string;
   /**
    * Godot project root. `res://` paths emitted by `preload(...)` and
    * `extends "res://..."` are taken relative to this directory.

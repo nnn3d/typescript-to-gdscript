@@ -21,6 +21,7 @@ import { createTsProgram } from '../../parser/typescript/index.ts';
 import type { UserClassInfo } from './context.ts';
 import { parseGdClassInfo } from './index.ts';
 import type { GodotClassRegistry } from '../../typings/godot-registry.ts';
+import { gdToTsPath, type GdLayout } from '../../config/gd-paths.ts';
 
 /**
  * TS error codes for a name that does not resolve: "Cannot find name
@@ -53,6 +54,12 @@ export interface InjectMissingImportsOptions {
    * depend on strictness or target.
    */
   tsConfigPath?: string;
+  /**
+   * The project's `.gd` layout, for a class whose `.gd` is not in `files`
+   * (skipped because its `.ts` exists): its `.ts` is found with
+   * `gdToTsPath`, falling back to the extension swap.
+   */
+  layout?: GdLayout;
 }
 
 /**
@@ -107,6 +114,7 @@ export function injectMissingImports(
       const info = userClasses.get(name)!;
       const targetTsPath =
         gdToTs.get(normalizePath(info.filePath!)) ??
+        (options.layout && gdToTsPath(info.filePath!, options.layout)) ??
         info.filePath!.replace(/\.gd$/, '.ts');
       const specifier = importSpecifierFor(file.tsPath, targetTsPath);
       return `import { ${name} } from "${specifier}";`;

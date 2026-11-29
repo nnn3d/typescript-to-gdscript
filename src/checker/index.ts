@@ -1,4 +1,5 @@
-import { resolve, relative, normalize } from 'path';
+import { resolve, normalize } from 'path';
+import { tsToGdPath } from '../config/gd-paths.ts';
 import { readFileSync, existsSync } from 'fs';
 import type ts from 'typescript';
 import { createTsProgram } from '../parser/typescript/index.ts';
@@ -12,6 +13,7 @@ import type { ResolvedExternalPackage } from '../external-packages/index.ts';
 export interface CheckOptions {
   tsDir: string;
   gdDir: string;
+  gdSubdir?: string;
   projectRoot: string;
   lib?: boolean;
   externalPackages?: ResolvedExternalPackage[];
@@ -83,8 +85,7 @@ export async function collectProjectDiagnostics(
   for (const tsFile of tsFiles) {
     if (tsFile.endsWith('.d.ts')) continue;
 
-    const relPath = relative(tsDir, tsFile);
-    const gdPath = resolve(gdDir, relPath.replace(/\.ts$/, '.gd'));
+    const gdPath = tsToGdPath(tsFile, opts);
     const resolvedGd = normalize(resolve(gdPath));
 
     // In normal (emit) mode: if cache is fresh, use cached source map + diagnostics
@@ -103,6 +104,7 @@ export async function collectProjectDiagnostics(
       rootDir: tsDir,
       tsDir,
       gdDir,
+      gdSubdir: opts.gdSubdir,
       projectRoot,
       lib: opts.lib,
       externalPackages: opts.externalPackages,

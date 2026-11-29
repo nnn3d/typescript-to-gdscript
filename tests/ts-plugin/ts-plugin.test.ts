@@ -190,6 +190,17 @@ describe('ts-plugin: passthrough', () => {
     expect(fixtureDiagnostics(diags)).toEqual([]);
   });
 
+  it('keeps the language service working when gdSubdir is invalid', () => {
+    p = makeProject([
+      { path: 'tstogd.json', content: JSON.stringify({ gdSubdir: '.gd' }) },
+      { path: 'src/Foo.ts', content: 'export class Foo extends Node {}' },
+    ]);
+    expect(() =>
+      p!.ls.getSemanticDiagnostics(p!.abs('src/Foo.ts')),
+    ).not.toThrow();
+    expect(p.logs.some((line) => line.includes('gdSubdir'))).toBe(true);
+  });
+
   it('does not attach tstogd diagnostics to files outside tsDir', () => {
     p = makeProject([
       { path: 'other/Outside.ts', content: 'export const x = 1;' },

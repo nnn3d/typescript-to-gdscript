@@ -13,6 +13,10 @@ export function registerWatchCommand(program: Command): void {
     .option('--root-dir <dir>', 'Root directory', '.')
     .option('--ts-dir <dir>', 'TypeScript source directory to watch')
     .option('--gd-dir <dir>', 'GDScript output directory')
+    .option(
+      '--gd-subdir <name>',
+      'Write each .gd into this subfolder of its .ts folder (instead of --gd-dir)',
+    )
     .option('--tsconfig <path>', 'Path to tsconfig.json')
     .option(
       '--typings-dir <path>',
@@ -35,6 +39,7 @@ export function registerWatchCommand(program: Command): void {
           rootDir: opts.rootDir,
           tsDir: opts.tsDir,
           gdDir: opts.gdDir,
+          gdSubdir: opts.gdSubdir,
           typingsDir: opts.typingsDir,
           tsconfig: opts.tsconfig,
           godotPath: opts.godotPath,
@@ -63,6 +68,7 @@ export function registerWatchCommand(program: Command): void {
         rootDir: cfg.rootDir,
         tsDir: cfg.tsDir,
         gdDir: cfg.gdDir,
+        gdSubdir: cfg.gdSubdir,
         outputDir: cfg.gdDir,
         tsConfigPath: cfg.tsconfig ? resolve(cfg.tsconfig) : undefined,
         sourceMap: true,

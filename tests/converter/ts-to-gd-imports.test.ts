@@ -173,6 +173,78 @@ describe('TS→GD imports — happy path', () => {
     expect(result.code).toContain('const _Foo = preload("../foo.gd")');
   });
 
+  it('maps preload paths through gdSubdir', () => {
+    project.write('helpers/util.ts', 'export class _Util extends Node {}\n');
+    project.write(
+      'main.ts',
+      "import { _Util } from './helpers/util.ts';\nexport class Main extends Node {}\n",
+    );
+    const result = project.convert('main.ts', { gdSubdir: 'gd' });
+    expect(result.code, JSON.stringify(result.diagnostics)).toContain(
+      'const _Util = preload("res://helpers/gd/util.gd")',
+    );
+  });
+
+  it('emits relative preload paths between gdSubdir folders in a library', () => {
+    project.write(
+      'shared/helpers/util.ts',
+      'export class _Util extends Node {}\n',
+    );
+    project.write(
+      'shared/main.ts',
+      "import { _Util } from './helpers/util.ts';\nexport class Main extends Node {}\n",
+    );
+    const shared = resolve(project.dir, 'shared');
+    const result = project.convert('shared/main.ts', {
+      tsDir: shared,
+      gdDir: shared,
+      gdSubdir: 'gd',
+      lib: true,
+    });
+    expect(result.code, JSON.stringify(result.diagnostics)).toContain(
+      'const _Util = preload("../helpers/gd/util.gd")',
+    );
+  });
+
+  it('maps linked package imports through the package gdSubdir', () => {
+    const packageRoot = resolve(project.dir, 'shared-package');
+    project.write(
+      'shared-package/src/foo.ts',
+      'export class _Foo extends Node {}\n',
+    );
+    const installedPackage = resolve(project.dir, 'app/shared-link');
+    mkdirSync(dirname(installedPackage), { recursive: true });
+    symlinkSync(
+      packageRoot,
+      installedPackage,
+      process.platform === 'win32' ? 'junction' : 'dir',
+    );
+    project.write(
+      'app/src/main.ts',
+      "import { _Foo } from '../shared-link/src/foo.ts';\nexport class Main extends Node {}\n",
+    );
+    const realPackageRoot = realpathSync(packageRoot);
+
+    const result = project.convert('app/src/main.ts', {
+      tsDir: resolve(project.dir, 'app/src'),
+      gdDir: resolve(project.dir, 'app/scripts'),
+      projectRoot: resolve(project.dir, 'app'),
+      externalPackages: [
+        {
+          rootDir: realPackageRoot,
+          tsDir: resolve(realPackageRoot, 'src'),
+          gdDir: resolve(realPackageRoot, 'src'),
+          gdSubdir: 'gd',
+          mountName: '@scope/shared',
+        },
+      ],
+    });
+
+    expect(result.code, JSON.stringify(result.diagnostics)).toContain(
+      'const _Foo = preload("res://tstogd_modules/@scope/shared/src/gd/foo.gd")',
+    );
+  });
+
   it('maps linked package imports through the package tsDir and gdDir', () => {
     const packageRoot = resolve(project.dir, 'shared-package');
     const packageSource = project.write(

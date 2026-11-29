@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'fs';
 import { join, relative, dirname, resolve } from 'path';
+import { tsToGdPath, type GdLayout } from '../config/gd-paths.ts';
 import { parseScene, resourceParser, getSectionAttr } from './scene-parser.ts';
 import type { GodotClassRegistry } from './godot-registry.ts';
 import { SyntaxType } from '../parser/godot-resource/types.ts';
@@ -136,16 +137,14 @@ export function absPathToResPath(absPath: string, rootDir: string): string {
 }
 
 /**
- * The res:// path of the `.gd` a project `.ts` converts to: `convert` writes
- * it under `gdDir` at the path the `.ts` has under `tsDir`. Scenes attach
- * that path, so the script's typings must be keyed by it.
+ * The res:// path of the `.gd` a project `.ts` converts to (`tsToGdPath`).
+ * Scenes attach that path, so the script's typings must be keyed by it.
  */
 export function tsScriptResPath(
   tsPath: string,
-  dirs: { rootDir: string; tsDir: string; gdDir: string },
+  dirs: { rootDir: string } & GdLayout,
 ): string {
-  const gdPath = resolve(dirs.gdDir, relative(dirs.tsDir, tsPath).replace(/\.ts$/, '.gd'));
-  return absPathToResPath(gdPath, dirs.rootDir);
+  return absPathToResPath(tsToGdPath(tsPath, dirs), dirs.rootDir);
 }
 
 // ─── Signal Handler Resolution ──────────────────────────────

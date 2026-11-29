@@ -8,7 +8,7 @@
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs';
-import { join } from 'path';
+import { dirname, join } from 'path';
 import { tmpdir } from 'os';
 import { randomBytes } from 'crypto';
 import {
@@ -126,6 +126,67 @@ describe('script typings use the res:// path convert writes to', () => {
       scenesDir: root,
       projectFile: join(root, 'project.godot'),
     });
+    expect(existsSync(scriptTypings)).toBe(true);
+    expect(diagnostics()).toEqual([]);
+  });
+});
+
+describe('script typings in the gdSubdir layout', () => {
+  let nestedTs: string;
+
+  beforeEach(() => {
+    rmSync(levelTs);
+    nestedTs = join(tsDir, 'level', 'level.ts');
+    mkdirSync(dirname(nestedTs), { recursive: true });
+    writeFileSync(
+      nestedTs,
+      [
+        'export class Level extends Node2D {',
+        "  @onready sprite: Sprite2D = this.get_node('Sprite');",
+        '}',
+        '',
+      ].join('\n'),
+    );
+    writeFileSync(
+      join(root, 'level.tscn'),
+      [
+        '[gd_scene load_steps=2 format=3]',
+        '',
+        '[ext_resource type="Script" path="res://src/level/gd/level.gd" id="1"]',
+        '',
+        '[node name="Level" type="Node2D"]',
+        'script = ExtResource("1")',
+        '',
+        '[node name="Sprite" type="Sprite2D" parent="."]',
+        '',
+      ].join('\n'),
+    );
+  });
+
+  const layout = () => ({
+    rootDir: root,
+    tsDir,
+    gdDir: tsDir,
+    gdSubdir: 'gd',
+    outputDir: typingsDir,
+    tsConfigPath: join(root, 'tsconfig.json'),
+    scenesDir: root,
+    projectFile: join(root, 'project.godot'),
+  });
+
+  it('keys the script by its res:// path under gdSubdir', () => {
+    generateTypings({ ...layout(), files: [nestedTs] });
+    expect(
+      existsSync(join(typingsDir, 'src', 'level', 'gd', 'level.gd.d.ts')),
+    ).toBe(true);
+    expect(diagnostics()).toEqual([]);
+  });
+
+  it('keeps that path when watch regenerates one script', () => {
+    generateTypings({ ...layout(), files: [nestedTs] });
+    const scriptTypings = join(typingsDir, 'src', 'level', 'gd', 'level.gd.d.ts');
+    rmSync(scriptTypings);
+    generateFileTypings([nestedTs], [nestedTs], layout());
     expect(existsSync(scriptTypings)).toBe(true);
     expect(diagnostics()).toEqual([]);
   });

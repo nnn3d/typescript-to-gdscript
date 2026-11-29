@@ -9,6 +9,7 @@ import { validateGdFiles } from '../godot-validate/index.ts';
 import { generateTypings, generateFileTypings } from '../typings/scenes.ts';
 import { generateAddonTypings } from '../typings/addons.ts';
 import { shouldIgnore } from '../config/index.ts';
+import { tsToGdPath, type GdLayout } from '../config/gd-paths.ts';
 import { ProjectCache } from '../cache/index.ts';
 import { isConversionErrorSeverity } from '../converter/common/index.ts';
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'fs';
@@ -31,7 +32,7 @@ export class Watcher {
   private cache: ProjectCache;
   private tsFiles: Set<string> = new Set();
   private tsDir: string;
-  private gdDir: string;
+  private layout: GdLayout;
   private initialTypingsGenerated = false;
   private initialScanDone = false;
 
@@ -59,7 +60,8 @@ export class Watcher {
   constructor(options: WatcherOptions) {
     this.options = options;
     this.tsDir = options.tsDir ?? options.rootDir;
-    this.gdDir = options.gdDir ?? options.outputDir ?? this.tsDir;
+    const gdDir = options.gdDir ?? options.outputDir ?? this.tsDir;
+    this.layout = { tsDir: this.tsDir, gdDir, gdSubdir: options.gdSubdir };
     this.cacheDir =
       options.cacheDir ??
       join(
@@ -72,8 +74,7 @@ export class Watcher {
     this.cache = new ProjectCache(this.cacheDir, { watch: true });
 
     this.checkRunner = new CheckRunner({
-      tsDir: this.tsDir,
-      gdDir: this.gdDir,
+      ...this.layout,
       projectRoot: options.projectRoot ?? options.rootDir,
       lib: options.lib,
       externalPackages: options.externalPackages,
@@ -243,8 +244,7 @@ export class Watcher {
     // Separate cached vs. stale files
     const toConvert: Array<{ filePath: string; outputPath: string }> = [];
     for (const filePath of filePaths) {
-      const relPath = relative(this.tsDir, filePath);
-      const outputPath = resolve(this.gdDir, relPath.replace(/\.ts$/, '.gd'));
+      const outputPath = tsToGdPath(filePath, this.layout);
 
       if (this.cache.isTsToGdFresh(filePath, outputPath)) {
         if (!this.initialScanDone) this.initialSkipped++;
@@ -318,8 +318,7 @@ export class Watcher {
     const result = convertTsToGd({
       filePath,
       rootDir: this.tsDir,
-      tsDir: this.tsDir,
-      gdDir: this.gdDir,
+      ...this.layout,
       projectRoot: this.options.projectRoot ?? this.options.rootDir,
       lib: this.options.lib,
       externalPackages: this.options.externalPackages,
@@ -431,8 +430,7 @@ export class Watcher {
       this.initialTypingsGenerated = true;
       generateTypings({
         rootDir: this.options.rootDir,
-        tsDir: this.tsDir,
-        gdDir: this.gdDir,
+        ...this.layout,
         files: [...this.tsFiles],
         outputDir: typingsDir,
         scenesDir: this.options.scenesDir ?? this.options.rootDir,
@@ -467,8 +465,7 @@ export class Watcher {
     // Incremental: regenerate typings for all changed files in one batch
     generateFileTypings(changedFiles, [...this.tsFiles], {
       rootDir: this.options.rootDir,
-      tsDir: this.tsDir,
-      gdDir: this.gdDir,
+      ...this.layout,
       outputDir: typingsDir,
       tsConfigPath: this.options.tsConfigPath,
       scenesDir: this.options.scenesDir ?? this.options.rootDir,

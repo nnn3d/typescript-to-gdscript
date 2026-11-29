@@ -169,6 +169,7 @@ export function generateAllTypings(cfg: {
   rootDir: string;
   tsDir: string;
   gdDir: string;
+  gdSubdir?: string;
   typingsDir: string;
   scenesDir: string;
   ignore: string[];
@@ -192,6 +193,7 @@ export function generateAllTypings(cfg: {
     rootDir: cfg.rootDir,
     tsDir: cfg.tsDir,
     gdDir: cfg.gdDir,
+    gdSubdir: cfg.gdSubdir,
     files: tsFiles,
     outputDir: cfg.typingsDir,
     scenesDir: cfg.scenesDir,

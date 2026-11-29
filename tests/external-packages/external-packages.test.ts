@@ -145,6 +145,41 @@ describe('external package linking', () => {
     ).toThrow('must set "lib": true');
   });
 
+  it('reads gdSubdir from a shared package', () => {
+    const projectRoot = join(tempDir, 'project');
+    const sharedRoot = join(tempDir, 'plain-shared');
+    mkdirSync(projectRoot, { recursive: true });
+    writeJson(join(sharedRoot, 'tstogd.json'), { lib: true, gdSubdir: 'gd' });
+
+    const [pkg] = resolveExternalPackages({
+      rootDir: projectRoot,
+      projectRoot,
+      externalPackages: [{ from: '../plain-shared' }],
+    });
+
+    expect(pkg?.gdSubdir).toBe('gd');
+    expect(pkg?.gdDir).toBe(pkg?.tsDir);
+  });
+
+  it('rejects a shared package with both gdDir and gdSubdir', () => {
+    const projectRoot = join(tempDir, 'project');
+    const sharedRoot = join(tempDir, 'plain-shared');
+    mkdirSync(projectRoot, { recursive: true });
+    writeJson(join(sharedRoot, 'tstogd.json'), {
+      lib: true,
+      gdDir: 'x',
+      gdSubdir: 'gd',
+    });
+
+    expect(() =>
+      resolveExternalPackages({
+        rootDir: projectRoot,
+        projectRoot,
+        externalPackages: [{ from: '../plain-shared' }],
+      }),
+    ).toThrow(/gdDir.*gdSubdir/);
+  });
+
   it('reports the path of an invalid shared package config', () => {
     const projectRoot = join(tempDir, 'project');
     const sharedRoot = join(tempDir, 'invalid-config');

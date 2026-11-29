@@ -30,6 +30,7 @@ import {
   type CachedDiagnostic,
 } from '../cache/index.ts';
 import { resolveGodotPath, type ResolvedConfig } from '../config/index.ts';
+import { tsToGdPath } from '../config/gd-paths.ts';
 import { convertTsToGd } from '../converter/ts-to-gd/index.ts';
 import { validateGdFiles } from '../godot-validate/index.ts';
 import type { TransformDiagnostic } from '../converter/common/index.ts';
@@ -228,8 +229,7 @@ export function createLintOverlay(deps: LintOverlayDeps): LintOverlay {
 
   function cachedDiagnosticsFor(fileName: string): tsModule.Diagnostic[] {
     if (!isInScope(fileName)) return [];
-    const relPath = relative(cfg.tsDir, fileName);
-    const gdPath = resolve(cfg.gdDir, relPath.replace(/\.ts$/, '.gd'));
+    const gdPath = tsToGdPath(fileName, cfg);
     // Accept the entry if either:
     //   (a) disk is fresh (real .gd matches entry), or
     //   (b) cache-folder has a fresh copy (plugin/CLI just ran but
@@ -303,6 +303,7 @@ export function createLintOverlay(deps: LintOverlayDeps): LintOverlay {
         rootDir: cfg.tsDir,
         tsDir: cfg.tsDir,
         gdDir: cfg.gdDir,
+        gdSubdir: cfg.gdSubdir,
         projectRoot: cfg.rootDir,
         lib: cfg.lib,
         externalPackages,
@@ -363,8 +364,7 @@ export function createLintOverlay(deps: LintOverlayDeps): LintOverlay {
       // the SourceFile text IS the user's source — direct
       // `sf.getFullText()` match the on-disk hash.
       const bufferText = sf.getFullText();
-      const relPath = relative(cfg.tsDir, fileName);
-      const gdPath = resolve(cfg.gdDir, relPath.replace(/\.ts$/, '.gd'));
+      const gdPath = tsToGdPath(fileName, cfg);
       cache.updateTsToGd(
         fileName,
         gdPath,

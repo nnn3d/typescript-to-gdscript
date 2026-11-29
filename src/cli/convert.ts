@@ -1,9 +1,10 @@
 import type { Command } from 'commander';
 import { writeFileSync, mkdirSync } from 'fs';
-import { resolve, dirname, relative } from 'path';
+import { resolve, dirname } from 'path';
 import { convertTsToGd } from '../converter/ts-to-gd/index.ts';
 import { createTsProgram } from '../parser/typescript/index.ts';
 import { resolveConfig, resolveLintGodotPath } from '../config/index.ts';
+import { tsToGdPath } from '../config/gd-paths.ts';
 import { ProjectCache } from '../cache/index.ts';
 import { isConversionErrorSeverity } from '../converter/common/index.ts';
 import type { TransformDiagnostic } from '../converter/common/index.ts';
@@ -31,6 +32,10 @@ export function registerConvertCommand(program: Command): void {
     .argument('[files...]', 'TypeScript files or glob patterns to convert')
     .option('--ts-dir <dir>', 'TypeScript source directory')
     .option('--gd-dir <dir>', 'GDScript output directory')
+    .option(
+      '--gd-subdir <name>',
+      'Write each .gd into this subfolder of its .ts folder (instead of --gd-dir)',
+    )
     .option('--root-dir <dir>', 'Root directory', '.')
     .option('--tsconfig <path>', 'Path to tsconfig.json')
     .option(
@@ -62,6 +67,7 @@ export function registerConvertCommand(program: Command): void {
           rootDir: opts.rootDir,
           tsDir: opts.tsDir,
           gdDir: opts.gdDir,
+          gdSubdir: opts.gdSubdir,
           tsconfig: opts.tsconfig,
           godotPath: opts.godotPath,
         },
@@ -140,11 +146,7 @@ export function registerConvertCommand(program: Command): void {
       if (!noEmit) {
         // ── Write mode ───────────────────────────────────��─────
         for (const filePath of resolvedFiles) {
-          const relPath = relative(cfg.tsDir, filePath);
-          const outputPath = resolve(
-            cfg.gdDir,
-            relPath.replace(/\.ts$/, '.gd'),
-          );
+          const outputPath = tsToGdPath(filePath, cfg);
 
           if (useCacheReads && cache?.isTsToGdFresh(filePath, outputPath)) {
             debugLog(`Skipped (cache): ${outputPath}`);
@@ -166,6 +168,7 @@ export function registerConvertCommand(program: Command): void {
             rootDir: cfg.tsDir,
             tsDir: cfg.tsDir,
             gdDir: cfg.gdDir,
+            gdSubdir: cfg.gdSubdir,
             projectRoot,
             lib: cfg.lib,
             externalPackages,
@@ -234,6 +237,7 @@ export function registerConvertCommand(program: Command): void {
         const checkResult = await collectProjectDiagnostics({
           tsDir: cfg.tsDir,
           gdDir: cfg.gdDir,
+          gdSubdir: cfg.gdSubdir,
           projectRoot,
           lib: cfg.lib,
           externalPackages,

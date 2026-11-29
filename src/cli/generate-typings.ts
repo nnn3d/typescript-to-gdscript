@@ -48,6 +48,7 @@ export function registerGenerateTypingsCommand(program: Command): void {
         rootDir: cfg.rootDir,
         tsDir: cfg.tsDir,
         gdDir: cfg.gdDir,
+        gdSubdir: cfg.gdSubdir,
         files: resolvedFiles,
         outputDir,
         scenesDir: cfg.scenesDir,

@@ -18,10 +18,11 @@
  */
 
 import type { Command } from 'commander';
-import { resolve, relative } from 'path';
+import { resolve } from 'path';
 import { existsSync } from 'fs';
 import { spawn } from 'child_process';
 import { resolveConfig } from '../config/index.ts';
+import { gdToTsPath } from '../config/gd-paths.ts';
 import { ProjectCache } from '../cache/index.ts';
 import { remapErrorSync } from '../godot-validate/source-map-remap.ts';
 
@@ -53,9 +54,11 @@ export function registerOpenEditorCommand(program: Command): void {
       let cfg;
       try {
         cfg = resolveConfig({ configDir: projectDir });
-      } catch {
+      } catch (err) {
         console.error(
-          `Could not load tstogd.json from ${projectDir}. ` +
+          `Could not load tstogd.json from ${projectDir}: ` +
+            `${err instanceof Error ? err.message : String(err)}
+` +
             'Use --project / -p to specify the Godot project directory.',
         );
         process.exit(1);
@@ -70,12 +73,11 @@ export function registerOpenEditorCommand(program: Command): void {
         gdPath = resolve(projectDir, gdPath);
       }
 
-      const relPath = relative(cfg.gdDir, gdPath);
-      const tsPath = resolve(cfg.tsDir, relPath.replace(/\.gd$/, '.ts'));
+      const tsPath = gdToTsPath(gdPath, cfg);
 
-      if (!existsSync(tsPath)) {
+      if (!tsPath || !existsSync(tsPath)) {
         console.error(
-          `TypeScript file not found: ${tsPath}\n` +
+          `TypeScript file not found: ${tsPath ?? '(no .ts for this .gd in the configured layout)'}\n` +
             `  (mapped from: ${gdPath})`,
         );
         process.exit(1);

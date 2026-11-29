@@ -66,6 +66,7 @@ Options:
 
 - `--ts-dir <dir>` — TypeScript source directory (overrides `tsDir` from `tstogd.json`)
 - `--gd-dir <dir>` — GDScript output directory (overrides `gdDir` from `tstogd.json`)
+- `--gd-subdir <name>` — Put each `.gd` in this subfolder of its `.ts` folder (overrides `gdSubdir`; replaces the config's `gdDir`)
 - `--root-dir <dir>` — Root directory (default: `.`)
 - `--tsconfig <path>` — Path to tsconfig.json
 - `--use-cache` — Skip conversion for files with a fresh cache entry (fast, but may keep stale `.gd` output when types in imported files or global typings changed)
@@ -120,6 +121,7 @@ Options:
 - `--root-dir <dir>` — Root directory to watch (default: `.`)
 - `--ts-dir <dir>` — TypeScript source directory (overrides `tsDir` from `tstogd.json`)
 - `--gd-dir <dir>` — GDScript output directory (overrides `gdDir` from `tstogd.json`)
+- `--gd-subdir <name>` — Put each `.gd` in this subfolder of its `.ts` folder (overrides `gdSubdir`; replaces the config's `gdDir`)
 - `--tsconfig <path>` — Path to tsconfig.json
 - `--typings-dir <path>` — Directory for all generated typings (overrides `typingsDir` from `tstogd.json`; relative to `rootDir`)
 - `--godot-path <path>` — Path to Godot executable (default: `godotPath`, then `GODOT_PATH`, then `godot` on `PATH`)
@@ -173,6 +175,7 @@ Arguments / options:
 
 - `[files...]` — GDScript files or glob patterns to convert. Omit to convert every `.gd` under `gdDir`.
 - `--gd-dir <dir>` — GDScript **source** directory to read from (overrides `gdDir` from `tstogd.json`; config default `scripts`).
+- `--gd-subdir <name>` — Read each `.gd` from this subfolder of its module folder instead (overrides `gdSubdir`). Only `.gd` files inside such a folder are converted.
 - `--ts-dir <dir>` — TypeScript **output** directory to write to (overrides `tsDir` from `tstogd.json`; config default `src`).
 - `--root-dir <dir>` — Root directory, base for the two dirs above (default: `.`).
 - `--registry <path>` — Path to `godot-class-registry.json` (overrides `tstogd.json` and the bundled registry).
@@ -180,7 +183,7 @@ Arguments / options:
 - `--emit-on-error` — Write output files even when conversion errors occur (errors inlined as comments).
 - `-f, --force` — Overwrite existing `.ts` outputs. Without it, files whose `.ts` already exists are skipped and the command exits non-zero.
 
-**Where files come from and go:** input is resolved relative to `gdDir`; each `<gdDir>/path/to/x.gd` is written to `<tsDir>/path/to/x.ts`. Full details + the post-conversion helpers in [GD-to-TS migration](/typescript-to-gdscript/guide/migrating-from-gdscript/).
+**Where files come from and go:** input is resolved relative to `gdDir`; each `<gdDir>/path/to/x.gd` is written to `<tsDir>/path/to/x.ts`. With `gdSubdir`, `<dir>/gd/x.gd` is written to `<dir>/x.ts`. A `.gd` with no place in the layout (outside `gdDir`, or outside a `gdSubdir` folder) is skipped with a warning, and is an error when passed as an argument. Full details + the post-conversion helpers in [GD-to-TS migration](/typescript-to-gdscript/guide/migrating-from-gdscript/).
 
 ## `tstogd generate-typings`
 

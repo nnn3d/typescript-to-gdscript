@@ -44,6 +44,8 @@ export interface GenerateTypingsOptions {
   tsDir: string;
   /** GDScript output directory */
   gdDir: string;
+  /** See `tsToGdPath`. */
+  gdSubdir?: string;
   /** TS source files to scan for class declarations */
   files: string[];
   /** Output directory for per-file .d.ts typings */
@@ -110,7 +112,7 @@ export function generateTypings(options: GenerateTypingsOptions): string[] {
   scanTsFilesForClasses(
     program,
     options.files,
-    (f) => tsScriptResPath(f, { rootDir, tsDir, gdDir: options.gdDir }),
+    (f) => tsScriptResPath(f, { rootDir, tsDir, gdDir: options.gdDir, gdSubdir: options.gdSubdir }),
     scriptClassMap,
     registry,
   );
@@ -233,6 +235,8 @@ export interface GenerateFileTypingsOptions {
   tsDir: string;
   /** GDScript output directory */
   gdDir: string;
+  /** See `tsToGdPath`. */
+  gdSubdir?: string;
   outputDir: string;
   tsConfigPath?: string;
   scenesDir?: string;
@@ -285,7 +289,7 @@ export function generateFileTypings(
     scanTsFilesForClasses(
       program,
       changedTs,
-      (f) => tsScriptResPath(f, { rootDir, tsDir, gdDir }),
+      (f) => tsScriptResPath(f, { rootDir, tsDir, gdDir, gdSubdir: options.gdSubdir }),
       scriptClassMap,
       fileRegistry,
     );

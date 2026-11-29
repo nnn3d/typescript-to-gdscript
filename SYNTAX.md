@@ -8,11 +8,12 @@ Read `tstogd.json` first (nearest one upwards; paths are relative to its `rootDi
 
 - `tsDir` (default `src`, may be `.`): every `.ts` in it is converted, except `.d.ts`, `node_modules`, hidden folders, `tstogd_modules` and `exclude` globs.
 - `gdDir` (default `scripts`, may equal `tsDir`): output, same relative path: `<tsDir>/a/b.ts` → `<gdDir>/a/b.gd`.
+- `gdSubdir` (instead of `gdDir`): `<dir>/b.ts` → `<dir>/<gdSubdir>/b.gd`.
 - `typingsDir` (default `_gdtots`): generated `.d.ts`.
 - `converterOptions.generateGlobalClassTypes: true`: named classes are global in TS, no imports needed.
 - `lib`, `externalPackages`: shared packages, linked into `tstogd_modules/`.
 
-Never edit generated files: a `.gd` with a `.ts` at the mirrored path (edit the `.ts`), anything in `typingsDir` or `tstogd_modules/`. A `.gd` without a mirrored `.ts` is hand-written. Scenes, `project.godot`, `preload` etc. reference the `.gd` path (`res://<gdDir>/...`), never the `.ts`.
+Never edit generated files: a `.gd` with a `.ts` at its mapped path (edit the `.ts`), anything in `typingsDir` or `tstogd_modules/`. A `.gd` without one is hand-written. Scenes, `project.godot`, `preload` etc. reference the `.gd` path, never the `.ts`.
 
 Renaming or deleting a `.ts` leaves the old `.gd` behind: delete it (and its `.gd.uid`) and update references.
 

@@ -223,6 +223,70 @@ describe('CLI: convert (TS → GD)', () => {
     );
   });
 
+  it('writes each .gd into gdSubdir next to its .ts', async () => {
+    tmpDir = makeTmpDir();
+    const sourceDir = join(tmpDir, 'src');
+    mkdirSync(join(sourceDir, 'helpers'), { recursive: true });
+    // `tstogd.json` is looked up from the cwd, not `--root-dir`, so the
+    // layout comes from the flag here; resolveConfig's tests cover the field.
+    writeFileSync(
+      join(tmpDir, 'tsconfig.json'),
+      JSON.stringify({
+        compilerOptions: {
+          target: 'es2022',
+          module: 'node16',
+          moduleResolution: 'node16',
+          noEmit: true,
+        },
+        include: ['src/**/*.ts', 'globals.d.ts'],
+      }),
+    );
+    writeFileSync(join(tmpDir, 'globals.d.ts'), 'declare class Node {}\n');
+    writeFileSync(
+      join(sourceDir, 'script.ts'),
+      "import { _Util } from './helpers/util';\nexport class Script extends Node { util: _Util | null = null; }\n",
+    );
+    writeFileSync(
+      join(sourceDir, 'helpers/util.ts'),
+      'export class _Util extends Node {}\n',
+    );
+
+    const result = await runCliRaw([
+      'convert',
+      '--root-dir',
+      tmpDir,
+      '--gd-subdir',
+      'gd',
+      '--tsconfig',
+      join(tmpDir, 'tsconfig.json'),
+      '--no-check',
+    ]);
+
+    expect(result.exitCode, result.stderr).toBe(0);
+    expect(existsSync(join(sourceDir, 'helpers/gd/util.gd'))).toBe(true);
+    expect(existsSync(join(sourceDir, 'script.gd'))).toBe(false);
+    expect(existsSync(join(tmpDir, 'scripts'))).toBe(false);
+    expect(readFileSync(join(sourceDir, 'gd/script.gd'), 'utf-8')).toContain(
+      'preload("res://src/helpers/gd/util.gd")',
+    );
+  });
+
+  it('rejects gdDir and gdSubdir together', async () => {
+    tmpDir = makeTmpDir();
+    const result = await runCliRaw([
+      'convert',
+      '--root-dir',
+      tmpDir,
+      '--gd-dir',
+      'out',
+      '--gd-subdir',
+      'gd',
+      '--no-check',
+    ]);
+    expect(result.exitCode).not.toBe(0);
+    expect(result.stderr).toMatch(/--gd-dir and --gd-subdir/);
+  });
+
   // A fresh checkout has no generated typings yet. Conversion reads types
   // from them (an autoload is declared there), so they must exist before the
   // program is built — not only before the check.
@@ -542,6 +606,98 @@ describe('CLI: initial-convert-gd-to-ts (GD → TS)', () => {
     // The new file must have been written with valid converted content
     expect(existsSync(newTs)).toBe(true);
     expect(readFileSync(newTs, 'utf-8')).toContain('class NewClass');
+  });
+
+  function gdSubdirProject(): { sourceDir: string } {
+    tmpDir = makeTmpDir();
+    const sourceDir = join(tmpDir, 'src');
+    mkdirSync(join(sourceDir, 'player/gd'), { recursive: true });
+    writeFileSync(join(sourceDir, 'player/gd/player.gd'), 'extends Node\n');
+    writeFileSync(join(sourceDir, 'player/hand.gd'), 'extends Node\n');
+    return { sourceDir };
+  }
+
+  const subdirArgs = (): string[] => [
+    '--root-dir',
+    tmpDir,
+    '--ts-dir',
+    join(tmpDir, 'src'),
+    '--gd-subdir',
+    'gd',
+  ];
+
+  it('maps gdSubdir .gd files back next to their folder and skips the rest', async () => {
+    const { sourceDir } = gdSubdirProject();
+    const result = await runCliRaw([
+      'initial-convert-gd-to-ts',
+      ...subdirArgs(),
+    ]);
+
+    expect(result.exitCode, result.stderr).toBe(0);
+    expect(existsSync(join(sourceDir, 'player/player.ts'))).toBe(true);
+    expect(existsSync(join(sourceDir, 'player/hand.ts'))).toBe(false);
+    expect(result.stdout + result.stderr).toContain('hand.gd');
+  });
+
+  it('rejects an explicit .gd outside a gdSubdir folder', async () => {
+    const { sourceDir } = gdSubdirProject();
+    const result = await runCliRaw([
+      'initial-convert-gd-to-ts',
+      join(sourceDir, 'player/hand.gd'),
+      ...subdirArgs(),
+    ]);
+
+    expect(result.exitCode).not.toBe(0);
+    expect(result.stderr).toContain('hand.gd');
+    expect(existsSync(join(sourceDir, 'player/hand.ts'))).toBe(false);
+  });
+
+  it('imports a skipped gdSubdir class from its .ts place', async () => {
+    tmpDir = makeTmpDir();
+    const sourceDir = join(tmpDir, 'src');
+    mkdirSync(join(sourceDir, 'helpers/gd'), { recursive: true });
+    mkdirSync(join(sourceDir, 'player/gd'), { recursive: true });
+    writeFileSync(
+      join(sourceDir, 'helpers/gd/util.gd'),
+      'class_name Util\nextends Node\n',
+    );
+    // Already migrated: without --force its .gd is skipped, so the import
+    // to it is built from the .gd path rather than from a written file.
+    writeFileSync(join(sourceDir, 'helpers/util.ts'), '// hand-edited\n');
+    writeFileSync(join(sourceDir, 'player/gd/player.gd'), 'extends Util\n');
+
+    await runCliRaw(['initial-convert-gd-to-ts', ...subdirArgs()]);
+
+    const player = readFileSync(join(sourceDir, 'player/player.ts'), 'utf-8');
+    expect(player).toContain('from "../helpers/util');
+    expect(player).not.toContain('helpers/gd/util');
+  });
+});
+
+describe('CLI: open-editor', () => {
+  let tmpDir: string;
+
+  afterEach(() => {
+    if (tmpDir) rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('reports why tstogd.json could not be used', async () => {
+    tmpDir = makeTmpDir();
+    writeFileSync(
+      join(tmpDir, 'tstogd.json'),
+      JSON.stringify({ gdSubdir: '.gd' }),
+    );
+    const result = await runCliRaw([
+      'open-editor',
+      '-f',
+      join(tmpDir, 'src/gd/a.gd'),
+      '-e',
+      'editor',
+      '-p',
+      tmpDir,
+    ]);
+    expect(result.exitCode).not.toBe(0);
+    expect(result.stderr).toContain('gdSubdir');
   });
 });
 

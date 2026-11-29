@@ -7,6 +7,8 @@ export interface WatcherOptions {
   tsDir?: string;
   /** GDScript output directory. Defaults to tsDir. */
   gdDir?: string;
+  /** Write each `.gd` into this subfolder of its `.ts` folder (see `tsToGdPath`). */
+  gdSubdir?: string;
   /** Output directory for GDScript files (deprecated, use gdDir) */
   outputDir?: string;
   /** Path to tsconfig.json */

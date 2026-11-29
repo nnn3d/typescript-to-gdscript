@@ -18,7 +18,8 @@
 
 import { createHash } from 'crypto';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs';
-import { dirname, relative, resolve } from 'path';
+import { dirname } from 'path';
+import { tsToGdPath } from '../config/gd-paths.ts';
 import type ts from 'typescript';
 import { convertTsToGd } from '../converter/ts-to-gd/index.ts';
 import { isConversionErrorSeverity } from '../converter/common/index.ts';
@@ -102,6 +103,7 @@ export interface HealOptions {
   cache: ProjectCache;
   tsDir: string;
   gdDir: string;
+  gdSubdir?: string;
   projectRoot: string;
   lib?: boolean;
   externalPackages?: ResolvedExternalPackage[];
@@ -120,14 +122,14 @@ export interface HealOptions {
 export function healFiles(options: HealOptions): { rewrote: string[] } {
   const rewrote: string[] = [];
   for (const filePath of options.files) {
-    const relPath = relative(options.tsDir, filePath);
-    const outputPath = resolve(options.gdDir, relPath.replace(/\.ts$/, '.gd'));
+    const outputPath = tsToGdPath(filePath, options);
 
     const result = convertTsToGd({
       filePath,
       rootDir: options.tsDir,
       tsDir: options.tsDir,
       gdDir: options.gdDir,
+      gdSubdir: options.gdSubdir,
       projectRoot: options.projectRoot,
       lib: options.lib,
       externalPackages: options.externalPackages,

@@ -24,6 +24,8 @@ export interface ConvertOptions {
    * tree structure when computing import paths. Defaults to `rootDir`.
    */
   gdDir?: string;
+  /** Write each `.gd` into this subfolder of its `.ts` folder (see `tsToGdPath`). */
+  gdSubdir?: string;
   /**
    * Godot project root — `res://` paths in emitted `preload(...)` and
    * `extends "res://..."` are taken relative to this directory. Defaults
@@ -94,6 +96,7 @@ export function convertTsToGd(options: ConvertOptions): TransformResult {
       registry,
       tsDir: options.tsDir ?? options.rootDir,
       gdDir: options.gdDir ?? options.rootDir,
+      gdSubdir: options.gdSubdir,
       projectRoot: options.projectRoot ?? options.rootDir,
       lib: options.lib ?? false,
       externalPackages: options.externalPackages ?? [],

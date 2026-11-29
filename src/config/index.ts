@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { minimatch } from 'minimatch';
 import { GodotClassRegistry } from '../typings/godot-registry.ts';
 import { TSTOGD_MODULES_DIR } from '../external-packages/index.ts';
+import { gdSubdirError } from './gd-paths.ts';
 
 // ─── Config Types ─────────────────────────────────────────────
 
@@ -15,6 +16,8 @@ export interface TsToGdConfig {
   tsDir?: string;
   /** GDScript output directory (relative to rootDir or absolute). Defaults to `"scripts"`. */
   gdDir?: string;
+  /** Write each `.gd` into this subfolder of its `.ts` folder instead of a separate tree. One folder name; excludes `gdDir`. */
+  gdSubdir?: string;
   /** Directory for all generated typings (globals.d.ts, scene-typings.d.ts). Relative to rootDir. Defaults to "_gdtots". */
   typingsDir?: string;
   /** Directory to scan for .tscn scene files (relative to rootDir). Defaults to rootDir. */
@@ -75,7 +78,10 @@ export interface ConverterOptions {
 export interface ResolvedConfig {
   rootDir: string;
   tsDir: string;
+  /** Where `.gd` live; equals `tsDir` in the `gdSubdir` layout. */
   gdDir: string;
+  /** Set in the subdir layout: see `TsToGdConfig.gdSubdir` and `tsToGdPath`. */
+  gdSubdir?: string;
   /** Absolute path to the directory for all generated typings (globals.d.ts, scene-typings.d.ts). */
   typingsDir: string;
   scenesDir: string;
@@ -134,7 +140,10 @@ export function resolveConfig(options?: {
   // Merge: CLI overrides > config > defaults
   const rootDir = resolve(baseDir, overrides.rootDir ?? config?.rootDir ?? '.');
   const tsDir = resolve(rootDir, overrides.tsDir ?? config?.tsDir ?? 'src');
-  const gdDir = resolve(rootDir, overrides.gdDir ?? config?.gdDir ?? 'scripts');
+  const layout = resolveGdLayout(overrides, config);
+  const gdDir = layout.gdSubdir
+    ? tsDir
+    : resolve(rootDir, layout.gdDir ?? 'scripts');
   const typingsDir = resolve(
     rootDir,
     overrides.typingsDir ?? config?.typingsDir ?? '_gdtots',
@@ -164,6 +173,7 @@ export function resolveConfig(options?: {
     rootDir,
     tsDir,
     gdDir,
+    ...(layout.gdSubdir ? { gdSubdir: layout.gdSubdir } : {}),
     typingsDir,
     scenesDir,
     ignore,
@@ -188,6 +198,33 @@ export function resolveConfig(options?: {
         false,
     },
   };
+}
+
+/**
+ * Pick the `.gd` layout: a layout flag on the CLI replaces the config file's
+ * layout; within one source, `gdDir` and `gdSubdir` exclude each other.
+ */
+function resolveGdLayout(
+  overrides: ConfigOverrides,
+  config: TsToGdConfig | null,
+): { gdDir?: string; gdSubdir?: string } {
+  const fromCli =
+    overrides.gdDir !== undefined || overrides.gdSubdir !== undefined;
+  const source = fromCli ? overrides : (config ?? {});
+  const [dirName, subdirName] = fromCli
+    ? ['--gd-dir', '--gd-subdir']
+    : ['tstogd.json: "gdDir"', '"gdSubdir"'];
+  if (source.gdDir !== undefined && source.gdSubdir !== undefined) {
+    throw new Error(`${dirName} and ${subdirName} cannot both be set`);
+  }
+  if (source.gdSubdir !== undefined) {
+    const error = gdSubdirError(source.gdSubdir);
+    if (error)
+      throw new Error(
+        `${fromCli ? '--gd-subdir' : 'tstogd.json: "gdSubdir"'} ${error}`,
+      );
+  }
+  return { gdDir: source.gdDir, gdSubdir: source.gdSubdir };
 }
 
 // ─── Ignore Patterns ─────────────────────────────────────────

@@ -12,6 +12,7 @@ import {
 } from 'fs';
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'path';
 import type { ExternalPackageConfig, TsToGdConfig } from '../config/index.ts';
+import { gdSubdirError } from '../config/gd-paths.ts';
 
 export const TSTOGD_MODULES_DIR = 'tstogd_modules';
 
@@ -20,8 +21,10 @@ export interface ResolvedExternalPackage {
   rootDir: string;
   /** Absolute TypeScript source directory from the package's tstogd.json. */
   tsDir: string;
-  /** Absolute GDScript output directory from the package's tstogd.json. */
+  /** Absolute GDScript output directory from the package's tstogd.json (its tsDir under gdSubdir). */
   gdDir: string;
+  /** The package's own `gdSubdir`, when it builds in that layout. */
+  gdSubdir?: string;
   /** Forward-slashed path below tstogd_modules. */
   mountName: string;
 }
@@ -168,7 +171,21 @@ function resolveCandidate(
   const packageRoot = realpathSync(candidate.rootDir);
   const rootDir = resolve(packageRoot, config.rootDir ?? '.');
   const tsDir = resolve(rootDir, config.tsDir ?? 'src');
-  const gdDir = resolve(rootDir, config.gdDir ?? 'scripts');
+  if (config.gdDir !== undefined && config.gdSubdir !== undefined) {
+    throw new Error(
+      `Shared package tstogd.json sets both "gdDir" and "gdSubdir": ${candidate.rootDir}`,
+    );
+  }
+  const subdirError =
+    config.gdSubdir !== undefined ? gdSubdirError(config.gdSubdir) : undefined;
+  if (subdirError) {
+    throw new Error(
+      `Shared package "gdSubdir" ${subdirError}: ${candidate.rootDir}`,
+    );
+  }
+  const gdDir = config.gdSubdir
+    ? tsDir
+    : resolve(rootDir, config.gdDir ?? 'scripts');
   if (isOutside(packageRoot, tsDir) || isOutside(packageRoot, gdDir)) {
     throw new Error(
       `Shared package tsDir and gdDir must stay inside its package root: ${candidate.rootDir}`,
@@ -179,6 +196,7 @@ function resolveCandidate(
     rootDir: packageRoot,
     tsDir,
     gdDir,
+    ...(config.gdSubdir ? { gdSubdir: config.gdSubdir } : {}),
     mountName: candidate.mountName,
   };
 }

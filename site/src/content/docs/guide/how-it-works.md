@@ -24,6 +24,15 @@ src/player.ts            ->  scripts/player.gd
 src/enemies/goblin.ts    ->  scripts/enemies/goblin.gd
 ```
 
+To keep each script next to its scenes instead, set `"gdSubdir": "gd"` in place of `gdDir`. Each `.gd` then goes into a `gd` folder beside its `.ts`:
+
+```text
+src/player.ts            ->  src/gd/player.gd
+src/enemies/goblin.ts    ->  src/enemies/gd/goblin.gd
+```
+
+Switching layouts changes every script's `res://` path, so scenes need their scripts re-attached. The old `.gd` files and their typings are not removed: delete the old output and the `typingsDir` folder, and run `tstogd clear-cache`, or Godot and TypeScript see each class twice.
+
 Attach the `.gd` files to nodes in Godot as usual. Each `.ts` file holds one class, the same way each `.gd` file is one script.
 
 > **Note:** Don't edit the generated `.gd` files. The next conversion overwrites them. Change the `.ts` instead.
@@ -54,7 +63,7 @@ npx tstogd watch
 
 ## What gets generated
 
-- **`.gd` scripts** in `gdDir`. These are what Godot runs.
+- **`.gd` scripts** in `gdDir`, or in the `gdSubdir` folders. These are what Godot runs.
 - **Typings** in `typingsDir`: types for your scenes, scripts, resources, autoloads and addons. `tstogd init` adds the folder to `tsconfig.json`. Don't edit them; they're rewritten on every run.
 - **Source maps**, kept in the cache. They let errors from Godot, and [`open-editor`](/typescript-to-gdscript/guide/editor-setup/#open-your-ts-from-godot), point at the right `.ts` line.
 - **`tstogd_modules/`**, only if you use [shared packages](/typescript-to-gdscript/guide/shared-packages/).

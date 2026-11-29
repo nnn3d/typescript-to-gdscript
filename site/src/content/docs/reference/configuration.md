@@ -58,6 +58,7 @@ Create a `tstogd.json` in your project root to configure the converter. Paths ar
 | `rootDir`          | `string`   | Base for relative paths. Defaults to the directory containing `tstogd.json`.                                                                                                                                                                                                                                                   |
 | `tsDir`            | `string`   | TypeScript source directory. Relative to `rootDir`. Defaults to `"src"`.                                                                                                                                                                                                                                                       |
 | `gdDir`            | `string`   | GDScript output directory. Relative to `rootDir`. Defaults to `"scripts"`. Overridable per-call via `--gd-dir`.                                                                                                                                                                                                                |
+| `gdSubdir`         | `string`   | Put each `.gd` in this subfolder of its `.ts` folder instead of a separate tree: `src/player/player.ts` → `src/player/gd/player.gd`. One folder name, not starting with `.`. Can't be combined with `gdDir`. Overridable per-call via `--gd-subdir`.                                                                           |
 | `typingsDir`       | `string`   | Directory for all generated typings (per-file `.gd.d.ts` / `.tscn.d.ts`, `_resources.d.ts`, `_index.d.ts`). Relative to `rootDir`. Falls back to `"_gdtots"` when unset; `tstogd init` writes `"src/_typings"`. Whatever you choose, the `tsconfig.json` `include` glob must match it.                                         |
 | `scenesDir`        | `string`   | Directory to scan for `.tscn` scene files. Relative to `rootDir`. Defaults to `rootDir`.                                                                                                                                                                                                                                       |
 | `projectFile`      | `string`   | Path to `project.godot`. Relative to `rootDir`. Defaults to `"project.godot"`.                                                                                                                                                                                                                                                 |
@@ -70,6 +71,17 @@ Create a `tstogd.json` in your project root to configure the converter. Paths ar
 | `converterOptions` | `object`   | Converter behavior tweaks. Currently: `{ "generateGlobalClassTypes": boolean }` — when `true`, non-anonymous classes are emitted into `declare global` so consumers can use them without `import`. When `false` (default), classes are module-scoped and must be imported. Addons always emit globals regardless of this flag. |
 | `lib`              | `boolean`  | Marks this project as a shared tstogd library. Library imports use relative GDScript paths. Defaults to `false`.                                                                                                                                                                                                               |
 | `externalPackages` | `object[]` | Adds shared tstogd folders or changes their mount names. Each item has `from` and optional `to` fields.                                                                                                                                                                                                                        |
+
+With `gdSubdir`, a module's scenes, assets and scripts stay in one folder, and the generated `.gd` and `.gd.uid` files stay out of the way of your `.ts`:
+
+```json
+{
+  "tsDir": "src",
+  "gdSubdir": "gd"
+}
+```
+
+Switching between `gdDir` and `gdSubdir` changes every script's `res://` path, so scenes need their scripts re-attached. The old `.gd` files and their typings are not removed: delete the old output and the `typingsDir` folder, and run `tstogd clear-cache`, or Godot and TypeScript see each class twice.
 
 > **GD→TS conversion helpers are always-on.** Older revisions of this doc mentioned a `helpers.signalHandler` toggle — it doesn't exist in the source. See [GD-to-TS migration](/typescript-to-gdscript/guide/migrating-from-gdscript/) for the full helper set; the only user-facing toggle is `--unsafe-use-any` on `initial-convert-gd-to-ts`.
 
@@ -116,7 +128,7 @@ Use `externalPackages` for a plain folder or a custom mount name:
 
 `from` accepts a package name or a path relative to `rootDir`. `to` names a path below `tstogd_modules`.
 
-Each external package must contain `tstogd.json` with `lib: true`. Its `tsDir` and `gdDir` must stay inside the linked package root.
+Each external package must contain `tstogd.json` with `lib: true`. Its `tsDir` and `gdDir` must stay inside the linked package root. A package may use `gdSubdir` instead of `gdDir`.
 
 tstogd always excludes `tstogd_modules` from conversion and typing scans. Add `tstogd_modules/` to the project `.gitignore` because tstogd recreates these links.
 

@@ -35,6 +35,7 @@ import ts from 'typescript';
 import { realpathSync } from 'fs';
 import { dirname, isAbsolute, relative, resolve } from 'path';
 import { TSTOGD_MODULES_DIR } from '../../external-packages/index.ts';
+import { tsToGdPath } from '../../config/gd-paths.ts';
 import {
   isAnonymousClassName,
   type TransformContext,
@@ -202,13 +203,9 @@ function resolveImportToTsPath(
 
 /**
  * Convert an absolute `.ts` path into a `res://`-prefixed forward-slash
- * path pointing at the corresponding `.gd` file. Path mirrors the
- * relative tree from {@link TransformContext.tsDir} to
- * {@link TransformContext.gdDir} and is then taken relative to
- * {@link TransformContext.projectRoot}.
- *
- * When `tsDir`/`gdDir` are the same directory, this collapses to a
- * trivial `.ts` → `.gd` extension swap.
+ * path pointing at the corresponding `.gd` file (`tsToGdPath`, so every
+ * layout — separate tree, same dir, `gdSubdir` — agrees with what `convert`
+ * writes), taken relative to {@link TransformContext.projectRoot}.
  */
 function computeImportPath(
   targetTsPath: string,
@@ -216,10 +213,9 @@ function computeImportPath(
 ): string | undefined {
   const projectRelative = relative(ctx.tsDir, targetTsPath);
   if (!isOutside(projectRelative)) {
-    const targetGdPath = resolve(ctx.gdDir, toGdPath(projectRelative));
+    const targetGdPath = tsToGdPath(targetTsPath, ctx);
     if (ctx.lib) {
-      const sourceRelative = relative(ctx.tsDir, ctx.filePath);
-      const sourceGdPath = resolve(ctx.gdDir, toGdPath(sourceRelative));
+      const sourceGdPath = tsToGdPath(ctx.filePath, ctx);
       return toRelativeGdPath(dirname(sourceGdPath), targetGdPath);
     }
     return toResPath(ctx.projectRoot, targetGdPath);
@@ -230,7 +226,7 @@ function computeImportPath(
     const packageRelative = relative(pkg.tsDir, realTargetTsPath);
     if (isOutside(packageRelative)) continue;
 
-    const targetGdPath = resolve(pkg.gdDir, toGdPath(packageRelative));
+    const targetGdPath = tsToGdPath(realTargetTsPath, pkg);
     const pathInPackage = relative(pkg.rootDir, targetGdPath);
     if (isOutside(pathInPackage)) return undefined;
     return `res://${[TSTOGD_MODULES_DIR, pkg.mountName, pathInPackage]
@@ -239,10 +235,6 @@ function computeImportPath(
   }
 
   return undefined;
-}
-
-function toGdPath(path: string): string {
-  return path.replace(/\.ts$/, '.gd');
 }
 
 function toResPath(projectRoot: string, gdPath: string): string | undefined {
