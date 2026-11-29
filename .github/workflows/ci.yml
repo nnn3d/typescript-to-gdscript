@@ -18,7 +18,7 @@ env:
   # https://github.com/godotengine/godot-builds/releases
   # Must match vendor/godot (the submodule the bundled typings were generated
   # from — currently 4.7). The validation tests shell out to this binary.
-  GODOT_VERSION: '4.6-stable'
+  GODOT_VERSION: '4.7-stable'
   # Don't install git hooks (husky) in CI.
   HUSKY: 0
 
