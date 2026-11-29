@@ -77,6 +77,8 @@ This project converts TypeScript code to GDScript for the Godot game engine, wit
     - **What does it cost?** Extra checker queries, extra state, extra branches in the emitter. Complexity added for one narrow case is paid on every other case, forever.
     - **What does it drift?** A special case that changes emitted semantics anywhere outside the exact shape it targets is disqualified outright.
 
+12. **Typings for TypeScript authors come first.** Correct types for code written in TS outrank the GD→TS conversion: never weaken, distort or special-case the typings to make converted output compile. Migration output is finished by a human, so a conversion that yields a type error is acceptable; a typing that rejects valid code or accepts invalid code is not.
+
 ## Development Guidelines
 
 - Don't disable tests to get a green run; fix them.
