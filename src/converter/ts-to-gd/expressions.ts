@@ -116,6 +116,14 @@ export function emitExpression(
   // object is a plain TS object (a Dictionary in GD), or when the element
   // type includes undefined (legacy fallback for other object kinds).
   if (ts.isElementAccessExpression(node)) {
+    // Optional chaining (?.[) -> not supported, like ?. on a property or call
+    if (node.questionDotToken) {
+      t.addDiagnostic(
+        node,
+        'error',
+        'Optional chaining (`?.`) is not supported in GDScript',
+      );
+    }
     const elemType = t.ctx.checker.getTypeAtLocation(node);
     const objType = t.ctx.checker.getTypeAtLocation(node.expression);
     if (

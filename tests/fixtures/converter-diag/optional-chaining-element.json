@@ -1,0 +1,4 @@
+[
+  { "message": "Optional chaining", "severity": "error", "line": 9 },
+  { "message": "Optional chaining", "severity": "error", "line": 10 }
+]
