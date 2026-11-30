@@ -6,6 +6,10 @@
  *   var nums: Array<int> = [];
  *   nums.append(42);       // OK
  *   nums.append("hello");  // Error: string is not int
+ *
+ * Methods that return `null` when there is no element (an empty array, an
+ * index out of range, elements that can't be compared) return `T | null`.
+ * The `[]` operator stays `T`: out of range, it stops the script instead.
  */
 interface Array<T = unknown> {
   all(method: (value: T) => boolean): boolean;
@@ -13,7 +17,7 @@ interface Array<T = unknown> {
   append(value: T): void;
   append_array(array: Array<T>): void;
   assign(array: Array<T>): void;
-  back(): T;
+  back(): T | null;
   bsearch(value: T, before?: boolean): int;
   bsearch_custom(
     value: T,
@@ -28,18 +32,18 @@ interface Array<T = unknown> {
   filter(method: (value: T) => boolean): Array<T>;
   find(what: T, from_?: int): int;
   find_custom(method: (value: T) => boolean, from_?: int): int;
-  front(): T;
-  get(index: int): T;
+  front(): T | null;
+  get(index: int): T | null;
   has(value: T): boolean;
   insert(position: int, value: T): int;
   is_same_typed(array: Array<T>): boolean;
   map<U>(method: (value: T) => U): Array<U>;
-  max(): T;
-  min(): T;
-  pick_random(): T;
-  pop_at(position: int): T;
-  pop_back(): T;
-  pop_front(): T;
+  max(): T | null;
+  min(): T | null;
+  pick_random(): T | null;
+  pop_at(position: int): T | null;
+  pop_back(): T | null;
+  pop_front(): T | null;
   push_back(value: T): void;
   push_front(value: T): void;
   reduce<U>(method: (accum: U, value: T) => U, accum: U): U;

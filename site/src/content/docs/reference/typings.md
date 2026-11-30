@@ -21,7 +21,7 @@ typings/
 
 The `generate-gdscript-global-typings` command outputs the generated `classes/`, `godot-class-registry.json` to `--output-dir`. It also copies the bundled static `globals/` folder and `index.d.ts` from the installed package's `typings/` into `--output-dir` (skipped when `--output-dir` _is_ the package's own bundled folder, e.g. when re-running `yarn generate:godot-typings` in the source tree).
 
-A plain `Dictionary` (no type arguments) is `UntypedDictionary`: the dictionary methods plus a string / number index signature of `unknown`, so it accepts literals with any keys and `d["key"]`, and every typed `Dictionary<K, V>` and object-literal type fits it. A value typed by an `interface` does not, and a `Dictionary` does not cast to one with `as`: TypeScript gives interfaces no implicit index signature, so describe dictionary shapes with `type`. A `Dictionary<unknown, V>` or `Dictionary<any, V>` (keys of any type, a GD `Variant` key) is `AnyKeyDictionary<V>`: it takes literals and `d["key"]` like a string-keyed dictionary, and `get` / `set` take a key of any type with values of type `V`. Type errors name the bare type `UntypedDictionary` where the code says `Dictionary`. `Dictionary<K, V>` with string or number keys is an index-signature object; with any other key type it offers only the typed methods (`get`, `set`, `keys`, …).
+A plain `Dictionary` (no type arguments) is `UntypedDictionary`: the dictionary methods plus a string / number index signature of `unknown`, so it accepts literals with any keys and `d["key"]`, and every typed `Dictionary<K, V>` and object-literal type fits it. A value typed by an `interface` does not, and a `Dictionary` does not cast to one with `as`: TypeScript gives interfaces no implicit index signature, so describe dictionary shapes with `type`. A `Dictionary<unknown, V>` or `Dictionary<any, V>` (keys of any type, a GD `Variant` key) is `AnyKeyDictionary<V>`: it takes literals and `d["key"]` like a string-keyed dictionary, and `get` / `set` take a key of any type with values of type `V`; `d["key"]` reads `V | undefined`. Type errors name the bare type `UntypedDictionary` where the code says `Dictionary`. `Dictionary<K, V>` with string or number keys is an object with an optional index (`{ [P in K]?: V }`), so `d[k]` reads `V | undefined`; with any other key type it offers only the typed methods (`get`, `set`, `keys`, …).
 
 Value types (Vector2, Color, etc.), `Dictionary`, and `Callable` use call syntax constructors (no `new`). `Dictionary` and `Callable` constructors and static methods are generated from Godot XML docs via a shared `generateConstructorInterface()` utility.
 
@@ -42,10 +42,11 @@ Generated typings distinguish between value types and reference types for nullab
 
 - **Reference types** (Node, Material, Texture2D, etc.) — properties and method return types are generated as `T | null`, matching GDScript semantics where these can be `null` at runtime.
 - **Value types** (Vector2, Color, int, float, Rect2, Transform2D, etc.) — remain non-nullable, since GDScript always initializes them to a default value.
+- **Elements of a typed `Array` or `Dictionary`** — a method that reads `null` when there is no element is typed `T | null`, whatever `T` is: `pop_back`, `pop_front`, `pop_at`, `front`, `back`, `get`, `pick_random`, `max` and `min` on `Array<T>`, and `get` / `get_or_add` without a default on `Dictionary<K, V>` (with a default they return `V`). An index or dot read on a typed dictionary (`d[k]`, `d.hp`) becomes `.get()`, so it is `V | undefined`: `Dictionary<K, V>` with string or number keys has an optional index. A plain object type promises its keys: a shape like `{ hp: 1 }`, and a hand-written `{ [k: string]: int }` or `Record<string, int>`, read `V`. A `Dictionary<string, int>` does not pass for such a type. Indexing (`arr[i]`) stays `T`: out of range it stops the script rather than returning `null`.
 
 A type is classified as a value type if its Godot XML documentation includes a copy constructor (a constructor with a single parameter of its own type). This is derived automatically from the parsed XML docs at generation time — no hardcoded type lists.
 
-**Overrides**: Files in `typings-overrides/` can restore non-null return types for specific members where `null` is never returned in practice. For example, `typings-overrides/node.d.ts` overrides `get_tree(): SceneTree`, `get_viewport(): Viewport`, and `get_window(): Window` as non-null.
+**Overrides**: `typings-overrides/non-nullable.json` restores non-null return types for specific members where `null` is never returned in practice, such as `Node.get_tree()`, `get_viewport()` and `get_window()`. See [`non-nullable.json`](#2-non-nullablejson--opt-members-out-of-t--null).
 
 ## `tstogd generate-typings`
 
@@ -138,7 +139,7 @@ UIDs are read from Godot's own metadata — the `.tscn`/`.tres` header, the `.gd
   let health: ProgressBar = this.get_node('%HealthBar');
   ```
 
-- **Typed `get_parent()`**: resolves to the parent's type in the same scene, including the parent of an instanced scene seen from the scene that instances it. A scene's root node gets `Node`: which scene holds it isn't part of its own scene, and it can be added anywhere at runtime. Pass a type when you know it: `get_parent<Level>()`.
+- **Typed `get_parent()`**: resolves to the parent's type in the same scene, including the parent of an instanced scene seen from the scene that instances it. A scene's root node gets `Node | null`: which scene holds it isn't part of its own scene, and it can be added anywhere at runtime, or not yet. Pass a type when you know it: `get_parent<Level>()` gives `Level | null`.
 
 - **Typed `get_child(idx)`**: resolves to child node type by index
 
@@ -146,7 +147,7 @@ UIDs are read from Godot's own metadata — the `.tscn`/`.tres` header, the `.gd
 
 - **Scene inheritance (`__node_extends`)**: extended scenes inherit base scene paths lazily
 
-- **Group typing**: `get_nodes_in_group()` returns typed arrays based on which nodes are in each group
+- **Group typing**: `get_nodes_in_group()` returns typed arrays based on which nodes are in each group; `get_first_node_in_group()` returns that type `| null`, since a group can be empty
 
   ```typescript
   let enemies: Array<Player | Enemy> =
@@ -305,7 +306,7 @@ declare class Resource {
 ```typescript
 // my-overrides/node.d.ts — add a generic so the result type is precise
 declare class Node {
-  get_parent<N extends Node = Node>(): N;
+  get_parent<N extends Node = Node>(): N | null;
 }
 ```
 

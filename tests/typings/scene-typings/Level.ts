@@ -54,7 +54,7 @@ export class Level extends Node2D {
 
     let tileMapScene = preload('res://TilesetObjects.tscn');
     let tileMap = tileMapScene.instantiate();
-    let _tileMapParent: Node = tileMap.get_parent();
+    let _tileMapParent: Node | null = tileMap.get_parent();
 
     // Deep path through scriptless scene: Level2/ExtraSprite → Sprite2D
     let deepChildSceneNode = this.get_node('Level2/ExtraSprite');
@@ -79,7 +79,7 @@ export class Level extends Node2D {
     // Group-typed methods: autocomplete for group names, typed return values
     let entities: Array<Player | Enemy> = this.get_tree().get_nodes_in_group('entities');
     let damageable: Array<Player | Enemy | Sprite2D> = this.get_tree().get_nodes_in_group('damageable');
-    let firstEntity: Player | Enemy = this.get_tree().get_first_node_in_group('entities');
+    let firstEntity: Player | Enemy | null = this.get_tree().get_first_node_in_group('entities');
 
     // Unknown group falls back to Array<Node>
     let unknown: Array<Node> = this.get_tree().get_nodes_in_group('nonexistent');

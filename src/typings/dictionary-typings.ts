@@ -52,8 +52,9 @@ function typedMethodsAlias(ov: ParsedOverride): string {
  * override system):
  *  - keys of any type (`unknown` or `any`, a GD `Variant` key) with typed
  *    values → `AnyKeyDictionary<V>`: the methods typed by V (any key, `get`
- *    returns V, `keys()` is `Array<unknown>`) plus a string/number index of V,
- *    so literals and `d["k"]` work as on a string-keyed dictionary. An
+ *    returns V, `keys()` is `Array<unknown>`) plus a string/number index of
+ *    `V | undefined`, so literals and `d["k"]` work as on a string-keyed
+ *    dictionary. An
  *    intersection, because an interface cannot hold methods next to an
  *    index of V (TS2411); `isPlainObjectType` accepts an intersection of
  *    plain object types, so TS→GD still rewrites its reads to `.get()`.
@@ -70,8 +71,10 @@ function typedMethodsAlias(ov: ParsedOverride): string {
  *    `AnyKeyDictionary` too) lets other declarations tell a dictionary of any
  *    keys from a string-keyed one, whose index makes `keyof` look the same
  *    (`GdDictEntry` in `gd-helpers.d.ts`);
- *  - string/number keys → a plain index-signature object, so literals fit and
- *    `d[k]` is typed (access methods come from the ambient `Object`);
+ *  - string/number keys → a mapped object with an OPTIONAL index, so literals
+ *    fit and `d[k]` reads `V | undefined`: TS→GD rewrites it to `.get()`,
+ *    which reads `null` for a missing key (access methods come from the
+ *    ambient `Object`, which strip the `undefined` from stored values);
  *  - any other key → `DictionaryKeyMethods`, the methods typed by K and V.
  */
 export function dictionaryTypeDeclarations(
@@ -93,8 +96,8 @@ export function dictionaryTypeDeclarations(
     '  readonly [__any_key_dictionary]?: never;',
     '}',
     'type AnyKeyDictionary<V> = DictionaryKeyMethods<unknown, V> & {',
-    '  [key: string]: V;',
-    '  [key: number]: V;',
+    '  [key: string]: V | undefined;',
+    '  [key: number]: V | undefined;',
     '  readonly [__any_key_dictionary]?: never;',
     '};',
     'type Dictionary<K = unknown, V = unknown> =',
@@ -103,7 +106,7 @@ export function dictionaryTypeDeclarations(
     '      ? UntypedDictionary',
     '      : AnyKeyDictionary<V>',
     '    : [K] extends [string | number]',
-    '      ? { [P in K & (string | number)]: V }',
+    '      ? { [P in K & (string | number)]?: V }',
     '      : DictionaryKeyMethods<K, V>;',
   );
   const ctor = overrides.get('DictionaryConstructor');

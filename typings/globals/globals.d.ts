@@ -356,7 +356,7 @@ type _GDTreeHandlers<Tree> = {
   get_node_or_null(path: NodePath): Node | null;
   /** Get the parent node. Returns typed parent from scene tree if known. */
   get_parent(): _GDParentType<Tree>;
-  get_parent<N extends Node = Node>(): N;
+  get_parent<N extends Node = Node>(): N | null;
   /** Check if a node exists at path. Known paths (from scene tree) provide autocomplete and return `true`. */
   has_node<P extends string & _GDGetTreePaths<Tree>>(path: P): boolean;
   /** Check if a node exists at path. Unknown paths return boolean. */
@@ -538,14 +538,16 @@ type _GDGetChild<Tree, Idx extends number> =
         : Node
     : never;
 
-/** Resolve get_parent return type: the parent the current scene proves, or Node.
- *  A scene root has none (`[__node_parent]: null`), so its parent is Node. */
+/** Resolve get_parent return type: the parent the current scene proves, or
+ *  `Node | null`. A scene root has none in its scene (`[__node_parent]: null`)
+ *  and may have none at runtime (not added yet, or removed), nor may a node
+ *  with no scene. */
 type _GDParentType<Tree> =
   Tree extends any // distributive over union trees
     ? IsAny<Tree> extends true
-      ? Node
+      ? Node | null
       : [_GDTreeGetParent<Tree>] extends [null]
-        ? Node
+        ? Node | null
         : _GDTreeNode<NonNullable<_GDTreeGetParent<Tree>>>
     : never;
 

@@ -67,7 +67,7 @@ describe('Dictionary typing contract', () => {
     const diags = typeCheck(
       wrap(`
     const d: Dictionary<string, int> = { x: 1 };
-    const v: int = d["x"];
+    const v: int | undefined = d["x"];
     d["z"] = 5;
     `),
     );
@@ -88,7 +88,8 @@ describe('Dictionary typing contract', () => {
     const diags = typeCheck(
       wrap(`
     const d: Dictionary<string, int> = { x: 1 };
-    const v: int = d.get("x");
+    const v: int | null = d.get("x");
+    const v0: int = d.get("x", 0);
     const ks: Array<string> = d.keys();
     `),
     );
@@ -110,9 +111,9 @@ describe('Dictionary typing contract', () => {
     const diags = typeCheck(
       wrap(`
     const n: Dictionary<string, Array<int>> = { a: [1, 2] };
-    const arr: Array<int> = n["a"];
+    const arr: Array<int> | undefined = n["a"];
     const m: Dictionary<int, Dictionary<string, int>> = { 1: { a: 1 } };
-    const inner: int = m[1]["a"];
+    const inner: int = m[1]!["a"]!;
     `),
     );
     expect(fmt(diags)).toBe('');
@@ -122,7 +123,7 @@ describe('Dictionary typing contract', () => {
     const diags = typeCheck(
       wrap(`
     const b = Dictionary<string, int>();
-    const v: int = b["x"];
+    const v: int | undefined = b["x"];
     b["y"] = 7;
     `),
     );
@@ -144,7 +145,8 @@ describe('Dictionary typing contract', () => {
       wrap(`
     const d = Dictionary<Node2D, int>();
     const k = new Node2D();
-    const v: int = d.get(k);
+    const v: int | null = d.get(k);
+    const v0: int = d.get(k, 0);
     d.set(k, 5);
     const ks: Array<Node2D> = d.keys();
     const vs: Array<int> = d.values();

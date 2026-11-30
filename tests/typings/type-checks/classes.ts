@@ -36,7 +36,7 @@ class NodeMethodsTest extends Node {
     let found: Node | null = this.get_node('Path/To/Node');
     let maybe: Node | null = this.get_node_or_null('Maybe');
     let count: int = this.get_child_count();
-    let parent: Node = this.get_parent();
+    let parent: Node | null = this.get_parent();
     let path: NodePath = this.get_path();
 
     // Node inherits GodotObject methods
@@ -87,7 +87,7 @@ class CallableTest extends Node {
     c.call_deferred();
     let bound: Callable = c.bind();
     let method: string = c.get_method();
-    let obj: GodotObject = c.get_object();
+    let obj: GodotObject | null = c.get_object();
     let is_null: boolean = c.is_null();
     let is_valid: boolean = c.is_valid();
 

@@ -94,7 +94,7 @@ export function generateScriptTypingContent(
     lines.push(`    get_child<Idx extends number & _GDChildIndices<ScriptTree>>(idx: Idx): _GDGetChild<ScriptTree, Idx>;`);
     lines.push(`    get_child(idx: int, include_internal?: boolean): Node;`);
     lines.push(`    get_parent(): _GDParentType<ScriptTree>;`);
-    lines.push(`    get_parent<N extends Node = Node>(): N;`);
+    lines.push(`    get_parent<N extends Node = Node>(): N | null;`);
     lines.push(`  }`);
     lines.push(`}\n`);
   } else {
@@ -137,7 +137,7 @@ export function generateScriptTypingContent(
         lines.push(`  get_node_or_null(path: string): Node | null;`);
         lines.push(`  has_node(path: string): boolean;`);
         lines.push(`  get_child(idx: int, include_internal?: boolean): Node;`);
-        lines.push(`  get_parent<N extends Node = Node>(): N;`);
+        lines.push(`  get_parent<N extends Node = Node>(): N | null;`);
       }
       lines.push(`}\n`);
     }
@@ -211,7 +211,7 @@ export function generateScriptTypingContent(
       lines.push(`    has_node(path: string): boolean;`);
       lines.push(`    has_node(path: NodePath): boolean;`);
       lines.push(`    get_child(idx: int, include_internal?: boolean): Node;`);
-      lines.push(`    get_parent<N extends Node = Node>(): N;`);
+      lines.push(`    get_parent<N extends Node = Node>(): N | null;`);
     }
     lines.push(`  }`);
     // Namespace for enum types and inner class types

@@ -50,6 +50,8 @@ func _ready():
 
 Write a typed array as `T[]` or `Array<T>`: `string[]` becomes `Array[String]`, `Array<Node2D>` becomes `Array[Node2D]`. GDScript has no nested typed arrays, so `int[][]` becomes `Array[Array]`. An array with no annotation, like `let list = [1, 2]`, stays an untyped `Array` in GDScript. Godot's methods that take a function (`filter`, `map`, `any`, `all`, `reduce`, `sort_custom`) take an arrow function, which becomes a lambda.
 
+Methods that may find no element (`pop_back()`, `pop_front()`, `front()`, `back()`, `pick_random()`, `get()`) return `T | null`: on an empty array Godot gives `null`. Indexing with `items[0]` stays `T`, since out of range it stops the script instead.
+
 ## Loops and `range`
 
 `for...of` becomes `for ... in`, as in the example above. To count, use Godot's `range()` as you would in GDScript: `for (let i of range(3))` becomes `for i in range(3):`, and `range(0, 10, 2)` counts in steps of two. `for...in` is an error: in TypeScript it walks keys, while GDScript's `for x in` walks values. To loop over a dictionary's keys, use `for (let key of dict.keys())`.
@@ -112,6 +114,8 @@ func add(player: String, points: int):
 	self.scores[player] = self.scores.get(player, 0) + points
 	print(player, ": ", self.scores.get(player))
 ```
+
+`get(key)` returns `V | null`, since a missing key reads `null`. Pass a default, as `get(player, 0)` does above, to get a `V`. The same goes for `get_or_add`. An index read like `scores[player]` is `V | undefined` for the same reason: narrow it with `!= null`, or write `scores[player]!` when the key is surely there (`!` is dropped from the `.gd`). To pass on a read you haven't narrowed, use `get(player)`. A plain object type promises its keys: a shape like `stats` above, or `Record<string, int>`, keeps its value types.
 
 ## Keys that aren't strings
 

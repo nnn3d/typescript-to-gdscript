@@ -50,7 +50,7 @@ The editor suggests every path in the scene as you type:
 
 ![Path completion in get_node](../../../assets/showcase_hint_1.png)
 
-A path that isn't in the scene gives `Node | null`, so a typo shows up as a type error on the line that uses it. `get_node_or_null()` works the same way and adds `| null`. `get_parent()` and `get_child(index)` are typed from the scene too. The root node of a scene gets a plain `Node` from `get_parent()`, because the scene doesn't say where it will be added.
+A path that isn't in the scene gives `Node | null`, so a typo shows up as a type error on the line that uses it. `get_node_or_null()` works the same way and adds `| null`. `get_parent()` and `get_child(index)` are typed from the scene too. The root node of a scene gets `Node | null` from `get_parent()`, because the scene doesn't say where it will be added, or whether it has been yet.
 
 ## Nodes without a scene
 
@@ -106,7 +106,7 @@ A path that doesn't exist still compiles and gives a plain `Resource`. Paths can
 
 ## Groups
 
-`get_tree().get_nodes_in_group('enemies')` returns an array typed with the nodes you put in that group in your scenes. A group that no scene uses gives plain `Node`s. `call_group`, `add_to_group` and `is_in_group` take any string, as in GDScript.
+`get_tree().get_nodes_in_group('enemies')` returns an array typed with the nodes you put in that group in your scenes. A group that no scene uses gives plain `Node`s. `get_first_node_in_group()` returns the same type `| null`, since the group may be empty. `call_group`, `add_to_group` and `is_in_group` take any string, as in GDScript.
 
 ```ts
 export class Referee extends Node {

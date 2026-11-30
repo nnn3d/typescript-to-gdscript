@@ -9,6 +9,10 @@
  *   var nums: Array<int> = [];
  *   nums.append(42);       // OK
  *   nums.append("hello");  // Error: string is not int
+ *
+ * Methods that return `null` when there is no element (an empty array, an
+ * index out of range, elements that can't be compared) return `T | null`.
+ * The `[]` operator stays `T`: out of range, it stops the script instead.
  */
 declare interface Array<T = unknown> {
   /**
@@ -39,7 +43,7 @@ declare interface Array<T = unknown> {
    * Returns the last element of the array. If the array is empty, fails and returns `null`. See also {@link front}.
    * **Note:** Unlike with the `[]` operator (`array[-1]`), an error is generated without stopping project execution.
    */
-  back(): T;
+  back(): T | null;
   /**
    * Returns the index of `value` in the sorted array. If it cannot be found, returns where `value` should be inserted to keep the array sorted. The algorithm used is binary search (https://en.wikipedia.org/wiki/Binary_search_algorithm).
    * If `before` is `true` (as by default), the returned index comes before all existing elements equal to `value` in the array.
@@ -109,12 +113,12 @@ declare interface Array<T = unknown> {
    * Returns the first element of the array. If the array is empty, fails and returns `null`. See also {@link back}.
    * **Note:** Unlike with the `[]` operator (`array[0]`), an error is generated without stopping project execution.
    */
-  front(): T;
+  front(): T | null;
   /**
    * Returns the element at the given `index` in the array. If `index` is out-of-bounds or negative, this method fails and returns `null`.
    * This method is similar (but not identical) to the `[]` operator. Most notably, when this method fails, it doesn't pause project execution if run from the editor.
    */
-  get(index: int): T;
+  get(index: int): T | null;
   /**
    * Returns the built-in {@link Variant} type of the typed array as a {@link Variant.Type} constant. If the array is not typed, returns {@link TYPE_NIL}. See also {@link is_typed}.
    */
@@ -173,30 +177,30 @@ declare interface Array<T = unknown> {
    * Returns the maximum value contained in the array, if all elements can be compared. Otherwise, returns `null`. See also {@link min}.
    * To find the maximum value using a custom comparator, you can use {@link reduce}.
    */
-  max(): T;
+  max(): T | null;
   /**
    * Returns the minimum value contained in the array, if all elements can be compared. Otherwise, returns `null`. See also {@link max}.
    */
-  min(): T;
+  min(): T | null;
   /**
    * Returns a random element from the array. Generates an error and returns `null` if the array is empty.
    * **Note:** Like many similar functions in the engine (such as {@link @GlobalScope.randi} or {@link shuffle}), this method uses a common, global random seed. To get a predictable outcome from this method, see {@link @GlobalScope.seed}.
    */
-  pick_random(): T;
+  pick_random(): T | null;
   /**
    * Removes and returns the element of the array at index `position`. If negative, `position` is considered relative to the end of the array. Returns `null` if the array is empty. If `position` is out of bounds, an error message is also generated.
    * **Note:** This method shifts every element's index after `position` back, which may have a noticeable performance cost, especially on larger arrays.
    */
-  pop_at(position: int): T;
+  pop_at(position: int): T | null;
   /**
    * Removes and returns the last element of the array. Returns `null` if the array is empty, without generating an error. See also {@link pop_front}.
    */
-  pop_back(): T;
+  pop_back(): T | null;
   /**
    * Removes and returns the first element of the array. Returns `null` if the array is empty, without generating an error. See also {@link pop_back}.
    * **Note:** This method shifts every other element's index back, which may have a noticeable performance cost, especially on larger arrays.
    */
-  pop_front(): T;
+  pop_front(): T | null;
   /** Appends an element at the end of the array. See also {@link push_front}. */
   push_back(value: T): void;
   /**

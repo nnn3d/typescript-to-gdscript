@@ -21,10 +21,16 @@
  * with any value.
  *
  *   const d: Dictionary<string, int> = { x: 1 };
- *   d.get("x");          // int      (typed overload)
+ *   d["x"];              // int | undefined (a key may be missing; `null` in GD)
+ *   d.get("x");          // int | null (typed overload)
+ *   d.get("x", 0);       // int
  *   d.get(someStr);      // unknown  (fallback)
  *   d.keys();            // Array<string>
  *   d["x"] = "no";       // ERROR    (index signature enforces value type)
+ *
+ * A plain object type promises its keys: `{ hp: int }` and a hand-written
+ * `{ [k: string]: int }` / `Record<string, int>` read `int` through `[]`
+ * and `get`, where `Dictionary<string, int>` may lack any key.
  *
  * The generator then widens every `this` here (and adds one to every other
  * method) to `this: T & _NotGodotObject`, so Godot objects cannot call them —
@@ -64,12 +70,28 @@ declare interface Object {
    * Returns the corresponding value for the given `key` in the dictionary. If the `key` does not exist, returns `default`, or `null` if the parameter is omitted.
    * **Note:** If the `default` argument is computationally expensive or has unwanted side effects, consider using the {@link has} method instead:
    */
-  get<T, K extends keyof T>(this: T & _NotGodotObject, key: K, default_?: T[K]): T[K];
+  get<T, K extends keyof T>(
+  this: T & _NotGodotObject,
+  key: K,
+  ): Exclude<T[K], undefined> | (undefined extends T[K] ? null : never);
+  get<T, K extends keyof T>(
+  this: T & _NotGodotObject,
+  key: K,
+  default_: T[K],
+  ): Exclude<T[K], undefined>;
   get<T>(this: T & _NotGodotObject, key: unknown, default_?: unknown): unknown;
   /**
    * Gets a value and ensures the key is set. If the `key` exists in the dictionary, this behaves like {@link get}. Otherwise, the `default` value is inserted into the dictionary and returned.
    */
-  get_or_add<T, K extends keyof T>(this: T & _NotGodotObject, key: K, default_?: T[K]): T[K];
+  get_or_add<T, K extends keyof T>(
+  this: T & _NotGodotObject,
+  key: K,
+  ): Exclude<T[K], undefined> | (undefined extends T[K] ? null : never);
+  get_or_add<T, K extends keyof T>(
+  this: T & _NotGodotObject,
+  key: K,
+  default_: T[K],
+  ): Exclude<T[K], undefined>;
   get_or_add<T>(this: T & _NotGodotObject, key: unknown, default_?: unknown): unknown;
   /**
    * Returns the built-in {@link Variant} type of the typed dictionary's keys as a {@link Variant.Type} constant. If the keys are not typed, returns {@link TYPE_NIL}. See also {@link is_typed_key}.
@@ -145,7 +167,7 @@ declare interface Object {
    * Returns a copy of this dictionary merged with the other `dictionary`. By default, duplicate keys are not copied over, unless `overwrite` is `true`. See also {@link merge}.
    * This method is useful for quickly making dictionaries with default values:
    */
-  merged<T>(this: T & _NotGodotObject, dictionary: T, overwrite?: boolean): T;
+  merged<T>(this: T & _NotGodotObject, dictionary: NoInfer<T>, overwrite?: boolean): T;
   /**
    * Returns `true` if the two dictionaries contain the same keys and values, inner {@link Dictionary} and {@link Array} keys and values are compared recursively.
    */
@@ -165,7 +187,7 @@ declare interface Object {
    */
   sort<T>(this: T & _NotGodotObject): void;
   /** Returns the list of values in this dictionary. */
-  values<T>(this: T & _NotGodotObject): Array<T[keyof T]>;
+  values<T>(this: T & _NotGodotObject): Array<Exclude<T[keyof T], undefined>>;
 
   // Operator overloads
   [__ops_ne]: { right: Dictionary; ret: boolean };
@@ -193,8 +215,10 @@ interface _NotGodotObject {
  * dictionary needs to fit a bare `Dictionary`.
  */
 type DictionaryTypedMethods<K = unknown, V = unknown> = {
-  get(key: K, default_?: V): V;
-  get_or_add(key: K, default_?: V): V;
+  get(key: K): V | null;
+  get(key: K, default_: V): V;
+  get_or_add(key: K): V | null;
+  get_or_add(key: K, default_: V): V;
   set(key: K, value: V): boolean;
   has(key: K): boolean;
   has_all(keys: Array<K>): boolean;
@@ -219,8 +243,8 @@ interface UntypedDictionary extends DictionaryKeyMethods {
   readonly [__any_key_dictionary]?: never;
 }
 type AnyKeyDictionary<V> = DictionaryKeyMethods<unknown, V> & {
-  [key: string]: V;
-  [key: number]: V;
+  [key: string]: V | undefined;
+  [key: number]: V | undefined;
   readonly [__any_key_dictionary]?: never;
 };
 type Dictionary<K = unknown, V = unknown> =
@@ -229,7 +253,7 @@ type Dictionary<K = unknown, V = unknown> =
       ? UntypedDictionary
       : AnyKeyDictionary<V>
     : [K] extends [string | number]
-      ? { [P in K & (string | number)]: V }
+      ? { [P in K & (string | number)]?: V }
       : DictionaryKeyMethods<K, V>;
 /**
  * Override: DictionaryConstructor — generic call signatures so

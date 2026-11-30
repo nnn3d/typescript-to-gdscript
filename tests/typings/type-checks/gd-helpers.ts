@@ -239,7 +239,7 @@ class TypeDictTest extends Node {
     // A subclass key still fits: the types come from the destination.
     const subclass_key: Dictionary<Node, int> = gd.dict([[other, 1]]);
     const self_key: Dictionary<Node, int> = gd.dict([[this, 1]]);
-    const value: int = typed.get(node);
+    const value: int | null = typed.get(node);
     // String and number keys take their types from the destination too.
     const by_name: Dictionary<string, int> = gd.dict([['hp', 1]]);
     const by_index: Dictionary<int, string> = gd.dict([[1, 'a']]);
@@ -254,9 +254,9 @@ class TypeDictTest extends Node {
       [Vector2.ZERO, 1],
       [Vector2.ONE, 2],
     ]);
-    const explicit_value: int = explicit.get(Vector2.ZERO);
+    const explicit_value: int = explicit.get(Vector2.ZERO, 0);
     const explicit_named = gd.dict<string, int>([['hp', 1]]);
-    const explicit_hp: int = explicit_named['hp'];
+    const explicit_hp: int | undefined = explicit_named['hp'];
     const explicit_typed: Dictionary<Node, int> = gd.dict<Node, int>([
       [node, 1],
     ]);

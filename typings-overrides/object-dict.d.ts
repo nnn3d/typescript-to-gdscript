@@ -18,19 +18,48 @@
  * with any value.
  *
  *   const d: Dictionary<string, int> = { x: 1 };
- *   d.get("x");          // int      (typed overload)
+ *   d["x"];              // int | undefined (a key may be missing; `null` in GD)
+ *   d.get("x");          // int | null (typed overload)
+ *   d.get("x", 0);       // int
  *   d.get(someStr);      // unknown  (fallback)
  *   d.keys();            // Array<string>
  *   d["x"] = "no";       // ERROR    (index signature enforces value type)
+ *
+ * A plain object type promises its keys: `{ hp: int }` and a hand-written
+ * `{ [k: string]: int }` / `Record<string, int>` read `int` through `[]`
+ * and `get`, where `Dictionary<string, int>` may lack any key.
  *
  * The generator then widens every `this` here (and adds one to every other
  * method) to `this: T & _NotGodotObject`, so Godot objects cannot call them —
  * see src/typings/dictionary-guard.ts. Only methods may be declared here.
  */
 interface Object {
-  get<T, K extends keyof T>(this: T, key: K, default_?: T[K]): T[K];
+  // A key that may be missing reads `undefined` through `[]`: an optional
+  // property, or any key of a typed `Dictionary<string, V>` (its index is
+  // optional). `get` reads `default_` for it, `null` when omitted. A stored
+  // value is never `undefined`, so results `Exclude` it. Parameters take
+  // plain `T[K]`: an `Exclude` there refuses a generic `V` (a deferred
+  // conditional accepts nothing), and an `undefined` argument is a converter
+  // error anyway.
+  get<T, K extends keyof T>(
+    this: T,
+    key: K,
+  ): Exclude<T[K], undefined> | (undefined extends T[K] ? null : never);
+  get<T, K extends keyof T>(
+    this: T,
+    key: K,
+    default_: T[K],
+  ): Exclude<T[K], undefined>;
   get(key: unknown, default_?: unknown): unknown;
-  get_or_add<T, K extends keyof T>(this: T, key: K, default_?: T[K]): T[K];
+  get_or_add<T, K extends keyof T>(
+    this: T,
+    key: K,
+  ): Exclude<T[K], undefined> | (undefined extends T[K] ? null : never);
+  get_or_add<T, K extends keyof T>(
+    this: T,
+    key: K,
+    default_: T[K],
+  ): Exclude<T[K], undefined>;
   get_or_add(key: unknown, default_?: unknown): unknown;
   has<T, K extends keyof T>(this: T, key: K): boolean;
   has(key: unknown): boolean;
@@ -41,7 +70,9 @@ interface Object {
   find_key<T>(this: T, value: T[keyof T]): keyof T | null;
   find_key(value: unknown): unknown;
   keys<T>(this: T): Array<keyof T>;
-  values<T>(this: T): Array<T[keyof T]>;
+  values<T>(this: T): Array<Exclude<T[keyof T], undefined>>;
   duplicate<T>(this: T, deep?: boolean): T;
-  merged<T>(this: T, dictionary: T, overwrite?: boolean): T;
+  // `T` comes from the receiver alone: inferred from the argument too, a
+  // `Record<string, int>` or a literal would turn the receiver's type into its.
+  merged<T>(this: T, dictionary: NoInfer<T>, overwrite?: boolean): T;
 }

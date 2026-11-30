@@ -75,11 +75,54 @@ class DictionaryTest extends Node {
     // Typed dictionary via explicit type annotation
     let scores = Dictionary() as Dictionary<string, int>;
     scores.set("player", 100);
-    let score: int = scores.get("player");
+    // A missing key reads the default, `null` when there is none
+    let score: int | null = scores.get("player");
+    let scoreOr: int = scores.get("player", 0);
+    // @ts-expect-error — get() without a default may read null
+    let mustScore: int = scores.get("player");
+    let added: int = scores.get_or_add("bonus", 0);
+    let addedNull: int | null = scores.get_or_add("bonus");
     let allKeys: Array<string> = scores.keys();
     let allValues: Array<int> = scores.values();
     let hasPlayer: boolean = scores.has("player");
     scores.erase("player");
+
+    // `[]` reads `.get()`, so a missing key is `null` in GD: `V | undefined`
+    let read: int | undefined = scores["player"];
+    // @ts-expect-error — any key of a typed dictionary may be missing
+    let mustRead: int = scores["player"];
+    let sure: int = scores["player"]!;
+    scores["player"]! += 1;
+    if (read != null) {
+      let narrowed: int = read;
+    }
+    let dotRead: int | undefined = scores.player;
+    // A shape with known keys has them
+    let stats = { hp: 10 };
+    let hp: int = stats["hp"];
+    let hpGot: int = stats.get("hp");
+    let maybeHp: { hp?: int } = {};
+    let optGot: int | null = maybeHp.get("hp");
+    // A hand-written index signature promises its keys, as JavaScript's does
+    let promised: Record<string, int> = { a: 1 };
+    let pRead: int = promised["a"];
+    let pGot: int = promised.get("a");
+    scores = promised;
+    // @ts-expect-error — a Dictionary does not promise every key
+    promised = scores;
+    let mergedRec: Dictionary<string, int> = scores.merged(promised);
+    let mergedLit: Dictionary<string, int> = scores.merged({ a: 1 });
+
+    // Generic code over a typed dictionary
+    const getOrNull = <V,>(d: Dictionary<string, V>, k: string): V | null =>
+      d.get(k);
+    const getOr = <V,>(d: Dictionary<string, V>, k: string, def: V): V =>
+      d.get(k, def);
+    const keyOf = <V,>(d: Dictionary<string, V>, v: V): string | null =>
+      d.find_key(v);
+    const valuesOf = <V,>(d: Dictionary<string, V>): Array<V> => d.values();
+    const store = <V,>(d: Dictionary<string, V>, k: string, v: V): boolean =>
+      d.set(k, v);
 
     // `.set()` is permissive (Variant semantics) — value-type enforcement is
     // via index assignment on the typed Dictionary, not the method:
@@ -191,14 +234,14 @@ class UntypedDictionaryTest extends Node {
   test_any_keys(n: Node, byAny: Dictionary<any, int>) {
     let byUnknown: Dictionary<unknown, int> = { a: 1 };
     let empty: Dictionary<unknown, int> = {};
-    let i: int = byUnknown['a'];
-    let g: int = byUnknown.get(Vector2(1, 2));
+    let i: int | undefined = byUnknown['a'];
+    let g: int | null = byUnknown.get(Vector2(1, 2));
     byUnknown.set(n, 2);
     // @ts-expect-error — a key may be anything, not only a string or number
     let keys: Array<string | number> = byUnknown.keys();
     // @ts-expect-error — the value type is checked
     byUnknown.set('b', 'x');
-    let fromAny: int = byAny.get(n);
+    let fromAny: int = byAny.get(n, 0);
     print(empty, i, g, keys, fromAny);
   }
 

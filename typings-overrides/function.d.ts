@@ -15,7 +15,8 @@ interface Function {
   get_bound_arguments(): Array<unknown>;
   get_bound_arguments_count(): int;
   get_method(): string;
-  get_object(): GodotObject;
+  // `null` for an empty Callable or a freed object.
+  get_object(): GodotObject | null;
   get_object_id(): int;
   get_unbound_arguments_count(): int;
   hash(): int;

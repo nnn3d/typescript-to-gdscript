@@ -8,8 +8,8 @@ class ArrayTest extends Node {
     arr.append('hello');
     arr.push_back('world');
     arr.push_front('first');
-    let val: string = arr.pop_back();
-    let front: string = arr.pop_front();
+    let val: string | null = arr.pop_back();
+    let front: string | null = arr.pop_front();
     arr.erase('hello');
     arr.clear();
     let s: int = arr.size();
@@ -19,17 +19,17 @@ class ArrayTest extends Node {
     arr.reverse();
     arr.shuffle();
     let idx: int = arr.find('hello');
-    let picked: string = arr.pick_random();
+    let picked: string | null = arr.pick_random();
     arr.remove_at(0);
     arr.insert(0, 'value');
     let sliced: Array<string> = arr.slice(0, 5);
     let duped: Array<string> = arr.duplicate();
-    let max_val: string = arr.max();
-    let min_val: string = arr.min();
+    let max_val: string | null = arr.max();
+    let min_val: string | null = arr.min();
     arr.resize(10);
     arr.fill('default');
-    let first: string = arr.front();
-    let last: string = arr.back();
+    let first: string | null = arr.front();
+    let last: string | null = arr.back();
     let cnt: int = arr.count('hello');
 
     // map/filter/reduce use typed function signatures
@@ -39,6 +39,13 @@ class ArrayTest extends Node {
 
     // map with different return type
     let bools: Array<boolean> = arr.map((x: string) => x === 'yes');
+
+    // Methods that read `null` when there is no element say so.
+    // @ts-expect-error — pop_front() is null on an empty array
+    let must_have: string = arr.pop_front();
+    let popped: string | null = arr.pop_at(0);
+    let got: string | null = arr.get(0);
+    let indexed: string = arr[0];
 
     // @ts-expect-error — gdscript Array has no JS pop()
     arr.pop();

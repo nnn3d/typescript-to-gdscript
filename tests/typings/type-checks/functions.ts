@@ -14,7 +14,7 @@ class FunctionTest extends Node {
     let bound_args: Array<unknown> = fn.get_bound_arguments();
     let bound_count: int = fn.get_bound_arguments_count();
     let method: string = fn.get_method();
-    let obj: GodotObject = fn.get_object();
+    let obj: GodotObject | null = fn.get_object();
     let obj_id: int = fn.get_object_id();
     let unbound_count: int = fn.get_unbound_arguments_count();
     let h: int = fn.hash();

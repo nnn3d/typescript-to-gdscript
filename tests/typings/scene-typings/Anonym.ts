@@ -23,7 +23,7 @@ export class __CLASS__ extends Node {
 
     // A scene root's parent belongs to whichever scene instances it (here a
     // TileMap's tile set), which this scene does not know.
-    let parent: Node = this.get_parent();
+    let parent: Node | null = this.get_parent();
 
     // File-scope enum: bare reference inside the script's own file.
     // (`this.X` works only with the plugin loaded.)

@@ -34,6 +34,8 @@ export class Level3 extends Node2D {
 
     // get_parent on a node resolved through __node_extends returns the BASE scene's root type
     // (Player's [__node_parent] points to _LevelTscn_Tree, which is Level, not ALevel)
-    let playerParent: Level = player.get_parent();
+    // (no annotation on the call: one would pick get_parent<N>'s type itself)
+    const scenePlayerParent = this.get_node('ALevel/Player').get_parent();
+    let playerParent: Level = scenePlayerParent;
   }
 }

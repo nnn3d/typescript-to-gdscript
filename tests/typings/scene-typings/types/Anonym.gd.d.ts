@@ -23,7 +23,7 @@ declare module "../Anonym" {
     get_child<Idx extends number & _GDChildIndices<ScriptTree>>(idx: Idx): _GDGetChild<ScriptTree, Idx>;
     get_child(idx: int, include_internal?: boolean): Node;
     get_parent(): _GDParentType<ScriptTree>;
-    get_parent<N extends Node = Node>(): N;
+    get_parent<N extends Node = Node>(): N | null;
   }
 }
 

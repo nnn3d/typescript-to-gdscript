@@ -450,12 +450,12 @@ interface Promise<T> {
  */
 type GdDictEntry<D> = typeof __any_key_dictionary extends keyof D
   ? D extends { [key: string]: infer V }
-    ? [unknown, V]
+    ? [unknown, Exclude<V, undefined>]
     : [unknown, unknown]
   : string extends keyof D
-    ? [string, D[keyof D]]
+    ? [string, Exclude<D[keyof D], undefined>]
     : number extends keyof D
-      ? [number, D[keyof D]]
+      ? [number, Exclude<D[keyof D], undefined>]
       : D extends DictionaryKeyMethods<infer K, infer V>
         ? [K, V]
         : [unknown, unknown];

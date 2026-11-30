@@ -12,8 +12,11 @@
  * dictionary needs to fit a bare `Dictionary`.
  */
 interface DictionaryTypedMethods<K = unknown, V = unknown> {
-  get(key: K, default_?: V): V;
-  get_or_add(key: K, default_?: V): V;
+  // A missing key reads `default_`, which is `null` when omitted.
+  get(key: K): V | null;
+  get(key: K, default_: V): V;
+  get_or_add(key: K): V | null;
+  get_or_add(key: K, default_: V): V;
   set(key: K, value: V): boolean;
   has(key: K): boolean;
   has_all(keys: Array<K>): boolean;

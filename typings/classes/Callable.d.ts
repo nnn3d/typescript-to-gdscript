@@ -51,7 +51,7 @@ declare interface Function {
    */
   get_method(): string;
   /** Returns the object on which this {@link Callable} is called. */
-  get_object(): GodotObject;
+  get_object(): GodotObject | null;
   /** Returns the ID of this {@link Callable}'s object (see {@link Object.get_instance_id}). */
   get_object_id(): int;
   /**

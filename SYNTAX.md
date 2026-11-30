@@ -162,7 +162,7 @@ export class Player extends CharacterBody2D {
 
 - Value types are called, no `new`: `Vector2(1, 2)`, `Color.RED`, `Array()`, `Dictionary<Vector2i, Node>()`, `PackedByteArray([1])`. Objects use `new`.
 - Operators on non-numbers: `gd.ops.add|sub|mul|div|rem|plus|minus(...)`, also for joining arrays (`gd.ops.add(a, b)`) and compound assignment (`this.position = gd.ops.add(this.position, v)`). `===` works on all types, by content (`is_same(a, b)` for identity).
-- `{ a: 1 }` and anything typed by an object type is a `Dictionary`: reads become `.get("a")` (`null` if missing), writes stay `o.a = 1`. Class instances keep dot access. Declare dictionary shapes with `type X = {…}`, not `interface`: an interface value does not fit a plain `Dictionary`. A plain `Dictionary` reads `unknown`.
+- `{ a: 1 }` and anything typed by an object type is a `Dictionary`: reads become `.get("a")` (`null` if missing), writes stay `o.a = 1`. Class instances keep dot access. Declare dictionary shapes with `type X = {…}`, not `interface`: an interface value does not fit a plain `Dictionary`. A plain `Dictionary` reads `unknown`. A typed `Dictionary<K, V>` reads `V | undefined` (`d[k]`, `d.k`): narrow with `!= null`, or `d[k]!`; as an argument use `d.get(k)` (`V | null`). `Record<string, V>` / `{ hp: V }` read `V`.
 - Non-string keys: `gd.dict<Vector2i, string>([[Vector2i.UP, 'n']])` (keys: names, literals, members only), then `.get()` / `.set()`.
 - Strings: `'x' + str(n)` or a template (`'x' + 1` type-checks, Godot rejects it). Formatting: `s.format([...])`; there is no `%`.
 - `StringName('a')` = `&"a"`, `NodePath('a')` = `^"a"`. A plain string is accepted as `StringName`; `get_node` takes a string, a `NodePath` property needs `NodePath(...)`.
@@ -170,7 +170,7 @@ export class Player extends CharacterBody2D {
 ## Nodes and resources
 
 - `this.get_node('A/B')` / `'%Unique'` is `$A/B` / `%Unique`, typed from the scenes the script is attached to. Unknown path → `Node | null`: fix the path, or run `convert` if the scene changed. Script in no scene, or runtime path: `gd.as(this.get_node(p), Label)`.
-- `preload('res://x.tscn').instantiate()`, `load('res://x.tres')`, `get_nodes_in_group('g')`, `get_child(0)` and autoload names are typed from the project. `get_parent<T>()` when you know better.
+- `preload('res://x.tscn').instantiate()`, `load('res://x.tres')`, `get_nodes_in_group('g')`, `get_child(0)` and autoload names are typed from the project. `get_parent<T>()` when you know better (still `T | null`).
 - Types of existing names: `GodotResourceName`, `GodotSceneName`, `GodotScriptName`, `GodotGroupName`; lookups like `GodotScenes['res://a.tscn']`.
 - Addon classes with `class_name` are global; others through `preload`. Hand-written `.gd`: declare it in a global `.d.ts` (`declare class Foo extends Node { ... }`).
 
