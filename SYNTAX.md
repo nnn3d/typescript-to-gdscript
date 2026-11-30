@@ -171,6 +171,7 @@ export class Player extends CharacterBody2D {
 
 - `this.get_node('A/B')` / `'%Unique'` is `$A/B` / `%Unique`, typed from the scenes the script is attached to. Unknown path → `Node | null`: fix the path, or run `convert` if the scene changed. Script in no scene, or runtime path: `gd.as(this.get_node(p), Label)`.
 - `preload('res://x.tscn').instantiate()`, `load('res://x.tres')`, `get_nodes_in_group('g')`, `get_child(0)` and autoload names are typed from the project. `get_parent<T>()` when you know better (still `T | null`).
+- `weakref(obj)` is a `WeakRef<T>` of `obj`'s type (field: `WeakRef<Foo>`); `get_ref()` returns `T | null`, no cast needed.
 - Types of existing names: `GodotResourceName`, `GodotSceneName`, `GodotScriptName`, `GodotGroupName`; lookups like `GodotScenes['res://a.tscn']`.
 - Addon classes with `class_name` are global; others through `preload`. Hand-written `.gd`: declare it in a global `.d.ts` (`declare class Foo extends Node { ... }`).
 

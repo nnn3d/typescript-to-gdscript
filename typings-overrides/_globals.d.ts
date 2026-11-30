@@ -107,7 +107,7 @@ declare function snapped<
     | Vector4i,
 >(x: T, step: T): T;
 
-declare function weakref(obj: GodotObject): WeakRef;
+declare function weakref<T extends GodotObject>(obj: T): WeakRef<T>;
 
 declare function wrap<T extends int | float>(value: T, min: T, max: T): T;
 

@@ -48,6 +48,13 @@ A type is classified as a value type if its Godot XML documentation includes a c
 
 **Overrides**: `typings-overrides/non-nullable.json` restores non-null return types for specific members where `null` is never returned in practice, such as `Node.get_tree()`, `get_viewport()` and `get_window()`. See [`non-nullable.json`](#2-non-nullablejson--opt-members-out-of-t--null).
 
+## Generic engine classes
+
+A few engine classes take a type argument that GDScript doesn't have. It only types TypeScript and is dropped from the `.gd`, where the annotation stays `PackedScene` or `WeakRef`.
+
+- `PackedScene<T>`: `instantiate()` returns `T`, the scene's root node. `load()` and `preload()` fill it in from the scene file.
+- `WeakRef<T>`: `get_ref()` returns `T | null` (`null` once the object is freed). `weakref(obj)` infers `T` from `obj`, and a bare `WeakRef` holds any object.
+
 ## `tstogd generate-typings`
 
 > Both `tstogd convert` and `tstogd watch` run this automatically on every conversion, so you normally never call it directly. Use it standalone only to regenerate typings _without_ converting (CI, scripted builds, or after editing scenes outside a running watcher).

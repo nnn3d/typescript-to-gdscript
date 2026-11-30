@@ -223,3 +223,32 @@ class ForOfTest extends Node {
     }
   }
 }
+
+// ─── WeakRef keeps the referenced type ─────────────────────
+
+class WeakRefTest extends Node {
+  // A bare annotation still works: the type argument defaults to GodotObject
+  any_ref: WeakRef | null = null;
+  node_ref: WeakRef<Node2D> | null = null;
+
+  weak_ref_test(sprite: Sprite2D) {
+    // `weakref()` infers the type argument from its argument
+    let ref = weakref(sprite);
+    let typed: WeakRef<Sprite2D> = ref;
+    let target: Sprite2D | null = ref.get_ref();
+
+    // A weakref to a subclass fits a field of its base class
+    this.node_ref = weakref(sprite);
+    let node: Node2D | null = this.node_ref.get_ref();
+
+    // @ts-expect-error — the referenced object may already be freed
+    let not_null: Sprite2D = ref.get_ref();
+
+    // @ts-expect-error — a WeakRef<Sprite2D> does not hold a Camera2D
+    let camera: Camera2D | null = ref.get_ref();
+
+    if (this.any_ref !== null) {
+      let object: GodotObject | null = this.any_ref.get_ref();
+    }
+  }
+}
