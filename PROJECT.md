@@ -25,7 +25,7 @@ When adding a new feature or CLI flag, update the matching `reference/` page, an
 ## Tech Stack
 
 - **Package manager**: yarn (v1)
-- **Build**: plain tsc (ES modules, Node16 resolution, ES2022 target, `erasableSyntaxOnly: true`)
+- **Build**: plain tsc (ES modules, NodeNext resolution, `esnext` target, ES2022 library, `erasableSyntaxOnly: true`)
 - **Testing**: vitest (fixture-based paired .ts/.gd files)
 - **TS parsing**: TypeScript Compiler API (ts.Program + TypeChecker for type-aware transforms)
 - **GD parsing**: tree-sitter + tree-sitter-gdscript v6.1.0
@@ -288,7 +288,7 @@ Everything else is syntactic (literals, operators, control flow, import→preloa
 
 ## Known Edge Cases
 
-Subsystem notes live next to the code, in `AGENTS.md` files (each with a one-line `CLAUDE.md` that imports it, so Claude Code loads the notes when it reads a file in that directory):
+Subsystem notes live next to the code in `AGENTS.md`. The adjacent `CLAUDE.md` files import the same notes for Claude Code.
 
 - `src/converter/AGENTS.md` — conversion rules (TS ↔ GDScript) and edge cases shared by both directions
 - `src/converter/ts-to-gd/AGENTS.md` — TS → GD edge cases

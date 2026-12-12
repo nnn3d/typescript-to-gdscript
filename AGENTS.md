@@ -2,7 +2,7 @@
 
 This project converts TypeScript code to GDScript for the Godot game engine, with utilities for typings generation, linting, and watch mode.
 
-**For project structure and implementation status, see [PROJECT.md](./PROJECT.md).** Conversion rules and subsystem edge cases live in `AGENTS.md` files next to the code (`src/converter/`, `src/converter/ts-to-gd/`, `src/converter/gd-to-ts/`, `src/typings/`, `src/ts-plugin/`, `tests/`); PROJECT.md lists them.
+Use [PROJECT.md](./PROJECT.md) to locate the relevant subsystem and entry points. Before editing, read the `AGENTS.md` files in the target directory and its parents. For work in either converter, read both the [shared converter notes](./src/converter/AGENTS.md) and the notes for that direction. Read the [test harness notes](./tests/AGENTS.md) before changing tests or fixtures.
 
 ---
 
@@ -49,7 +49,7 @@ This project converts TypeScript code to GDScript for the Godot game engine, wit
 
    Always clean them up (`rmSync(..., { recursive: true, force: true })`) in `finally` blocks.
 
-7. **DO NOT hardcode data that can be derived from existing sources** — especially Godot class/type/method lists that live in the registry (`typings/<version>/godot-class-registry.json`, accessed via `resolveRegistry()` → `.getData()`). Never hardcode lists of Godot value types, variant constructors, packed arrays, signal names, class inheritance, etc. Always derive them from the registry at runtime (lazy + cached if needed for perf).
+7. **DO NOT hardcode data that can be derived from existing sources** — especially Godot class/type/method lists that live in the bundled registry (`typings/godot-class-registry.json`, accessed via `resolveRegistry()` → `.getData()`). Never hardcode lists of Godot value types, variant constructors, packed arrays, signal names, class inheritance, etc. Always derive them from the registry at runtime (lazy + cached if needed for perf).
 
    Examples of things that MUST come from the registry:
    - Godot value/variant types (Vector2, Color, Rect2, Transform2D, ...)
@@ -93,7 +93,8 @@ This project converts TypeScript code to GDScript for the Godot game engine, wit
 - **Package manager**: yarn (v1)
 - **Node**: 22+ (required — older versions can't `require()` ESM plugins)
 - **Godot**: required on `PATH` (or set `godotPath` / `GODOT_PATH`) to run the test suite. Tests that use the Godot CLI integration are **not** skipped when Godot is missing — they fail loudly.
-- **Run tests**: `npx vitest run`
+- **Build and test**: `yarn build`, then `yarn test:run`. The full suite needs the dependencies installed in both the root and `site/`.
+- **Windows PowerShell**: if `yarn` resolves to a blocked `.ps1` shim, use `yarn.cmd`. If the Corepack shim needs a download and dependencies are already installed, run the same scripts with `npm.cmd run build` and `npm.cmd run test:run`.
 - **Regenerate Godot typings**: `yarn generate:godot-typings`
 - **CLI entry**: `src/cli/index.ts` (binary `tstogd`)
 - **Main converters**: `src/converter/ts-to-gd/`, `src/converter/gd-to-ts/`
