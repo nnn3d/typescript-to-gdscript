@@ -60,6 +60,7 @@ src/
   config/gd-paths.ts     # ts↔gd path mapping for every layout (separate tree, same dir, gdSubdir) — single owner
   external-packages/     # lib discovery, tstogd_modules links, package tsDir → gdDir mappings
   converter/
+    common/gd-ops.ts     # Shared gd.ops operator names and declaration symbols
     ts-to-gd/            # transformer.ts (AST visitor), emitter.ts (line/col + sourcemap), index.ts, switch.ts (`switch` → `match`), statement-body.ts (break targets, `pass` fallback), gd-match.ts (`gd.match` + shared pattern emitter, split from gd-helpers.ts for the 500-line cap), gd-cast.ts (`gd.as` / `gd.is` / `gd.orNull` and operand grouping), template.ts (template literals), callback-arity.ts (a function must take every argument its callback type passes), operator-tokens.ts (TS operator → GD spelling, `++`/`--`)
     gd-to-ts/index.ts    # convertGdToTs() with typed AST, scope tracking, GodotClassRegistry
     gd-to-ts/setget.ts   # GD `get` / `set` variables → TS accessors or `gd.getset` (property type from the getter)

@@ -4,33 +4,8 @@
  */
 
 import ts from 'typescript';
+import { GD_OPS_BY_OPERATOR } from '../../common/gd-ops.ts';
 import type { SourceFix } from '../ts-helpers.ts';
-
-/** TS operator token -> gd.ops function name */
-export const TS_OP_TO_GD_OPS: Partial<Record<ts.SyntaxKind, string>> = {
-  [ts.SyntaxKind.PlusToken]: 'add',
-  [ts.SyntaxKind.MinusToken]: 'sub',
-  [ts.SyntaxKind.AsteriskToken]: 'mul',
-  [ts.SyntaxKind.SlashToken]: 'div',
-  [ts.SyntaxKind.PercentToken]: 'rem',
-  [ts.SyntaxKind.EqualsEqualsEqualsToken]: 'eq',
-  [ts.SyntaxKind.ExclamationEqualsEqualsToken]: 'ne',
-  [ts.SyntaxKind.GreaterThanToken]: 'gt',
-  [ts.SyntaxKind.GreaterThanEqualsToken]: 'gte',
-  [ts.SyntaxKind.LessThanToken]: 'lt',
-  [ts.SyntaxKind.LessThanEqualsToken]: 'lte',
-};
-
-/** TS compound assignment operator -> gd.ops function name.
- *  `a += b` -> `a = gd.ops.add(a, b)` */
-export const TS_COMPOUND_OP_TO_GD_OPS: Partial<Record<ts.SyntaxKind, string>> =
-  {
-    [ts.SyntaxKind.PlusEqualsToken]: 'add',
-    [ts.SyntaxKind.MinusEqualsToken]: 'sub',
-    [ts.SyntaxKind.AsteriskEqualsToken]: 'mul',
-    [ts.SyntaxKind.SlashEqualsToken]: 'div',
-    [ts.SyntaxKind.PercentEqualsToken]: 'rem',
-  };
 
 /** TS error codes for operator type mismatches */
 export const TS_OPERATOR_ERROR_CODES = new Set([
@@ -102,9 +77,19 @@ export function collectOperatorFixes(
       const exprEnd = expr.getEnd();
       if (overlapsExisting(exprStart, exprEnd)) continue;
 
-      // Check regular operators first, then compound assignments
-      const opName = TS_OP_TO_GD_OPS[expr.operatorToken.kind];
-      const compoundOpName = TS_COMPOUND_OP_TO_GD_OPS[expr.operatorToken.kind];
+      const spelling = ts.tokenToString(expr.operatorToken.kind);
+      // Only strict TS equality can use the GDScript comparison helpers.
+      if (!spelling || spelling === '==' || spelling === '!=') continue;
+      const operator =
+        spelling === '===' || spelling === '!=='
+          ? spelling.slice(0, -1)
+          : spelling;
+      const opName = GD_OPS_BY_OPERATOR.get(operator);
+      // Look up comparisons as written before trying the token without `=`.
+      const compoundOpName =
+        !opName && operator.endsWith('=')
+          ? GD_OPS_BY_OPERATOR.get(operator.slice(0, -1))
+          : undefined;
 
       if (!opName && !compoundOpName) continue;
 

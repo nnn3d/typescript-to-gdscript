@@ -4,10 +4,10 @@
  * `expressions.ts` for the 500-line cap; `emitExpr` dispatches here.
  */
 import { SyntaxType, type SyntaxNode } from '../../parser/gdscript/types.ts';
+import { GD_OPS_BY_OPERATOR } from '../common/gd-ops.ts';
 import type { GdToTsContext } from './context.ts';
 import {
   inferExprType,
-  GD_OPS_MAP,
   NOT_LIFT_OPS,
   GD_IS_PRIMITIVE_TYPES,
 } from './type-inference.ts';
@@ -168,7 +168,7 @@ export function emitBinaryOp(node: SyntaxNode, ctx: GdToTsContext): string {
   }
 
   // Check if this is an arithmetic op on operator-overloaded types (Vector2, Color, etc.)
-  const mathFn = GD_OPS_MAP[opText];
+  const mathFn = GD_OPS_BY_OPERATOR.get(opText);
   if (mathFn && left) {
     const leftType = inferExprType(left, ctx);
     if (leftType && ctx.registry.hasOperators(leftType)) {

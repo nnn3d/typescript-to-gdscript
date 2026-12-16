@@ -89,20 +89,6 @@ export function inferExprType(
   return null;
 }
 
-export const GD_OPS_MAP: Record<string, string> = {
-  '+': 'add',
-  '-': 'sub',
-  '*': 'mul',
-  '/': 'div',
-  '%': 'rem',
-  '==': 'eq',
-  '!=': 'ne',
-  '>': 'gt',
-  '>=': 'gte',
-  '<': 'lt',
-  '<=': 'lte',
-};
-
 /** Comparison operators where GDScript `not` has lower precedence than the op,
  *  but tree-sitter-gdscript incorrectly parses `not X op Y` as `(not X) op Y`.
  *  In real GDScript, `not a == 0` means `not (a == 0)`. */

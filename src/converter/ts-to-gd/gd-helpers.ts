@@ -1,4 +1,5 @@
 import ts from 'typescript';
+import { GD_OPERATOR_BY_HELPER } from '../common/gd-ops.ts';
 import type { TransformerDelegate } from './transformer-types.ts';
 import { emitOperand } from './gd-cast.ts';
 import { sanitizeFunctionName } from '../../typings/class-generator.ts';
@@ -140,29 +141,16 @@ function emitOpsHelper(
 ): string {
   const operands = args.map((a) => emitOperand(t, a));
 
-  // Unary operators (1 arg), grouped like the binary ones below: a bare
-  // `-v` in receiver position reads `-(v.length())`, and as the value of
-  // an `is` reads `-(v is T)`.
-  if (method === 'plus' && operands.length === 1) return `(+${operands[0]})`;
-  if (method === 'minus' && operands.length === 1) return `(-${operands[0]})`;
-
-  // Binary operators (2 args)
-  const binaryOpMap: Record<string, string> = {
-    add: ' + ',
-    sub: ' - ',
-    mul: ' * ',
-    div: ' / ',
-    rem: ' % ',
-    eq: ' == ',
-    ne: ' != ',
-    gt: ' > ',
-    gte: ' >= ',
-    lt: ' < ',
-    lte: ' <= ',
-  };
-  const op = binaryOpMap[method];
-  if (op && operands.length === 2) {
-    return `(${operands[0]}${op}${operands[1]})`;
+  const operator = GD_OPERATOR_BY_HELPER.get(method);
+  if (operator) {
+    const unary = operator.startsWith('unary');
+    // Group unary results too, so a receiver such as (-v).length() stays intact.
+    if (unary && operands.length === 1) {
+      return `(${operator.slice('unary'.length)}${operands[0]})`;
+    }
+    if (!unary && operands.length === 2) {
+      return `(${operands[0]} ${operator} ${operands[1]})`;
+    }
   }
   return `${operands.join(', ')}`;
 }
