@@ -8,3 +8,9 @@ declare class VisualShaderNodeBooleanConstant extends VisualShaderNodeConstant {
   set_constant(value: boolean): void;
   get_constant(): boolean;
 }
+
+declare namespace VisualShaderNodeBooleanConstant {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

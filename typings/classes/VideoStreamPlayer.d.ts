@@ -60,7 +60,10 @@ declare class VideoStreamPlayer extends Control {
   get_stream_length(): float;
   /** Returns the video stream's name, or `"<No Stream>"` if no video stream is assigned. */
   get_stream_name(): string;
-  /** Returns the current frame as a {@link Texture2D}. */
+  /**
+   * Returns the video playback texture.
+   * The texture will be continually updated as the video plays, so call {@link Texture2D.get_image} to get a still frame.
+   */
   get_video_texture(): Texture2D | null;
   /**
    * Returns `true` if the video is playing.
@@ -68,7 +71,8 @@ declare class VideoStreamPlayer extends Control {
    */
   is_playing(): boolean;
   /**
-   * Starts the video playback from the beginning. If the video is paused, this will not unpause the video.
+   * Starts the video playback from the beginning, unless the video is already playing.
+   * **Note:** If the video is paused, this will not unpause the video.
    */
   play(): void;
   /**
@@ -79,4 +83,31 @@ declare class VideoStreamPlayer extends Control {
 
   /** Emitted when playback is finished. */
   finished: Signal<[]>;
+}
+
+declare namespace VideoStreamPlayer {
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

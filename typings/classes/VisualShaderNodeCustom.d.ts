@@ -15,12 +15,12 @@ declare class VisualShaderNodeCustom extends VisualShaderNode {
    * You can customize the generated code based on the shader `mode` and/or `type`.
    * Defining this method is **required**.
    */
-  _get_code(input_vars: Array<string>, output_vars: Array<string>, mode: int, type_: int): string;
+  _get_code(input_vars: Array<string>, output_vars: Array<string>, mode: _GDNativeEnums.Shader.Mode, type_: _GDNativeEnums.VisualShader.Type): string;
   /**
    * Override this method to define the input port which should be connected by default when this node is created as a result of dragging a connection from an existing node to the empty space on the graph.
    * Defining this method is **optional**. If not overridden, the connection will be created to the first valid port.
    */
-  _get_default_input_port(type_: int): int;
+  _get_default_input_port(type_: _GDNativeEnums.VisualShaderNode.PortType): int;
   /**
    * Override this method to define the description of the associated custom node in the Visual Shader Editor's members dialog.
    * Defining this method is **optional**.
@@ -32,14 +32,14 @@ declare class VisualShaderNodeCustom extends VisualShaderNode {
    * You can customize the generated code based on the shader `mode` and/or `type`.
    * Defining this method is **optional**.
    */
-  _get_func_code(mode: int, type_: int): string;
+  _get_func_code(mode: _GDNativeEnums.Shader.Mode, type_: _GDNativeEnums.VisualShader.Type): string;
   /**
    * Override this method to add shader code on top of the global shader, to define your own standard library of reusable methods, varyings, constants, uniforms, etc. The shader code should be returned as a string, which can have multiple lines (the `"""` multiline string construct can be used for convenience).
    * Be careful with this functionality as it can cause name conflicts with other custom nodes, so be sure to give the defined entities unique names.
    * You can customize the generated code based on the shader `mode`.
    * Defining this method is **optional**.
    */
-  _get_global_code(mode: int): string;
+  _get_global_code(mode: _GDNativeEnums.Shader.Mode): string;
   /**
    * Override this method to define the number of input ports of the associated custom node.
    * Defining this method is **required**. If not overridden, the node has no input ports.
@@ -59,7 +59,7 @@ declare class VisualShaderNodeCustom extends VisualShaderNode {
    * Override this method to define the returned type of each input port of the associated custom node.
    * Defining this method is **optional**, but recommended. If not overridden, input ports will return the {@link VisualShaderNode.PORT_TYPE_SCALAR} type.
    */
-  _get_input_port_type(port: int): int;
+  _get_input_port_type(port: int): _GDNativeEnums.VisualShaderNode.PortType;
   /**
    * Override this method to define the name of the associated custom node in the Visual Shader Editor's members dialog and graph.
    * Defining this method is **optional**, but recommended. If not overridden, the node will be named as "Unnamed".
@@ -79,7 +79,7 @@ declare class VisualShaderNodeCustom extends VisualShaderNode {
    * Override this method to define the returned type of each output port of the associated custom node.
    * Defining this method is **optional**, but recommended. If not overridden, output ports will return the {@link VisualShaderNode.PORT_TYPE_SCALAR} type.
    */
-  _get_output_port_type(port: int): int;
+  _get_output_port_type(port: int): _GDNativeEnums.VisualShaderNode.PortType;
   /**
    * Override this method to define the number of the properties.
    * Defining this method is **optional**.
@@ -104,12 +104,12 @@ declare class VisualShaderNodeCustom extends VisualShaderNode {
    * Override this method to define the return icon of the associated custom node in the Visual Shader Editor's members dialog.
    * Defining this method is **optional**. If not overridden, no return icon is shown.
    */
-  _get_return_icon_type(): int;
+  _get_return_icon_type(): _GDNativeEnums.VisualShaderNode.PortType;
   /**
    * Override this method to prevent the node to be visible in the member dialog for the certain `mode` and/or `type`.
    * Defining this method is **optional**. If not overridden, it's `true`.
    */
-  _is_available(mode: int, type_: int): boolean;
+  _is_available(mode: _GDNativeEnums.Shader.Mode, type_: _GDNativeEnums.VisualShader.Type): boolean;
   /**
    * Override this method to enable the high-end mark in the Visual Shader Editor's members dialog. This should return `true` for nodes that only work when using the Forward+ and Mobile renderers.
    * Defining this method is **optional**. If not overridden, it's `false`, which indicates this node works with all renderers (including Compatibility).
@@ -119,4 +119,10 @@ declare class VisualShaderNodeCustom extends VisualShaderNode {
    * Returns the selected index of the drop-down list option within a graph. You may use this function to define the specific behavior in the {@link _get_code} or {@link _get_global_code}.
    */
   get_option_index(option: int): int;
+}
+
+declare namespace VisualShaderNodeCustom {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -20,3 +20,7 @@ declare class OpenXRSpatialComponentData extends RefCounted {
    */
   set_capacity(capacity: int): void;
 }
+
+declare namespace OpenXRSpatialComponentData {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

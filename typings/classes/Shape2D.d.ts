@@ -42,3 +42,8 @@ declare class Shape2D extends Resource {
   /** Returns a {@link Rect2} representing the shapes boundary. */
   get_rect(): Rect2;
 }
+
+declare namespace Shape2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

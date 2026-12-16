@@ -4,12 +4,12 @@
 /** Abstract base class for 2D physics objects. */
 declare class CollisionObject2D extends Node2D {
   /**
-   * The physics layers this CollisionObject2D is in. Collision objects can exist in one or more of 32 different layers. See also {@link collision_mask}.
+   * The physics layers this CollisionObject2D is in. Collision objects can exist in one or more of 32 different layers. See also {@link collision_mask}. For an easier way to change this value from a script, see {@link set_collision_layer_value}.
    * **Note:** Object A can detect a contact with object B only if object B is in any of the layers that object A scans. See Collision layers and masks ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation for more information.
    */
   collision_layer: int;
   /**
-   * The physics layers this CollisionObject2D scans. Collision objects can scan one or more of 32 different layers. See also {@link collision_layer}.
+   * The physics layers this CollisionObject2D scans. Collision objects can scan one or more of 32 different layers. See also {@link collision_layer}. For an easier way to change this value from a script, see {@link set_collision_mask_value}.
    * **Note:** Object A can detect a contact with object B only if object B is in any of the layers that object A scans. See Collision layers and masks ($DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation for more information.
    */
   collision_mask: int;
@@ -20,7 +20,7 @@ declare class CollisionObject2D extends Node2D {
   /**
    * Defines the behavior in physics when {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}.
    */
-  disable_mode: int;
+  disable_mode: _GDNativeEnums.CollisionObject2D.DisableMode;
   /**
    * If `true`, this object is pickable. A pickable object can detect the mouse pointer entering/leaving, and if the mouse is inside it, report input events. Requires at least one {@link collision_layer} bit to be set.
    */
@@ -31,13 +31,15 @@ declare class CollisionObject2D extends Node2D {
   get_collision_mask(): int;
   set_collision_priority(value: float): void;
   get_collision_priority(): float;
-  set_disable_mode(value: int): void;
-  get_disable_mode(): int;
+  set_disable_mode(value: _GDNativeEnums.CollisionObject2D.DisableMode): void;
+  get_disable_mode(): _GDNativeEnums.CollisionObject2D.DisableMode;
   set_pickable(value: boolean): void;
   is_pickable(): boolean;
 
   /**
-   * Accepts unhandled {@link InputEvent}s. `shape_idx` is the child index of the clicked {@link Shape2D}. Connect to {@link input_event} to easily pick up these events.
+   * Detects unhandled mouse and touch {@link InputEvent}s through `event` when they happen while hovering over the object. Gesture events are not detected. `viewport` is the {@link Viewport} that the event originated in (for viewports other than the main one to be detected, {@link Viewport.physics_object_picking} needs to be set to `true`). `shape_idx` is the index of the detected shape from {@link PhysicsServer2D}.
+   * See also {@link Node._unhandled_input}, {@link shape_find_owner}, and {@link shape_owner_get_owner}.
+   * **Note:** {@link InputEventScreenDrag} events are triggered if the drag events started while hovering the object, or when the object is in the path of the drag event.
    * **Note:** {@link _input_event} requires {@link input_pickable} to be `true` and at least one {@link collision_layer} bit to be set.
    */
   _input_event(viewport: Viewport, event: InputEvent, shape_idx: int): void;
@@ -62,11 +64,11 @@ declare class CollisionObject2D extends Node2D {
    */
   create_shape_owner(owner: GodotObject): int;
   /**
-   * Returns whether or not the specified layer of the {@link collision_layer} is enabled, given a `layer_number` between 1 and 32.
+   * Returns whether or not the specified layer of the {@link collision_layer} is enabled, given a `layer_number` between 1 and 32. This simplifies editing this {@link CollisionObject2D}'s collision layer compared to assigning the {@link collision_layer} property directly.
    */
   get_collision_layer_value(layer_number: int): boolean;
   /**
-   * Returns whether or not the specified layer of the {@link collision_mask} is enabled, given a `layer_number` between 1 and 32.
+   * Returns whether or not the specified layer of the {@link collision_mask} is enabled, given a `layer_number` between 1 and 32. This simplifies editing this {@link CollisionObject2D}'s collision mask compared to assigning the {@link collision_mask} property directly.
    */
   get_collision_mask_value(layer_number: int): boolean;
   /** Returns the object's {@link RID}. */
@@ -131,7 +133,7 @@ declare class CollisionObject2D extends Node2D {
   shape_owner_set_transform(owner_id: int, transform: Transform2D): void;
 
   /**
-   * Emitted when an input event occurs. Requires {@link input_pickable} to be `true` and at least one {@link collision_layer} bit to be set. See {@link _input_event} for details.
+   * Emitted when an unhandled input event occurs. Requires {@link input_pickable} to be `true` and at least one {@link collision_layer} bit to be set. See {@link _input_event} for details.
    */
   input_event: Signal<[Node, InputEvent, int]>;
   /**
@@ -158,14 +160,42 @@ declare class CollisionObject2D extends Node2D {
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, remove from the physics simulation to stop all physics interactions with this {@link CollisionObject2D}.
    * Automatically re-added to the physics simulation when the {@link Node} is processed again.
    */
-  static readonly DISABLE_MODE_REMOVE: int;
+  static readonly DISABLE_MODE_REMOVE: _GDNativeEnums.CollisionObject2D.DisableMode;
   /**
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, make the body static. Doesn't affect {@link Area2D}. {@link PhysicsBody2D} can't be affected by forces or other bodies while static.
    * Automatically set {@link PhysicsBody2D} back to its original mode when the {@link Node} is processed again.
    */
-  static readonly DISABLE_MODE_MAKE_STATIC: int;
+  static readonly DISABLE_MODE_MAKE_STATIC: _GDNativeEnums.CollisionObject2D.DisableMode;
   /**
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, do not affect the physics simulation.
    */
-  static readonly DISABLE_MODE_KEEP_ACTIVE: int;
+  static readonly DISABLE_MODE_KEEP_ACTIVE: _GDNativeEnums.CollisionObject2D.DisableMode;
+  static readonly DisableMode: typeof _GDNativeEnums.CollisionObject2D.DisableMode;
+  static readonly [__native_enum_qualifiers]: Record<"DisableMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface CollisionObject2D extends _GDGetClassStaticProps<typeof CollisionObject2D> {}
+
+declare namespace CollisionObject2D {
+  export type DisableMode = _GDNativeEnums.CollisionObject2D.DisableMode;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.CollisionObject2D {
+  const enum DisableMode {
+    DISABLE_MODE_REMOVE = 0,
+    DISABLE_MODE_MAKE_STATIC = 1,
+    DISABLE_MODE_KEEP_ACTIVE = 2,
+  }
 }

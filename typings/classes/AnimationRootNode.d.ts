@@ -6,3 +6,9 @@
  */
 declare class AnimationRootNode extends AnimationNode {
 }
+
+declare namespace AnimationRootNode {
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

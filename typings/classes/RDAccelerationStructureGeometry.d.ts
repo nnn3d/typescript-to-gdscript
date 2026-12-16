@@ -16,7 +16,7 @@ declare class RDAccelerationStructureGeometry extends RefCounted {
   /** Number of vertices used by this geometry in {@link vertex_buffer}. */
   vertex_count: int;
   /** Format of the vertices in {@link vertex_buffer}. */
-  vertex_format: int;
+  vertex_format: _GDNativeEnums.RenderingDevice.DataFormat;
   /** Byte offset of the first vertex in {@link vertex_buffer}. */
   vertex_offset: int;
   /** Number of bytes between each vertex in {@link vertex_buffer}. */
@@ -33,10 +33,14 @@ declare class RDAccelerationStructureGeometry extends RefCounted {
   get_vertex_buffer(): RID;
   set_vertex_count(value: int): void;
   get_vertex_count(): int;
-  set_vertex_format(value: int): void;
-  get_vertex_format(): int;
+  set_vertex_format(value: _GDNativeEnums.RenderingDevice.DataFormat): void;
+  get_vertex_format(): _GDNativeEnums.RenderingDevice.DataFormat;
   set_vertex_offset(value: int): void;
   get_vertex_offset(): int;
   set_vertex_stride(value: int): void;
   get_vertex_stride(): int;
+}
+
+declare namespace RDAccelerationStructureGeometry {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

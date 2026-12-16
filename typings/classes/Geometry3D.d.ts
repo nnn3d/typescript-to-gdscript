@@ -10,11 +10,11 @@ declare interface Geometry3D extends GodotObject {
   /**
    * Returns an array of {@link Plane}s closely bounding a faceted capsule centered at the origin with radius `radius` and height `height`. The parameter `sides` defines how many planes will be generated for the side part of the capsule, whereas `lats` gives the number of latitudinal steps at the bottom and top of the capsule. The parameter `axis` describes the axis along which the capsule is oriented (0 for X, 1 for Y, 2 for Z).
    */
-  build_capsule_planes(radius: float, height: float, sides: int, lats: int, axis: int): Array<Plane>;
+  build_capsule_planes(radius: float, height: float, sides: int, lats: int, axis?: _GDNativeEnums.Vector3.Axis): Array<Plane>;
   /**
    * Returns an array of {@link Plane}s closely bounding a faceted cylinder centered at the origin with radius `radius` and height `height`. The parameter `sides` defines how many planes will be generated for the round part of the cylinder. The parameter `axis` describes the axis along which the cylinder is oriented (0 for X, 1 for Y, 2 for Z).
    */
-  build_cylinder_planes(radius: float, height: float, sides: int, axis: int): Array<Plane>;
+  build_cylinder_planes(radius: float, height: float, sides: int, axis?: _GDNativeEnums.Vector3.Axis): Array<Plane>;
   /**
    * Clips the polygon defined by the points in `points` against the `plane` and returns the points of the clipped polygon.
    */
@@ -63,5 +63,10 @@ declare interface Geometry3D extends GodotObject {
    */
   tetrahedralize_delaunay(points: PackedVector3Array | Array<unknown>): PackedInt32Array;
 }
-declare const Geometry3D: Geometry3D;
+declare const Geometry3D: Geometry3D & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace Geometry3D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

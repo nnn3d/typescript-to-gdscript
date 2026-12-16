@@ -7,3 +7,8 @@
  */
 declare class AudioEffectEQ10 extends AudioEffectEQ {
 }
+
+declare namespace AudioEffectEQ10 {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

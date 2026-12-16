@@ -9,3 +9,8 @@ declare class Texture2DRD extends Texture2D {
   set_texture_rd_rid(value: RID): void;
   get_texture_rd_rid(): RID;
 }
+
+declare namespace Texture2DRD {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

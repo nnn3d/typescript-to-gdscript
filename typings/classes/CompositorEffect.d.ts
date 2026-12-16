@@ -16,7 +16,7 @@ declare class CompositorEffect extends Resource {
   /**
    * The type of effect that is implemented, determines at what stage of rendering the callback is called.
    */
-  effect_callback_type: int;
+  effect_callback_type: _GDNativeEnums.CompositorEffect.EffectCallbackType;
   /** If `true` this rendering effect is applied to any viewport it is added to. */
   enabled: boolean;
   /**
@@ -38,8 +38,8 @@ declare class CompositorEffect extends Resource {
   get_access_resolved_color(): boolean;
   set_access_resolved_depth(value: boolean): void;
   get_access_resolved_depth(): boolean;
-  set_effect_callback_type(value: int): void;
-  get_effect_callback_type(): int;
+  set_effect_callback_type(value: _GDNativeEnums.CompositorEffect.EffectCallbackType): void;
+  get_effect_callback_type(): _GDNativeEnums.CompositorEffect.EffectCallbackType;
   set_enabled(value: boolean): void;
   get_enabled(): boolean;
   set_needs_motion_vectors(value: boolean): void;
@@ -56,21 +56,42 @@ declare class CompositorEffect extends Resource {
 
   // enum EffectCallbackType
   /** The callback is called before our opaque rendering pass, but after depth prepass (if applicable). */
-  static readonly EFFECT_CALLBACK_TYPE_PRE_OPAQUE: int;
+  static readonly EFFECT_CALLBACK_TYPE_PRE_OPAQUE: _GDNativeEnums.CompositorEffect.EffectCallbackType;
   /** The callback is called after our opaque rendering pass, but before our sky is rendered. */
-  static readonly EFFECT_CALLBACK_TYPE_POST_OPAQUE: int;
+  static readonly EFFECT_CALLBACK_TYPE_POST_OPAQUE: _GDNativeEnums.CompositorEffect.EffectCallbackType;
   /**
    * The callback is called after our sky is rendered, but before our back buffers are created (and if enabled, before subsurface scattering and/or screen space reflections).
    */
-  static readonly EFFECT_CALLBACK_TYPE_POST_SKY: int;
+  static readonly EFFECT_CALLBACK_TYPE_POST_SKY: _GDNativeEnums.CompositorEffect.EffectCallbackType;
   /**
    * The callback is called before our transparent rendering pass, but after our sky is rendered and we've created our back buffers.
    */
-  static readonly EFFECT_CALLBACK_TYPE_PRE_TRANSPARENT: int;
+  static readonly EFFECT_CALLBACK_TYPE_PRE_TRANSPARENT: _GDNativeEnums.CompositorEffect.EffectCallbackType;
   /**
    * The callback is called after our transparent rendering pass, but before any built-in post-processing effects and output to our render target.
    */
-  static readonly EFFECT_CALLBACK_TYPE_POST_TRANSPARENT: int;
+  static readonly EFFECT_CALLBACK_TYPE_POST_TRANSPARENT: _GDNativeEnums.CompositorEffect.EffectCallbackType;
   /** Represents the size of the {@link EffectCallbackType} enum. */
-  static readonly EFFECT_CALLBACK_TYPE_MAX: int;
+  static readonly EFFECT_CALLBACK_TYPE_MAX: _GDNativeEnums.CompositorEffect.EffectCallbackType;
+  static readonly EffectCallbackType: typeof _GDNativeEnums.CompositorEffect.EffectCallbackType;
+  static readonly [__native_enum_qualifiers]: Record<"EffectCallbackType" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface CompositorEffect extends _GDGetClassStaticProps<typeof CompositorEffect> {}
+
+declare namespace CompositorEffect {
+  export type EffectCallbackType = _GDNativeEnums.CompositorEffect.EffectCallbackType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.CompositorEffect {
+  const enum EffectCallbackType {
+    EFFECT_CALLBACK_TYPE_PRE_OPAQUE = 0,
+    EFFECT_CALLBACK_TYPE_POST_OPAQUE = 1,
+    EFFECT_CALLBACK_TYPE_POST_SKY = 2,
+    EFFECT_CALLBACK_TYPE_PRE_TRANSPARENT = 3,
+    EFFECT_CALLBACK_TYPE_POST_TRANSPARENT = 4,
+    EFFECT_CALLBACK_TYPE_MAX = 5,
+  }
 }

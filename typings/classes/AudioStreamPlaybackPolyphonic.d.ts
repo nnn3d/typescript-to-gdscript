@@ -13,7 +13,7 @@ declare class AudioStreamPlaybackPolyphonic extends AudioStreamPlayback {
    * This ID becomes invalid when the stream ends (if it does not loop), when the {@link AudioStreamPlaybackPolyphonic} is stopped, or when {@link stop_stream} is called.
    * This function returns {@link INVALID_ID} if the amount of streams currently playing equals {@link AudioStreamPolyphonic.polyphony}. If you need a higher amount of maximum polyphony, raise this value.
    */
-  play_stream(stream: AudioStream, from_offset?: float, volume_db?: float, pitch_scale?: float, playback_type?: int, bus?: string): int;
+  play_stream(stream: AudioStream, from_offset?: float, volume_db?: float, pitch_scale?: float, playback_type?: _GDNativeEnums.AudioServer.PlaybackType, bus?: string): int;
   /**
    * Change the stream pitch scale. The `stream` argument is an integer ID returned by {@link play_stream}.
    */
@@ -29,4 +29,10 @@ declare class AudioStreamPlaybackPolyphonic extends AudioStreamPlayback {
 
   /** Returned by {@link play_stream} in case it could not allocate a stream for playback. */
   static readonly INVALID_ID: int;
+}
+
+declare interface AudioStreamPlaybackPolyphonic extends _GDGetClassStaticProps<typeof AudioStreamPlaybackPolyphonic> {}
+
+declare namespace AudioStreamPlaybackPolyphonic {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

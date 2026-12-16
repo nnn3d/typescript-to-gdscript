@@ -16,3 +16,7 @@ declare class RDPipelineSpecializationConstant extends RefCounted {
   set_value(value: unknown): void;
   get_value(): unknown;
 }
+
+declare namespace RDPipelineSpecializationConstant {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

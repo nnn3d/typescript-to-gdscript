@@ -36,3 +36,7 @@ declare class PhysicsPointQueryParameters2D extends RefCounted {
   set_position(value: Vector2 | Vector2i): void;
   get_position(): Vector2;
 }
+
+declare namespace PhysicsPointQueryParameters2D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

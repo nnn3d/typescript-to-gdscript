@@ -46,6 +46,8 @@ declare class OpenXRAPIExtension extends RefCounted {
   get_play_space(): int;
   /** Returns the predicted display timing for the current frame. */
   get_predicted_display_time(): int;
+  /** Returns the view count for the primary viewport. */
+  get_primary_view_count(): int;
   /**
    * Returns a pointer to the render state's `XrCompositionLayerProjection` struct.
    * **Note:** This method should only be called from the rendering thread.
@@ -88,7 +90,7 @@ declare class OpenXRAPIExtension extends RefCounted {
   /**
    * Returns {@link OpenXRAPIExtension.OpenXRAlphaBlendModeSupport} denoting if {@link XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND} is really supported, emulated or not supported at all.
    */
-  is_environment_blend_mode_alpha_supported(): int;
+  is_environment_blend_mode_alpha_supported(): _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
   /** Returns `true` if OpenXR is initialized. */
   is_initialized(): boolean;
   /**
@@ -184,9 +186,26 @@ declare class OpenXRAPIExtension extends RefCounted {
 
   // enum OpenXRAlphaBlendModeSupport
   /** Means that {@link XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND} isn't supported at all. */
-  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE: int;
+  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE: _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
   /** Means that {@link XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND} is really supported. */
-  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL: int;
+  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL: _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
   /** Means that {@link XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND} is emulated. */
-  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_EMULATING: int;
+  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_EMULATING: _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
+  static readonly OpenXRAlphaBlendModeSupport: typeof _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
+  static readonly [__native_enum_qualifiers]: Record<"OpenXRAlphaBlendModeSupport" | "ConnectFlags", true>;
+}
+
+declare interface OpenXRAPIExtension extends _GDGetClassStaticProps<typeof OpenXRAPIExtension> {}
+
+declare namespace OpenXRAPIExtension {
+  export type OpenXRAlphaBlendModeSupport = _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.OpenXRAPIExtension {
+  const enum OpenXRAlphaBlendModeSupport {
+    OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE = 0,
+    OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL = 1,
+    OPENXR_ALPHA_BLEND_MODE_SUPPORT_EMULATING = 2,
+  }
 }

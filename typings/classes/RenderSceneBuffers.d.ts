@@ -8,3 +8,7 @@ declare class RenderSceneBuffers extends RefCounted {
    */
   configure(config: RenderSceneBuffersConfiguration): void;
 }
+
+declare namespace RenderSceneBuffers {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

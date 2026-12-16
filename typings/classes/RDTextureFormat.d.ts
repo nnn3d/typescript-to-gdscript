@@ -8,7 +8,7 @@ declare class RDTextureFormat extends RefCounted {
   /** The texture's depth (in pixels). This is always `1` for 2D textures. */
   depth: int;
   /** The texture's pixel data format. */
-  format: int;
+  format: _GDNativeEnums.RenderingDevice.DataFormat;
   /** The texture's height (in pixels). */
   height: int;
   /**
@@ -21,9 +21,9 @@ declare class RDTextureFormat extends RefCounted {
   /** The number of mipmaps available in the texture. */
   mipmaps: int;
   /** The number of samples used when sampling the texture. */
-  samples: int;
+  samples: _GDNativeEnums.RenderingDevice.TextureSamples;
   /** The texture type. */
-  texture_type: int;
+  texture_type: _GDNativeEnums.RenderingDevice.TextureType;
   /** The texture's usage bits, which determine what can be done using the texture. */
   usage_bits: int;
   /** The texture's width (in pixels). */
@@ -32,8 +32,8 @@ declare class RDTextureFormat extends RefCounted {
   get_array_layers(): int;
   set_depth(value: int): void;
   get_depth(): int;
-  set_format(value: int): void;
-  get_format(): int;
+  set_format(value: _GDNativeEnums.RenderingDevice.DataFormat): void;
+  get_format(): _GDNativeEnums.RenderingDevice.DataFormat;
   set_height(value: int): void;
   get_height(): int;
   set_is_discardable(value: boolean): void;
@@ -42,10 +42,10 @@ declare class RDTextureFormat extends RefCounted {
   get_is_resolve_buffer(): boolean;
   set_mipmaps(value: int): void;
   get_mipmaps(): int;
-  set_samples(value: int): void;
-  get_samples(): int;
-  set_texture_type(value: int): void;
-  get_texture_type(): int;
+  set_samples(value: _GDNativeEnums.RenderingDevice.TextureSamples): void;
+  get_samples(): _GDNativeEnums.RenderingDevice.TextureSamples;
+  set_texture_type(value: _GDNativeEnums.RenderingDevice.TextureType): void;
+  get_texture_type(): _GDNativeEnums.RenderingDevice.TextureType;
   set_usage_bits(value: int): void;
   get_usage_bits(): int;
   set_width(value: int): void;
@@ -54,9 +54,13 @@ declare class RDTextureFormat extends RefCounted {
   /**
    * Adds `format` as a valid format for the corresponding {@link RDTextureView}'s {@link RDTextureView.format_override} property. If any format is added as shareable, then the main {@link format} must also be added.
    */
-  add_shareable_format(format: int): void;
+  add_shareable_format(format: _GDNativeEnums.RenderingDevice.DataFormat): void;
   /**
    * Removes `format` from the list of valid formats that the corresponding {@link RDTextureView}'s {@link RDTextureView.format_override} property can be set to.
    */
-  remove_shareable_format(format: int): void;
+  remove_shareable_format(format: _GDNativeEnums.RenderingDevice.DataFormat): void;
+}
+
+declare namespace RDTextureFormat {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

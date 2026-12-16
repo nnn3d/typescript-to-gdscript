@@ -24,11 +24,12 @@ declare class NavigationObstacle2D extends Node2D {
   /** Sets the avoidance radius for the obstacle. */
   radius: float;
   /**
-   * Sets the wanted velocity for the obstacle so other agent's can better predict the obstacle if it is moved with a velocity regularly (every frame) instead of warped to a new position. Does only affect avoidance for the obstacles {@link radius}. Does nothing for the obstacles static vertices.
+   * The wanted velocity for the obstacle, used by other agents to better predict the obstacle if it is moved with a velocity regularly (every frame), instead of warped to a new position.
+   * **Note:** This property only affects avoidance for the obstacle's {@link radius}. Does nothing for the obstacle's static vertices.
    */
   velocity: Vector2;
   /**
-   * The outline vertices of the obstacle. If the vertices are winded in clockwise order agents will be pushed in by the obstacle, else they will be pushed out. Outlines can not be crossed or overlap. Should the vertices using obstacle be warped to a new position agent's can not predict this movement and may get trapped inside the obstacle.
+   * The outline vertices of the obstacle. If the vertices are winded in clockwise order, agents will be pushed in by the obstacle, otherwise they will be pushed out. Outlines cannot be crossed or overlap. If the obstacle is warped to a new position, agents cannot predict this movement and may get trapped inside the obstacle.
    */
   vertices: PackedVector2Array;
   set_affect_navigation_mesh(value: boolean): void;
@@ -64,4 +65,19 @@ declare class NavigationObstacle2D extends Node2D {
    * Sets the {@link RID} of the navigation map this NavigationObstacle node should use and also updates the `obstacle` on the NavigationServer.
    */
   set_navigation_map(navigation_map: RID): void;
+}
+
+declare namespace NavigationObstacle2D {
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

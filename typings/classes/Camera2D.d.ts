@@ -4,7 +4,7 @@
 /** Camera node for 2D scenes. */
 declare class Camera2D extends Node2D {
   /** The Camera2D's anchor point. */
-  anchor_mode: int;
+  anchor_mode: _GDNativeEnums.Camera2D.AnchorMode;
   /**
    * The custom {@link Viewport} node attached to the {@link Camera2D}. If `null` or not a {@link Viewport}, uses the default viewport instead.
    */
@@ -97,7 +97,7 @@ declare class Camera2D extends Node2D {
    */
   position_smoothing_speed: float;
   /** The camera's process callback. */
-  process_callback: int;
+  process_callback: _GDNativeEnums.Camera2D.Camera2DProcessCallback;
   /**
    * If `true`, the camera's view smoothly rotates, via asymptotic smoothing, to align with its target rotation at {@link rotation_smoothing_speed}.
    * **Note:** This property has no effect if {@link ignore_rotation} is `true`.
@@ -112,8 +112,8 @@ declare class Camera2D extends Node2D {
    * **Note:** {@link FontFile.oversampling} does *not* take {@link Camera2D} zoom into account. This means that zooming in/out will cause bitmap fonts and rasterized (non-MSDF) dynamic fonts to appear blurry or pixelated unless the font is part of a {@link CanvasLayer} that makes it ignore camera zoom. To ensure text remains crisp regardless of zoom, you can enable MSDF font rendering by enabling {@link ProjectSettings.gui/theme/default_font_multichannel_signed_distance_field} (applies to the default project font only), or enabling **Multichannel Signed Distance Field** in the import options of a DynamicFont for custom fonts. On system fonts, {@link SystemFont.multichannel_signed_distance_field} can be enabled in the inspector.
    */
   zoom: Vector2;
-  set_anchor_mode(value: int): void;
-  get_anchor_mode(): int;
+  set_anchor_mode(value: _GDNativeEnums.Camera2D.AnchorMode): void;
+  get_anchor_mode(): _GDNativeEnums.Camera2D.AnchorMode;
   set_custom_viewport(value: Node | null): void;
   get_custom_viewport(): Node | null;
   set_drag_horizontal_enabled(value: boolean): void;
@@ -144,8 +144,8 @@ declare class Camera2D extends Node2D {
   is_position_smoothing_enabled(): boolean;
   set_position_smoothing_speed(value: float): void;
   get_position_smoothing_speed(): float;
-  set_process_callback(value: int): void;
-  get_process_callback(): int;
+  set_process_callback(value: _GDNativeEnums.Camera2D.Camera2DProcessCallback): void;
+  get_process_callback(): _GDNativeEnums.Camera2D.Camera2DProcessCallback;
   set_rotation_smoothing_enabled(value: boolean): void;
   is_rotation_smoothing_enabled(): boolean;
   set_rotation_smoothing_speed(value: float): void;
@@ -163,11 +163,11 @@ declare class Camera2D extends Node2D {
   /**
    * Returns the specified {@link Side}'s margin. See also {@link drag_bottom_margin}, {@link drag_top_margin}, {@link drag_left_margin}, and {@link drag_right_margin}.
    */
-  get_drag_margin(margin: int): float;
+  get_drag_margin(margin: Side): float;
   /**
    * Returns the camera limit for the specified {@link Side}. See also {@link limit_bottom}, {@link limit_top}, {@link limit_left}, and {@link limit_right}.
    */
-  get_limit(margin: int): int;
+  get_limit(margin: Side): int;
   /**
    * Returns the center of the screen from this camera's point of view, in global coordinates.
    * **Note:** The exact targeted position of the camera may be different. See {@link get_target_position}.
@@ -195,20 +195,53 @@ declare class Camera2D extends Node2D {
   /**
    * Sets the specified {@link Side}'s margin. See also {@link drag_bottom_margin}, {@link drag_top_margin}, {@link drag_left_margin}, and {@link drag_right_margin}.
    */
-  set_drag_margin(margin: int, drag_margin: float): void;
+  set_drag_margin(margin: Side, drag_margin: float): void;
   /**
    * Sets the camera limit for the specified {@link Side}. See also {@link limit_bottom}, {@link limit_top}, {@link limit_left}, and {@link limit_right}.
    */
-  set_limit(margin: int, limit: int): void;
+  set_limit(margin: Side, limit: int): void;
 
   // enum AnchorMode
   /** The camera's position is fixed so that the top-left corner is always at the origin. */
-  static readonly ANCHOR_MODE_FIXED_TOP_LEFT: int;
+  static readonly ANCHOR_MODE_FIXED_TOP_LEFT: _GDNativeEnums.Camera2D.AnchorMode;
   /** The camera's position takes into account vertical/horizontal offsets and the screen size. */
-  static readonly ANCHOR_MODE_DRAG_CENTER: int;
+  static readonly ANCHOR_MODE_DRAG_CENTER: _GDNativeEnums.Camera2D.AnchorMode;
   // enum Camera2DProcessCallback
   /** The camera updates during physics frames (see {@link Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS}). */
-  static readonly CAMERA2D_PROCESS_PHYSICS: int;
+  static readonly CAMERA2D_PROCESS_PHYSICS: _GDNativeEnums.Camera2D.Camera2DProcessCallback;
   /** The camera updates during process frames (see {@link Node.NOTIFICATION_INTERNAL_PROCESS}). */
-  static readonly CAMERA2D_PROCESS_IDLE: int;
+  static readonly CAMERA2D_PROCESS_IDLE: _GDNativeEnums.Camera2D.Camera2DProcessCallback;
+  static readonly AnchorMode: typeof _GDNativeEnums.Camera2D.AnchorMode;
+  static readonly Camera2DProcessCallback: typeof _GDNativeEnums.Camera2D.Camera2DProcessCallback;
+  static readonly [__native_enum_qualifiers]: Record<"AnchorMode" | "Camera2DProcessCallback" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface Camera2D extends _GDGetClassStaticProps<typeof Camera2D> {}
+
+declare namespace Camera2D {
+  export type AnchorMode = _GDNativeEnums.Camera2D.AnchorMode;
+  export type Camera2DProcessCallback = _GDNativeEnums.Camera2D.Camera2DProcessCallback;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Camera2D {
+  const enum AnchorMode {
+    ANCHOR_MODE_FIXED_TOP_LEFT = 0,
+    ANCHOR_MODE_DRAG_CENTER = 1,
+  }
+  const enum Camera2DProcessCallback {
+    CAMERA2D_PROCESS_PHYSICS = 0,
+    CAMERA2D_PROCESS_IDLE = 1,
+  }
 }

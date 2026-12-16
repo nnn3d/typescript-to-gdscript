@@ -21,3 +21,7 @@ declare class RefCounted extends GodotObject {
    */
   unreference(): boolean;
 }
+
+declare namespace RefCounted {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -33,3 +33,9 @@ declare class VisualShaderNodeFrame extends VisualShaderNodeResizableBase {
    */
   remove_attached_node(node: int): void;
 }
+
+declare namespace VisualShaderNodeFrame {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

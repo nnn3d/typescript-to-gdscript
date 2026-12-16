@@ -3,7 +3,7 @@
 
 /** A 3D node that has its position automatically updated by the {@link XRServer}. */
 declare class XRNode3D extends Node3D {
-  physics_interpolation_mode: int;
+  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
   /**
    * The name of the pose we're bound to. Which poses a tracker supports is not known during design time.
    * Godot defines number of standard pose names such as `aim` and `grip` but other may be configured within a given {@link XRInterface}.
@@ -45,4 +45,16 @@ declare class XRNode3D extends Node3D {
    * Emitted when the {@link tracker} starts or stops receiving updated tracking data for the {@link pose} being tracked. The `tracking` argument indicates whether the tracker is getting updated tracking data.
    */
   tracking_changed: Signal<[boolean]>;
+}
+
+declare namespace XRNode3D {
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

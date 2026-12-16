@@ -30,3 +30,8 @@ declare class AtlasTexture extends Texture2D {
   set_region(value: Rect2 | Rect2i): void;
   get_region(): Rect2;
 }
+
+declare namespace AtlasTexture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

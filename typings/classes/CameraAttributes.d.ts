@@ -33,3 +33,8 @@ declare class CameraAttributes extends Resource {
   set_exposure_sensitivity(value: float): void;
   get_exposure_sensitivity(): float;
 }
+
+declare namespace CameraAttributes {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

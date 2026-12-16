@@ -19,3 +19,8 @@ declare class FoldableGroup extends Resource {
   /** Emitted when one of the containers of the group is expanded. */
   expanded: Signal<[FoldableContainer]>;
 }
+
+declare namespace FoldableGroup {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -6,31 +6,16 @@ declare class EditorPaths extends GodotObject {
   /**
    * Returns the absolute path to the user's cache folder. This folder should be used for temporary data that can be removed safely whenever the editor is closed (such as generated resource thumbnails).
    * **Default paths per platform:**
-   * [codeblock lang=text]
-   * - Windows: %LOCALAPPDATA%\Godot\
-   * - macOS: ~/Library/Caches/Godot/
-   * - Linux: ~/.cache/godot/
-   * [/codeblock]
    */
   get_cache_dir(): string;
   /**
    * Returns the absolute path to the user's configuration folder. This folder should be used for *persistent* user configuration files.
    * **Default paths per platform:**
-   * [codeblock lang=text]
-   * - Windows: %APPDATA%\Godot\                    (same as `get_data_dir()`)
-   * - macOS: ~/Library/Application Support/Godot/  (same as `get_data_dir()`)
-   * - Linux: ~/.config/godot/
-   * [/codeblock]
    */
   get_config_dir(): string;
   /**
    * Returns the absolute path to the user's data folder. This folder should be used for *persistent* user data files such as installed export templates.
    * **Default paths per platform:**
-   * [codeblock lang=text]
-   * - Windows: %APPDATA%\Godot\                    (same as `get_config_dir()`)
-   * - macOS: ~/Library/Application Support/Godot/  (same as `get_config_dir()`)
-   * - Linux: ~/.local/share/godot/
-   * [/codeblock]
    */
   get_data_dir(): string;
   /**
@@ -49,4 +34,8 @@ declare class EditorPaths extends GodotObject {
    * **Note:** The Steam release of Godot uses self-contained mode by default.
    */
   is_self_contained(): boolean;
+}
+
+declare namespace EditorPaths {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

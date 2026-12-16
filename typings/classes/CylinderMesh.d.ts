@@ -46,3 +46,13 @@ declare class CylinderMesh extends PrimitiveMesh {
   set_top_radius(value: float): void;
   get_top_radius(): float;
 }
+
+declare namespace CylinderMesh {
+  export type PrimitiveType = _GDNativeEnums.Mesh.PrimitiveType;
+  export type ArrayType = _GDNativeEnums.Mesh.ArrayType;
+  export type ArrayCustomFormat = _GDNativeEnums.Mesh.ArrayCustomFormat;
+  export type ArrayFormat = _GDNativeEnums.Mesh.ArrayFormat;
+  export type BlendShapeMode = _GDNativeEnums.Mesh.BlendShapeMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

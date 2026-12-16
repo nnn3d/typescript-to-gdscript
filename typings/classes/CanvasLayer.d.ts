@@ -57,7 +57,7 @@ declare class CanvasLayer extends Node {
   /** Returns the RID of the canvas used by this layer. */
   get_canvas(): RID;
   /**
-   * Returns the transform from the {@link CanvasLayer}s coordinate system to the {@link Viewport}s coordinate system.
+   * Returns the transform from the {@link CanvasLayer}'s coordinate system to the {@link Viewport}'s coordinate system.
    */
   get_final_transform(): Transform2D;
   /**
@@ -71,4 +71,15 @@ declare class CanvasLayer extends Node {
 
   /** Emitted when visibility of the layer is changed. See {@link visible}. */
   visibility_changed: Signal<[]>;
+}
+
+declare namespace CanvasLayer {
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

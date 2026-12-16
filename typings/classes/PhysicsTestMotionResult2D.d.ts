@@ -36,3 +36,7 @@ declare class PhysicsTestMotionResult2D extends RefCounted {
   /** Returns the moving object's travel before collision. */
   get_travel(): Vector2;
 }
+
+declare namespace PhysicsTestMotionResult2D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

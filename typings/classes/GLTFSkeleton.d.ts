@@ -23,3 +23,8 @@ declare class GLTFSkeleton extends Resource {
   set_godot_bone_node(godot_bone_node: Dictionary): void;
   set_unique_names(unique_names: Array<string>): void;
 }
+
+declare namespace GLTFSkeleton {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

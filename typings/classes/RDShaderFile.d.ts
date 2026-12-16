@@ -19,3 +19,8 @@ declare class RDShaderFile extends Resource {
   /** Sets the SPIR-V `bytecode` that will be compiled for the specified `version`. */
   set_bytecode(bytecode: RDShaderSPIRV, version?: string): void;
 }
+
+declare namespace RDShaderFile {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

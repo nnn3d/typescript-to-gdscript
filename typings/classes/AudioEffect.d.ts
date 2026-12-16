@@ -9,3 +9,8 @@ declare class AudioEffect extends Resource {
    */
   _instantiate(): AudioEffectInstance | null;
 }
+
+declare namespace AudioEffect {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -8,3 +8,7 @@ declare class SubtweenTweener extends Tweener {
    */
   set_delay(delay: float): SubtweenTweener;
 }
+
+declare namespace SubtweenTweener {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

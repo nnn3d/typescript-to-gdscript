@@ -204,15 +204,20 @@ declare interface ProjectSettings {
   /** Default {@link AudioBusLayout} resource file to use in the project, unless overridden by the scene. */
   'audio/buses/default_bus_layout': string;
   /**
+   * The name of the audio bus to play GUI theme audio in (case-sensitive). All sounds played using {@link Control} theme items will go through the bus specified in {@link audio/buses/gui_theme_bus}. This can be used to put UI sounds in a dedicated audio bus, which allows for adjusting UI volume independently from other sounds in the project.
+   * If the specified audio bus doesn't exist, audio will play on the `Master` bus instead.
+   */
+  'audio/buses/gui_theme_bus': string;
+  /**
    * Specifies the audio driver to use. This setting is platform-dependent as each platform supports different audio drivers. If left empty, the default audio driver will be used.
-   * The `Dummy` audio driver disables all audio playback and recording, which is useful for non-game applications as it reduces CPU usage. It also prevents the engine from appearing as an application playing audio in the OS' audio mixer.
-   * To query the value that is being used at run-time (which may be overridden by command-line arguments or headless mode), use {@link AudioServer.get_driver_name}.
+   * The `Dummy` audio driver disables all audio playback and recording, which is useful for non-game applications as it reduces CPU usage. It also prevents the engine from appearing as an application playing audio in the OS's audio mixer.
+   * To query the value that is being used at runtime (which may be overridden by command-line arguments or headless mode), use {@link AudioServer.get_driver_name}.
    * **Note:** The driver in use can be overridden at runtime via the `--audio-driver` command line argument ($DOCS_URL/tutorials/editor/command_line_tutorial.html).
    */
   'audio/driver/driver': string;
   /**
    * If `true`, microphone input will be allowed. This requires appropriate permissions to be set when exporting to Android or iOS.
-   * **Note:** If the operating system blocks access to audio input devices (due to the user's privacy settings), audio capture will only return silence. On Windows, make sure that apps are allowed to access the microphone in the OS' privacy settings.
+   * **Note:** If the operating system blocks access to audio input devices (due to the user's privacy settings), audio capture will only return silence. On Windows, make sure that apps are allowed to access the microphone in the OS's privacy settings.
    */
   'audio/driver/enable_input': boolean;
   /**
@@ -238,7 +243,7 @@ declare interface ProjectSettings {
   'audio/driver/output_latency.web': int;
   /**
    * The base strength of the panning effect for all {@link AudioStreamPlayer2D} nodes. The panning strength can be further scaled on each Node using {@link AudioStreamPlayer2D.panning_strength}. A value of `0.0` disables stereo panning entirely, leaving only volume attenuation in place. A value of `1.0` completely mutes one of the channels if the sound is located exactly to the left (or right) of the listener.
-   * The default value of `0.5` is tuned for headphones. When using speakers, you may find lower values to sound better as speakers have a lower stereo separation compared to headphones.
+   * The default value of `0.5` is tuned for headphones which means that the opposite side channel goes no lower than 50% of the volume of the nearside channel. You may find that you can set this value higher for speakers to have the same effect since both ears can hear from each speaker.
    */
   'audio/general/2d_panning_strength': float;
   /**
@@ -421,6 +426,10 @@ declare interface ProjectSettings {
    */
   'debug/gdscript/warnings/native_method_override': int;
   /**
+   * When set to **Warn** or **Error**, produces a warning or an error respectively when an `@onready` initializer uses a cast on a `$GetNodeLiteral`, because it may unexpectedly assign `null`.
+   */
+  'debug/gdscript/warnings/onready_with_cast': int;
+  /**
    * When set to **Warn** or **Error**, produces a warning or an error respectively when the `@onready` annotation is used together with the `@export` annotation, since it may not behave as expected.
    */
   'debug/gdscript/warnings/onready_with_export': int;
@@ -600,10 +609,12 @@ declare interface ProjectSettings {
   /** When set to `true`, produces a warning when a varying is never used. */
   'debug/shader_language/warnings/unused_varying': boolean;
   /**
-   * Color of the avoidance agents radius, visible when "Visible Avoidance" is enabled in the Debug menu.
+   * Color of the avoidance agents' radius, visible when "Visible Avoidance" is enabled in the Debug menu.
    */
   'debug/shapes/avoidance/2d/agents_radius_color': Color;
-  /** If enabled, displays avoidance agents radius when "Visible Avoidance" is enabled in the Debug menu. */
+  /**
+   * If enabled, displays avoidance agents' radius when "Visible Avoidance" is enabled in the Debug menu.
+   */
   'debug/shapes/avoidance/2d/enable_agents_radius': boolean;
   /**
    * If enabled, displays avoidance obstacles radius when "Visible Avoidance" is enabled in the Debug menu.
@@ -634,10 +645,12 @@ declare interface ProjectSettings {
    */
   'debug/shapes/avoidance/2d/obstacles_static_face_pushout_color': Color;
   /**
-   * Color of the avoidance agents radius, visible when "Visible Avoidance" is enabled in the Debug menu.
+   * Color of the avoidance agents' radius, visible when "Visible Avoidance" is enabled in the Debug menu.
    */
   'debug/shapes/avoidance/3d/agents_radius_color': Color;
-  /** If enabled, displays avoidance agents radius when "Visible Avoidance" is enabled in the Debug menu. */
+  /**
+   * If enabled, displays avoidance agents' radius when "Visible Avoidance" is enabled in the Debug menu.
+   */
   'debug/shapes/avoidance/3d/enable_agents_radius': boolean;
   /**
    * If enabled, displays avoidance obstacles radius when "Visible Avoidance" is enabled in the Debug menu.
@@ -889,6 +902,10 @@ declare interface ProjectSettings {
    */
   'display/window/size/borderless': boolean;
   /**
+   * If `true`, allows the user to toggle fullscreen mode by pressing the shortcut defined in {@link input/ui_toggle_fullscreen} (`Alt + Enter` by default).
+   */
+  'display/window/size/enable_toggle_fullscreen_shortcut': boolean;
+  /**
    * Main window content is expanded to the full size of the window. Unlike a borderless window, the frame is left intact and can be used to resize the window, and the title bar is transparent, but has minimize/maximize/close buttons.
    * **Note:** This setting is implemented only on macOS.
    */
@@ -1013,7 +1030,7 @@ declare interface ProjectSettings {
   'dotnet/project/assembly_reload_attempts': int;
   /**
    * Directory that contains the `.sln` file. By default, the `.sln` files is in the root of the project directory, next to the `project.godot` and `.csproj` files.
-   * Changing this value allows setting up a multi-project scenario where there are multiple `.csproj`. Keep in mind that the Godot project is considered one of the C# projects in the workspace and it's root directory should contain the `project.godot` and `.csproj` next to each other.
+   * Change this value to set up a multi-project scenario where there are multiple `.csproj` files. Keep in mind that the Godot project is considered one of the C# projects in the workspace and its root directory should contain the `project.godot` and `.csproj` files next to each other.
    */
   'dotnet/project/solution_directory': string;
   /**
@@ -1091,26 +1108,19 @@ declare interface ProjectSettings {
   /** What to use to separate node name from number. This is mostly an editor setting. */
   'editor/naming/node_name_num_separator': int;
   /**
-   * When generating scene file names from scene root node, set the type of casing to use in this project. This is mostly an editor setting.
+   * When generating scene file names from scene root node, set the type of casing to use in this project. This is mostly an editor setting. Uses the same options as {@link ScriptLanguage.ScriptNameCasing}.
    */
   'editor/naming/scene_name_casing': int;
   /**
-   * When generating script file names from the selected node, set the type of casing to use in this project. This is mostly an editor setting.
+   * When generating script file names from the selected node, set the type of casing to use in this project. This is mostly an editor setting. See {@link ScriptLanguage.ScriptNameCasing} for possible values.
    */
   'editor/naming/script_name_casing': int;
   /**
    * The command-line arguments to append to Godot's own command line when running the project. This doesn't affect the editor itself.
    * It is possible to make another executable run Godot by using the `%command%` placeholder. The placeholder will be replaced with Godot's own command line. Program-specific arguments should be placed *before* the placeholder, whereas Godot-specific arguments should be placed *after* the placeholder.
    * For example, this can be used to force the project to run on the dedicated GPU in an NVIDIA Optimus system on Linux:
-   * [codeblock lang=text]
-   * prime-run %command%
-   * [/codeblock]
    */
   'editor/run/main_run_args': string;
-  /**
-   * Text-based file extensions to include in the script editor's "Find in Files" feature. You can add e.g. `tscn` if you wish to also parse your scene files, especially if you use built-in scripts which are serialized in the scene files.
-   */
-  'editor/script/search_in_file_extensions': PackedStringArray;
   /**
    * Search path for project-specific script templates. Godot will search for script templates both in the editor-specific path and in this project-specific path.
    */
@@ -1144,6 +1154,12 @@ declare interface ProjectSettings {
    */
   'filesystem/import/fbx2gltf/enabled.web': boolean;
   /**
+   * Determines what strategy to use when inferring the top/left/right/bottom {@link Control} to focus if no neighbor is defined.
+   * - **Legacy** is the old focus strategy up until Godot 4.8. It shouldn't be used for new projects, as the new default (Balloon) yields more intuitive results.
+   * - **Balloon** searches for both the closest and most aligned {@link Control} node in the input direction, akin to an expanding balloon which stops at the first node it finds.
+   */
+  'gui/common/auto_focus_strategy': int;
+  /**
    * Default value for {@link ScrollContainer.scroll_deadzone}, which will be used for all {@link ScrollContainer}s unless overridden.
    */
   'gui/common/default_scroll_deadzone': int;
@@ -1173,6 +1189,11 @@ declare interface ProjectSettings {
   'gui/common/swap_cancel_ok': int;
   /** Maximum undo/redo history size for {@link TextEdit} fields. */
   'gui/common/text_edit_undo_stack_max_size': int;
+  /**
+   * If set to `true`, multichannel signed distance field (MSDF) glyph shapes are scaled using the divisor used before Godot 4.8, which was incorrect and made MSDF text render about 6.67% larger than intended.
+   * This setting is provided for compatibility with existing projects that relied on the incorrect scaling and would otherwise have their layout shifted by the fix. New projects should leave this disabled.
+   */
+  'gui/fonts/compatibility/msdf_legacy_scaling': boolean;
   /**
    * If set to `true` and {@link display/window/stretch/mode} is set to `"canvas_items"`, font and {@link DPITexture} oversampling is enabled in the main window. Use {@link Viewport.oversampling} to control oversampling in other viewports and windows.
    */
@@ -1330,6 +1351,8 @@ declare interface ProjectSettings {
    * **Note:** Default `ui_*` actions cannot be removed as they are necessary for the internal logic of several {@link Control}s. The events assigned to the action can however be modified.
    */
   'input/ui_graph_delete': Dictionary;
+  /** macOS specific override for the shortcut to delete a {@link GraphNode} in a {@link GraphEdit}. */
+  'input/ui_graph_delete.macos': Dictionary;
   /**
    * Default {@link InputEventAction} to duplicate a {@link GraphNode} in a {@link GraphEdit}.
    * **Note:** Default `ui_*` actions cannot be removed as they are necessary for the internal logic of several {@link Control}s. The events assigned to the action can however be modified.
@@ -1614,6 +1637,13 @@ declare interface ProjectSettings {
    */
   'input/ui_text_toggle_insert_mode': Dictionary;
   /**
+   * Default {@link InputEventAction} to toggle fullscreen mode on the main window. This input action is only effective if {@link display/window/size/enable_toggle_fullscreen_shortcut} is `true`. Game embedding currently does not make use of this shortcut, as it does not support fullscreen mode.
+   * **Note:** Default `ui_*` actions cannot be removed as they are necessary for the internal logic of several {@link Control}s. The events assigned to the action can however be modified.
+   */
+  'input/ui_toggle_fullscreen': Dictionary;
+  /** macOS specific override for the shortcut to toggle fullscreen mode on the main window. */
+  'input/ui_toggle_fullscreen.macos': Dictionary;
+  /**
    * Default {@link InputEventAction} to undo the most recent action.
    * **Note:** Default `ui_*` actions cannot be removed as they are necessary for the internal logic of several {@link Control}s. The events assigned to the action can however be modified.
    */
@@ -1642,6 +1672,11 @@ declare interface ProjectSettings {
    */
   'input_devices/compatibility/legacy_just_pressed_behavior': boolean;
   /**
+   * If `true`, disables bulk processing of raw input, enable it if you want to process `WM_INPUT` messages directly. Enabling this setting will significantly decrease performance with high polling rate devices.
+   * **Note:** This property is implemented only on Windows.
+   */
+  'input_devices/compatibility/windows/disable_raw_event_bulk_processing': boolean;
+  /**
    * If `true`, joypad input (including motion sensors) and LED light changes will be ignored and joypad vibration will be stopped when the application is not focused.
    */
   'input_devices/joypads/ignore_joypad_on_unfocused_application': boolean;
@@ -1663,7 +1698,10 @@ declare interface ProjectSettings {
    * If `true`, disables the scroll deadzone on Android, allowing even very small scroll movements to be registered. This may increase scroll sensitivity but can also lead to unintended scrolling from slight finger movements.
    */
   'input_devices/pointing/android/disable_scroll_deadzone': boolean;
-  /** If `true`, long press events on an Android touchscreen are transformed into right click events. */
+  /**
+   * If `true`, long press events on an Android touchscreen are transformed into right click events.
+   * **Note:** Some control nodes might ignore this event, use {@link InputEventScreenTouch.long_press} instead.
+   */
   'input_devices/pointing/android/enable_long_press_as_right_click': boolean;
   /** If `true`, multi-touch pan and scale gestures are enabled on Android devices. */
   'input_devices/pointing/android/enable_pan_and_scale_gestures': boolean;
@@ -1681,6 +1719,11 @@ declare interface ProjectSettings {
    * If `true`, the accelerometer sensor is enabled and {@link Input.get_accelerometer} returns valid data.
    */
   'input_devices/sensors/enable_accelerometer': boolean;
+  /**
+   * If `true`, the device orientation sensor is enabled and {@link Input.get_device_orientation} returns valid data. This uses hardware-level sensor fusion (rotation vector on Android, `CMDeviceMotion.attitude` on iOS) to provide a stable device orientation quaternion without drift.
+   * **Note:** On Android, this registers `TYPE_GAME_ROTATION_VECTOR` (preferred, no magnetometer) or `TYPE_ROTATION_VECTOR` (fallback). On iOS, the attitude is read from the already-active `CMMotionManager.deviceMotion`.
+   */
+  'input_devices/sensors/enable_device_orientation': boolean;
   /** If `true`, the gravity sensor is enabled and {@link Input.get_gravity} returns valid data. */
   'input_devices/sensors/enable_gravity': boolean;
   /** If `true`, the gyroscope sensor is enabled and {@link Input.get_gyroscope} returns valid data. */
@@ -3099,6 +3142,21 @@ declare interface ProjectSettings {
    */
   'rendering/lightmapping/probe_capture/update_speed': float;
   /**
+   * If `true`, screen-space contact shadows are enabled. These catch small-scale shadows that shadow maps miss, such as foliage, crevices, and the contact points where objects meet surfaces. Contact shadows are also cast by objects that have their {@link GeometryInstance3D.cast_shadow} property set to {@link GeometryInstance3D.SHADOW_CASTING_SETTING_OFF}, which can be useful for performance reasons.
+   * **Note:** Only objects visible on screen can cast screen-space contact shadows. Objects outside the viewport, occluded by other geometry, or using the {@link GeometryInstance3D.cast_shadow} property set to {@link GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY} will not contribute.
+   * **Note:** Screen-space contact shadows are only supported in the Forward+ renderer, not Mobile or Compatibility.
+   * **Note:** Screen-space contact shadows only affect {@link DirectionalLight3D} nodes that have shadows enabled. The {@link DirectionalLight3D} node must also have {@link Light3D.shadow_contact_shadows_allow} set to `true`.
+   */
+  'rendering/lights_and_shadows/contact_shadow/enabled': boolean;
+  /**
+   * Controls the maximum distance contact shadows can be cast from their caster. Higher settings sample further along the shadow ray, at a moderate performance cost. Note that the effective maximum distance depends on the distance between the camera and object, as well as the 3D rendering resolution (determined by the viewport resolution multiplied by {@link rendering/scaling_3d/scale}).
+   */
+  'rendering/lights_and_shadows/contact_shadow/shadow_length': int;
+  /**
+   * The assumed depth thickness of surfaces, as a fraction of the depth range. A larger value widens the depth interval in which an occluder is considered to block light, which can fill in gaps in thin geometry but may also cause shadows to bleed through surfaces if set too high.
+   */
+  'rendering/lights_and_shadows/contact_shadow/surface_thickness': float;
+  /**
    * Use 16 bits for the directional shadow depth map. Enabling this results in shadows having less precision and may result in shadow acne, but can lead to performance improvements on some devices.
    */
   'rendering/lights_and_shadows/directional_shadow/16_bits': boolean;
@@ -3112,7 +3170,7 @@ declare interface ProjectSettings {
   'rendering/lights_and_shadows/directional_shadow/size.mobile': int;
   /**
    * Quality setting for shadows cast by {@link DirectionalLight3D}s. Higher quality settings use more samples when reading from shadow maps and are thus slower. Low quality settings may result in shadows looking grainy.
-   * **Note:** The Soft Very Low setting will automatically multiply *constant* shadow blur by 0.75x to reduce the amount of noise visible. This automatic blur change only affects the constant blur factor defined in {@link Light3D.shadow_blur}, not the variable blur performed by {@link DirectionalLight3D}s' {@link Light3D.light_angular_distance}.
+   * **Note:** The **Soft Very Low** option will automatically multiply all *constant* shadow blur by `0.75` to reduce the amount of noticeable noise. This automatic blur change only affects the constant blur factor defined in {@link Light3D.shadow_blur}, not the variable blur performed by {@link DirectionalLight3D}'s {@link Light3D.light_angular_distance}.
    * **Note:** The Soft High and Soft Ultra settings will automatically multiply *constant* shadow blur by 1.5× and 2× respectively to make better use of the increased sample count. This increased blur also improves stability of dynamic object shadows.
    */
   'rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality': int;
@@ -3120,6 +3178,11 @@ declare interface ProjectSettings {
    * Lower-end override for {@link rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality} on mobile devices, due to performance concerns or driver support.
    */
   'rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile': int;
+  /**
+   * If `true`, approximates local multi-bounce global illumination in ambient occlusion by integrating albedo information.
+   * **Note:** Multi-bounce occlusion is only supported in the Forward+ rendering method.
+   */
+  'rendering/lights_and_shadows/multi_bounce_occlusion/enabled': boolean;
   /**
    * Use 16 bits for the omni/spot shadow depth map. Enabling this results in shadows having less precision and may result in shadow acne, but can lead to performance improvements on some devices.
    */
@@ -3150,7 +3213,7 @@ declare interface ProjectSettings {
   'rendering/lights_and_shadows/positional_shadow/atlas_size.mobile': int;
   /**
    * Quality setting for shadows cast by {@link OmniLight3D}s and {@link SpotLight3D}s. Higher quality settings use more samples when reading from shadow maps and are thus slower. Low quality settings may result in shadows looking grainy.
-   * **Note:** The Soft Very Low setting will automatically multiply *constant* shadow blur by 0.75x to reduce the amount of noise visible. This automatic blur change only affects the constant blur factor defined in {@link Light3D.shadow_blur}, not the variable blur performed by {@link DirectionalLight3D}s' {@link Light3D.light_angular_distance}.
+   * **Note:** The **Soft Very Low** option will automatically multiply all *constant* shadow blur by `0.75` to reduce the amount of noticeable noise. This automatic blur change only affects the constant blur factor defined in {@link Light3D.shadow_blur}, not the variable blur performed by {@link DirectionalLight3D}'s {@link Light3D.light_angular_distance}.
    * **Note:** The Soft High and Soft Ultra settings will automatically multiply shadow blur by 1.5× and 2× respectively to make better use of the increased sample count. This increased blur also improves stability of dynamic object shadows.
    */
   'rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality': int;
@@ -3178,6 +3241,12 @@ declare interface ProjectSettings {
    * **Note:** When using the Compatibility renderer, most mobile devices (and all web exports) will be limited to a maximum size of 1024 due to hardware constraints.
    */
   'rendering/limits/global_shader_variables/buffer_size': int;
+  /**
+   * Max number of decals that can be rendered in a frame. This is further limited by hardware support. Setting this low will reduce memory usage, may decrease shader compile times, and may result in faster rendering on low-end, mobile, or web devices.
+   * **Note:** This setting is only effective when using the Compatibility rendering method, not Forward+ and Mobile.
+   * **Note:** Regardless of this setting's value, the number of decals on each surface is limited to 8.
+   */
+  'rendering/limits/opengl/max_decals': int;
   /**
    * Max number of omnilights and spotlights renderable per object. At the default value of 8, this means that each surface can be affected by up to 8 omnilights and 8 spotlights. This is further limited by hardware support and {@link rendering/limits/opengl/max_renderable_lights}. Setting this low will slightly reduce memory usage, may decrease shader compile times, and may result in faster rendering on low-end, mobile, or web devices.
    * **Note:** This setting is only effective when using the Compatibility rendering method, not Forward+ and Mobile.
@@ -3472,12 +3541,12 @@ declare interface ProjectSettings {
    */
   'rendering/textures/basis_universal/zstd_supercompression_level': int;
   /**
-   * The default texture filtering mode to use for {@link CanvasItem}s built-in texture. In shaders, this texture is accessed as `TEXTURE`.
+   * The default texture filtering mode to use for {@link CanvasItem}'s built-in texture. In shaders, this texture is accessed as `TEXTURE`.
    * **Note:** For pixel art aesthetics, see also {@link rendering/2d/snap/snap_2d_vertices_to_pixel} and {@link rendering/2d/snap/snap_2d_transforms_to_pixel}.
    */
   'rendering/textures/canvas_textures/default_texture_filter': int;
   /**
-   * The default texture repeating mode to use for {@link CanvasItem}s built-in texture. In shaders, this texture is accessed as `TEXTURE`.
+   * The default texture repeating mode to use for {@link CanvasItem}'s built-in texture. In shaders, this texture is accessed as `TEXTURE`.
    */
   'rendering/textures/canvas_textures/default_texture_repeat': int;
   /**
@@ -3512,6 +3581,36 @@ declare interface ProjectSettings {
    * If `true`, the texture importer will import lossless textures using the PNG format. Otherwise, it will default to using WebP.
    */
   'rendering/textures/lossless_compression/force_png': boolean;
+  /**
+   * If `true`, enables texture streaming. This system dynamically loads and unloads texture mipmaps based on visibility, reducing VRAM usage. Useful for projects with many large textures.
+   */
+  'rendering/textures/streaming/enabled': boolean;
+  /**
+   * The time (in milliseconds) per mipmap level of quality decay for textures that are no longer visible. When a streamed texture is not requested by the feedback system (e.g., it's off-screen or occluded), its resolution will gradually decrease by one mipmap level for each interval of this duration.
+   * For example, with the default value of `5000` ms, a texture that hasn't been visible for 10 seconds will have its quality reduced by 2 mipmap levels.
+   * Set to `0` to disable inactivity decay entirely, keeping textures at their last requested resolution indefinitely.
+   */
+  'rendering/textures/streaming/inactivity_decay_rate_ms': int;
+  /**
+   * The maximum LOD (mipmap level) that streamed textures can load. Lower values allow higher resolution textures but use more VRAM. Valid values are `0` (full resolution) to `13` (lowest resolution).
+   */
+  'rendering/textures/streaming/max_lod': int;
+  /**
+   * The maximum number of texture streaming operations (loading/unloading mipmaps) per second. Higher values allow faster adaptation to scene changes but may impact performance.
+   */
+  'rendering/textures/streaming/max_ops_per_second': int;
+  /**
+   * If `true`, limits the maximum VRAM allocated for streamed textures to the value specified in {@link rendering/textures/streaming/memory_budget_mb}. If exceeded, the system reduces the resolution of textures to stay within budget.
+   */
+  'rendering/textures/streaming/memory_budget_enabled': boolean;
+  /**
+   * The maximum VRAM (in megabytes) allocated for streamed textures. If exceeded, the system reduces the resolution of less important textures to stay within budget.
+   */
+  'rendering/textures/streaming/memory_budget_mb': int;
+  /**
+   * The minimum LOD (mipmap level) that streamed textures start at when loaded. Higher values result in lower initial resolution and faster loading. Valid values are `0` (full resolution) to `13` (lowest resolution).
+   */
+  'rendering/textures/streaming/min_lod': int;
   /**
    * If `true`, the GPU texture compressor will cache the local RenderingDevice and its resources (shaders and pipelines), making subsequent imports faster at the cost of increased memory usage.
    */
@@ -3559,18 +3658,6 @@ declare interface ProjectSettings {
   /**
    * If {@link rendering/vrs/mode} is set to **Texture**, this is the path to default texture loaded as the VRS image.
    * The texture *must* use a lossless compression format so that colors can be matched precisely. The following VRS densities are mapped to various colors, with brighter colors representing a lower level of shading precision:
-   * [codeblock lang=text]
-   * - 1×1 = rgb(0, 0, 0)     - #000000
-   * - 1×2 = rgb(0, 85, 0)    - #005500
-   * - 2×1 = rgb(85, 0, 0)    - #550000
-   * - 2×2 = rgb(85, 85, 0)   - #555500
-   * - 2×4 = rgb(85, 170, 0)  - #55aa00
-   * - 4×2 = rgb(170, 85, 0)  - #aa5500
-   * - 4×4 = rgb(170, 170, 0) - #aaaa00
-   * - 4×8 = rgb(170, 255, 0) - #aaff00 - Not supported on most hardware
-   * - 8×4 = rgb(255, 170, 0) - #ffaa00 - Not supported on most hardware
-   * - 8×8 = rgb(255, 255, 0) - #ffff00 - Not supported on most hardware
-   * [/codeblock]
    */
   'rendering/vrs/texture': string;
   /**
@@ -3585,6 +3672,10 @@ declare interface ProjectSettings {
   'xr/openxr/binding_modifiers/analog_threshold': boolean;
   /** If `true`, enables the D-pad binding modifier if supported by the XR runtime. */
   'xr/openxr/binding_modifiers/dpad_binding': boolean;
+  /**
+   * If `true`, and {@link xr/openxr/view_configuration} is set to `Stereo with Foveated Inset`, and foveated inset is supported, Godot will add and configure an {@link OpenXRFoveatedInsetViewport} node for rendering the foveated inset.
+   */
+  'xr/openxr/create_default_foveated_inset_viewport': boolean;
   /** Action map configuration to load by default. */
   'xr/openxr/default_action_map': string;
   /** If `true`, Godot will setup and initialize OpenXR on startup. */
@@ -3610,6 +3701,11 @@ declare interface ProjectSettings {
    * **Note:** This feature should not be enabled in conjunction with Application Space Warp, if supported this replaces ASW.
    */
   'xr/openxr/extensions/frame_synthesis': boolean;
+  /**
+   * If `true` the Y value of the motion vectors submitted to the frame synthesis extension will be flipped.
+   * **Note:** Since this is only needed on some platforms, it should usually be set using a feature tag, for example, to target Android XR: `xr/openxr/extensions/frame_synthesis/flip_y.androidxr`
+   */
+  'xr/openxr/extensions/frame_synthesis/flip_y': boolean;
   /** If `true` the hand interaction profile extension will be activated if supported by the platform. */
   'xr/openxr/extensions/hand_interaction_profile': boolean;
   /**
@@ -3632,34 +3728,22 @@ declare interface ProjectSettings {
    * **Note:** This relates to the core OpenXR render model extension and has no relation to any vendor render model extensions.
    */
   'xr/openxr/extensions/render_model': boolean;
-  /**
-   * The April Tag marker types the built-in marker tracking is set to recognize (if April Tag marker tracking is available and enabled).
-   */
-  'xr/openxr/extensions/spatial_entity/april_tag_dict': int;
-  /**
-   * The ArUco marker types the built-in marker tracking is set to recognize (if ArUco marker tracking is available and enabled).
-   */
-  'xr/openxr/extensions/spatial_entity/aruco_dict': int;
+  /** Specifies the starting bounds for the main spatial container, in meters. */
+  'xr/openxr/extensions/spatial_container/bounds': Vector3;
+  /** Specifies the bounds mode, `bounded` or `immersive`, for the main spatial container. */
+  'xr/openxr/extensions/spatial_container/bounds_mode': int;
+  /** Enables the spatial container extension. */
+  'xr/openxr/extensions/spatial_container/enabled': boolean;
   /**
    * If `true`, we enable the built-in logic for handling anchors. Godot will query (persistent) anchors and manage {@link OpenXRAnchorTracker} instances for you. If disabled you'll need to create your own spatial and persistence context and perform your own discovery queries.
    * **Note:** This functionality requires that spatial anchors are supported and enabled.
    */
   'xr/openxr/extensions/spatial_entity/enable_builtin_anchor_detection': boolean;
   /**
-   * If `true`, we enable the built-in logic for handling marker tracking. Godot will query markers and manage {@link OpenXRMarkerTracker} instances for you. If disabled you'll need to create your own spatial context and perform your own discovery queries.
-   * **Note:** This functionality requires that marker tracking is supported and enabled.
-   */
-  'xr/openxr/extensions/spatial_entity/enable_builtin_marker_tracking': boolean;
-  /**
    * If `true`, we enable the built-in logic for handling plane detection. Godot will query detected planes (walls, floors, ceilings, etc.) and manage {@link OpenXRPlaneTracker} instances for you. If disabled you'll need to create your own spatial context and perform your own discovery queries.
    * **Note:** This functionality requires that plane tracking is supported and enabled.
    */
   'xr/openxr/extensions/spatial_entity/enable_builtin_plane_detection': boolean;
-  /**
-   * If `true`, support for the marker tracking extension is requested. If supported, you will be able to query information about markers detected by the XR runtime, e.g. QR codes, aruca markers and april tags.
-   * **Note:** This requires that the OpenXR spatial entities and marker tracking extensions are supported by the XR runtime. If not supported this setting will be ignored. {@link xr/openxr/extensions/spatial_entity/enabled} must be enabled for this setting to be used.
-   */
-  'xr/openxr/extensions/spatial_entity/enable_marker_tracking': boolean;
   /**
    * If `true`, support for the persistent anchors extension is requested. If supported, you will be able to store spatial anchors and they will be restored on application startup.
    * **Note:** This requires that the OpenXR spatial entities, spatial anchors, and spatial persistence extensions are supported by the XR runtime. If not supported this setting will be ignored. {@link xr/openxr/extensions/spatial_entity/enabled} and {@link xr/openxr/extensions/spatial_entity/enable_spatial_anchors} must be enabled for this setting to be used.
@@ -3680,6 +3764,24 @@ declare interface ProjectSettings {
    * **Note:** This requires that the OpenXR spatial entities extension is supported by the XR runtime. If not supported this setting will be ignored.
    */
   'xr/openxr/extensions/spatial_entity/enabled': boolean;
+  /**
+   * The April Tag marker type the built-in marker tracking is set to recognize (if April Tag marker tracking is available and enabled).
+   */
+  'xr/openxr/extensions/spatial_entity/marker_tracking/april_tag_dict': int;
+  /**
+   * The ArUco marker type the built-in marker tracking is set to recognize (if ArUco marker tracking is available and enabled).
+   */
+  'xr/openxr/extensions/spatial_entity/marker_tracking/aruco_dict': int;
+  /**
+   * If `true`, support for the marker tracking extension is requested. If supported, you will be able to query information about markers detected by the XR runtime, e.g., QR codes, ArUco markers, and April tags.
+   * **Note:** This requires that the OpenXR spatial entities and marker tracking extensions are supported by the XR runtime. If not supported this setting will be ignored. {@link xr/openxr/extensions/spatial_entity/enabled} must be enabled for this setting to be used.
+   */
+  'xr/openxr/extensions/spatial_entity/marker_tracking/enable': boolean;
+  /**
+   * Enables the built-in logic for handling marker tracking for each selected marker type. Godot will query markers and manage {@link OpenXRMarkerTracker} instances for you. If disabled you'll need to create your own spatial context and perform your own discovery queries.
+   * **Note:** This functionality requires that marker tracking is supported and enabled.
+   */
+  'xr/openxr/extensions/spatial_entity/marker_tracking/enable_builtin_for_types': int;
   /** If `true`, the user presence extension is enabled if available. */
   'xr/openxr/extensions/user_presence': boolean;
   /** Specify whether OpenXR should be configured for an HMD or a hand held device. */
@@ -3699,7 +3801,7 @@ declare interface ProjectSettings {
   'xr/openxr/foveation_level': int;
   /**
    * If `true` and foveation is also enabled, subsampled images will be used on Vulkan. This can improve the performance gain from foveated rendering, especially when using high foveation levels.
-   * **Note:**: Using subsampled images is incompatible with many screen-space rendering features or post-processing effects like FXAA or glow. If any such effects are enabled, subsampled images will automatically be disabled and a warning shown in the log.
+   * **Note:** Using subsampled images is incompatible with many screen-space rendering features or post-processing effects like FXAA or glow. If any such effects are enabled, subsampled images will automatically be disabled and a warning shown in the log.
    */
   'xr/openxr/foveation_with_subsampled_images': boolean;
   /** Specify the default reference space. */
@@ -3720,6 +3822,26 @@ declare interface ProjectSettings {
   'xr/openxr/view_configuration': int;
   /** If `true`, Godot will compile shaders required for XR. */
   'xr/shaders/enabled': boolean;
+  /**
+   * If `true`, enables Dynamic Render Quality for the visionOS XR module. If enabled, you can dynamically set the render quality according to the complexity of your rendered scene. Higher render qualities increase the resolution of the textures provided by the visionOS XR module.
+   */
+  'xr/visionos/dynamic_render_quality/enable': boolean;
+  /**
+   * Set this value to the minimum value that makes sense for your app. The supported range is from `0.0` (exclusive) to `1.0` (inclusive). Setting a maximum render quality that you never use at runtime will use more memory than necessary.
+   */
+  'xr/visionos/dynamic_render_quality/maximum_quality': float;
+  /** Enables and initializes visionOS controller tracking. */
+  'xr/visionos/enable_controller_tracking': boolean;
+  /** Enables and initializes visionOS hand tracking. */
+  'xr/visionos/enable_hand_tracking': boolean;
+  /**
+   * Initial visibility of the system overlays, such as the Home indicator, for the visionOS XR module's immersive scene. Change it at runtime with {@link VisionOSXRInterface.persistent_system_overlays}. See persistentSystemOverlays(_:) (https://developer.apple.com/documentation/swiftui/view/persistentsystemoverlays(_:)).
+   */
+  'xr/visionos/persistent_system_overlays': int;
+  /**
+   * Initial visibility of the user's upper limbs for the visionOS XR module's immersive scene. Change it at runtime with {@link VisionOSXRInterface.upper_limb_visibility}. See upperLimbVisibility(_:) (https://developer.apple.com/documentation/swiftui/scene/upperlimbvisibility(_:)).
+   */
+  'xr/visionos/upper_limb_visibility': int;
 
   /**
    * Adds a custom property info to a property. The dictionary must contain:
@@ -3818,11 +3940,11 @@ declare interface ProjectSettings {
    * Saves the configuration to the `project.godot` file.
    * **Note:** This method is intended to be used by editor plugins, as modified {@link ProjectSettings} can't be loaded back in the running app. If you want to change project settings in exported projects, use {@link save_custom} to save an `override.cfg` file.
    */
-  save(): int;
+  save(): Error;
   /**
    * Saves the configuration to a custom file. The file extension must be `.godot` (to save in text-based {@link ConfigFile} format) or `.binary` (to save in binary format). You can also save an `override.cfg` file, which is also text, but can be used in exported projects unlike other formats.
    */
-  save_custom(file: string | NodePath): int;
+  save_custom(file: string | NodePath): Error;
   /**
    * Defines if the specified setting is considered basic or advanced. Basic settings will always be shown in the project settings. Advanced settings will only be shown if the user enables the "Advanced Settings" option.
    */
@@ -3882,5 +4004,10 @@ declare interface ProjectSettings {
   /** Emitted when any setting is changed, up to once per process frame. */
   settings_changed: Signal<[]>;
 }
-declare const ProjectSettings: ProjectSettings;
+declare const ProjectSettings: ProjectSettings & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace ProjectSettings {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

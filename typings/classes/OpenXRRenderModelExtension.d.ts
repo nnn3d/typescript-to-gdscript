@@ -27,7 +27,7 @@ declare class OpenXRRenderModelExtension extends OpenXRExtensionWrapper {
   /** Returns the current local transform for an animatable node. This is updated every frame. */
   render_model_get_animatable_node_transform(render_model: RID, index: int): Transform3D;
   /** Returns the tracking confidence of the tracking data for the render model. */
-  render_model_get_confidence(render_model: RID): int;
+  render_model_get_confidence(render_model: RID): _GDNativeEnums.XRPose.TrackingConfidence;
   /**
    * Returns the root transform of a render model. This is the tracked position relative to our {@link XROrigin3D} node.
    */
@@ -54,4 +54,8 @@ declare class OpenXRRenderModelExtension extends OpenXRExtensionWrapper {
   render_model_removed: Signal<[RID]>;
   /** Emitted when the top level path associated with a render model changed. */
   render_model_top_level_path_changed: Signal<[RID]>;
+}
+
+declare namespace OpenXRRenderModelExtension {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

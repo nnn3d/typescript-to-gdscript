@@ -62,3 +62,8 @@ declare class NavigationMeshSourceGeometryData3D extends Resource {
    */
   set_vertices(vertices: PackedFloat32Array | Array<unknown>): void;
 }
+
+declare namespace NavigationMeshSourceGeometryData3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

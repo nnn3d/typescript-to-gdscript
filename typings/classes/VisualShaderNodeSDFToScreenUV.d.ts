@@ -6,3 +6,9 @@
  */
 declare class VisualShaderNodeSDFToScreenUV extends VisualShaderNode {
 }
+
+declare namespace VisualShaderNodeSDFToScreenUV {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

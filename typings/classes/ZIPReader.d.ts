@@ -4,7 +4,7 @@
 /** Allows reading the content of a ZIP file. */
 declare class ZIPReader extends RefCounted {
   /** Closes the underlying resources used by this instance. */
-  close(): int;
+  close(): Error;
   /**
    * Returns `true` if the file exists in the loaded zip archive.
    * Must be called after {@link open}.
@@ -20,10 +20,14 @@ declare class ZIPReader extends RefCounted {
    */
   get_files(): PackedStringArray;
   /** Opens the zip archive at the given `path` and reads its file index. */
-  open(path: string | NodePath): int;
+  open(path: string | NodePath): Error;
   /**
    * Loads the whole content of a file in the loaded zip archive into memory and returns it.
    * Must be called after {@link open}.
    */
   read_file(path: string | NodePath, case_sensitive?: boolean): PackedByteArray;
+}
+
+declare namespace ZIPReader {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

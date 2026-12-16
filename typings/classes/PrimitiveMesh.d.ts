@@ -20,7 +20,7 @@ declare class PrimitiveMesh extends Mesh {
   material: Material | null;
   /**
    * If {@link add_uv2} is set, specifies the padding in pixels applied along seams of the mesh. Lower padding values allow making better use of the lightmap texture (resulting in higher texel density), but may introduce visible lightmap bleeding along edges.
-   * If the size of the lightmap texture can't be determined when generating the mesh, UV2 is calculated assuming a texture size of 1024x1024.
+   * If the size of the lightmap texture can't be determined when generating the mesh, UV2 is calculated assuming a texture size of 1024×1024.
    */
   uv2_padding: float;
   set_add_uv2(value: boolean): void;
@@ -45,4 +45,14 @@ declare class PrimitiveMesh extends Mesh {
   get_mesh_arrays(): Array<unknown>;
   /** Request an update of this primitive mesh based on its properties. */
   request_update(): void;
+}
+
+declare namespace PrimitiveMesh {
+  export type PrimitiveType = _GDNativeEnums.Mesh.PrimitiveType;
+  export type ArrayType = _GDNativeEnums.Mesh.ArrayType;
+  export type ArrayCustomFormat = _GDNativeEnums.Mesh.ArrayCustomFormat;
+  export type ArrayFormat = _GDNativeEnums.Mesh.ArrayFormat;
+  export type BlendShapeMode = _GDNativeEnums.Mesh.BlendShapeMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

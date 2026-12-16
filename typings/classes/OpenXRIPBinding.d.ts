@@ -36,3 +36,8 @@ declare class OpenXRIPBinding extends Resource {
   /** Removes this input/output path from this binding. */
   remove_path(path: string | NodePath): void;
 }
+
+declare namespace OpenXRIPBinding {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

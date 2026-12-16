@@ -14,35 +14,35 @@ declare class EditorExportPlatformExtension extends EditorExportPlatform {
    * Creates a PCK archive at `path` for the specified `preset`.
    * This method is called when "Export PCK/ZIP" button is pressed in the export dialog, with "Export as Patch" disabled, and PCK is selected as a file type.
    */
-  _export_pack(preset: EditorExportPreset, debug: boolean, path: string | NodePath, flags: int): int;
+  _export_pack(preset: EditorExportPreset, debug: boolean, path: string | NodePath, flags: int): Error;
   /**
    * Creates a patch PCK archive at `path` for the specified `preset`, containing only the files that have changed since the last patch.
    * This method is called when "Export PCK/ZIP" button is pressed in the export dialog, with "Export as Patch" enabled, and PCK is selected as a file type.
    * **Note:** The patches provided in `patches` have already been loaded when this method is called and are merely provided as context. When empty the patches defined in the export preset have been loaded instead.
    */
-  _export_pack_patch(preset: EditorExportPreset, debug: boolean, path: string | NodePath, patches: PackedStringArray | Array<unknown>, flags: int): int;
+  _export_pack_patch(preset: EditorExportPreset, debug: boolean, path: string | NodePath, patches: PackedStringArray | Array<unknown>, flags: int): Error;
   /**
    * Creates a full project at `path` for the specified `preset`.
    * This method is called when "Export" button is pressed in the export dialog.
    * This method implementation can call {@link EditorExportPlatform.save_pack} or {@link EditorExportPlatform.save_zip} to use default PCK/ZIP export process, or calls {@link EditorExportPlatform.export_project_files} and implement custom callback for processing each exported file.
    */
-  _export_project(preset: EditorExportPreset, debug: boolean, path: string | NodePath, flags: int): int;
+  _export_project(preset: EditorExportPreset, debug: boolean, path: string | NodePath, flags: int): Error;
   /**
    * Create a ZIP archive at `path` for the specified `preset`.
    * This method is called when "Export PCK/ZIP" button is pressed in the export dialog, with "Export as Patch" disabled, and ZIP is selected as a file type.
    */
-  _export_zip(preset: EditorExportPreset, debug: boolean, path: string | NodePath, flags: int): int;
+  _export_zip(preset: EditorExportPreset, debug: boolean, path: string | NodePath, flags: int): Error;
   /**
    * Create a ZIP archive at `path` for the specified `preset`, containing only the files that have changed since the last patch.
    * This method is called when "Export PCK/ZIP" button is pressed in the export dialog, with "Export as Patch" enabled, and ZIP is selected as a file type.
    * **Note:** The patches provided in `patches` have already been loaded when this method is called and are merely provided as context. When empty the patches defined in the export preset have been loaded instead.
    */
-  _export_zip_patch(preset: EditorExportPreset, debug: boolean, path: string | NodePath, patches: PackedStringArray | Array<unknown>, flags: int): int;
+  _export_zip_patch(preset: EditorExportPreset, debug: boolean, path: string | NodePath, patches: PackedStringArray | Array<unknown>, flags: int): Error;
   /** Returns array of supported binary extensions for the full project export. */
   _get_binary_extensions(preset: EditorExportPreset): PackedStringArray;
   /** Returns protocol used for remote debugging. Default implementation return `tcp://`. */
   _get_debug_protocol(): string;
-  /** Returns device architecture for one-click deploy. */
+  /** Returns device architecture for remote deploy. */
   _get_device_architecture(device: int): string;
   /**
    * Validates `option` and returns visibility for the specified `preset`. Default implementation return `true` for all options.
@@ -72,16 +72,16 @@ declare class EditorExportPlatformExtension extends EditorExportPlatform {
   /** Returns export platform name. */
   _get_name(): string;
   /**
-   * Returns the item icon for the specified `device` in the one-click deploy menu. The icon should be 16×16 pixels, adjusted for the current editor scale (see {@link EditorInterface.get_editor_scale}).
+   * Returns the item icon for the specified `device` in the remote deploy menu. The icon should be 16×16 pixels, adjusted for the current editor scale (see {@link EditorInterface.get_editor_scale}).
    */
   _get_option_icon(device: int): Texture2D | null;
-  /** Returns one-click deploy menu item label for the specified `device`. */
+  /** Returns remote deploy menu item label for the specified `device`. */
   _get_option_label(device: int): string;
-  /** Returns one-click deploy menu item tooltip for the specified `device`. */
+  /** Returns remote deploy menu item tooltip for the specified `device`. */
   _get_option_tooltip(device: int): string;
-  /** Returns the number of devices (or other options) available in the one-click deploy menu. */
+  /** Returns the number of devices (or other options) available in the remote deploy menu. */
   _get_options_count(): int;
-  /** Returns tooltip of the one-click deploy menu button. */
+  /** Returns tooltip of the remote deploy menu button. */
   _get_options_tooltip(): string;
   /** Returns target OS name. */
   _get_os_name(): string;
@@ -90,7 +90,7 @@ declare class EditorExportPlatformExtension extends EditorExportPlatform {
   /** Returns array of platform specific features for the specified `preset`. */
   _get_preset_features(preset: EditorExportPreset): PackedStringArray;
   /**
-   * Returns the icon of the one-click deploy menu button. The icon should be 16×16 pixels, adjusted for the current editor scale (see {@link EditorInterface.get_editor_scale}).
+   * Returns the icon of the remote deploy menu button. The icon should be 16×16 pixels, adjusted for the current editor scale (see {@link EditorInterface.get_editor_scale}).
    */
   _get_run_icon(): Texture2D | null;
   /** Returns `true` if export configuration is valid. */
@@ -103,13 +103,13 @@ declare class EditorExportPlatformExtension extends EditorExportPlatform {
    * Returns `true` if specified file is a valid executable (native executable or script) for the target platform.
    */
   _is_executable(path: string | NodePath): boolean;
-  /** Returns `true` if one-click deploy options are changed and editor interface should be updated. */
+  /** Returns `true` if remote deploy options are changed and editor interface should be updated. */
   _poll_export(): boolean;
   /**
-   * This method is called when `device` one-click deploy menu option is selected.
+   * This method is called when `device` remote deploy menu option is selected.
    * Implementation should export project to a temporary location, upload and run it on the specific `device`, or perform another action associated with the menu item.
    */
-  _run(preset: EditorExportPreset, device: int, debug_flags: int): int;
+  _run(preset: EditorExportPreset, device: int, debug_flags: int): Error;
   /** Returns `true` if export options list is changed and presets should be updated. */
   _should_update_export_options(): boolean;
   /**
@@ -128,4 +128,10 @@ declare class EditorExportPlatformExtension extends EditorExportPlatform {
    * Set to `true` is export templates are missing from the current configuration. This method should be called only from the {@link _can_export}, {@link _has_valid_export_configuration}, or {@link _has_valid_project_configuration} implementations.
    */
   set_config_missing_templates(missing_templates: boolean): void;
+}
+
+declare namespace EditorExportPlatformExtension {
+  export type ExportMessageType = _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  export type DebugFlags = _GDNativeEnums.EditorExportPlatform.DebugFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -16,9 +16,9 @@ declare class AnimationNodeAnimation extends AnimationRootNode {
    * If {@link use_custom_timeline} is `true`, override the loop settings of the original {@link Animation} resource with the value.
    * **Note:** If the {@link Animation.loop_mode} isn't set to looping, the {@link Animation.track_set_interpolation_loop_wrap} option will not be respected. If you cannot get the expected behavior, consider duplicating the {@link Animation} resource and changing the loop settings.
    */
-  loop_mode: int;
+  loop_mode: _GDNativeEnums.Animation.LoopMode;
   /** Determines the playback direction of the animation. */
-  play_mode: int;
+  play_mode: _GDNativeEnums.AnimationNodeAnimation.PlayMode;
   /**
    * If {@link use_custom_timeline} is `true`, offset the start position of the animation.
    * This is useful for adjusting which foot steps first in 3D walking animations.
@@ -43,10 +43,10 @@ declare class AnimationNodeAnimation extends AnimationRootNode {
   is_advance_on_start(): boolean;
   set_animation(value: string): void;
   get_animation(): string;
-  set_loop_mode(value: int): void;
-  get_loop_mode(): int;
-  set_play_mode(value: int): void;
-  get_play_mode(): int;
+  set_loop_mode(value: _GDNativeEnums.Animation.LoopMode): void;
+  get_loop_mode(): _GDNativeEnums.Animation.LoopMode;
+  set_play_mode(value: _GDNativeEnums.AnimationNodeAnimation.PlayMode): void;
+  get_play_mode(): _GDNativeEnums.AnimationNodeAnimation.PlayMode;
   set_start_offset(value: float): void;
   get_start_offset(): float;
   set_stretch_time_scale(value: boolean): void;
@@ -58,7 +58,25 @@ declare class AnimationNodeAnimation extends AnimationRootNode {
 
   // enum PlayMode
   /** Plays animation in forward direction. */
-  static readonly PLAY_MODE_FORWARD: int;
+  static readonly PLAY_MODE_FORWARD: _GDNativeEnums.AnimationNodeAnimation.PlayMode;
   /** Plays animation in backward direction. */
-  static readonly PLAY_MODE_BACKWARD: int;
+  static readonly PLAY_MODE_BACKWARD: _GDNativeEnums.AnimationNodeAnimation.PlayMode;
+  static readonly PlayMode: typeof _GDNativeEnums.AnimationNodeAnimation.PlayMode;
+  static readonly [__native_enum_qualifiers]: Record<"PlayMode" | "FilterAction" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface AnimationNodeAnimation extends _GDGetClassStaticProps<typeof AnimationNodeAnimation> {}
+
+declare namespace AnimationNodeAnimation {
+  export type PlayMode = _GDNativeEnums.AnimationNodeAnimation.PlayMode;
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.AnimationNodeAnimation {
+  const enum PlayMode {
+    PLAY_MODE_FORWARD = 0,
+    PLAY_MODE_BACKWARD = 1,
+  }
 }

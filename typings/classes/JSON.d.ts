@@ -30,16 +30,16 @@ declare class JSON extends Resource {
    * Non-static variant of {@link parse_string}, if you want custom error handling.
    * The optional `keep_text` argument instructs the parser to keep a copy of the original text. This text can be obtained later by using the {@link get_parsed_text} function and is used when saving the resource (instead of generating new text from {@link data}).
    */
-  parse(json_text: string | NodePath, keep_text?: boolean): int;
+  parse(json_text: string | NodePath, keep_text?: boolean): Error;
   /**
    * Attempts to parse the `json_string` provided and returns the parsed data. Returns `null` if parse failed.
    */
   static parse_string(json_string: string | NodePath): unknown;
   /**
    * Converts a {@link Variant} var to JSON text and returns the result. Useful for serializing data to store or send over the network.
+   * If `sort_keys` is `true`, the keys of any {@link Dictionary}s are sorted alphabetically when converting to JSON. If `full_precision` is `true`, when stringifying floats, the unreliable digits are stringified in addition to the reliable digits to guarantee exact decoding.
    * **Note:** The JSON specification does not define integer or float types, but only a *number* type. Therefore, converting a Variant to JSON text will convert all numerical values to [float] types.
-   * **Note:** If `full_precision` is `true`, when stringifying floats, the unreliable digits are stringified in addition to the reliable digits to guarantee exact decoding.
-   * The `indent` parameter controls if and how something is indented; its contents will be used where there should be an indent in the output. Even spaces like `"   "` will work. `\t` and `\n` can also be used for a tab indent, or to make a newline for each indent respectively.
+   * The `indent` parameter controls if and how something is indented; its contents will be used where there should be an indent in the output. Even spaces like `"   "` will work. `\t` and `\n` can also be used for a tab indent, or to make a newline for each indent respectively. If set to an empty string, the JSON will be on a single line with no spacing, which allows for smaller file sizes.
    * **Warning:** Non-finite numbers are not supported in JSON. Any occurrences of {@link @GDScript.INF} will be replaced with `1e99999`, and negative {@link @GDScript.INF} will be replaced with `-1e99999`, but they will be interpreted correctly as infinity by most JSON parsers. {@link @GDScript.NAN} will be replaced with `null`, and it will not be interpreted as NaN in JSON parsers. If you expect non-finite numbers, consider passing your data through {@link from_native} first.
    * **Example output:**
    */
@@ -50,4 +50,11 @@ declare class JSON extends Resource {
    * You can convert a JSON string back to a native value like this:
    */
   static to_native(json: unknown, allow_objects?: boolean): unknown;
+}
+
+declare interface JSON extends _GDGetClassStaticProps<typeof JSON> {}
+
+declare namespace JSON {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

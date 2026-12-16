@@ -35,3 +35,8 @@ declare class AudioEffectPhaser extends AudioEffect {
   set_rate_hz(value: float): void;
   get_rate_hz(): float;
 }
+
+declare namespace AudioEffectPhaser {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

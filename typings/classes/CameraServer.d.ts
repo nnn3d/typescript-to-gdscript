@@ -32,13 +32,29 @@ declare interface CameraServer extends GodotObject {
 
   // enum FeedImage
   /** The RGBA camera image. */
-  readonly FEED_RGBA_IMAGE: int;
+  readonly FEED_RGBA_IMAGE: _GDNativeEnums.CameraServer.FeedImage;
   /** The YCbCr (https://en.wikipedia.org/wiki/YCbCr) camera image. */
-  readonly FEED_YCBCR_IMAGE: int;
+  readonly FEED_YCBCR_IMAGE: _GDNativeEnums.CameraServer.FeedImage;
   /** The Y component camera image. */
-  readonly FEED_Y_IMAGE: int;
+  readonly FEED_Y_IMAGE: _GDNativeEnums.CameraServer.FeedImage;
   /** The CbCr component camera image. */
-  readonly FEED_CBCR_IMAGE: int;
+  readonly FEED_CBCR_IMAGE: _GDNativeEnums.CameraServer.FeedImage;
 }
-declare const CameraServer: CameraServer;
+declare const CameraServer: CameraServer & {
+  readonly FeedImage: typeof _GDNativeEnums.CameraServer.FeedImage;
+  readonly [__native_enum_qualifiers]: Record<"FeedImage" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace CameraServer {
+  export type FeedImage = _GDNativeEnums.CameraServer.FeedImage;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.CameraServer {
+  const enum FeedImage {
+    FEED_RGBA_IMAGE = 0,
+    FEED_YCBCR_IMAGE = 0,
+    FEED_Y_IMAGE = 0,
+    FEED_CBCR_IMAGE = 1,
+  }
+}

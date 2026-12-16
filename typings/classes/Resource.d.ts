@@ -50,7 +50,7 @@ declare class Resource extends RefCounted {
    */
   _setup_local_to_scene(): void;
   /** Copies the data from `resource` into this resource. Both resources must share the same class. */
-  copy_from_resource(resource: Resource): int;
+  copy_from_resource(resource: Resource): Error;
   /**
    * Duplicates this resource, returning a new resource with its `export`ed or {@link PROPERTY_USAGE_STORAGE} properties copied from the original.
    * If `deep` is `false`, a **shallow** copy is returned: nested {@link Array}, {@link Dictionary}, and {@link Resource} properties are not duplicated and are shared with the original resource.
@@ -65,7 +65,7 @@ declare class Resource extends RefCounted {
   /**
    * Duplicates this resource, deeply, like {@link duplicate} when passing `true`, with extra control over how subresources are handled.
    */
-  duplicate_deep(deep_subresources_mode: int): Resource | null;
+  duplicate_deep(deep_subresources_mode?: _GDNativeEnums.Resource.DeepDuplicateMode): Resource | null;
   /**
    * Emits the {@link changed} signal. This method is called automatically for some built-in resources.
    * **Note:** For custom resources, it's recommended to call this method whenever a meaningful change occurs, such as a modified property. This ensures that custom {@link Object}s depending on the resource are properly updated.
@@ -124,11 +124,28 @@ declare class Resource extends RefCounted {
   /**
    * No subresources at all are duplicated. This is useful even in a deep duplication to have all the arrays and dictionaries duplicated but still pointing to the original resources.
    */
-  static readonly DEEP_DUPLICATE_NONE: int;
+  static readonly DEEP_DUPLICATE_NONE: _GDNativeEnums.Resource.DeepDuplicateMode;
   /** Only subresources without a path or with a scene-local path will be duplicated. */
-  static readonly DEEP_DUPLICATE_INTERNAL: int;
+  static readonly DEEP_DUPLICATE_INTERNAL: _GDNativeEnums.Resource.DeepDuplicateMode;
   /**
    * Every subresource found will be duplicated, even if it has a non-local path. In other words, even potentially big resources stored separately will be duplicated.
    */
-  static readonly DEEP_DUPLICATE_ALL: int;
+  static readonly DEEP_DUPLICATE_ALL: _GDNativeEnums.Resource.DeepDuplicateMode;
+  static readonly DeepDuplicateMode: typeof _GDNativeEnums.Resource.DeepDuplicateMode;
+  static readonly [__native_enum_qualifiers]: Record<"DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface Resource extends _GDGetClassStaticProps<typeof Resource> {}
+
+declare namespace Resource {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Resource {
+  const enum DeepDuplicateMode {
+    DEEP_DUPLICATE_NONE = 0,
+    DEEP_DUPLICATE_INTERNAL = 1,
+    DEEP_DUPLICATE_ALL = 2,
+  }
 }

@@ -43,7 +43,7 @@ declare function asin(x: float): float;
 declare function asinh(x: float): float;
 /**
  * Returns the arc tangent of `x` in radians. Use it to get the angle from an angle's tangent in trigonometry.
- * The method cannot know in which quadrant the angle should fall. See {@link atan2} if you have both `y` and [code skip-lint]x[/code].
+ * The method cannot know in which quadrant the angle should fall. See {@link atan2} if you have both `y` and `x`.
  * If `x` is between `-PI / 2` and `PI / 2` (inclusive), `atan(tan(x))` is equal to `x`.
  */
 declare function atan(x: float): float;
@@ -125,7 +125,7 @@ declare function cubic_interpolate(from_: float, to: float, pre: float, post: fl
 declare function cubic_interpolate_angle(from_: float, to: float, pre: float, post: float, weight: float): float;
 /**
  * Cubic interpolates between two rotation values with shortest path by the factor defined in `weight` with `pre` and `post` values. See also {@link lerp_angle}.
- * It can perform smoother interpolation than {@link cubic_interpolate} by the time values.
+ * It can perform smoother interpolation than {@link cubic_interpolate_angle} by the time values.
  */
 declare function cubic_interpolate_angle_in_time(from_: float, to: float, pre: float, post: float, weight: float, to_t: float, pre_t: float, post_t: float): float;
 /**
@@ -139,15 +139,6 @@ declare function db_to_linear(db: float): float;
 declare function deg_to_rad(deg: float): float;
 /**
  * Returns an "eased" value of `x` based on an easing function defined with `curve`. This easing function is based on an exponent. The `curve` can be any floating-point number, with specific values leading to the following behaviors:
- * [codeblock lang=text]
- * - Lower than -1.0 (exclusive): Ease in-out
- * - -1.0: Linear
- * - Between -1.0 and 0.0 (exclusive): Ease out-in
- * - 0.0: Constant
- * - Between 0.0 to 1.0 (exclusive): Ease out
- * - 1.0: Linear
- * - Greater than 1.0 (exclusive): Ease in
- * [/codeblock]
  * ease() curve values cheatsheet (https://raw.githubusercontent.com/godotengine/godot-docs/master/img/ease_cheatsheet.png)
  * See also {@link smoothstep}. If you need to perform more advanced transitions, use {@link Tween.interpolate_value}.
  */
@@ -195,16 +186,6 @@ declare function fmod(x: float, y: float): float;
 /**
  * Returns the floating-point modulus of `x` divided by `y`, wrapping equally in positive and negative.
  * Prints:
- * [codeblock lang=text]
- * (x)  (fmod(x, 1.5))   (fposmod(x, 1.5))
- * -1.5           -0.0  |  0.0
- * -1.0           -1.0  |  0.5
- * -0.5           -0.5  |  1.0
- * 0.0            0.0  |  0.0
- * 0.5            0.5  |  0.5
- * 1.0            1.0  |  1.0
- * 1.5            0.0  |  0.0
- * [/codeblock]
  */
 declare function fposmod(x: float, y: float): float;
 /** Returns the integer hash of the passed `variable`. */
@@ -329,16 +310,6 @@ declare function pingpong(value: float, length: float): float;
 /**
  * Returns the integer modulus of `x` divided by `y` that wraps equally in positive and negative.
  * Prints:
- * [codeblock lang=text]
- * (i)  (i % 3)   (posmod(i, 3))
- * -3        0  |  0
- * -2       -2  |  1
- * -1       -1  |  2
- * 0        0  |  0
- * 1        1  |  1
- * 2        2  |  2
- * 3        0  |  0
- * [/codeblock]
  */
 declare function posmod(x: int, y: int): int;
 /**
@@ -354,10 +325,10 @@ declare function print(...args: any[]): void;
 /**
  * Converts one or more arguments of any type to string in the best way possible and prints them to the console.
  * The following BBCode tags are supported: `b`, `i`, `u`, `s`, `indent`, `code`, `url`, `center`, `right`, `color`, `bgcolor`, `fgcolor`.
- * URL tags only support URLs wrapped by a URL tag, not URLs with a different title.
+ * URL tags support both URLs wrapped by a URL tag and URLs with a different title (`[url=address]text[/url]`). Support for URLs with a different title varies across terminal emulators. Most modern terminal emulators support them, but Terminal.app and conhost (the legacy Windows console) do not.
  * When printing to standard output, the supported subset of BBCode is converted to ANSI escape codes for the terminal emulator to display. Support for ANSI escape codes varies across terminal emulators, especially for italic and strikethrough. In standard output, `code` is represented with faint text but without any font change. Unsupported tags are left as-is in standard output.
  * **Note:** Consider using {@link push_error} and {@link push_warning} to print error and warning messages instead of {@link print} or {@link print_rich}. This distinguishes them from print messages used for debugging purposes, while also displaying a stack trace when an error or warning is printed.
- * **Note:** Output displayed in the editor supports clickable [code skip-lint]text (address)[/code] tags. The [code skip-lint][url][/code] tag's `address` value is handled by {@link OS.shell_open} when clicked.
+ * **Note:** Output displayed in the editor supports clickable `[url=address]text[/url]` tags. The `[url]` tag's `address` value is handled by {@link OS.shell_open} when clicked.
  */
 declare function print_rich(...args: any[]): void;
 /**
@@ -568,12 +539,6 @@ declare function var_to_bytes_with_objects(variable: unknown): PackedByteArray;
 /**
  * Converts a {@link Variant} `variable` to a formatted {@link String} that can then be parsed using {@link str_to_var}.
  * Prints:
- * [codeblock lang=text]
- * {
- * "a": 1,
- * "b": 2
- * }
- * [/codeblock]
  * **Note:** Converting {@link Signal} or {@link Callable} is not supported and will result in an empty value for these types, regardless of their data.
  */
 declare function var_to_str(variable: unknown): string;
@@ -1100,17 +1065,17 @@ declare const enum Key {
   KEY_Y = 89,
   /** Z key. */
   KEY_Z = 90,
-  /** Left bracket (`[lb]`) key. */
+  /** Left bracket (`[`) key. */
   KEY_BRACKETLEFT = 91,
   /** Backslash (`\`) key. */
   KEY_BACKSLASH = 92,
-  /** Right bracket (`[rb]`) key. */
+  /** Right bracket (`]`) key. */
   KEY_BRACKETRIGHT = 93,
   /** Caret (`^`) key. */
   KEY_ASCIICIRCUM = 94,
   /** Underscore (`_`) key. */
   KEY_UNDERSCORE = 95,
-  /** Backtick (```) key. */
+  /** Backtick (`` ` ``) key. */
   KEY_QUOTELEFT = 96,
   /** Left brace (`{`) key. */
   KEY_BRACELEFT = 123,
@@ -1626,10 +1591,6 @@ declare const enum PropertyHint {
   PROPERTY_HINT_PASSWORD = 36,
   /**
    * Hints that a {@link Callable} property should be displayed as a clickable button. When the button is pressed, the callable is called. The hint string specifies the button text and optionally an icon from the `"EditorIcons"` theme type.
-   * [codeblock lang=text]
-   * "Click me!" - A button with the text "Click me!" and the default "Callable" icon.
-   * "Click me!,ColorRect" - A button with the text "Click me!" and the "ColorRect" icon.
-   * [/codeblock]
    * **Note:** A {@link Callable} cannot be properly serialized and stored in a file, so it is recommended to use {@link PROPERTY_USAGE_EDITOR} instead of {@link PROPERTY_USAGE_DEFAULT}.
    */
   PROPERTY_HINT_TOOL_BUTTON = 39,
@@ -1652,8 +1613,12 @@ declare const enum PropertyHint {
    * Like {@link PROPERTY_HINT_FILE}, but the property is stored as a raw path, not UID. That means the reference will be broken if you move the file. Consider using {@link PROPERTY_HINT_FILE} when possible.
    */
   PROPERTY_HINT_FILE_PATH = 44,
+  /**
+   * Hints that a {@link String} or {@link StringName} property is the name of an audio bus. This allows the selection of predefined bus names registered with the audio server.
+   */
+  PROPERTY_HINT_AUDIO_BUS = 45,
   /** Represents the size of the {@link PropertyHint} enum. */
-  PROPERTY_HINT_MAX = 45,
+  PROPERTY_HINT_MAX = 46,
 }
 
 declare const enum PropertyUsageFlags {
@@ -1954,13 +1919,13 @@ declare const PI: float;
 declare const TAU: float;
 /**
  * Positive floating-point infinity. This is the result of floating-point division when the divisor is `0.0`. For negative infinity, use `-INF`. Dividing by `-0.0` will result in negative infinity if the numerator is positive, so dividing by `0.0` is not the same as dividing by `-0.0` (despite `0.0 == -0.0` returning `true`).
- * **Warning:** Numeric infinity is only a concept with floating-point numbers, and has no equivalent for integers. Dividing an integer number by `0` will not result in {@link INF} and will result in a run-time error instead.
+ * **Warning:** Numeric infinity is only a concept with floating-point numbers, and has no equivalent for integers. Dividing an integer number by `0` will not result in {@link INF} and will result in a run-time error instead. Casting `INF` or `-INF` to an integer (`int(INF)` or equivalent) is **undefined behavior**.
  */
 declare const INF: float;
 /**
  * "Not a Number", an invalid floating-point value. It is returned by some invalid operations, such as dividing floating-point `0.0` by `0.0`.
  * {@link NAN} has special properties, including that `!=` always returns `true`, while other comparison operators always return `false`. This is true even when comparing with itself (`NAN == NAN` returns `false` and `NAN != NAN` returns `true`). Due to this, you must use {@link @GlobalScope.is_nan} to check whether a number is equal to {@link NAN}.
- * **Warning:** "Not a Number" is only a concept with floating-point numbers, and has no equivalent for integers. Dividing an integer `0` by `0` will not result in {@link NAN} and will result in a run-time error instead.
+ * **Warning:** "Not a Number" is only a concept with floating-point numbers, and has no equivalent for integers. Dividing an integer `0` by `0` will not result in {@link NAN} and will result in a run-time error instead. Casting `NAN` to an integer (`int(NAN)` or equivalent) is **undefined behavior**.
  */
 declare const NAN: float;
 
@@ -1992,9 +1957,6 @@ declare function dict_to_inst(dictionary: Dictionary): GodotObject;
 /**
  * Returns an array of dictionaries representing the current call stack.
  * Starting from `_ready()`, `bar()` would print:
- * [codeblock lang=text]
- * [{function:bar, line:12, source:res://script.gd}, {function:foo, line:9, source:res://script.gd}, {function:_ready, line:6, source:res://script.gd}]
- * [/codeblock]
  * See also {@link print_debug}, {@link print_stack}, and {@link Engine.capture_script_backtraces}.
  * **Note:** By default, backtraces are only available in editor builds and debug builds. To enable them for release builds as well, you need to enable {@link ProjectSettings.debug/settings/gdscript/always_track_call_stacks}.
  */
@@ -2002,10 +1964,6 @@ declare function get_stack(): Array<unknown>;
 /**
  * Returns the passed `instance` converted to a {@link Dictionary}. Can be useful for serializing.
  * Prints out:
- * [codeblock lang=text]
- * [@subpath, @path, foo]
- * [, res://test.gd, bar]
- * [/codeblock]
  * **Note:** This function can only be used to serialize objects with an attached {@link GDScript} stored in a separate file. Objects without an attached script, with a script written in another language, or with a built-in script are not supported.
  * **Note:** This function is not recursive, which means that nested objects will not be represented as dictionaries. Also, properties passed by reference ({@link Object}, {@link Dictionary}, {@link Array}, and packed arrays) are copied by reference, not duplicated.
  */
@@ -2054,10 +2012,6 @@ declare function preload<T extends Resource = Resource>(path: string): T;
 /**
  * Like {@link @GlobalScope.print}, but includes the current stack frame when running with the debugger turned on.
  * The output in the console may look like the following:
- * [codeblock lang=text]
- * Test print
- * At: res://test.gd:15:_process()
- * [/codeblock]
  * See also {@link print_stack}, {@link get_stack}, and {@link Engine.capture_script_backtraces}.
  * **Note:** By default, backtraces are only available in editor builds and debug builds. To enable them for release builds as well, you need to enable {@link ProjectSettings.debug/settings/gdscript/always_track_call_stacks}.
  */
@@ -2065,9 +2019,6 @@ declare function print_debug(...args: any[]): void;
 /**
  * Prints a stack trace at the current code location.
  * The output in the console may look like the following:
- * [codeblock lang=text]
- * Frame 0 - res://test.gd:16 in function '_process'
- * [/codeblock]
  * See also {@link print_debug}, {@link get_stack}, and {@link Engine.capture_script_backtraces}.
  * **Note:** By default, backtraces are only available in editor builds and debug builds. To enable them for release builds as well, you need to enable {@link ProjectSettings.debug/settings/gdscript/always_track_call_stacks}.
  */
@@ -2082,18 +2033,8 @@ declare function print_stack(): void;
  * **Examples:**
  * To iterate over an {@link Array} backwards, use:
  * Output:
- * [codeblock lang=text]
- * 9
- * 6
- * 3
- * [/codeblock]
  * To iterate over [float], convert them in the loop.
  * Output:
- * [codeblock lang=text]
- * 0.3
- * 0.2
- * 0.1
- * [/codeblock]
  */
 declare function range(end: int): Array<int>;
 declare function range(begin: int, end: int): Array<int>;
@@ -2132,14 +2073,14 @@ declare function export_color_no_alpha(target: any, context: any): void;
  * Allows you to set a custom hint, hint string, and usage flags for the exported property. Note that there's no validation done in GDScript, it will just pass the parameters to the editor.
  * **Note:** Regardless of the `usage` value, the {@link PROPERTY_USAGE_SCRIPT_VARIABLE} flag is always added, as with any explicitly declared script variable.
  */
-declare function export_custom(hint: int, hint_string: string, usage: int): (target: any, context: any) => void;
+declare function export_custom(hint: int, hint_string: string, usage?: int): (target: any, context: any) => void;
 /**
  * Export a {@link String}, {@link Array}[lb]{@link String}[rb], or {@link PackedStringArray} property as a path to a directory. The path will be limited to the project folder and its subfolders. See  to allow picking from the entire filesystem.
  * See also {@link PROPERTY_HINT_DIR}.
  */
 declare function export_dir(target: any, context: any): void;
 /**
- * Export an [int], {@link String}, {@link Array}[lb][int][rb], {@link Array}[lb]{@link String}[rb], {@link PackedByteArray}, {@link PackedInt32Array}, {@link PackedInt64Array}, or {@link PackedStringArray} property as an enumerated list of options (or an array of options). If the property is an [int], then the index of the value is stored, in the same order the values are provided. You can add explicit values using a colon. If the property is a {@link String}, then the value is stored.
+ * Export an [int], {@link String}, {@link StringName}, {@link Array}[lb][int][rb], {@link Array}[lb]{@link String}[rb], {@link Array}[lb]{@link StringName}[rb], {@link PackedByteArray}, {@link PackedInt32Array}, {@link PackedInt64Array}, or {@link PackedStringArray} property as an enumerated list of options (or an array of options). If the property is an [int], then the index of the value is stored, in the same order the values are provided. You can add explicit values using a colon. If the property is a {@link String}, then the value is stored.
  * See also {@link PROPERTY_HINT_ENUM}.
  * If you want to set an initial value, you must specify it explicitly:
  * If you want to use named GDScript enums, then use  instead:

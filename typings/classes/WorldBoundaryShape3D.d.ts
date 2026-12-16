@@ -8,3 +8,8 @@ declare class WorldBoundaryShape3D extends Shape3D {
   set_plane(value: Plane): void;
   get_plane(): Plane;
 }
+
+declare namespace WorldBoundaryShape3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

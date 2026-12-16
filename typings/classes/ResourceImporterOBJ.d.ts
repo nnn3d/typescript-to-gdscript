@@ -36,3 +36,8 @@ declare class ResourceImporterOBJ extends ResourceImporter {
    */
   scale_mesh: Vector3;
 }
+
+declare namespace ResourceImporterOBJ {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -18,26 +18,45 @@ declare class DrawableTexture2D extends Texture2D {
   /** Returns `true` if mipmaps are set to be used on this DrawableTexture. */
   get_use_mipmaps(): boolean;
   /** Sets the format of this DrawableTexture. */
-  set_format(format: int): void;
+  set_format(format: _GDNativeEnums.DrawableTexture2D.DrawableFormat): void;
   /** Sets if mipmaps should be used on this DrawableTexture. */
   set_use_mipmaps(mipmaps: boolean): void;
   /** Initializes the DrawableTexture to a White texture of the given `width`, `height`, and `format`. */
-  setup(width: int, height: int, format: int, color?: Color, use_mipmaps?: boolean): void;
+  setup(width: int, height: int, format: _GDNativeEnums.DrawableTexture2D.DrawableFormat, color?: Color, use_mipmaps?: boolean): void;
 
   // enum DrawableFormat
   /** OpenGL texture format RGBA with four components, each with a bitdepth of 8. */
-  static readonly DRAWABLE_FORMAT_RGBA8: int;
+  static readonly DRAWABLE_FORMAT_RGBA8: _GDNativeEnums.DrawableTexture2D.DrawableFormat;
   /**
    * OpenGL texture format RGBA with four components, each with a bitdepth of 8.
-   * When drawn to, an sRGB to linear color space conversion is performed.
+   * When drawn to, a linear to sRGB color encoding conversion is performed.
    */
-  static readonly DRAWABLE_FORMAT_RGBA8_SRGB: int;
+  static readonly DRAWABLE_FORMAT_RGBA8_SRGB: _GDNativeEnums.DrawableTexture2D.DrawableFormat;
   /**
    * OpenGL texture format GL_RGBA16F where there are four components, each a 16-bit "half-precision" floating-point value.
    */
-  static readonly DRAWABLE_FORMAT_RGBAH: int;
+  static readonly DRAWABLE_FORMAT_RGBAH: _GDNativeEnums.DrawableTexture2D.DrawableFormat;
   /**
    * OpenGL texture format GL_RGBA32F where there are four components, each a 32-bit floating-point value.
    */
-  static readonly DRAWABLE_FORMAT_RGBAF: int;
+  static readonly DRAWABLE_FORMAT_RGBAF: _GDNativeEnums.DrawableTexture2D.DrawableFormat;
+  static readonly DrawableFormat: typeof _GDNativeEnums.DrawableTexture2D.DrawableFormat;
+  static readonly [__native_enum_qualifiers]: Record<"DrawableFormat" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface DrawableTexture2D extends _GDGetClassStaticProps<typeof DrawableTexture2D> {}
+
+declare namespace DrawableTexture2D {
+  export type DrawableFormat = _GDNativeEnums.DrawableTexture2D.DrawableFormat;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.DrawableTexture2D {
+  const enum DrawableFormat {
+    DRAWABLE_FORMAT_RGBA8 = 0,
+    DRAWABLE_FORMAT_RGBA8_SRGB = 1,
+    DRAWABLE_FORMAT_RGBAH = 2,
+    DRAWABLE_FORMAT_RGBAF = 3,
+  }
 }

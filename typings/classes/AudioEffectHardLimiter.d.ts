@@ -22,3 +22,8 @@ declare class AudioEffectHardLimiter extends AudioEffect {
   set_release(value: float): void;
   get_release(): float;
 }
+
+declare namespace AudioEffectHardLimiter {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

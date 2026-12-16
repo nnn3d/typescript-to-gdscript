@@ -8,3 +8,8 @@ declare class SphereOccluder3D extends Occluder3D {
   set_radius(value: float): void;
   get_radius(): float;
 }
+
+declare namespace SphereOccluder3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

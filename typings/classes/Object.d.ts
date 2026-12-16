@@ -33,13 +33,13 @@ declare class GodotObject {
    */
   _iter_get(iter: unknown): unknown;
   /**
-   * Initializes the iterator. `iter` stores the iteration state. Since GDScript does not support passing arguments by reference, a single-element array is used as a wrapper. Returns `true` so long as the iterator has not reached the end.
+   * Initializes the iterator. `iter` stores the iteration state. Since GDScript does not support passing arguments by reference, a single-element array is used as a wrapper. This array should not be resized. Returns `true` so long as the iterator has not reached the end.
    * **Note:** Avoid storing iterator state in a member variable, use the `iter` parameter instead. Otherwise, you won't be able to reuse the same iterator instance in nested loops.
    * See also online docs ($DOCS_URL/tutorials/scripting/gdscript/gdscript_advanced.html#custom-iterators).
    */
   _iter_init(iter: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): boolean;
   /**
-   * Moves the iterator to the next iteration. `iter` stores the iteration state. Since GDScript does not support passing arguments by reference, a single-element array is used as a wrapper. Returns `true` so long as the iterator has not reached the end.
+   * Moves the iterator to the next iteration. `iter` stores the iteration state. Since GDScript does not support passing arguments by reference, a single-element array is used as a wrapper. This array should not be resized. Returns `true` so long as the iterator has not reached the end.
    */
   _iter_next(iter: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): boolean;
   /**
@@ -93,7 +93,7 @@ declare class GodotObject {
    * Calls the `method` on the object during idle time. Always returns `null`, **not** the method's result.
    * Idle time happens mainly at the end of process and physics frames. In it, deferred calls will be run until there are none left, which means you can defer calls from other deferred calls and they'll still be run in the current idle time cycle. This means you should not call a method deferred from itself (or from a method called by it), as this causes infinite recursion the same way as if you had called the method directly.
    * This method supports a variable number of arguments, so parameters can be passed as a comma separated list.
-   * For methods that are deferred from the same thread, the order of execution at idle time is identical to the order in which [code skip-lint]call_deferred[/code] was called.
+   * For methods that are deferred from the same thread, the order of execution at idle time is identical to the order in which `call_deferred` was called.
    * See also {@link Callable.call_deferred}.
    * **Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new {@link StringName} on each call.
    * **Note:** If you're looking to delay the function call by a frame, refer to the {@link SceneTree.process_frame} and {@link SceneTree.physics_frame} signals.
@@ -123,15 +123,15 @@ declare class GodotObject {
    */
   cancel_free(): void;
   /**
-   * Connects a `signal` by name to a `callable`. Optional `flags` can be also added to configure the connection's behavior (see {@link ConnectFlags} constants).
-   * A signal can only be connected once to the same {@link Callable}. If the signal is already connected, this method returns {@link ERR_INVALID_PARAMETER} and generates an error, unless the signal is connected with {@link CONNECT_REFERENCE_COUNTED}. To prevent this, use {@link is_connected} first to check for existing connections.
+   * Connects a `signal` by name to a `callable`. Optional `flags` can be also added to configure the connection's behavior (see {@link ConnectFlags} constants). Returns {@link OK} if the signal was successfully connected, or {@link ERR_INVALID_PARAMETER} if the {@link Callable} is null, invalid, or if the signal doesn't exist on the object.
+   * A signal can only be connected once to the same {@link Callable}. If the signal is already connected, this method returns {@link ERR_INVALID_PARAMETER} and prints an error, unless the signal is connected with {@link CONNECT_REFERENCE_COUNTED}. To prevent this, use {@link is_connected} first to check for existing connections.
    * **Note:** If the `callable`'s object is freed, the connection will be lost.
    * **Note:** In GDScript, it is generally recommended to connect signals with {@link Signal.connect} instead.
    * **Note:** This method, and all other signal-related methods, are thread-safe.
    */
-  connect(signal: string, callable: Callable, flags?: int): int;
+  connect(signal: string, callable: Callable, flags?: int): Error;
   /**
-   * Disconnects a `signal` by name from a given `callable`. If the connection does not exist, generates an error. Use {@link is_connected} to make sure that the connection exists.
+   * Disconnects a `signal` by name from a given `callable`. If the connection does not exist, prints an error. Use {@link is_connected} to make sure that the connection exists.
    */
   disconnect(signal: string, callable: Callable): void;
   /**
@@ -181,7 +181,7 @@ declare class GodotObject {
   get_instance_id(): int;
   /**
    * Returns the object's metadata value for the given entry `name`. If the entry does not exist, returns `default`. If `default` is `null`, an error is also generated.
-   * **Note:** A metadata's name must be a valid identifier as per {@link StringName.is_valid_identifier} method.
+   * **Note:** A metadata's name must be a valid identifier as per {@link StringName.is_valid_unicode_identifier} method.
    * **Note:** Metadata that has a name starting with an underscore (`_`) is considered editor-only. Editor-only metadata is not displayed in the Inspector and should not be edited, although it can still be found by this method.
    */
   get_meta<T = unknown>(name: string, default_?: T): T;
@@ -218,7 +218,7 @@ declare class GodotObject {
   get_script(): unknown;
   /**
    * Returns an {@link Array} of connections for the given `signal` name. Each connection is represented as a {@link Dictionary} that contains three entries:
-   * - [code skip-lint]signal[/code] is a reference to the {@link Signal};
+   * - `signal` is a reference to the {@link Signal};
    * - `callable` is a reference to the connected {@link Callable};
    * - `flags` is a combination of {@link ConnectFlags}.
    */
@@ -239,7 +239,7 @@ declare class GodotObject {
   has_connections(signal: string): boolean;
   /**
    * Returns `true` if a metadata entry is found with the given `name`. See also {@link get_meta}, {@link set_meta} and {@link remove_meta}.
-   * **Note:** A metadata's name must be a valid identifier as per {@link StringName.is_valid_identifier} method.
+   * **Note:** A metadata's name must be a valid identifier as per {@link StringName.is_valid_unicode_identifier} method.
    * **Note:** Metadata that has a name starting with an underscore (`_`) is considered editor-only. Editor-only metadata is not displayed in the Inspector and should not be edited, although it can still be found by this method.
    */
   has_meta(name: string): boolean;
@@ -297,7 +297,7 @@ declare class GodotObject {
   property_get_revert(property: string): unknown;
   /**
    * Removes the given entry `name` from the object's metadata. See also {@link has_meta}, {@link get_meta} and {@link set_meta}.
-   * **Note:** A metadata's name must be a valid identifier as per {@link StringName.is_valid_identifier} method.
+   * **Note:** A metadata's name must be a valid identifier as per {@link StringName.is_valid_unicode_identifier} method.
    * **Note:** Metadata that has a name starting with an underscore (`_`) is considered editor-only. Editor-only metadata is not displayed in the Inspector and should not be edited, although it can still be found by this method.
    */
   remove_meta(name: string): void;
@@ -331,7 +331,7 @@ declare class GodotObject {
   /**
    * Adds or changes the entry `name` inside the object's metadata. The metadata `value` can be any {@link Variant}, although some types cannot be serialized correctly.
    * If `value` is `null`, the entry is removed. This is the equivalent of using {@link remove_meta}. See also {@link has_meta} and {@link get_meta}.
-   * **Note:** A metadata's name must be a valid identifier as per {@link StringName.is_valid_identifier} method.
+   * **Note:** A metadata's name must be a valid identifier as per {@link StringName.is_valid_unicode_identifier} method.
    * **Note:** Metadata that has a name starting with an underscore (`_`) is considered editor-only. Editor-only metadata is not displayed in the Inspector and should not be edited, although it can still be found by this method.
    */
   set_meta(name: string, value: unknown): void;
@@ -393,6 +393,8 @@ declare class GodotObject {
    * On signal emission, the source object is automatically appended after the original arguments of the signal, regardless of the connected {@link Callable}'s unbinds which affect only the original arguments of the signal (see {@link Callable.unbind}, {@link Callable.get_unbound_arguments_count}).
    */
   static readonly CONNECT_APPEND_SOURCE_OBJECT: int;
+  static readonly ConnectFlags: typeof _GDNativeEnums.Object.ConnectFlags;
+  static readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
 
   /**
    * Notification received when the object is initialized, before its script is attached. Used internally.
@@ -409,4 +411,20 @@ declare class GodotObject {
   static readonly NOTIFICATION_EXTENSION_RELOADED: int;
 
   readonly [__godot_object]: true;
+}
+
+declare interface GodotObject extends _GDGetClassStaticProps<typeof GodotObject> {}
+
+declare namespace GodotObject {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Object {
+  const enum ConnectFlags {
+    CONNECT_DEFERRED = 1,
+    CONNECT_PERSIST = 2,
+    CONNECT_ONE_SHOT = 4,
+    CONNECT_REFERENCE_COUNTED = 8,
+    CONNECT_APPEND_SOURCE_OBJECT = 16,
+  }
 }

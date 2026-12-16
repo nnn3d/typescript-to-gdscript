@@ -10,3 +10,7 @@ declare class EncodedObjectAsID extends RefCounted {
   set_object_id(value: int): void;
   get_object_id(): int;
 }
+
+declare namespace EncodedObjectAsID {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

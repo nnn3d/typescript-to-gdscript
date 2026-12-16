@@ -79,3 +79,8 @@ declare class CodeHighlighter extends SyntaxHighlighter {
   /** Removes the member keyword. */
   remove_member_keyword_color(member_keyword: string | NodePath): void;
 }
+
+declare namespace CodeHighlighter {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

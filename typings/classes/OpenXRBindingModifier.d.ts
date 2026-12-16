@@ -11,3 +11,8 @@ declare class OpenXRBindingModifier extends Resource {
    */
   _get_ip_modification(): PackedByteArray;
 }
+
+declare namespace OpenXRBindingModifier {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

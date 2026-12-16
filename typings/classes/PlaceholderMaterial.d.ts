@@ -4,3 +4,8 @@
 /** Placeholder class for a material. */
 declare class PlaceholderMaterial extends Material {
 }
+
+declare namespace PlaceholderMaterial {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

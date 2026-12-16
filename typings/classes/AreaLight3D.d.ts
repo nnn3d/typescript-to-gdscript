@@ -23,7 +23,7 @@ declare class AreaLight3D extends Light3D {
   /**
    * An optional texture to use as a light source. Changing the texture at runtime might impact performance, as it needs to be drawn to the area light atlas with filtered mipmaps.
    * If no texture is assigned, the area light emits uniform light across its surface.
-   * **Note:** Area light textures are only supported in the Forward+ and Mobile rendering methods, not Compatibility. To reduce the performance impact of switching textures at runtime, make sure each dimension of an area texture is either a multiple of 128 pixels, or a power of two. This removes the need for a scaling pass, which slows down texture changes. The textures don't necessarily have to be square to be optimal. Examples of optimal texture sizes include 32x64, 128x128, and 256x384.
+   * **Note:** Area light textures are only supported in the Forward+ and Mobile rendering methods, not Compatibility. To reduce the performance impact of switching textures at runtime, make sure each dimension of an area texture is either a multiple of 128 pixels, or a power of two. This removes the need for a scaling pass, which slows down texture changes. The textures don't necessarily have to be square to be optimal. Examples of optimal texture sizes include 32×64, 128×128, and 256×384.
    */
   area_texture: Texture2D | null;
   light_size: float;
@@ -34,4 +34,18 @@ declare class AreaLight3D extends Light3D {
   get_area_size(): Vector2;
   set_area_texture(value: Texture2D | null): void;
   get_area_texture(): Texture2D | null;
+}
+
+declare namespace AreaLight3D {
+  export type Param = _GDNativeEnums.Light3D.Param;
+  export type BakeMode = _GDNativeEnums.Light3D.BakeMode;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

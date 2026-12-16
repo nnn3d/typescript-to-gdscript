@@ -24,7 +24,7 @@ declare class EditorSceneFormatImporter extends RefCounted {
    */
   add_import_option(name: string | NodePath, value: unknown): void;
   /** Add a specific import option. This function can only be called from {@link _get_import_options}. */
-  add_import_option_advanced(type_: int, name: string | NodePath, default_value: unknown, hint: int, hint_string?: string | NodePath, usage_flags?: int): void;
+  add_import_option_advanced(type_: Variant.Type, name: string | NodePath, default_value: unknown, hint?: PropertyHint, hint_string?: string | NodePath, usage_flags?: int): void;
 
   // enum ImportFlags
   /** Unused flag (this has no effect when enabled). */
@@ -56,4 +56,25 @@ declare class EditorSceneFormatImporter extends RefCounted {
    * If `true`, mesh compression will not be used. Consider enabling if you notice blocky artifacts in your mesh normals or UVs, or if you have meshes that are larger than a few thousand meters in each direction.
    */
   static readonly IMPORT_FORCE_DISABLE_MESH_COMPRESSION: int;
+  static readonly ImportFlags: typeof _GDNativeEnums.EditorSceneFormatImporter.ImportFlags;
+  static readonly [__native_enum_qualifiers]: Record<"ImportFlags" | "ConnectFlags", true>;
+}
+
+declare interface EditorSceneFormatImporter extends _GDGetClassStaticProps<typeof EditorSceneFormatImporter> {}
+
+declare namespace EditorSceneFormatImporter {
+  export type ImportFlags = _GDNativeEnums.EditorSceneFormatImporter.ImportFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.EditorSceneFormatImporter {
+  const enum ImportFlags {
+    IMPORT_SCENE = 1,
+    IMPORT_ANIMATION = 2,
+    IMPORT_FAIL_ON_MISSING_DEPENDENCIES = 4,
+    IMPORT_GENERATE_TANGENT_ARRAYS = 8,
+    IMPORT_USE_NAMED_SKIN_BINDS = 16,
+    IMPORT_DISCARD_MESHES_AND_MATERIALS = 32,
+    IMPORT_FORCE_DISABLE_MESH_COMPRESSION = 64,
+  }
 }

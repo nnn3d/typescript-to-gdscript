@@ -8,3 +8,9 @@ declare class VisualShaderNodeTransformConstant extends VisualShaderNodeConstant
   set_constant(value: Transform3D | Projection): void;
   get_constant(): Transform3D;
 }
+
+declare namespace VisualShaderNodeTransformConstant {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

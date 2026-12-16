@@ -10,3 +10,8 @@ declare class ConcavePolygonShape2D extends Shape2D {
   set_segments(value: PackedVector2Array | Array<unknown>): void;
   get_segments(): PackedVector2Array;
 }
+
+declare namespace ConcavePolygonShape2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

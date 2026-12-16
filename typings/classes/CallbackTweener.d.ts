@@ -9,3 +9,7 @@ declare class CallbackTweener extends Tweener {
    */
   set_delay(delay: float): CallbackTweener;
 }
+
+declare namespace CallbackTweener {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

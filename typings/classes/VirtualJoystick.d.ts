@@ -30,13 +30,13 @@ declare class VirtualJoystick extends Control {
    */
   initial_offset_ratio: Vector2;
   /** The joystick mode to use. */
-  joystick_mode: int;
+  joystick_mode: _GDNativeEnums.VirtualJoystick.JoystickMode;
   /** The size of the joystick in pixels. */
   joystick_size: float;
   /** The size of the joystick tip in pixels. */
   tip_size: float;
   /** The visibility mode to use. */
-  visibility_mode: int;
+  visibility_mode: _GDNativeEnums.VirtualJoystick.VisibilityMode;
   set_action_down(value: string): void;
   get_action_down(): string;
   set_action_left(value: string): void;
@@ -51,14 +51,14 @@ declare class VirtualJoystick extends Control {
   get_deadzone_ratio(): float;
   set_initial_offset_ratio(value: Vector2 | Vector2i): void;
   get_initial_offset_ratio(): Vector2;
-  set_joystick_mode(value: int): void;
-  get_joystick_mode(): int;
+  set_joystick_mode(value: _GDNativeEnums.VirtualJoystick.JoystickMode): void;
+  get_joystick_mode(): _GDNativeEnums.VirtualJoystick.JoystickMode;
   set_joystick_size(value: float): void;
   get_joystick_size(): float;
   set_tip_size(value: float): void;
   get_tip_size(): float;
-  set_visibility_mode(value: int): void;
-  get_visibility_mode(): int;
+  set_visibility_mode(value: _GDNativeEnums.VirtualJoystick.VisibilityMode): void;
+  get_visibility_mode(): _GDNativeEnums.VirtualJoystick.VisibilityMode;
 
   /** Emitted when the tip enters the deadzone after being outside of it. */
   flick_canceled: Signal<[]>;
@@ -77,18 +77,64 @@ declare class VirtualJoystick extends Control {
 
   // enum JoystickMode
   /** The joystick doesn't move. */
-  static readonly JOYSTICK_FIXED: int;
+  static readonly JOYSTICK_FIXED: _GDNativeEnums.VirtualJoystick.JoystickMode;
   /**
    * The joystick is moved to the initial touch position as long as it's within the joystick's bounds. It moves back to its original position when released.
    */
-  static readonly JOYSTICK_DYNAMIC: int;
+  static readonly JOYSTICK_DYNAMIC: _GDNativeEnums.VirtualJoystick.JoystickMode;
   /**
    * The joystick is moved to the initial touch position as long as it's within the joystick's bounds. It will follow the touch input if it goes outside the joystick's range. It moves back to its original position when released.
    */
-  static readonly JOYSTICK_FOLLOWING: int;
+  static readonly JOYSTICK_FOLLOWING: _GDNativeEnums.VirtualJoystick.JoystickMode;
   // enum VisibilityMode
   /** The joystick is always visible. */
-  static readonly VISIBILITY_ALWAYS: int;
+  static readonly VISIBILITY_ALWAYS: _GDNativeEnums.VirtualJoystick.VisibilityMode;
   /** The joystick is only visible when being touched. */
-  static readonly VISIBILITY_WHEN_TOUCHED: int;
+  static readonly VISIBILITY_WHEN_TOUCHED: _GDNativeEnums.VirtualJoystick.VisibilityMode;
+  static readonly JoystickMode: typeof _GDNativeEnums.VirtualJoystick.JoystickMode;
+  static readonly VisibilityMode: typeof _GDNativeEnums.VirtualJoystick.VisibilityMode;
+  static readonly [__native_enum_qualifiers]: Record<"JoystickMode" | "VisibilityMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface VirtualJoystick extends _GDGetClassStaticProps<typeof VirtualJoystick> {}
+
+declare namespace VirtualJoystick {
+  export type JoystickMode = _GDNativeEnums.VirtualJoystick.JoystickMode;
+  export type VisibilityMode = _GDNativeEnums.VirtualJoystick.VisibilityMode;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.VirtualJoystick {
+  const enum JoystickMode {
+    JOYSTICK_FIXED = 0,
+    JOYSTICK_DYNAMIC = 1,
+    JOYSTICK_FOLLOWING = 2,
+  }
+  const enum VisibilityMode {
+    VISIBILITY_ALWAYS = 0,
+    VISIBILITY_WHEN_TOUCHED = 1,
+  }
 }

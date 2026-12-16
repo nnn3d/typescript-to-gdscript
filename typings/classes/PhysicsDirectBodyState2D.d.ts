@@ -6,29 +6,29 @@ declare class PhysicsDirectBodyState2D extends GodotObject {
   /** The body's rotational velocity in *radians* per second. */
   angular_velocity: float;
   /** The body's center of mass position relative to the body's center in the global coordinate system. */
-  center_of_mass: Vector2;
+  readonly center_of_mass: Vector2;
   /** The body's center of mass position in the body's local coordinate system. */
-  center_of_mass_local: Vector2;
+  readonly center_of_mass_local: Vector2;
   /** The body's collision layer. */
   collision_layer: int;
   /** The body's collision mask. */
   collision_mask: int;
   /** The inverse of the inertia of the body. */
-  inverse_inertia: float;
+  readonly inverse_inertia: float;
   /** The inverse of the mass of the body. */
-  inverse_mass: float;
+  readonly inverse_mass: float;
   /** The body's linear velocity in pixels per second. */
   linear_velocity: Vector2;
   /** If `true`, this body is currently sleeping (not active). */
   sleeping: boolean;
   /** The timestep (delta) used for the simulation. */
-  step: float;
+  readonly step: float;
   /** The rate at which the body stops rotating, if there are not any other forces moving it. */
-  total_angular_damp: float;
+  readonly total_angular_damp: float;
   /** The total gravity vector being currently applied to this body. */
-  total_gravity: Vector2;
+  readonly total_gravity: Vector2;
   /** The rate at which the body stops moving, if there are not any other forces moving it. */
-  total_linear_damp: float;
+  readonly total_linear_damp: float;
   /** The body's transformation matrix. */
   transform: Transform2D;
   set_angular_velocity(value: float): void;
@@ -159,4 +159,8 @@ declare class PhysicsDirectBodyState2D extends GodotObject {
    * See {@link add_constant_torque}.
    */
   set_constant_torque(torque: float): void;
+}
+
+declare namespace PhysicsDirectBodyState2D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

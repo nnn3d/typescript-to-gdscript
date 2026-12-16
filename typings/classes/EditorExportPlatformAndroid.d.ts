@@ -48,7 +48,7 @@ declare class EditorExportPlatformAndroid extends EditorExportPlatform {
    * **Note:** Reserved attributes configured via other export options or project settings cannot be overridden by `custom_theme_attributes` and are skipped during export.
    */
   'gradle_build/custom_theme_attributes': Dictionary;
-  /** Application export format (*.apk or *.aab). */
+  /** Application export format (`*.apk`, `*.aab`, or `*.aar`). */
   'gradle_build/export_format': int;
   /** Path to the Gradle build directory. If left empty, then `res://android` will be used. */
   'gradle_build/gradle_build_directory': string;
@@ -56,6 +56,12 @@ declare class EditorExportPlatformAndroid extends EditorExportPlatform {
    * Minimum Android API level required for the application to run (used during Gradle build). See android:minSdkVersion (https://developer.android.com/guide/topics/manifest/uses-sdk-element#uses).
    */
   'gradle_build/min_sdk': string;
+  /**
+   * If `true`, enables R8 code minification and obfuscation for release Gradle builds.
+   * This reduces application size, removes unused bytecode, and complies with Google Play Console optimization guidelines.
+   * **Note:** Only applies to release builds (**Export With Debug** unchecked) and requires {@link gradle_build/use_gradle_build}.
+   */
+  'gradle_build/minification': boolean;
   /**
    * The Android API level on which the application is designed to run (used during Gradle build). See android:targetSdkVersion (https://developer.android.com/guide/topics/manifest/uses-sdk-element#uses).
    */
@@ -736,4 +742,10 @@ declare class EditorExportPlatformAndroid extends EditorExportPlatform {
   'version/name': string;
   /** The extended reality (XR) mode for this application. */
   'xr_features/xr_mode': int;
+}
+
+declare namespace EditorExportPlatformAndroid {
+  export type ExportMessageType = _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  export type DebugFlags = _GDNativeEnums.EditorExportPlatform.DebugFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

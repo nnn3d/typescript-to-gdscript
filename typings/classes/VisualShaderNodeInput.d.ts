@@ -18,3 +18,9 @@ declare class VisualShaderNodeInput extends VisualShaderNode {
   /** Emitted when input is changed via {@link input_name}. */
   input_type_changed: Signal<[]>;
 }
+
+declare namespace VisualShaderNodeInput {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -106,3 +106,8 @@ declare class AudioEffectChorus extends AudioEffect {
    */
   set_voice_rate_hz(voice_idx: int, rate_hz: float): void;
 }
+
+declare namespace AudioEffectChorus {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

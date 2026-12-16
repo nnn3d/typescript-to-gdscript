@@ -18,8 +18,8 @@ declare interface Time extends GodotObject {
   /** Converts the given Unix timestamp to an ISO 8601 date string (YYYY-MM-DD). */
   get_date_string_from_unix_time(unix_time_val: int): string;
   /**
-   * Converts the given ISO 8601 date and time string (YYYY-MM-DDTHH:MM:SS) to a dictionary of keys: `year`, `month`, `day`, [code skip-lint]weekday[/code], `hour`, `minute`, and `second`.
-   * If `weekday` is `false`, then the [code skip-lint]weekday[/code] entry is excluded (the calculation is relatively expensive).
+   * Converts the given ISO 8601 date and time string (YYYY-MM-DDTHH:MM:SS) to a dictionary of keys: `year`, `month`, `day`, `weekday`, `hour`, `minute`, and `second`.
+   * If `weekday` is `false`, then the `weekday` entry is excluded (the calculation is relatively expensive).
    * **Note:** Any decimal fraction in the time string will be ignored silently.
    */
   get_datetime_dict_from_datetime_string(datetime: string | NodePath, weekday: boolean): Dictionary;
@@ -106,44 +106,79 @@ declare interface Time extends GodotObject {
 
   // enum Month
   /** The month of January, represented numerically as `01`. */
-  readonly MONTH_JANUARY: int;
+  readonly MONTH_JANUARY: _GDNativeEnums.Time.Month;
   /** The month of February, represented numerically as `02`. */
-  readonly MONTH_FEBRUARY: int;
+  readonly MONTH_FEBRUARY: _GDNativeEnums.Time.Month;
   /** The month of March, represented numerically as `03`. */
-  readonly MONTH_MARCH: int;
+  readonly MONTH_MARCH: _GDNativeEnums.Time.Month;
   /** The month of April, represented numerically as `04`. */
-  readonly MONTH_APRIL: int;
+  readonly MONTH_APRIL: _GDNativeEnums.Time.Month;
   /** The month of May, represented numerically as `05`. */
-  readonly MONTH_MAY: int;
+  readonly MONTH_MAY: _GDNativeEnums.Time.Month;
   /** The month of June, represented numerically as `06`. */
-  readonly MONTH_JUNE: int;
+  readonly MONTH_JUNE: _GDNativeEnums.Time.Month;
   /** The month of July, represented numerically as `07`. */
-  readonly MONTH_JULY: int;
+  readonly MONTH_JULY: _GDNativeEnums.Time.Month;
   /** The month of August, represented numerically as `08`. */
-  readonly MONTH_AUGUST: int;
+  readonly MONTH_AUGUST: _GDNativeEnums.Time.Month;
   /** The month of September, represented numerically as `09`. */
-  readonly MONTH_SEPTEMBER: int;
+  readonly MONTH_SEPTEMBER: _GDNativeEnums.Time.Month;
   /** The month of October, represented numerically as `10`. */
-  readonly MONTH_OCTOBER: int;
+  readonly MONTH_OCTOBER: _GDNativeEnums.Time.Month;
   /** The month of November, represented numerically as `11`. */
-  readonly MONTH_NOVEMBER: int;
+  readonly MONTH_NOVEMBER: _GDNativeEnums.Time.Month;
   /** The month of December, represented numerically as `12`. */
-  readonly MONTH_DECEMBER: int;
+  readonly MONTH_DECEMBER: _GDNativeEnums.Time.Month;
   // enum Weekday
   /** The day of the week Sunday, represented numerically as `0`. */
-  readonly WEEKDAY_SUNDAY: int;
+  readonly WEEKDAY_SUNDAY: _GDNativeEnums.Time.Weekday;
   /** The day of the week Monday, represented numerically as `1`. */
-  readonly WEEKDAY_MONDAY: int;
+  readonly WEEKDAY_MONDAY: _GDNativeEnums.Time.Weekday;
   /** The day of the week Tuesday, represented numerically as `2`. */
-  readonly WEEKDAY_TUESDAY: int;
+  readonly WEEKDAY_TUESDAY: _GDNativeEnums.Time.Weekday;
   /** The day of the week Wednesday, represented numerically as `3`. */
-  readonly WEEKDAY_WEDNESDAY: int;
+  readonly WEEKDAY_WEDNESDAY: _GDNativeEnums.Time.Weekday;
   /** The day of the week Thursday, represented numerically as `4`. */
-  readonly WEEKDAY_THURSDAY: int;
+  readonly WEEKDAY_THURSDAY: _GDNativeEnums.Time.Weekday;
   /** The day of the week Friday, represented numerically as `5`. */
-  readonly WEEKDAY_FRIDAY: int;
+  readonly WEEKDAY_FRIDAY: _GDNativeEnums.Time.Weekday;
   /** The day of the week Saturday, represented numerically as `6`. */
-  readonly WEEKDAY_SATURDAY: int;
+  readonly WEEKDAY_SATURDAY: _GDNativeEnums.Time.Weekday;
 }
-declare const Time: Time;
+declare const Time: Time & {
+  readonly Month: typeof _GDNativeEnums.Time.Month;
+  readonly Weekday: typeof _GDNativeEnums.Time.Weekday;
+  readonly [__native_enum_qualifiers]: Record<"Month" | "Weekday" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace Time {
+  export type Month = _GDNativeEnums.Time.Month;
+  export type Weekday = _GDNativeEnums.Time.Weekday;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Time {
+  const enum Month {
+    MONTH_JANUARY = 1,
+    MONTH_FEBRUARY = 2,
+    MONTH_MARCH = 3,
+    MONTH_APRIL = 4,
+    MONTH_MAY = 5,
+    MONTH_JUNE = 6,
+    MONTH_JULY = 7,
+    MONTH_AUGUST = 8,
+    MONTH_SEPTEMBER = 9,
+    MONTH_OCTOBER = 10,
+    MONTH_NOVEMBER = 11,
+    MONTH_DECEMBER = 12,
+  }
+  const enum Weekday {
+    WEEKDAY_SUNDAY = 0,
+    WEEKDAY_MONDAY = 1,
+    WEEKDAY_TUESDAY = 2,
+    WEEKDAY_WEDNESDAY = 3,
+    WEEKDAY_THURSDAY = 4,
+    WEEKDAY_FRIDAY = 5,
+    WEEKDAY_SATURDAY = 6,
+  }
+}

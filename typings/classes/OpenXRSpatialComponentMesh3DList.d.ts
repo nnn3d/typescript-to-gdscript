@@ -8,3 +8,7 @@ declare class OpenXRSpatialComponentMesh3DList extends OpenXRSpatialComponentDat
   /** Returns the transform for positioning our mesh for the entity at this `index`. */
   get_transform(index: int): Transform3D;
 }
+
+declare namespace OpenXRSpatialComponentMesh3DList {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

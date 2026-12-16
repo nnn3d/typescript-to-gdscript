@@ -34,7 +34,7 @@ declare class Tree extends Control {
    * If `true`, recursive folding is enabled for this {@link Tree}. Holding down `Shift` while clicking the fold arrow or using `ui_right`/`ui_left` shortcuts collapses or uncollapses the {@link TreeItem} and all its descendants.
    */
   enable_recursive_folding: boolean;
-  focus_mode: int;
+  focus_mode: _GDNativeEnums.Control.FocusMode;
   /** If `true`, the folding arrow is hidden. */
   hide_folding: boolean;
   /** If `true`, the tree's root is hidden. */
@@ -42,13 +42,13 @@ declare class Tree extends Control {
   /**
    * The way which scroll hints (indicators that show that the content can still be scrolled in a certain direction) will be shown.
    */
-  scroll_hint_mode: int;
+  scroll_hint_mode: _GDNativeEnums.Tree.ScrollHintMode;
   /** If `true`, enables horizontal scrolling. */
   scroll_horizontal_enabled: boolean;
   /** If `true`, enables vertical scrolling. */
   scroll_vertical_enabled: boolean;
   /** Allows single or multiple selection. See the {@link SelectMode} constants. */
-  select_mode: int;
+  select_mode: _GDNativeEnums.Tree.SelectMode;
   /**
    * If `true`, the scroll hint texture will be tiled instead of stretched. See {@link scroll_hint_mode}.
    */
@@ -75,14 +75,14 @@ declare class Tree extends Control {
   is_folding_hidden(): boolean;
   set_hide_root(value: boolean): void;
   is_root_hidden(): boolean;
-  set_scroll_hint_mode(value: int): void;
-  get_scroll_hint_mode(): int;
+  set_scroll_hint_mode(value: _GDNativeEnums.Tree.ScrollHintMode): void;
+  get_scroll_hint_mode(): _GDNativeEnums.Tree.ScrollHintMode;
   set_h_scroll_enabled(value: boolean): void;
   is_h_scroll_enabled(): boolean;
   set_v_scroll_enabled(value: boolean): void;
   is_v_scroll_enabled(): boolean;
-  set_select_mode(value: int): void;
-  get_select_mode(): int;
+  set_select_mode(value: _GDNativeEnums.Tree.SelectMode): void;
+  get_select_mode(): _GDNativeEnums.Tree.SelectMode;
   set_tile_scroll_hint(value: boolean): void;
   is_scroll_hint_tiled(): boolean;
 
@@ -123,9 +123,9 @@ declare class Tree extends Control {
   /** Returns the column's title. */
   get_column_title(column: int): string;
   /** Returns the column title alignment. */
-  get_column_title_alignment(column: int): int;
+  get_column_title_alignment(column: int): HorizontalAlignment;
   /** Returns column title base writing direction. */
-  get_column_title_direction(column: int): int;
+  get_column_title_direction(column: int): _GDNativeEnums.Control.TextDirection;
   /** Returns column title language code. */
   get_column_title_language(column: int): string;
   /** Returns the column title's tooltip text. */
@@ -209,9 +209,9 @@ declare class Tree extends Control {
   /**
    * Sets the column title alignment. Note that {@link @GlobalScope.HORIZONTAL_ALIGNMENT_FILL} is not supported for column titles.
    */
-  set_column_title_alignment(column: int, title_alignment: int): void;
+  set_column_title_alignment(column: int, title_alignment: HorizontalAlignment): void;
   /** Sets column title base writing direction. */
-  set_column_title_direction(column: int, direction: int): void;
+  set_column_title_direction(column: int, direction: _GDNativeEnums.Control.TextDirection): void;
   /**
    * Sets the language code of the given `column`'s title to `language`. This is used for line-breaking and text shaping algorithms. If `language` is empty, the current locale is used.
    */
@@ -268,40 +268,95 @@ declare class Tree extends Control {
    * Allows selection of a single cell at a time. From the perspective of items, only a single item is allowed to be selected. And there is only one column selected in the selected item.
    * The focus cursor is always hidden in this mode, but it is positioned at the current selection, making the currently selected item the currently focused item.
    */
-  static readonly SELECT_SINGLE: int;
+  static readonly SELECT_SINGLE: _GDNativeEnums.Tree.SelectMode;
   /**
    * Allows selection of a single row at a time. From the perspective of items, only a single items is allowed to be selected. And all the columns are selected in the selected item.
    * The focus cursor is always hidden in this mode, but it is positioned at the first column of the current selection, making the currently selected item the currently focused item.
    */
-  static readonly SELECT_ROW: int;
+  static readonly SELECT_ROW: _GDNativeEnums.Tree.SelectMode;
   /**
    * Allows selection of multiple cells at the same time. From the perspective of items, multiple items are allowed to be selected. And there can be multiple columns selected in each selected item.
    * The focus cursor is visible in this mode, the item or column under the cursor is not necessarily selected.
    */
-  static readonly SELECT_MULTI: int;
+  static readonly SELECT_MULTI: _GDNativeEnums.Tree.SelectMode;
   // enum DropModeFlags
   /**
    * Disables all drop sections.
    * **Note:** This is the default flag, it has no effect when combined with other flags.
    */
-  static readonly DROP_MODE_DISABLED: int;
+  static readonly DROP_MODE_DISABLED: _GDNativeEnums.Tree.DropModeFlags;
   /**
    * Enables the "on item" drop section. This drop section covers the entire item.
    * When combined with {@link DROP_MODE_INBETWEEN}, this drop section halves in height and stays centered vertically.
    */
-  static readonly DROP_MODE_ON_ITEM: int;
+  static readonly DROP_MODE_ON_ITEM: _GDNativeEnums.Tree.DropModeFlags;
   /**
    * Enables "above item" and "below item" drop sections. The "above item" drop section covers the top half of the item, while the "below item" drop section covers the bottom half, and extends downward to the left of any children.
    * When combined with {@link DROP_MODE_ON_ITEM}, these drop sections halve in height and stay at the top and bottom respectively.
    */
-  static readonly DROP_MODE_INBETWEEN: int;
+  static readonly DROP_MODE_INBETWEEN: _GDNativeEnums.Tree.DropModeFlags;
   // enum ScrollHintMode
   /** Scroll hints will never be shown. */
-  static readonly SCROLL_HINT_MODE_DISABLED: int;
+  static readonly SCROLL_HINT_MODE_DISABLED: _GDNativeEnums.Tree.ScrollHintMode;
   /** Scroll hints will be shown at the top and bottom. */
-  static readonly SCROLL_HINT_MODE_BOTH: int;
+  static readonly SCROLL_HINT_MODE_BOTH: _GDNativeEnums.Tree.ScrollHintMode;
   /** Only the top scroll hint will be shown. */
-  static readonly SCROLL_HINT_MODE_TOP: int;
+  static readonly SCROLL_HINT_MODE_TOP: _GDNativeEnums.Tree.ScrollHintMode;
   /** Only the bottom scroll hint will be shown. */
-  static readonly SCROLL_HINT_MODE_BOTTOM: int;
+  static readonly SCROLL_HINT_MODE_BOTTOM: _GDNativeEnums.Tree.ScrollHintMode;
+  static readonly SelectMode: typeof _GDNativeEnums.Tree.SelectMode;
+  static readonly DropModeFlags: typeof _GDNativeEnums.Tree.DropModeFlags;
+  static readonly ScrollHintMode: typeof _GDNativeEnums.Tree.ScrollHintMode;
+  static readonly [__native_enum_qualifiers]: Record<"SelectMode" | "DropModeFlags" | "ScrollHintMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface Tree extends _GDGetClassStaticProps<typeof Tree> {}
+
+declare namespace Tree {
+  export type SelectMode = _GDNativeEnums.Tree.SelectMode;
+  export type DropModeFlags = _GDNativeEnums.Tree.DropModeFlags;
+  export type ScrollHintMode = _GDNativeEnums.Tree.ScrollHintMode;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Tree {
+  const enum SelectMode {
+    SELECT_SINGLE = 0,
+    SELECT_ROW = 1,
+    SELECT_MULTI = 2,
+  }
+  const enum DropModeFlags {
+    DROP_MODE_DISABLED = 0,
+    DROP_MODE_ON_ITEM = 1,
+    DROP_MODE_INBETWEEN = 2,
+  }
+  const enum ScrollHintMode {
+    SCROLL_HINT_MODE_DISABLED = 0,
+    SCROLL_HINT_MODE_BOTH = 1,
+    SCROLL_HINT_MODE_TOP = 2,
+    SCROLL_HINT_MODE_BOTTOM = 3,
+  }
 }

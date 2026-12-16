@@ -9,9 +9,9 @@ declare class RDVertexAttribute extends RefCounted {
    */
   binding: int;
   /** The way that this attribute's data is interpreted when sent to a shader. */
-  format: int;
+  format: _GDNativeEnums.RenderingDevice.DataFormat;
   /** The rate at which this attribute is pulled from its vertex buffer. */
-  frequency: int;
+  frequency: _GDNativeEnums.RenderingDevice.VertexFrequency;
   /** The location in the shader that this attribute is bound to. */
   location: int;
   /**
@@ -22,14 +22,18 @@ declare class RDVertexAttribute extends RefCounted {
   stride: int;
   set_binding(value: int): void;
   get_binding(): int;
-  set_format(value: int): void;
-  get_format(): int;
-  set_frequency(value: int): void;
-  get_frequency(): int;
+  set_format(value: _GDNativeEnums.RenderingDevice.DataFormat): void;
+  get_format(): _GDNativeEnums.RenderingDevice.DataFormat;
+  set_frequency(value: _GDNativeEnums.RenderingDevice.VertexFrequency): void;
+  get_frequency(): _GDNativeEnums.RenderingDevice.VertexFrequency;
   set_location(value: int): void;
   get_location(): int;
   set_offset(value: int): void;
   get_offset(): int;
   set_stride(value: int): void;
   get_stride(): int;
+}
+
+declare namespace RDVertexAttribute {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

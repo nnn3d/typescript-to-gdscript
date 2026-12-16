@@ -24,3 +24,8 @@ declare class GLTFSpecGloss extends Resource {
   set_specular_factor(value: Color): void;
   get_specular_factor(): Color;
 }
+
+declare namespace GLTFSpecGloss {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

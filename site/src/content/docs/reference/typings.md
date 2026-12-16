@@ -7,7 +7,7 @@ description: 'typings generation commands (Godot classes, scene typings, addons,
 
 ## Typings folder layout
 
-Typings are stored in a flat `typings/` folder (no version subdirectories):
+The bundled engine typings and class registry come from the Godot 4.8-stable XML documentation. Inline code in engine descriptions keeps its original syntax in editor tooltips. Typings are stored in a flat `typings/` folder (no version subdirectories):
 
 ```
 typings/
@@ -25,7 +25,15 @@ A plain `Dictionary` (no type arguments) is `UntypedDictionary`: the dictionary 
 
 Value types (Vector2, Color, etc.), `Dictionary`, and `Callable` use call syntax constructors (no `new`). `Dictionary` and `Callable` constructors and static methods are generated from Godot XML docs via a shared `generateConstructorInterface()` utility.
 
-### Global enums
+### Engine method parameters and properties
+
+Parameters with a Godot default are optional in TypeScript. Properties documented with a getter and an empty setter are `readonly`.
+
+Engine object instances and scripts that extend them expose inherited constants and static methods. Constants stay `readonly` and retain their enum type. Use the type name to access statics of value types such as `Vector2`.
+
+Engine, script, and addon declarations use `_GDGetClassStaticProps` from the engine typings to expose these members on instances. Named enum groups stay on the class.
+
+### Engine enums
 
 Godot's global enums keep their GDScript spelling. Undotted ones are plain `const enum`s (`Key.KEY_A`); a dotted one becomes a namespace, so `Variant.Type` reads the same in TypeScript as it does in GDScript:
 
@@ -33,6 +41,14 @@ Godot's global enums keep their GDScript spelling. Undotted ones are plain `cons
 let kind: Variant.Type = gd.typeof(value);
 if (kind === Variant.Type.TYPE_INT) { ... }
 ```
+
+Engine class constants support both `Image.COMPRESS_ASTC` and `Image.CompressMode.COMPRESS_ASTC`. Both spellings refer to the same enum. On an object instance, use the flat spelling (`image.COMPRESS_ASTC`). Properties, getters, setters, method parameters and return values keep their documented enum types. For example, `image.get_format()` returns `Image.Format`, so TypeScript rejects it as a compression profile. Bitfields accept numeric masks. In Godot 4.8, `Image.compress` and `compress_from_channels` take a `COMPRESS_PROFILE_*` constant for the compression profile. To request ASTC 8×8, use `Image.COMPRESS_PROFILE_MAX_COMPRESSION`.
+
+Each generated class file contains the declarations for the enums that class defines. The files share an internal namespace, so `AnimationPlayer.play_with_capture()` can use the `TransitionType` defined in `Tween.d.ts`.
+
+Use the public enum type in annotations, such as `mode: AnimationPlayer.AnimationProcessCallback`. The converter reports an error for direct references to `_GDNativeEnums`.
+
+Engine singleton names also expose inherited enum groups. For example, `Input.ConnectFlags.CONNECT_DEFERRED` and `Engine.ConnectFlags.CONNECT_DEFERRED` use the enum defined by Godot's `Object` class.
 
 A global function whose Godot name is a TypeScript keyword gets no declaration of its own — `typeof` is the only one, and it lives on the `gd` namespace as [`gd.typeof`](/typescript-to-gdscript/reference/gd-helpers/#variant-type-gdtypeof).
 
@@ -271,6 +287,8 @@ This writes `_godot-typings/classes/`, `_godot-typings/godot-class-registry.json
 ```
 
 `godotTypingsDir` (resolved relative to the directory containing `tstogd.json`) is what `generate-typings` writes into the `/// <reference path="…" />` line at the top of the generated `_index.d.ts`, so your IDE eagerly indexes your custom engine classes for autocomplete. It defaults to the bundled package typings when unset.
+
+After a breaking tstogd upgrade, regenerate custom engine typings before regenerating script and addon typings so all declarations use the current helpers.
 
 **Conversion registry (GD → TS only).** The `godot-class-registry.json` the converter uses for `this.`-resolution, operator detection, and nullable classification is separate from the typings tree — it is **not** read from `godotTypingsDir`. If you're migrating GDScript with custom classes, pass your generated registry explicitly:
 

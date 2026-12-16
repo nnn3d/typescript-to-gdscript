@@ -11,3 +11,8 @@ declare class ViewportTexture extends Texture2D {
   set_viewport_path_in_scene(value: NodePath | string): void;
   get_viewport_path_in_scene(): NodePath;
 }
+
+declare namespace ViewportTexture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

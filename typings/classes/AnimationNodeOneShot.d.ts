@@ -39,7 +39,7 @@ declare class AnimationNodeOneShot extends AnimationNodeSync {
    */
   fadeout_time: float;
   /** The blend type. */
-  mix_mode: int;
+  mix_mode: _GDNativeEnums.AnimationNodeOneShot.MixMode;
   set_abort_on_reset(value: boolean): void;
   is_aborted_on_reset(): boolean;
   set_autorestart(value: boolean): void;
@@ -58,21 +58,47 @@ declare class AnimationNodeOneShot extends AnimationNodeSync {
   get_fadeout_curve(): Curve | null;
   set_fadeout_time(value: float): void;
   get_fadeout_time(): float;
-  set_mix_mode(value: int): void;
-  get_mix_mode(): int;
+  set_mix_mode(value: _GDNativeEnums.AnimationNodeOneShot.MixMode): void;
+  get_mix_mode(): _GDNativeEnums.AnimationNodeOneShot.MixMode;
 
   // enum OneShotRequest
   /** The default state of the request. Nothing is done. */
-  static readonly ONE_SHOT_REQUEST_NONE: int;
+  static readonly ONE_SHOT_REQUEST_NONE: _GDNativeEnums.AnimationNodeOneShot.OneShotRequest;
   /** The request to play the animation connected to "shot" port. */
-  static readonly ONE_SHOT_REQUEST_FIRE: int;
+  static readonly ONE_SHOT_REQUEST_FIRE: _GDNativeEnums.AnimationNodeOneShot.OneShotRequest;
   /** The request to stop the animation connected to "shot" port. */
-  static readonly ONE_SHOT_REQUEST_ABORT: int;
+  static readonly ONE_SHOT_REQUEST_ABORT: _GDNativeEnums.AnimationNodeOneShot.OneShotRequest;
   /** The request to fade out the animation connected to "shot" port. */
-  static readonly ONE_SHOT_REQUEST_FADE_OUT: int;
+  static readonly ONE_SHOT_REQUEST_FADE_OUT: _GDNativeEnums.AnimationNodeOneShot.OneShotRequest;
   // enum MixMode
   /** Blends two animations. See also {@link AnimationNodeBlend2}. */
-  static readonly MIX_MODE_BLEND: int;
+  static readonly MIX_MODE_BLEND: _GDNativeEnums.AnimationNodeOneShot.MixMode;
   /** Blends two animations additively. See also {@link AnimationNodeAdd2}. */
-  static readonly MIX_MODE_ADD: int;
+  static readonly MIX_MODE_ADD: _GDNativeEnums.AnimationNodeOneShot.MixMode;
+  static readonly OneShotRequest: typeof _GDNativeEnums.AnimationNodeOneShot.OneShotRequest;
+  static readonly MixMode: typeof _GDNativeEnums.AnimationNodeOneShot.MixMode;
+  static readonly [__native_enum_qualifiers]: Record<"OneShotRequest" | "MixMode" | "FilterAction" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface AnimationNodeOneShot extends _GDGetClassStaticProps<typeof AnimationNodeOneShot> {}
+
+declare namespace AnimationNodeOneShot {
+  export type OneShotRequest = _GDNativeEnums.AnimationNodeOneShot.OneShotRequest;
+  export type MixMode = _GDNativeEnums.AnimationNodeOneShot.MixMode;
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.AnimationNodeOneShot {
+  const enum OneShotRequest {
+    ONE_SHOT_REQUEST_NONE = 0,
+    ONE_SHOT_REQUEST_FIRE = 1,
+    ONE_SHOT_REQUEST_ABORT = 2,
+    ONE_SHOT_REQUEST_FADE_OUT = 3,
+  }
+  const enum MixMode {
+    MIX_MODE_BLEND = 0,
+    MIX_MODE_ADD = 1,
+  }
 }

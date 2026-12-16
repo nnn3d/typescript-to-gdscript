@@ -33,9 +33,13 @@ declare class Crypto extends RefCounted {
    * Generates an HMAC (https://en.wikipedia.org/wiki/HMAC) digest of `msg` using `key`. The `hash_type` parameter is the hashing algorithm that is used for the inner and outer hashes.
    * Currently, only {@link HashingContext.HASH_SHA256} and {@link HashingContext.HASH_SHA1} are supported.
    */
-  hmac_digest(hash_type: int, key: PackedByteArray | Array<unknown>, msg: PackedByteArray | Array<unknown>): PackedByteArray;
+  hmac_digest(hash_type: _GDNativeEnums.HashingContext.HashType, key: PackedByteArray | Array<unknown>, msg: PackedByteArray | Array<unknown>): PackedByteArray;
   /** Sign a given `hash` of type `hash_type` with the provided private `key`. */
-  sign(hash_type: int, hash: PackedByteArray | Array<unknown>, key: CryptoKey): PackedByteArray;
+  sign(hash_type: _GDNativeEnums.HashingContext.HashType, hash: PackedByteArray | Array<unknown>, key: CryptoKey): PackedByteArray;
   /** Verify that a given `signature` for `hash` of type `hash_type` against the provided public `key`. */
-  verify(hash_type: int, hash: PackedByteArray | Array<unknown>, signature: PackedByteArray | Array<unknown>, key: CryptoKey): boolean;
+  verify(hash_type: _GDNativeEnums.HashingContext.HashType, hash: PackedByteArray | Array<unknown>, signature: PackedByteArray | Array<unknown>, key: CryptoKey): boolean;
+}
+
+declare namespace Crypto {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

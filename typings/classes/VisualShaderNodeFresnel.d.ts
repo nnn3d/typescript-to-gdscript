@@ -4,3 +4,9 @@
 /** A Fresnel effect to be used within the visual shader graph. */
 declare class VisualShaderNodeFresnel extends VisualShaderNode {
 }
+
+declare namespace VisualShaderNodeFresnel {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

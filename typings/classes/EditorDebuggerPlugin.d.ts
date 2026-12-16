@@ -31,3 +31,7 @@ declare class EditorDebuggerPlugin extends RefCounted {
    */
   get_sessions(): Array<unknown>;
 }
+
+declare namespace EditorDebuggerPlugin {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

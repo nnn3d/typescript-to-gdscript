@@ -27,7 +27,7 @@ Don't silence errors with `any`, `as any`, `@ts-ignore`: the types mirror the en
 
 ## Look up, don't guess
 
-In `node_modules/typescript-to-gdscript/typings/` (or `godotTypingsDir`):
+Look up the engine API in `godotTypingsDir` if set, otherwise in `node_modules/typescript-to-gdscript/typings/` (Godot 4.8).
 
 - `classes/<GodotClass>.d.ts` — engine API with docs (`Object.d.ts` = `GodotObject`); `classes/_globals.d.ts` — global functions, enums, annotations.
 - `globals/gd-helpers.d.ts` — the whole `gd` namespace.
@@ -141,7 +141,8 @@ export class Player extends CharacterBody2D {
 - One `export class` per file, explicit `extends` (`extends RefCounted` if none; Godot `Object` as a type or base is `GodotObject`). Top level may also hold imports, `type`, `interface`, `declare …` (erased, like types) and the same-name namespace; nothing else. A file without `export class` may hold only imports, types and `declare`.
 - `_FileName` class (PascalCase of the file name) = script without `class_name`. Import it by name; `extends _Name` becomes a path extends.
 - Imports: named only, no extension, relative (a shared package by its name).
-- Members always through `this.`, constants/enums/statics through the class name (`Player.MAX_HP`; inherited engine ones `Node.PROCESS_MODE_INHERIT`).
+- Use `this.` for instance members. Object constants and static methods also work through an instance (`node.PROCESS_MODE_INHERIT`). Access value-type constants through the type (`Vector2.AXIS_X`).
+- Use the declared enum for properties and method arguments. Godot 4.8 ASTC compression takes `Image.COMPRESS_PROFILE_*`.
 - `super.method()` as in GDScript. `super(...)` in a constructor only when one of your own base classes has a constructor: it is never run implicitly, and Godot rejects it directly under an engine class.
 - `abstract class` / `abstract m(): void` → `@abstract`.
 - Doc comment `/** */` → `##`.
@@ -155,7 +156,7 @@ export class Player extends CharacterBody2D {
 - Only `null`, never `undefined`. Optional parameter: `x: Node | null = null`, not `x?: Node`. A value type `| null` (`int | null`) becomes untyped. `x?: T` is typed like `T | null` (`x?: int` → untyped `var x`); drop the `?` for a typed field. Every `undefined` is `null` in GDScript; narrow with `!= null`. An argument may not be `undefined`: narrow it, or pass `gd.orNull(x)` (`T | null`).
 - Engine properties and returns that are objects are often `T | null`: narrow with `!== null`, or `!` when certain.
 - Fields need an initializer: value type → its default; object set by the editor or in `_ready` → `name!: T`; may be absent → `T | null = null`.
-- Engine-class enums (`Node.ProcessMode`) are typed `int`; global ones keep their name: `Key.KEY_A`, `Error.OK`, `Variant.Type.TYPE_INT`.
+- Use dots for both parts of a qualified engine enum member (`Node.ProcessMode.PROCESS_MODE_DISABLED`, `Input.ConnectFlags.CONNECT_DEFERRED`). Use the flat name through an instance or a local class reference (`node.PROCESS_MODE_DISABLED`, `const C = Node; C.PROCESS_MODE_DISABLED`). Use the public type for annotations (`mode: Node.ProcessMode`). Direct references to `_GDNativeEnums` are errors. Global enums keep their names (`Key.KEY_A`, `Error.OK`, `Variant.Type.TYPE_INT`).
 - `x as T` and `x!` are TS-only, erased. Runtime cast: `gd.as(x, T)` (class → `T | null`; also converts value types: `gd.as(v2, Vector2i)`). Runtime check: `x instanceof Class`, or `gd.is(x, int)` for `int` / `float` / `bool` / `String`.
 
 ## Values
@@ -169,6 +170,7 @@ export class Player extends CharacterBody2D {
 
 ## Nodes and resources
 
+- Use `this.queue_free()` to remove the current node. Godot 4.8 rejects the generated `self.free()`.
 - `this.get_node('A/B')` / `'%Unique'` is `$A/B` / `%Unique`, typed from the scenes the script is attached to. Unknown path → `Node | null`: fix the path, or run `convert` if the scene changed. Script in no scene, or runtime path: `gd.as(this.get_node(p), Label)`.
 - `preload('res://x.tscn').instantiate()`, `load('res://x.tres')`, `get_nodes_in_group('g')`, `get_child(0)` and autoload names are typed from the project. `get_parent<T>()` when you know better (still `T | null`).
 - `weakref(obj)` is a `WeakRef<T>` of `obj`'s type (field: `WeakRef<Foo>`); `get_ref()` returns `T | null`, no cast needed.

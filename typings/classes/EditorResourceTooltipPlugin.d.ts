@@ -18,3 +18,7 @@ declare class EditorResourceTooltipPlugin extends RefCounted {
    */
   request_thumbnail(path: string | NodePath, control: TextureRect): void;
 }
+
+declare namespace EditorResourceTooltipPlugin {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

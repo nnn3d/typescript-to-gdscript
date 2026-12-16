@@ -37,7 +37,7 @@ declare class MobileVRInterface extends XRInterface {
    * **Note:** Mobile and Forward+ renderers only. Requires {@link Viewport.vrs_mode} to be set to {@link Viewport.VRS_XR}.
    */
   vrs_strength: float;
-  xr_play_area_mode: int;
+  xr_play_area_mode: _GDNativeEnums.XRInterface.PlayAreaMode;
   set_display_to_lens(value: float): void;
   get_display_to_lens(): float;
   set_display_width(value: float): void;
@@ -58,4 +58,13 @@ declare class MobileVRInterface extends XRInterface {
   get_vrs_min_radius(): float;
   set_vrs_strength(value: float): void;
   get_vrs_strength(): float;
+}
+
+declare namespace MobileVRInterface {
+  export type Capabilities = _GDNativeEnums.XRInterface.Capabilities;
+  export type TrackingStatus = _GDNativeEnums.XRInterface.TrackingStatus;
+  export type PlayAreaMode = _GDNativeEnums.XRInterface.PlayAreaMode;
+  export type EnvironmentBlendMode = _GDNativeEnums.XRInterface.EnvironmentBlendMode;
+  export type VRSTextureFormat = _GDNativeEnums.XRInterface.VRSTextureFormat;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

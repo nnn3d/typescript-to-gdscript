@@ -14,7 +14,7 @@ declare class ReflectionProbe extends VisualInstance3D {
   /**
    * The ambient color to use within the {@link ReflectionProbe}'s box defined by its {@link size}. The ambient color will smoothly blend with other {@link ReflectionProbe}s and the rest of the scene (outside the {@link ReflectionProbe}'s box defined by its {@link size}).
    */
-  ambient_mode: int;
+  ambient_mode: _GDNativeEnums.ReflectionProbe.AmbientMode;
   /** Defines the distance in meters over which a probe blends into the scene. */
   blend_distance: float;
   /**
@@ -61,13 +61,13 @@ declare class ReflectionProbe extends VisualInstance3D {
   /**
    * Sets how frequently the {@link ReflectionProbe} is updated. Can be {@link UPDATE_ONCE} or {@link UPDATE_ALWAYS}.
    */
-  update_mode: int;
+  update_mode: _GDNativeEnums.ReflectionProbe.UpdateMode;
   set_ambient_color(value: Color): void;
   get_ambient_color(): Color;
   set_ambient_color_energy(value: float): void;
   get_ambient_color_energy(): float;
-  set_ambient_mode(value: int): void;
-  get_ambient_mode(): int;
+  set_ambient_mode(value: _GDNativeEnums.ReflectionProbe.AmbientMode): void;
+  get_ambient_mode(): _GDNativeEnums.ReflectionProbe.AmbientMode;
   set_blend_distance(value: float): void;
   get_blend_distance(): float;
   set_enable_box_projection(value: boolean): void;
@@ -90,29 +90,60 @@ declare class ReflectionProbe extends VisualInstance3D {
   get_reflection_mask(): int;
   set_size(value: Vector3 | Vector3i): void;
   get_size(): Vector3;
-  set_update_mode(value: int): void;
-  get_update_mode(): int;
+  set_update_mode(value: _GDNativeEnums.ReflectionProbe.UpdateMode): void;
+  get_update_mode(): _GDNativeEnums.ReflectionProbe.UpdateMode;
 
   // enum UpdateMode
   /**
    * Update the probe once on the next frame (recommended for most objects). The corresponding radiance map will be generated over the following six frames. This takes more time to update than {@link UPDATE_ALWAYS}, but it has a lower performance cost and can result in higher-quality reflections. The ReflectionProbe is updated when its transform changes, but not when nearby geometry changes. You can force a {@link ReflectionProbe} update by moving the {@link ReflectionProbe} slightly in any direction.
    */
-  static readonly UPDATE_ONCE: int;
+  static readonly UPDATE_ONCE: _GDNativeEnums.ReflectionProbe.UpdateMode;
   /**
    * Update the probe every frame. This provides better results for fast-moving dynamic objects (such as cars). However, it has a significant performance cost. Due to the cost, it's recommended to only use one ReflectionProbe with {@link UPDATE_ALWAYS} at most per scene. For all other use cases, use {@link UPDATE_ONCE}.
    */
-  static readonly UPDATE_ALWAYS: int;
+  static readonly UPDATE_ALWAYS: _GDNativeEnums.ReflectionProbe.UpdateMode;
   // enum AmbientMode
   /**
    * Do not apply any ambient lighting inside the {@link ReflectionProbe}'s box defined by its {@link size}.
    */
-  static readonly AMBIENT_DISABLED: int;
+  static readonly AMBIENT_DISABLED: _GDNativeEnums.ReflectionProbe.AmbientMode;
   /**
    * Apply automatically-sourced environment lighting inside the {@link ReflectionProbe}'s box defined by its {@link size}.
    */
-  static readonly AMBIENT_ENVIRONMENT: int;
+  static readonly AMBIENT_ENVIRONMENT: _GDNativeEnums.ReflectionProbe.AmbientMode;
   /**
    * Apply custom ambient lighting inside the {@link ReflectionProbe}'s box defined by its {@link size}. See {@link ambient_color} and {@link ambient_color_energy}.
    */
-  static readonly AMBIENT_COLOR: int;
+  static readonly AMBIENT_COLOR: _GDNativeEnums.ReflectionProbe.AmbientMode;
+  static readonly UpdateMode: typeof _GDNativeEnums.ReflectionProbe.UpdateMode;
+  static readonly AmbientMode: typeof _GDNativeEnums.ReflectionProbe.AmbientMode;
+  static readonly [__native_enum_qualifiers]: Record<"UpdateMode" | "AmbientMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface ReflectionProbe extends _GDGetClassStaticProps<typeof ReflectionProbe> {}
+
+declare namespace ReflectionProbe {
+  export type UpdateMode = _GDNativeEnums.ReflectionProbe.UpdateMode;
+  export type AmbientMode = _GDNativeEnums.ReflectionProbe.AmbientMode;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.ReflectionProbe {
+  const enum UpdateMode {
+    UPDATE_ONCE = 0,
+    UPDATE_ALWAYS = 1,
+  }
+  const enum AmbientMode {
+    AMBIENT_DISABLED = 0,
+    AMBIENT_ENVIRONMENT = 1,
+    AMBIENT_COLOR = 2,
+  }
 }

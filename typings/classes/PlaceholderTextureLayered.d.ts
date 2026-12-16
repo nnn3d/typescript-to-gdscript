@@ -11,3 +11,9 @@ declare class PlaceholderTextureLayered extends TextureLayered {
   set_size(value: Vector2i | Vector2): void;
   get_size(): Vector2i;
 }
+
+declare namespace PlaceholderTextureLayered {
+  export type LayeredType = _GDNativeEnums.TextureLayered.LayeredType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -20,3 +20,7 @@ declare class Mutex extends RefCounted {
    */
   unlock(): void;
 }
+
+declare namespace Mutex {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

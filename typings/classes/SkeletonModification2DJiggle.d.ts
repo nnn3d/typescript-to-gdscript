@@ -99,3 +99,8 @@ declare class SkeletonModification2DJiggle extends SkeletonModification2D {
    */
   set_use_colliders(use_colliders: boolean): void;
 }
+
+declare namespace SkeletonModification2DJiggle {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

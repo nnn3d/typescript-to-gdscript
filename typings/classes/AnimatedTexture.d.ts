@@ -54,3 +54,10 @@ declare class AnimatedTexture extends Texture2D {
    */
   static readonly MAX_FRAMES: int;
 }
+
+declare interface AnimatedTexture extends _GDGetClassStaticProps<typeof AnimatedTexture> {}
+
+declare namespace AnimatedTexture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

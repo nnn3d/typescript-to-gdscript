@@ -14,7 +14,7 @@ declare class VisualShaderNodeIntParameter extends VisualShaderNodeParameter {
    */
   enum_names: PackedStringArray;
   /** Range hint of this node. Use it to customize valid parameter range. */
-  hint: int;
+  hint: _GDNativeEnums.VisualShaderNodeIntParameter.Hint;
   /**
    * The maximum value this parameter can take. {@link hint} must be either {@link HINT_RANGE} or {@link HINT_RANGE_STEP} for this to take effect.
    */
@@ -33,8 +33,8 @@ declare class VisualShaderNodeIntParameter extends VisualShaderNodeParameter {
   is_default_value_enabled(): boolean;
   set_enum_names(value: PackedStringArray | Array<unknown>): void;
   get_enum_names(): PackedStringArray;
-  set_hint(value: int): void;
-  get_hint(): int;
+  set_hint(value: _GDNativeEnums.VisualShaderNodeIntParameter.Hint): void;
+  get_hint(): _GDNativeEnums.VisualShaderNodeIntParameter.Hint;
   set_max(value: int): void;
   get_max(): int;
   set_min(value: int): void;
@@ -44,15 +44,37 @@ declare class VisualShaderNodeIntParameter extends VisualShaderNodeParameter {
 
   // enum Hint
   /** The parameter will not constrain its value. */
-  static readonly HINT_NONE: int;
+  static readonly HINT_NONE: _GDNativeEnums.VisualShaderNodeIntParameter.Hint;
   /** The parameter's value must be within the specified {@link min}/{@link max} range. */
-  static readonly HINT_RANGE: int;
+  static readonly HINT_RANGE: _GDNativeEnums.VisualShaderNodeIntParameter.Hint;
   /**
    * The parameter's value must be within the specified range, with the given {@link step} between values.
    */
-  static readonly HINT_RANGE_STEP: int;
+  static readonly HINT_RANGE_STEP: _GDNativeEnums.VisualShaderNodeIntParameter.Hint;
   /** The parameter uses an enum to associate preset values to names in the editor. */
-  static readonly HINT_ENUM: int;
+  static readonly HINT_ENUM: _GDNativeEnums.VisualShaderNodeIntParameter.Hint;
   /** Represents the size of the {@link Hint} enum. */
-  static readonly HINT_MAX: int;
+  static readonly HINT_MAX: _GDNativeEnums.VisualShaderNodeIntParameter.Hint;
+  static readonly Hint: typeof _GDNativeEnums.VisualShaderNodeIntParameter.Hint;
+  static readonly [__native_enum_qualifiers]: Record<"Hint" | "Qualifier" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface VisualShaderNodeIntParameter extends _GDGetClassStaticProps<typeof VisualShaderNodeIntParameter> {}
+
+declare namespace VisualShaderNodeIntParameter {
+  export type Hint = _GDNativeEnums.VisualShaderNodeIntParameter.Hint;
+  export type Qualifier = _GDNativeEnums.VisualShaderNodeParameter.Qualifier;
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.VisualShaderNodeIntParameter {
+  const enum Hint {
+    HINT_NONE = 0,
+    HINT_RANGE = 1,
+    HINT_RANGE_STEP = 2,
+    HINT_ENUM = 3,
+    HINT_MAX = 4,
+  }
 }

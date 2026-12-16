@@ -25,3 +25,8 @@ declare class PhysicsMaterial extends Resource {
   set_rough(value: boolean): void;
   is_rough(): boolean;
 }
+
+declare namespace PhysicsMaterial {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

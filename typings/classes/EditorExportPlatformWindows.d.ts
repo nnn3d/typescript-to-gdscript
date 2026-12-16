@@ -110,6 +110,12 @@ declare class EditorExportPlatformWindows extends EditorExportPlatformPC {
    */
   'debug/export_console_wrapper': int;
   /**
+   * If `true`, a debug symbol file (`.debugsymbols`) is exported alongside the main executable.
+   * **Note:** This requires a separate debug symbols file. This file must have the same name as the export template binary and an additional `.debugsymbols` extension, and must be present in the same directory as the export template binary, or in a ZIP archive with a `.debugsymbols.zip` extension.
+   * **Note:** If debug symbols are embedded in the export template binary, they will remain embedded in the exported project binary regardless of this option, so it should be disabled in that case.
+   */
+  'debug/export_debug_symbols': int;
+  /**
    * If `true`, shaders will be compiled and embedded in the application. This option is only supported when using the Forward+ and Mobile renderers.
    * **Note:** When exporting as a dedicated server, the shader baker is always disabled since no rendering is performed.
    */
@@ -146,4 +152,10 @@ declare class EditorExportPlatformWindows extends EditorExportPlatformPC {
   'texture_format/etc2_astc': boolean;
   /** If `true`, project textures are exported in the S3TC/BPTC format. */
   'texture_format/s3tc_bptc': boolean;
+}
+
+declare namespace EditorExportPlatformWindows {
+  export type ExportMessageType = _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  export type DebugFlags = _GDNativeEnums.EditorExportPlatform.DebugFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

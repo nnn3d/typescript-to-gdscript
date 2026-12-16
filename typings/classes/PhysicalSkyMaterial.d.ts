@@ -64,3 +64,8 @@ declare class PhysicalSkyMaterial extends Material {
   set_use_debanding(value: boolean): void;
   get_use_debanding(): boolean;
 }
+
+declare namespace PhysicalSkyMaterial {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

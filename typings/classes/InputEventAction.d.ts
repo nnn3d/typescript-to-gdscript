@@ -25,3 +25,8 @@ declare class InputEventAction extends InputEvent {
   set_strength(value: float): void;
   get_strength(): float;
 }
+
+declare namespace InputEventAction {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

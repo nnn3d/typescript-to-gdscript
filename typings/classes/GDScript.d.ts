@@ -6,3 +6,8 @@ declare class GDScript extends Script {
   /** Returns a new instance of the script. */
   new(...args: any[]): unknown;
 }
+
+declare namespace GDScript {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

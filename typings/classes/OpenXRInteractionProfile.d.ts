@@ -25,3 +25,8 @@ declare class OpenXRInteractionProfile extends Resource {
   /** Get the number of binding modifiers in this interaction profile. */
   get_binding_modifier_count(): int;
 }
+
+declare namespace OpenXRInteractionProfile {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

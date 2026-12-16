@@ -3,12 +3,12 @@
 
 /** A button that brings up a dropdown with selectable options when pressed. */
 declare class OptionButton extends Button {
-  action_mode: int;
-  alignment: int;
+  action_mode: _GDNativeEnums.BaseButton.ActionMode;
+  alignment: HorizontalAlignment;
   /** If `true`, the currently selected item can be selected again. */
   allow_reselect: boolean;
   /**
-   * If `true`, minimum size will be determined by the longest item's text, instead of the currently selected one's.
+   * If `true`, minimum size will be determined by the longest item's width, instead of the currently selected one's. It will also take the popup's margins into account, making the button match its total width.
    * **Note:** For performance reasons, the minimum size doesn't update immediately when adding, removing or modifying items.
    */
   fit_to_longest_item: boolean;
@@ -93,7 +93,7 @@ declare class OptionButton extends Button {
   /** Clears all the items in the {@link OptionButton}. */
   clear(): void;
   /** Returns the auto translate mode of the item at index `idx`. */
-  get_item_auto_translate_mode(idx: int): int;
+  get_item_auto_translate_mode(idx: int): _GDNativeEnums.Node.AutoTranslateMode;
   /** Returns the icon of the item at index `idx`. */
   get_item_icon(idx: int): Texture2D | null;
   /** Returns the ID of the item at index `idx`. */
@@ -145,7 +145,7 @@ declare class OptionButton extends Button {
    * Sets the auto translate mode of the item at index `idx`.
    * Items use {@link Node.AUTO_TRANSLATE_MODE_INHERIT} by default, which uses the same auto translate mode as the {@link OptionButton} itself.
    */
-  set_item_auto_translate_mode(idx: int, mode: int): void;
+  set_item_auto_translate_mode(idx: int, mode: _GDNativeEnums.Node.AutoTranslateMode): void;
   /**
    * Sets whether the item at index `idx` is disabled.
    * Disabled items are drawn differently in the dropdown and are not selectable by the user. If the current selected item is set as disabled, it will remain selected.
@@ -177,4 +177,33 @@ declare class OptionButton extends Button {
    * {@link allow_reselect} must be enabled to reselect an item.
    */
   item_selected: Signal<[int]>;
+}
+
+declare namespace OptionButton {
+  export type DrawMode = _GDNativeEnums.BaseButton.DrawMode;
+  export type ActionMode = _GDNativeEnums.BaseButton.ActionMode;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

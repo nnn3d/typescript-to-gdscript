@@ -31,3 +31,7 @@ declare class TriangleMesh extends RefCounted {
    */
   intersect_segment(begin: Vector3 | Vector3i, end: Vector3 | Vector3i): Dictionary;
 }
+
+declare namespace TriangleMesh {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

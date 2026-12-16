@@ -5,7 +5,7 @@
 declare class WebSocketPeer extends PacketPeer {
   /**
    * The extra HTTP headers to be sent during the WebSocket handshake.
-   * **Note:** Not supported in Web exports due to browsers' restrictions.
+   * **Note:** Not supported in Web exports due to browser restrictions.
    */
   handshake_headers: PackedStringArray;
   /**
@@ -40,9 +40,9 @@ declare class WebSocketPeer extends PacketPeer {
 
   /**
    * Accepts a peer connection performing the HTTP handshake as a WebSocket server. The `stream` must be a valid TCP stream retrieved via {@link TCPServer.take_connection}, or a TLS stream accepted via {@link StreamPeerTLS.accept_stream}.
-   * **Note:** Not supported in Web exports due to browsers' restrictions.
+   * **Note:** Not supported in Web exports due to browser restrictions.
    */
-  accept_stream(stream: StreamPeer): int;
+  accept_stream(stream: StreamPeer): Error;
   /**
    * Closes this WebSocket connection.
    * `code` is the status code for the closure (see RFC 6455 section 7.4 (https://datatracker.ietf.org/doc/html/rfc6455#section-7.4.1) for a list of valid status codes). If `code` is negative, the connection will be closed immediately without notifying the remote peer.
@@ -56,7 +56,7 @@ declare class WebSocketPeer extends PacketPeer {
    * **Note:** This method is non-blocking, and will return {@link OK} before the connection is established as long as the provided parameters are valid and the peer is not in an invalid state (e.g. already connected). Regularly call {@link poll} (e.g. during {@link Node} process) and check the result of {@link get_ready_state} to know whether the connection succeeds or fails.
    * **Note:** To avoid mixed content warnings or errors in Web, you may have to use a `url` that starts with `wss://` (secure) instead of `ws://`. When doing so, make sure to use the fully qualified domain name that matches the one defined in the server's TLS certificate. Do not connect directly via the IP address for `wss://` connections, as it won't match with the TLS certificate.
    */
-  connect_to_url(url: string | NodePath, tls_client_options?: TLSOptions): int;
+  connect_to_url(url: string | NodePath, tls_client_options?: TLSOptions): Error;
   /**
    * Returns the received WebSocket close frame status code, or `-1` when the connection was not cleanly closed. Only call this method when {@link get_ready_state} returns {@link STATE_CLOSED}.
    */
@@ -80,7 +80,7 @@ declare class WebSocketPeer extends PacketPeer {
    */
   get_current_outbound_buffered_amount(): int;
   /** Returns the ready state of the connection. */
-  get_ready_state(): int;
+  get_ready_state(): _GDNativeEnums.WebSocketPeer.State;
   /**
    * Returns the URL requested by this peer. The URL is derived from the `url` passed to {@link connect_to_url} or from the HTTP headers when acting as server (i.e. when using {@link accept_stream}).
    */
@@ -96,11 +96,11 @@ declare class WebSocketPeer extends PacketPeer {
   /**
    * Sends the given `message` using the desired `write_mode`. When sending a {@link String}, prefer using {@link send_text}.
    */
-  send(message: PackedByteArray | Array<unknown>, write_mode: int): int;
+  send(message: PackedByteArray | Array<unknown>, write_mode?: _GDNativeEnums.WebSocketPeer.WriteMode): Error;
   /**
    * Sends the given `message` using WebSocket text mode. Prefer this method over {@link PacketPeer.put_packet} when interacting with third-party text-based API (e.g. when using {@link JSON} formatted messages).
    */
-  send_text(message: string | NodePath): int;
+  send_text(message: string | NodePath): Error;
   /**
    * Disable Nagle's algorithm on the underlying TCP socket (default). See {@link StreamPeerTCP.set_no_delay} for more information.
    * **Note:** Not available in the Web export.
@@ -113,20 +113,44 @@ declare class WebSocketPeer extends PacketPeer {
   /**
    * Specifies that WebSockets messages should be transferred as text payload (only valid UTF-8 is allowed).
    */
-  static readonly WRITE_MODE_TEXT: int;
+  static readonly WRITE_MODE_TEXT: _GDNativeEnums.WebSocketPeer.WriteMode;
   /**
    * Specifies that WebSockets messages should be transferred as binary payload (any byte combination is allowed).
    */
-  static readonly WRITE_MODE_BINARY: int;
+  static readonly WRITE_MODE_BINARY: _GDNativeEnums.WebSocketPeer.WriteMode;
   // enum State
   /** Socket has been created. The connection is not yet open. */
-  static readonly STATE_CONNECTING: int;
+  static readonly STATE_CONNECTING: _GDNativeEnums.WebSocketPeer.State;
   /** The connection is open and ready to communicate. */
-  static readonly STATE_OPEN: int;
+  static readonly STATE_OPEN: _GDNativeEnums.WebSocketPeer.State;
   /**
    * The connection is in the process of closing. This means a close request has been sent to the remote peer but confirmation has not been received.
    */
-  static readonly STATE_CLOSING: int;
+  static readonly STATE_CLOSING: _GDNativeEnums.WebSocketPeer.State;
   /** The connection is closed or couldn't be opened. */
-  static readonly STATE_CLOSED: int;
+  static readonly STATE_CLOSED: _GDNativeEnums.WebSocketPeer.State;
+  static readonly WriteMode: typeof _GDNativeEnums.WebSocketPeer.WriteMode;
+  static readonly State: typeof _GDNativeEnums.WebSocketPeer.State;
+  static readonly [__native_enum_qualifiers]: Record<"WriteMode" | "State" | "ConnectFlags", true>;
+}
+
+declare interface WebSocketPeer extends _GDGetClassStaticProps<typeof WebSocketPeer> {}
+
+declare namespace WebSocketPeer {
+  export type WriteMode = _GDNativeEnums.WebSocketPeer.WriteMode;
+  export type State = _GDNativeEnums.WebSocketPeer.State;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.WebSocketPeer {
+  const enum WriteMode {
+    WRITE_MODE_TEXT = 0,
+    WRITE_MODE_BINARY = 1,
+  }
+  const enum State {
+    STATE_CONNECTING = 0,
+    STATE_OPEN = 1,
+    STATE_CLOSING = 2,
+    STATE_CLOSED = 3,
+  }
 }

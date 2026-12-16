@@ -16,3 +16,7 @@ declare class EditorScript extends RefCounted {
    */
   get_scene(): Node | null;
 }
+
+declare namespace EditorScript {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

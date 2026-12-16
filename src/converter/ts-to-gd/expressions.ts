@@ -24,6 +24,10 @@ import { effectiveParent } from './effective-parent.ts';
 import { emitLambda } from './lambda.ts';
 import { emitTemplateExpression } from './template.ts';
 import { checkCallbackArity } from './callback-arity.ts';
+import {
+  checkNativeEnumAccess,
+  checkNativeEnumNamespaceReference,
+} from './native-enum-access.ts';
 import { VOID_OPERATOR_ERROR } from './void-value.ts';
 import {
   binaryOperator,
@@ -126,6 +130,7 @@ export function emitExpression(
     }
     const elemType = t.ctx.checker.getTypeAtLocation(node);
     const objType = t.ctx.checker.getTypeAtLocation(node.expression);
+    checkNativeEnumAccess(t, node, elemType, objType);
     if (
       isPlainObjectType(objType, t.ctx.checker, t.ctx.registry) ||
       typeContainsUndefined(elemType)
@@ -351,7 +356,7 @@ const FORBIDDEN_PROMISE_TYPE_NAMES = new Set<string>([
 ]);
 
 /**
- * Pre-pass: forbid EXPLICIT `Promise<T>` / `PromiseLike<T>` type
+ * The source pre-pass forbids explicit `Promise<T>` / `PromiseLike<T>` type
  * annotations anywhere except as the return type of an `async`
  * function / method / arrow.
  *
@@ -372,8 +377,9 @@ const FORBIDDEN_PROMISE_TYPE_NAMES = new Set<string>([
  * (typically 0–5). It filters out user-shadowed names like
  * `class Promise {}` that aren't actually the global Promise.
  */
-export function checkExplicitPromiseTypes(t: TransformerDelegate): void {
+export function checkSourceReferences(t: TransformerDelegate): void {
   const walk = (node: ts.Node): void => {
+    checkNativeEnumNamespaceReference(t, node);
     if (
       ts.isTypeReferenceNode(node) &&
       ts.isIdentifier(node.typeName) &&
@@ -476,6 +482,10 @@ export function emitPropertyAccess(
   ) {
     return t.currentAccessorName;
   }
+  const propType = t.ctx.checker.getTypeAtLocation(node);
+  const objType = t.ctx.checker.getTypeAtLocation(node.expression);
+  checkNativeEnumAccess(t, node, propType, objType);
+
   // `ClassName.member` on the enclosing class, and `this.member`
   // inside a `static` member — which spelling is valid depends on the
   // class and the context, so the decision lives in one place.
@@ -507,8 +517,6 @@ export function emitPropertyAccess(
   //   (`obj.get("p") = v` is invalid GD; plain assignment works on both
   //   Dictionary and Object)
   // - accessing a class field (always defined in GDScript)
-  const propType = t.ctx.checker.getTypeAtLocation(node);
-  const objType = t.ctx.checker.getTypeAtLocation(node.expression);
   if (
     isPlainObjectType(objType, t.ctx.checker, t.ctx.registry) ||
     typeContainsUndefined(propType)

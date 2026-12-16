@@ -2,7 +2,7 @@
 
 import type { Level3 as ScriptClass } from "../Level3";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 type ScriptTree = _GDGetInterfaceTree<__Level3Gd__Trees>;
 type ScriptPaths = _GDGetTreePaths<ScriptTree>;

@@ -17,24 +17,43 @@ declare class PackedScene<T extends Node = Node> extends Resource {
   /**
    * Packs the `path` node, and all owned sub-nodes, into this {@link PackedScene}. Any existing data will be cleared. See {@link Node.owner}.
    */
-  pack(path: Node): int;
+  pack(path: Node): Error;
 
   // enum GenEditState
   /** If passed to {@link instantiate}, blocks edits to the scene state. */
-  static readonly GEN_EDIT_STATE_DISABLED: int;
+  static readonly GEN_EDIT_STATE_DISABLED: _GDNativeEnums.PackedScene.GenEditState;
   /**
    * If passed to {@link instantiate}, provides local scene resources to the local scene.
    * **Note:** Only available in editor builds.
    */
-  static readonly GEN_EDIT_STATE_INSTANCE: int;
+  static readonly GEN_EDIT_STATE_INSTANCE: _GDNativeEnums.PackedScene.GenEditState;
   /**
    * If passed to {@link instantiate}, provides local scene resources to the local scene. Only the main scene should receive the main edit state.
    * **Note:** Only available in editor builds.
    */
-  static readonly GEN_EDIT_STATE_MAIN: int;
+  static readonly GEN_EDIT_STATE_MAIN: _GDNativeEnums.PackedScene.GenEditState;
   /**
    * It's similar to {@link GEN_EDIT_STATE_MAIN}, but for the case where the scene is being instantiated to be the base of another one.
    * **Note:** Only available in editor builds.
    */
-  static readonly GEN_EDIT_STATE_MAIN_INHERITED: int;
+  static readonly GEN_EDIT_STATE_MAIN_INHERITED: _GDNativeEnums.PackedScene.GenEditState;
+  static readonly GenEditState: typeof _GDNativeEnums.PackedScene.GenEditState;
+  static readonly [__native_enum_qualifiers]: Record<"GenEditState" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface PackedScene<T> extends _GDGetClassStaticProps<typeof PackedScene> {}
+
+declare namespace PackedScene {
+  export type GenEditState = _GDNativeEnums.PackedScene.GenEditState;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.PackedScene {
+  const enum GenEditState {
+    GEN_EDIT_STATE_DISABLED = 0,
+    GEN_EDIT_STATE_INSTANCE = 1,
+    GEN_EDIT_STATE_MAIN = 2,
+    GEN_EDIT_STATE_MAIN_INHERITED = 3,
+  }
 }

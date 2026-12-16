@@ -40,3 +40,8 @@ declare class BitMap extends Resource {
   /** Sets the bitmap's element at the specified position, to the specified value. */
   set_bitv(position: Vector2i | Vector2, bit: boolean): void;
 }
+
+declare namespace BitMap {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

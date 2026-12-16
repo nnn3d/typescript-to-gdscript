@@ -19,3 +19,8 @@ declare class ConcavePolygonShape3D extends Shape3D {
    */
   set_faces(faces: PackedVector3Array | Array<unknown>): void;
 }
+
+declare namespace ConcavePolygonShape3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

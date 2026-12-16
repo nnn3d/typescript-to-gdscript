@@ -21,7 +21,7 @@ declare class VisualShaderNode extends Resource {
   /**
    * Returns the input port which should be connected by default when this node is created as a result of dragging a connection from an existing node to the empty space on the graph.
    */
-  get_default_input_port(type_: int): int;
+  get_default_input_port(type_: _GDNativeEnums.VisualShaderNode.PortType): int;
   /**
    * Returns an {@link Array} containing default values for all of the input ports of the node in the form `[index0, value0, index1, value1, ...]`.
    */
@@ -38,26 +38,51 @@ declare class VisualShaderNode extends Resource {
   set_input_port_default_value(port: int, value: unknown, prev_value?: unknown): void;
 
   // enum PortType
-  /** Floating-point scalar. Translated to [code skip-lint]float[/code] type in shader code. */
-  static readonly PORT_TYPE_SCALAR: int;
-  /** Integer scalar. Translated to [code skip-lint]int[/code] type in shader code. */
-  static readonly PORT_TYPE_SCALAR_INT: int;
-  /** Unsigned integer scalar. Translated to [code skip-lint]uint[/code] type in shader code. */
-  static readonly PORT_TYPE_SCALAR_UINT: int;
-  /** 2D vector of floating-point values. Translated to [code skip-lint]vec2[/code] type in shader code. */
-  static readonly PORT_TYPE_VECTOR_2D: int;
-  /** 3D vector of floating-point values. Translated to [code skip-lint]vec3[/code] type in shader code. */
-  static readonly PORT_TYPE_VECTOR_3D: int;
-  /** 4D vector of floating-point values. Translated to [code skip-lint]vec4[/code] type in shader code. */
-  static readonly PORT_TYPE_VECTOR_4D: int;
-  /** Boolean type. Translated to [code skip-lint]bool[/code] type in shader code. */
-  static readonly PORT_TYPE_BOOLEAN: int;
-  /** Transform type. Translated to [code skip-lint]mat4[/code] type in shader code. */
-  static readonly PORT_TYPE_TRANSFORM: int;
+  /** Floating-point scalar. Translated to `float` type in shader code. */
+  static readonly PORT_TYPE_SCALAR: _GDNativeEnums.VisualShaderNode.PortType;
+  /** Integer scalar. Translated to `int` type in shader code. */
+  static readonly PORT_TYPE_SCALAR_INT: _GDNativeEnums.VisualShaderNode.PortType;
+  /** Unsigned integer scalar. Translated to `uint` type in shader code. */
+  static readonly PORT_TYPE_SCALAR_UINT: _GDNativeEnums.VisualShaderNode.PortType;
+  /** 2D vector of floating-point values. Translated to `vec2` type in shader code. */
+  static readonly PORT_TYPE_VECTOR_2D: _GDNativeEnums.VisualShaderNode.PortType;
+  /** 3D vector of floating-point values. Translated to `vec3` type in shader code. */
+  static readonly PORT_TYPE_VECTOR_3D: _GDNativeEnums.VisualShaderNode.PortType;
+  /** 4D vector of floating-point values. Translated to `vec4` type in shader code. */
+  static readonly PORT_TYPE_VECTOR_4D: _GDNativeEnums.VisualShaderNode.PortType;
+  /** Boolean type. Translated to `bool` type in shader code. */
+  static readonly PORT_TYPE_BOOLEAN: _GDNativeEnums.VisualShaderNode.PortType;
+  /** Transform type. Translated to `mat4` type in shader code. */
+  static readonly PORT_TYPE_TRANSFORM: _GDNativeEnums.VisualShaderNode.PortType;
   /**
    * Sampler type. Translated to reference of sampler uniform in shader code. Can only be used for input ports in non-uniform nodes.
    */
-  static readonly PORT_TYPE_SAMPLER: int;
+  static readonly PORT_TYPE_SAMPLER: _GDNativeEnums.VisualShaderNode.PortType;
   /** Represents the size of the {@link PortType} enum. */
-  static readonly PORT_TYPE_MAX: int;
+  static readonly PORT_TYPE_MAX: _GDNativeEnums.VisualShaderNode.PortType;
+  static readonly PortType: typeof _GDNativeEnums.VisualShaderNode.PortType;
+  static readonly [__native_enum_qualifiers]: Record<"PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface VisualShaderNode extends _GDGetClassStaticProps<typeof VisualShaderNode> {}
+
+declare namespace VisualShaderNode {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.VisualShaderNode {
+  const enum PortType {
+    PORT_TYPE_SCALAR = 0,
+    PORT_TYPE_SCALAR_INT = 1,
+    PORT_TYPE_SCALAR_UINT = 2,
+    PORT_TYPE_VECTOR_2D = 3,
+    PORT_TYPE_VECTOR_3D = 4,
+    PORT_TYPE_VECTOR_4D = 5,
+    PORT_TYPE_BOOLEAN = 6,
+    PORT_TYPE_TRANSFORM = 7,
+    PORT_TYPE_SAMPLER = 8,
+    PORT_TYPE_MAX = 9,
+  }
 }

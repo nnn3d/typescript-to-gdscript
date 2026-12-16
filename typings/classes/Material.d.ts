@@ -31,7 +31,7 @@ declare class Material extends Resource {
   /**
    * Only exposed for the purpose of overriding. You cannot call this function directly. Used internally by various editor tools.
    */
-  _get_shader_mode(): int;
+  _get_shader_mode(): _GDNativeEnums.Shader.Mode;
   /**
    * Only exposed for the purpose of overriding. You cannot call this function directly. Used internally by various editor tools. Used to access the RID of the {@link Material}'s {@link Shader}.
    */
@@ -47,4 +47,11 @@ declare class Material extends Resource {
   static readonly RENDER_PRIORITY_MAX: int;
   /** Minimum value for the {@link render_priority} parameter. */
   static readonly RENDER_PRIORITY_MIN: int;
+}
+
+declare interface Material extends _GDGetClassStaticProps<typeof Material> {}
+
+declare namespace Material {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

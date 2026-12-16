@@ -24,7 +24,7 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
   /** Overridable version of {@link PhysicsServer2D.area_get_object_instance_id}. */
   _area_get_object_instance_id(area: RID): int;
   /** Overridable version of {@link PhysicsServer2D.area_get_param}. */
-  _area_get_param(area: RID, param: int): unknown;
+  _area_get_param(area: RID, param: _GDNativeEnums.PhysicsServer2D.AreaParameter): unknown;
   /** Overridable version of {@link PhysicsServer2D.area_get_shape}. */
   _area_get_shape(area: RID, shape_idx: int): RID;
   /** Overridable version of {@link PhysicsServer2D.area_get_shape_count}. */
@@ -48,7 +48,7 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
   /** Overridable version of {@link PhysicsServer2D.area_set_monitorable}. */
   _area_set_monitorable(area: RID, monitorable: boolean): void;
   /** Overridable version of {@link PhysicsServer2D.area_set_param}. */
-  _area_set_param(area: RID, param: int, value: unknown): void;
+  _area_set_param(area: RID, param: _GDNativeEnums.PhysicsServer2D.AreaParameter, value: unknown): void;
   /**
    * If set to `true`, allows the area with the given {@link RID} to detect mouse inputs when the mouse cursor is hovering on it.
    * Overridable version of {@link PhysicsServer2D}'s internal `area_set_pickable` method. Corresponds to {@link CollisionObject2D.input_pickable}.
@@ -122,17 +122,17 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
    */
   _body_get_contacts_reported_depth_threshold(body: RID): float;
   /** Overridable version of {@link PhysicsServer2D.body_get_continuous_collision_detection_mode}. */
-  _body_get_continuous_collision_detection_mode(body: RID): int;
+  _body_get_continuous_collision_detection_mode(body: RID): _GDNativeEnums.PhysicsServer2D.CCDMode;
   /** Overridable version of {@link PhysicsServer2D.body_get_direct_state}. */
   _body_get_direct_state(body: RID): PhysicsDirectBodyState2D | null;
   /** Overridable version of {@link PhysicsServer2D.body_get_max_contacts_reported}. */
   _body_get_max_contacts_reported(body: RID): int;
   /** Overridable version of {@link PhysicsServer2D.body_get_mode}. */
-  _body_get_mode(body: RID): int;
+  _body_get_mode(body: RID): _GDNativeEnums.PhysicsServer2D.BodyMode;
   /** Overridable version of {@link PhysicsServer2D.body_get_object_instance_id}. */
   _body_get_object_instance_id(body: RID): int;
   /** Overridable version of {@link PhysicsServer2D.body_get_param}. */
-  _body_get_param(body: RID, param: int): unknown;
+  _body_get_param(body: RID, param: _GDNativeEnums.PhysicsServer2D.BodyParameter): unknown;
   /** Overridable version of {@link PhysicsServer2D.body_get_shape}. */
   _body_get_shape(body: RID, shape_idx: int): RID;
   /** Overridable version of {@link PhysicsServer2D.body_get_shape_count}. */
@@ -142,7 +142,7 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
   /** Overridable version of {@link PhysicsServer2D.body_get_space}. */
   _body_get_space(body: RID): RID;
   /** Overridable version of {@link PhysicsServer2D.body_get_state}. */
-  _body_get_state(body: RID, state: int): unknown;
+  _body_get_state(body: RID, state: _GDNativeEnums.PhysicsServer2D.BodyState): unknown;
   /** Overridable version of {@link PhysicsServer2D.body_is_omitting_force_integration}. */
   _body_is_omitting_force_integration(body: RID): boolean;
   /** Overridable version of {@link PhysicsServer2D.body_remove_collision_exception}. */
@@ -169,17 +169,17 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
    */
   _body_set_contacts_reported_depth_threshold(body: RID, threshold: float): void;
   /** Overridable version of {@link PhysicsServer2D.body_set_continuous_collision_detection_mode}. */
-  _body_set_continuous_collision_detection_mode(body: RID, mode: int): void;
+  _body_set_continuous_collision_detection_mode(body: RID, mode: _GDNativeEnums.PhysicsServer2D.CCDMode): void;
   /** Overridable version of {@link PhysicsServer2D.body_set_force_integration_callback}. */
   _body_set_force_integration_callback(body: RID, callable: Callable, userdata: unknown): void;
   /** Overridable version of {@link PhysicsServer2D.body_set_max_contacts_reported}. */
   _body_set_max_contacts_reported(body: RID, amount: int): void;
   /** Overridable version of {@link PhysicsServer2D.body_set_mode}. */
-  _body_set_mode(body: RID, mode: int): void;
+  _body_set_mode(body: RID, mode: _GDNativeEnums.PhysicsServer2D.BodyMode): void;
   /** Overridable version of {@link PhysicsServer2D.body_set_omit_force_integration}. */
   _body_set_omit_force_integration(body: RID, enable: boolean): void;
   /** Overridable version of {@link PhysicsServer2D.body_set_param}. */
-  _body_set_param(body: RID, param: int, value: unknown): void;
+  _body_set_param(body: RID, param: _GDNativeEnums.PhysicsServer2D.BodyParameter, value: unknown): void;
   /**
    * If set to `true`, allows the body with the given {@link RID} to detect mouse inputs when the mouse cursor is hovering on it.
    * Overridable version of {@link PhysicsServer2D}'s internal `body_set_pickable` method. Corresponds to {@link CollisionObject2D.input_pickable}.
@@ -196,7 +196,7 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
   /** Overridable version of {@link PhysicsServer2D.body_set_space}. */
   _body_set_space(body: RID, space: RID): void;
   /** Overridable version of {@link PhysicsServer2D.body_set_state}. */
-  _body_set_state(body: RID, state: int, value: unknown): void;
+  _body_set_state(body: RID, state: _GDNativeEnums.PhysicsServer2D.BodyState, value: unknown): void;
   /**
    * Assigns the `body` to call the given `callable` during the synchronization phase of the loop, before {@link _step} is called. See also {@link _sync}.
    * Overridable version of {@link PhysicsServer2D.body_set_state_sync_callback}.
@@ -215,9 +215,9 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
   /** Overridable version of {@link PhysicsServer2D.convex_polygon_shape_create}. */
   _convex_polygon_shape_create(): RID;
   /** Overridable version of {@link PhysicsServer2D.damped_spring_joint_get_param}. */
-  _damped_spring_joint_get_param(joint: RID, param: int): float;
+  _damped_spring_joint_get_param(joint: RID, param: _GDNativeEnums.PhysicsServer2D.DampedSpringParam): float;
   /** Overridable version of {@link PhysicsServer2D.damped_spring_joint_set_param}. */
-  _damped_spring_joint_set_param(joint: RID, param: int, value: float): void;
+  _damped_spring_joint_set_param(joint: RID, param: _GDNativeEnums.PhysicsServer2D.DampedSpringParam, value: float): void;
   /**
    * Called to indicate that the physics server has stopped synchronizing. It is in the loop's iteration/physics phase, and can access physics objects even if running on a separate thread. See also {@link _sync}.
    * Overridable version of {@link PhysicsServer2D}'s internal `end_sync` method.
@@ -236,7 +236,7 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
   /** Overridable version of {@link PhysicsServer2D.free_rid}. */
   _free_rid(rid: RID): void;
   /** Overridable version of {@link PhysicsServer2D.get_process_info}. */
-  _get_process_info(process_info: int): int;
+  _get_process_info(process_info: _GDNativeEnums.PhysicsServer2D.ProcessInfo): int;
   /**
    * Called when the main loop is initialized and creates a new instance of this physics server. See also {@link MainLoop._initialize} and {@link _finish}.
    * Overridable version of {@link PhysicsServer2D}'s internal `init` method.
@@ -254,9 +254,9 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
   /** Overridable version of {@link PhysicsServer2D.joint_disable_collisions_between_bodies}. */
   _joint_disable_collisions_between_bodies(joint: RID, disable: boolean): void;
   /** Overridable version of {@link PhysicsServer2D.joint_get_param}. */
-  _joint_get_param(joint: RID, param: int): float;
+  _joint_get_param(joint: RID, param: _GDNativeEnums.PhysicsServer2D.JointParam): float;
   /** Overridable version of {@link PhysicsServer2D.joint_get_type}. */
-  _joint_get_type(joint: RID): int;
+  _joint_get_type(joint: RID): _GDNativeEnums.PhysicsServer2D.JointType;
   /** Overridable version of {@link PhysicsServer2D.joint_is_disabled_collisions_between_bodies}. */
   _joint_is_disabled_collisions_between_bodies(joint: RID): boolean;
   /** Overridable version of {@link PhysicsServer2D.joint_make_damped_spring}. */
@@ -266,15 +266,15 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
   /** Overridable version of {@link PhysicsServer2D.joint_make_pin}. */
   _joint_make_pin(joint: RID, anchor: Vector2 | Vector2i, body_a: RID, body_b: RID): void;
   /** Overridable version of {@link PhysicsServer2D.joint_set_param}. */
-  _joint_set_param(joint: RID, param: int, value: float): void;
+  _joint_set_param(joint: RID, param: _GDNativeEnums.PhysicsServer2D.JointParam, value: float): void;
   /** Overridable version of {@link PhysicsServer2D.pin_joint_get_flag}. */
-  _pin_joint_get_flag(joint: RID, flag: int): boolean;
+  _pin_joint_get_flag(joint: RID, flag: _GDNativeEnums.PhysicsServer2D.PinJointFlag): boolean;
   /** Overridable version of {@link PhysicsServer2D.pin_joint_get_param}. */
-  _pin_joint_get_param(joint: RID, param: int): float;
+  _pin_joint_get_param(joint: RID, param: _GDNativeEnums.PhysicsServer2D.PinJointParam): float;
   /** Overridable version of {@link PhysicsServer2D.pin_joint_set_flag}. */
-  _pin_joint_set_flag(joint: RID, flag: int, enabled: boolean): void;
+  _pin_joint_set_flag(joint: RID, flag: _GDNativeEnums.PhysicsServer2D.PinJointFlag, enabled: boolean): void;
   /** Overridable version of {@link PhysicsServer2D.pin_joint_set_param}. */
-  _pin_joint_set_param(joint: RID, param: int, value: float): void;
+  _pin_joint_set_param(joint: RID, param: _GDNativeEnums.PhysicsServer2D.PinJointParam, value: float): void;
   /** Overridable version of {@link PhysicsServer2D.rectangle_shape_create}. */
   _rectangle_shape_create(): RID;
   /** Overridable version of {@link PhysicsServer2D.segment_shape_create}. */
@@ -296,7 +296,7 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
   /** Overridable version of {@link PhysicsServer2D.shape_get_data}. */
   _shape_get_data(shape: RID): unknown;
   /** Overridable version of {@link PhysicsServer2D.shape_get_type}. */
-  _shape_get_type(shape: RID): int;
+  _shape_get_type(shape: RID): _GDNativeEnums.PhysicsServer2D.ShapeType;
   /**
    * Should set the custom solver bias for the given `shape`. It defines how much bodies are forced to separate on contact.
    * Overridable version of {@link PhysicsServer2D}'s internal `shape_get_custom_solver_bias` method. Corresponds to {@link Shape2D.custom_solver_bias}.
@@ -319,7 +319,7 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
   /** Overridable version of {@link PhysicsServer2D.space_get_direct_state}. */
   _space_get_direct_state(space: RID): PhysicsDirectSpaceState2D | null;
   /** Overridable version of {@link PhysicsServer2D.space_get_param}. */
-  _space_get_param(space: RID, param: int): float;
+  _space_get_param(space: RID, param: _GDNativeEnums.PhysicsServer2D.SpaceParameter): float;
   /** Overridable version of {@link PhysicsServer2D.space_is_active}. */
   _space_is_active(space: RID): boolean;
   /** Overridable version of {@link PhysicsServer2D.space_set_active}. */
@@ -330,10 +330,10 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
    */
   _space_set_debug_contacts(space: RID, max_contacts: int): void;
   /** Overridable version of {@link PhysicsServer2D.space_set_param}. */
-  _space_set_param(space: RID, param: int, value: float): void;
+  _space_set_param(space: RID, param: _GDNativeEnums.PhysicsServer2D.SpaceParameter, value: float): void;
   /**
    * Called every physics step to process the physics simulation. `step` is the time elapsed since the last physics step, in seconds. It is usually the same as the value returned by {@link Node.get_physics_process_delta_time}.
-   * Overridable version of {@link PhysicsServer2D}'s internal [code skip-lint]step[/code] method.
+   * Overridable version of {@link PhysicsServer2D}'s internal `step` method.
    */
   _step(step: float): void;
   /**
@@ -351,4 +351,24 @@ declare class PhysicsServer2DExtension extends PhysicsServer2D {
    * Returns `true` if the object with the given instance ID is being excluded from {@link _body_test_motion}. See also {@link Object.get_instance_id}.
    */
   body_test_motion_is_excluding_object(object: int): boolean;
+}
+
+declare namespace PhysicsServer2DExtension {
+  export type SpaceParameter = _GDNativeEnums.PhysicsServer2D.SpaceParameter;
+  export type ShapeType = _GDNativeEnums.PhysicsServer2D.ShapeType;
+  export type AreaParameter = _GDNativeEnums.PhysicsServer2D.AreaParameter;
+  export type AreaSpaceOverrideMode = _GDNativeEnums.PhysicsServer2D.AreaSpaceOverrideMode;
+  export type BodyMode = _GDNativeEnums.PhysicsServer2D.BodyMode;
+  export type BodyParameter = _GDNativeEnums.PhysicsServer2D.BodyParameter;
+  export type BodyDampMode = _GDNativeEnums.PhysicsServer2D.BodyDampMode;
+  export type BodyState = _GDNativeEnums.PhysicsServer2D.BodyState;
+  export type JointType = _GDNativeEnums.PhysicsServer2D.JointType;
+  export type JointParam = _GDNativeEnums.PhysicsServer2D.JointParam;
+  export type PinJointParam = _GDNativeEnums.PhysicsServer2D.PinJointParam;
+  export type PinJointFlag = _GDNativeEnums.PhysicsServer2D.PinJointFlag;
+  export type DampedSpringParam = _GDNativeEnums.PhysicsServer2D.DampedSpringParam;
+  export type CCDMode = _GDNativeEnums.PhysicsServer2D.CCDMode;
+  export type AreaBodyStatus = _GDNativeEnums.PhysicsServer2D.AreaBodyStatus;
+  export type ProcessInfo = _GDNativeEnums.PhysicsServer2D.ProcessInfo;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

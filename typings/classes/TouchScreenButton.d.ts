@@ -25,7 +25,7 @@ declare class TouchScreenButton extends Node2D {
   /** The button's texture for the pressed state. */
   texture_pressed: Texture2D | null;
   /** The button's visibility mode. */
-  visibility_mode: int;
+  visibility_mode: _GDNativeEnums.TouchScreenButton.VisibilityMode;
   set_action(value: string | NodePath): void;
   get_action(): string;
   set_bitmask(value: BitMap | null): void;
@@ -42,8 +42,8 @@ declare class TouchScreenButton extends Node2D {
   get_texture_normal(): Texture2D | null;
   set_texture_pressed(value: Texture2D | null): void;
   get_texture_pressed(): Texture2D | null;
-  set_visibility_mode(value: int): void;
-  get_visibility_mode(): int;
+  set_visibility_mode(value: _GDNativeEnums.TouchScreenButton.VisibilityMode): void;
+  get_visibility_mode(): _GDNativeEnums.TouchScreenButton.VisibilityMode;
 
   /** Returns `true` if this button is currently pressed. */
   is_pressed(): boolean;
@@ -55,7 +55,34 @@ declare class TouchScreenButton extends Node2D {
 
   // enum VisibilityMode
   /** Always visible. */
-  static readonly VISIBILITY_ALWAYS: int;
+  static readonly VISIBILITY_ALWAYS: _GDNativeEnums.TouchScreenButton.VisibilityMode;
   /** Visible on touch screens only. */
-  static readonly VISIBILITY_TOUCHSCREEN_ONLY: int;
+  static readonly VISIBILITY_TOUCHSCREEN_ONLY: _GDNativeEnums.TouchScreenButton.VisibilityMode;
+  static readonly VisibilityMode: typeof _GDNativeEnums.TouchScreenButton.VisibilityMode;
+  static readonly [__native_enum_qualifiers]: Record<"VisibilityMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface TouchScreenButton extends _GDGetClassStaticProps<typeof TouchScreenButton> {}
+
+declare namespace TouchScreenButton {
+  export type VisibilityMode = _GDNativeEnums.TouchScreenButton.VisibilityMode;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.TouchScreenButton {
+  const enum VisibilityMode {
+    VISIBILITY_ALWAYS = 0,
+    VISIBILITY_TOUCHSCREEN_ONLY = 1,
+  }
 }

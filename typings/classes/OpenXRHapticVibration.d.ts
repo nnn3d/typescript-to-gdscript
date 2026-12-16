@@ -20,3 +20,8 @@ declare class OpenXRHapticVibration extends OpenXRHapticBase {
   set_frequency(value: float): void;
   get_frequency(): float;
 }
+
+declare namespace OpenXRHapticVibration {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

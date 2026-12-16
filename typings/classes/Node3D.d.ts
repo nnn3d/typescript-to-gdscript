@@ -60,11 +60,11 @@ declare class Node3D extends Node {
    */
   rotation_degrees: Vector3;
   /** How this node's rotation and scale are displayed in the Inspector dock. */
-  rotation_edit_mode: int;
+  rotation_edit_mode: _GDNativeEnums.Node3D.RotationEditMode;
   /**
    * The axis rotation order of the {@link rotation} property. In Godot, Euler angles always use intrinsic order, meaning that the final orientation is calculated by rotating around the local axes in this order.
    */
-  rotation_order: int;
+  rotation_order: EulerOrder;
   /**
    * Scale of this node in local space (relative to this node). This value is obtained from {@link basis}'s scale.
    * **Note:** The behavior of some 3D node types is not affected by this property. These include {@link Light3D}, {@link Camera3D}, {@link AudioStreamPlayer3D}, and more.
@@ -108,10 +108,10 @@ declare class Node3D extends Node {
   get_rotation(): Vector3;
   set_rotation_degrees(value: Vector3 | Vector3i): void;
   get_rotation_degrees(): Vector3;
-  set_rotation_edit_mode(value: int): void;
-  get_rotation_edit_mode(): int;
-  set_rotation_order(value: int): void;
-  get_rotation_order(): int;
+  set_rotation_edit_mode(value: _GDNativeEnums.Node3D.RotationEditMode): void;
+  get_rotation_edit_mode(): _GDNativeEnums.Node3D.RotationEditMode;
+  set_rotation_order(value: EulerOrder): void;
+  get_rotation_order(): EulerOrder;
   set_scale(value: Vector3 | Vector3i): void;
   get_scale(): Vector3;
   set_as_top_level(value: boolean): void;
@@ -295,15 +295,17 @@ declare class Node3D extends Node {
   /**
    * The rotation is edited using a {@link Vector3} in Euler angles (https://en.wikipedia.org/wiki/Euler_angles). In Godot, Euler angles always use intrinsic order, meaning that rotation happens around the local axes of the object.
    */
-  static readonly ROTATION_EDIT_MODE_EULER: int;
+  static readonly ROTATION_EDIT_MODE_EULER: _GDNativeEnums.Node3D.RotationEditMode;
   /**
    * The rotation is edited using a {@link Quaternion}. Quaternions avoid gimbal lock ($DOCS_URL/tutorials/3d/using_transforms.html) and having to choose an order of rotation, but are less intuitive. Quaternion rotation is mostly the same as rotors in 3D geometric algebra, except that the numbers are labeled differently.
    */
-  static readonly ROTATION_EDIT_MODE_QUATERNION: int;
+  static readonly ROTATION_EDIT_MODE_QUATERNION: _GDNativeEnums.Node3D.RotationEditMode;
   /**
    * The rotation is edited using a {@link Basis}. In this mode, the raw {@link basis}'s axes can be freely modified, but the {@link scale} property is not available.
    */
-  static readonly ROTATION_EDIT_MODE_BASIS: int;
+  static readonly ROTATION_EDIT_MODE_BASIS: _GDNativeEnums.Node3D.RotationEditMode;
+  static readonly RotationEditMode: typeof _GDNativeEnums.Node3D.RotationEditMode;
+  static readonly [__native_enum_qualifiers]: Record<"RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 
   /**
    * Notification received when this node's {@link global_transform} changes, if {@link is_transform_notification_enabled} is `true`. See also {@link set_notify_transform}.
@@ -330,4 +332,26 @@ declare class Node3D extends Node {
    * **Note:** Some 3D nodes such as {@link CSGShape3D} or {@link CollisionShape3D} automatically enable this to function correctly.
    */
   static readonly NOTIFICATION_LOCAL_TRANSFORM_CHANGED: int;
+}
+
+declare interface Node3D extends _GDGetClassStaticProps<typeof Node3D> {}
+
+declare namespace Node3D {
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Node3D {
+  const enum RotationEditMode {
+    ROTATION_EDIT_MODE_EULER = 0,
+    ROTATION_EDIT_MODE_QUATERNION = 1,
+    ROTATION_EDIT_MODE_BASIS = 2,
+  }
 }

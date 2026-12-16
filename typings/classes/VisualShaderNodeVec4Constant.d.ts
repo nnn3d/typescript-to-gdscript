@@ -8,3 +8,9 @@ declare class VisualShaderNodeVec4Constant extends VisualShaderNodeConstant {
   set_constant(value: Quaternion | Basis): void;
   get_constant(): Quaternion;
 }
+
+declare namespace VisualShaderNodeVec4Constant {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

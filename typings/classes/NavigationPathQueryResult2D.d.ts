@@ -35,7 +35,23 @@ declare class NavigationPathQueryResult2D extends RefCounted {
 
   // enum PathSegmentType
   /** This segment of the path goes through a region. */
-  static readonly PATH_SEGMENT_TYPE_REGION: int;
+  static readonly PATH_SEGMENT_TYPE_REGION: _GDNativeEnums.NavigationPathQueryResult2D.PathSegmentType;
   /** This segment of the path goes through a link. */
-  static readonly PATH_SEGMENT_TYPE_LINK: int;
+  static readonly PATH_SEGMENT_TYPE_LINK: _GDNativeEnums.NavigationPathQueryResult2D.PathSegmentType;
+  static readonly PathSegmentType: typeof _GDNativeEnums.NavigationPathQueryResult2D.PathSegmentType;
+  static readonly [__native_enum_qualifiers]: Record<"PathSegmentType" | "ConnectFlags", true>;
+}
+
+declare interface NavigationPathQueryResult2D extends _GDGetClassStaticProps<typeof NavigationPathQueryResult2D> {}
+
+declare namespace NavigationPathQueryResult2D {
+  export type PathSegmentType = _GDNativeEnums.NavigationPathQueryResult2D.PathSegmentType;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.NavigationPathQueryResult2D {
+  const enum PathSegmentType {
+    PATH_SEGMENT_TYPE_REGION = 0,
+    PATH_SEGMENT_TYPE_LINK = 1,
+  }
 }

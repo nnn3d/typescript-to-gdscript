@@ -37,7 +37,7 @@ When adding a new feature or CLI flag, update the matching `reference/` page, an
 ## Project Structure
 
 ```
-vendor/godot/            # Git submodule: official godot repo (shallow clone, master)
+vendor/godot/            # Git submodule pinned to Godot 4.8-stable, also used in CI
                          # Only doc/classes/*.xml and version.py are used
 
 scripts/
@@ -78,7 +78,10 @@ src/
   sourcemap/index.ts     # SourceMapper (write) + SourceMapReader (read/verify)
   typings/
     godot-registry.ts    # GodotClassRegistry + XML parsing + version detection
-    godot-docs.ts        # generateGodotDocsTypings: per-class .d.ts + registry JSON
+    godot-docs.ts        # generateGodotDocsTypings: per-class .d.ts with XML descriptions as JSDoc + registry JSON
+    class-enums.ts       # Native enum declarations per owner in _GDNativeEnums.<ClassName>
+    class-member-signatures.ts  # Shared Godot declaration member, JSDoc and name formatting
+    static-props.ts      # Adds the shared instance projection to generated engine class interfaces
     dictionary-guard.ts  # `guardDictionaryMethods`: the `this` guard on every method of the global `Object` (Dictionary) interface, plus the `GodotObject` brand it rejects
     scenes.ts            # generateTypings: parses .tscn/.tres for get_node/get_parent/GodotResources + emits per-script `.gd.d.ts` with `declare global { class <Name> extends ScriptClass { … } }` (shadow class — a `@see import(…)` JSDoc links each shadow back to its real .ts source)
     content-generators.ts  # Renders the `.tscn.d.ts`, resource and `_index.d.ts` content; resolves scene signal connections
@@ -187,6 +190,10 @@ tests/
   - Post-processed by `scripts/fix-tree-sitter-types.js` for TS 5.9 `erasableSyntaxOnly`
   - Regenerate: `yarn generate:ast-types`, `yarn generate:resource-ast-types`
 - [x] Typings generation (classes, scenes, godot-docs with overrides/ system)
+- [x] Engine XML defaults generate optional arguments. Explicit getter-only members generate `readonly`. Engine properties, implicit accessors, method parameters and return values retain the enum type documented in XML. Bitfields stay numeric. Inline JSDoc code preserves literal BBCode syntax.
+- [x] Engine enum members support both `Class.MEMBER` and `Class.Enum.MEMBER`. The named form uses the same enum identity as the flat form and stays on the class side. Singleton globals also expose inherited groups through a `Pick` from the closest declaring class. Generated type-only namespaces expose `Class.Enum` in annotations, including inherited enums. TS→GD resolves these aliases to the enum's declaring Godot class and rejects direct references to `_GDNativeEnums` in source code. It rejects runtime class references and brackets on either part of `Class.Enum.MEMBER`. Parameters with a `null` default use the same `nullableGdType` rule as optional fields, so enum parameters lose their type hint.
+  - Computed keys with a union of string literals get one diagnostic when any candidate selects a native enum group.
+  - TS helpers that insert inferred or copied annotations in migrated source use public enum names even when the TypeScript checker prints the internal name.
   - **File-independent architecture**: each .tscn/.ts/.tres generates its own .d.ts independently
   - Hybrid flat+tree type system: named type aliases per node with `[__node_type]`, `[__node_parent]`, `[__node_children]`, flat descendant paths
   - `[__node_root]`: string (root node name) for `/root/` path resolution
@@ -200,7 +207,7 @@ tests/
   - `uid://` keys: every `GodotResources` entry is also emitted under the resource's Godot UID (same value), so `load`/`preload`/`change_scene_to_file` resolve uid paths to the exact type. UID resolved by `resolveResourceUid` (scene-utils.ts): `.uid` sidecar (scripts/shaders) → `.import` sidecar (imported assets) → `.tscn`/`.tres` header. No UID found → only the `res://` key is emitted (uid keys appear once Godot has imported the project). `GodotScripts`/`GodotSceneTrees` are left `res://`-only (internal parser lookup tables)
   - Asset resources bundled into single `_resources.d.ts` (not individual files) for faster TS parsing
   - `ScriptPaths` pre-computed type alias to avoid repeated `_GDGetTreePaths` evaluation
-  - `StaticProps` (`Omit<typeof ScriptClass, 'prototype' | keyof Function>`) for static field access on instances
+  - `_GDGetClassStaticProps` in the engine's `globals.d.ts` exposes static members on native, script and addon instances. It indexes `__native_enum_qualifiers` directly to omit native enum group names. Flat constants and static methods remain accessible on instances. Value types retain constructor-side access. Regenerate custom engine typings with the upgraded package so newly generated `.gd.d.ts` files can use the current helper.
   - Generic script classes: the module augmentation repeats the type parameter names; path entries (`GodotScripts`, and so scene nodes and autoloads) use the class's defaults, `any` for a parameter without one. Details in `src/typings/AGENTS.md`
   - Autoload singletons from `project.godot` → global `const` declarations (both `.gd` scripts and `.tscn` scenes), `uid://` resolution via `.uid` files
   - Unique name nodes (`%Name`) accessible from every subtree in the scene
@@ -222,7 +229,7 @@ tests/
   - `Dictionary` and `Callable` constructors and static methods generated from Godot XML docs via shared `generateConstructorInterface()` — call syntax (no `new`)
   - `StringName` emitted as `type StringName = String` (identical API in GDScript)
   - `NodePath` has its own variant type interface + constructor (not mapped to `string`)
-- [x] Godot class registry (1076 classes — `doc/classes`, every `modules/*/doc_classes` and every `platform/*/doc_classes`, see below — inheritance chain, global functions, per-class `variantConverts` from single-param "from" constructors, from `vendor/godot` XML docs). Constructor types (`deriveConstructorTypes()` in `godot-registry.ts`) and value types are derived from parsed XML at generation time — not hardcoded. Operator overload types derived from `registry.hasOperators()` (no hardcoded `OPERATOR_OVERLOAD_TYPES` list)
+- [x] Godot 4.8 class registry (inheritance chain, global functions, per-class `variantConverts` from single-param "from" constructors). The bundled registry and class typings come from `doc/classes`, every `modules/*/doc_classes` and every `platform/*/doc_classes` in `vendor/godot`. Constructor types (`deriveConstructorTypes()` in `godot-registry.ts`) and value types are derived from parsed XML at generation time — not hardcoded. Operator overload types derived from `registry.hasOperators()` (no hardcoded `OPERATOR_OVERLOAD_TYPES` list)
 - [x] Converter diagnostic system — surfaced to the CLI (`convert` / `watch`) and to the IDE via the TS language service plugin
   - **Diagnostic severities** (`TransformDiagnostic.severity`): `'error' | 'type-error' | 'warning' | 'info'`:
     - `error` — conversion failure (invalid/unsupported syntax, e.g. `undefined` keyword as a value, optional chaining, spread, `yield`, destructuring, `for…in`, `gd.getset()`/`gd.dict()` syntax errors). Blocks `.gd` output (unless `--emit-on-error`). Blocks Godot validation.
@@ -300,6 +307,7 @@ Subsystem notes live next to the code in `AGENTS.md`. The adjacent `CLAUDE.md` f
 
 Cross-cutting edge cases (Godot validation, configuration, shared packages):
 
+- Godot 4.8 rejects `self.free()`. `this.free()` still emits that exact call for Godot to diagnose. The engine's `free()` remains typed for other objects. `queue_free()` is the deferred alternative for nodes.
 - Godot validation autoload filtering: `--check-only --script` doesn't load autoloads (bug #80319), two error formats: `"Identifier not found: X"` and `"Identifier "X" not declared in the current scope."`, filtered in both parsed and unparsed error paths
 - Godot validation duplicate class filtering: `Class "X" hides a global script class` when tmp validation copy coexists with original .gd file, filtered via `isDuplicateClassFalsePositive()`
 - `tstogd.json` `exclude` option: renamed from deprecated `ignore`. Glob patterns for files/folders to exclude from all CLI commands

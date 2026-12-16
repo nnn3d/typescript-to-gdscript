@@ -29,3 +29,7 @@ declare class PhysicsPointQueryParameters3D extends RefCounted {
   set_position(value: Vector3 | Vector3i): void;
   get_position(): Vector3;
 }
+
+declare namespace PhysicsPointQueryParameters3D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -39,7 +39,7 @@ declare class StyleBox extends Resource {
    */
   draw(canvas_item: RID, rect: Rect2 | Rect2i): void;
   /** Returns the default margin of the specified {@link Side}. */
-  get_content_margin(margin: int): float;
+  get_content_margin(margin: Side): float;
   /**
    * Returns the {@link CanvasItem} that handles its {@link CanvasItem.NOTIFICATION_DRAW} or {@link CanvasItem._draw} callback at this moment.
    */
@@ -48,7 +48,7 @@ declare class StyleBox extends Resource {
    * Returns the content margin offset for the specified {@link Side}.
    * Positive values reduce size inwards, unlike {@link Control}'s margin values.
    */
-  get_margin(margin: int): float;
+  get_margin(margin: Side): float;
   /** Returns the minimum size that this stylebox can be shrunk to. */
   get_minimum_size(): Vector2;
   /**
@@ -56,9 +56,14 @@ declare class StyleBox extends Resource {
    */
   get_offset(): Vector2;
   /** Sets the default value of the specified {@link Side} to `offset` pixels. */
-  set_content_margin(margin: int, offset: float): void;
+  set_content_margin(margin: Side, offset: float): void;
   /** Sets the default margin to `offset` pixels for all sides. */
   set_content_margin_all(offset: float): void;
   /** Test a position in a rectangle, return whether it passes the mask test. */
   test_mask(point: Vector2 | Vector2i, rect: Rect2 | Rect2i): boolean;
+}
+
+declare namespace StyleBox {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

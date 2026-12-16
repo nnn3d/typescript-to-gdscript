@@ -17,3 +17,8 @@ declare class WorldBoundaryShape2D extends Shape2D {
   set_normal(value: Vector2 | Vector2i): void;
   get_normal(): Vector2;
 }
+
+declare namespace WorldBoundaryShape2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

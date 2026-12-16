@@ -27,10 +27,7 @@ describe('godotTypeToTs: dotted enum references', () => {
     expect(godotTypeToTs('Variant.Operator', ctx())).toBe('Variant.Operator');
   });
 
-  it('maps a class enum to int', () => {
-    // `Node.ProcessMode` has no TS declaration — its members are emitted
-    // as `static readonly ...: int` on the class interface — so the
-    // dotted name would dangle.
+  it('falls back to int for a class enum without XML enum metadata', () => {
     expect(godotTypeToTs('Node.ProcessMode', ctx())).toBe('int');
   });
 

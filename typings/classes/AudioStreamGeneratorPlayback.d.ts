@@ -26,3 +26,7 @@ declare class AudioStreamGeneratorPlayback extends AudioStreamPlaybackResampled 
    */
   push_frame(frame: Vector2 | Vector2i): boolean;
 }
+
+declare namespace AudioStreamGeneratorPlayback {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -8,5 +8,9 @@ declare class OpenXRSpatialQueryResultData extends OpenXRSpatialComponentData {
   /** Returns the entity id (`XrSpatialEntityIdEXT`) for the entity at this `index`. */
   get_entity_id(index: int): int;
   /** Returns the entity state for the entity at this `index`. */
-  get_entity_state(index: int): int;
+  get_entity_state(index: int): _GDNativeEnums.OpenXRSpatialEntityTracker.EntityTrackingState;
+}
+
+declare namespace OpenXRSpatialQueryResultData {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

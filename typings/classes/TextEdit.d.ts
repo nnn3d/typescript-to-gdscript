@@ -4,7 +4,7 @@
 /** A multiline text editor. */
 declare class TextEdit extends Control {
   /** If {@link wrap_mode} is set to {@link LINE_WRAPPING_BOUNDARY}, sets text wrapping mode. */
-  autowrap_mode: int;
+  autowrap_mode: _GDNativeEnums.TextServer.AutowrapMode;
   /**
    * If `true` and {@link caret_mid_grapheme} is `false`, backspace deletes an entire composite character such as ❤️‍🩹, instead of deleting part of the composite character.
    */
@@ -30,7 +30,7 @@ declare class TextEdit extends Control {
    */
   caret_multiple: boolean;
   /** Set the type of caret to draw. */
-  caret_type: int;
+  caret_type: _GDNativeEnums.TextEdit.CaretType;
   /** If `true`, a right-click displays the context menu. */
   context_menu_enabled: boolean;
   /**
@@ -55,7 +55,7 @@ declare class TextEdit extends Control {
    * If `true`, copying or cutting without a selection is performed on all lines with a caret. Otherwise, copy and cut require a selection.
    */
   empty_selection_clipboard_enabled: boolean;
-  focus_mode: int;
+  focus_mode: _GDNativeEnums.Control.FocusMode;
   /** If `true`, all occurrences of the selected text will be highlighted. */
   highlight_all_occurrences: boolean;
   /** If `true`, the line containing the cursor is highlighted. */
@@ -77,7 +77,7 @@ declare class TextEdit extends Control {
   minimap_draw: boolean;
   /** The width, in pixels, of the minimap. */
   minimap_width: int;
-  mouse_default_cursor_shape: int;
+  mouse_default_cursor_shape: _GDNativeEnums.Control.CursorShape;
   /**
    * Text shown when the {@link TextEdit} is empty. It is **not** the {@link TextEdit}'s default value (see {@link text}).
    */
@@ -107,10 +107,14 @@ declare class TextEdit extends Control {
    * If `false`, text can not be selected by the user or by the {@link select} or {@link select_all} methods.
    */
   selecting_enabled: boolean;
+  /**
+   * If `true`, enables the handles used for text selection. These handles are only visible on touchscreen and can be dragged to adjust the selected text range.
+   */
+  selection_handle_enabled: boolean;
   /** If `true`, shortcut keys for context menu items are enabled, even if the context menu is disabled. */
   shortcut_keys_enabled: boolean;
   /** Set BiDi algorithm override for the structured text. */
-  structured_text_bidi_override: int;
+  structured_text_bidi_override: _GDNativeEnums.TextServer.StructuredTextParser;
   /** Set additional options for BiDi override. */
   structured_text_bidi_override_options: Array<unknown>;
   /**
@@ -125,13 +129,13 @@ declare class TextEdit extends Control {
   /** String value of the {@link TextEdit}. */
   text: string;
   /** Base text writing direction. */
-  text_direction: int;
+  text_direction: _GDNativeEnums.Control.TextDirection;
   /**
    * If `false`, using `Ctrl + Left` or `Ctrl + Right` (`Cmd + Left` or `Cmd + Right` on macOS) bindings will use the behavior of {@link use_default_word_separators}. If `true`, it will also stop the caret if a character within {@link custom_word_separators} is detected. Useful for subword moving. This behavior also will be applied to the behavior of text selection.
    */
   use_custom_word_separators: boolean;
   /**
-   * If `false`, using `Ctrl + Left` or `Ctrl + Right` (`Cmd + Left` or `Cmd + Right` on macOS) bindings will stop moving caret only if a space or punctuation is detected. If `true`, it will also stop the caret if a character is part of `!"#$%&'()*+,-./:;<=>?@[\]^`{|}~`, the Unicode General Punctuation table, or the Unicode CJK Punctuation table. Useful for subword moving. This behavior also will be applied to the behavior of text selection.
+   * If `false`, using `Ctrl + Left` or `Ctrl + Right` (`Cmd + Left` or `Cmd + Right` on macOS) bindings will stop moving caret only if a space or punctuation is detected. If `true`, it will also stop the caret if a character is part of ``!"#$%&'()*+,-./:;<=>?@[\]^`{|}~``, the Unicode General Punctuation table, or the Unicode CJK Punctuation table. Useful for subword moving. This behavior also will be applied to the behavior of text selection.
    */
   use_default_word_separators: boolean;
   /** If `true`, the native virtual keyboard is enabled on platforms that support it. */
@@ -139,9 +143,9 @@ declare class TextEdit extends Control {
   /** If `true`, the native virtual keyboard is shown on focus events on platforms that support it. */
   virtual_keyboard_show_on_focus: boolean;
   /** Sets the line wrapping mode to use. */
-  wrap_mode: int;
-  set_autowrap_mode(value: int): void;
-  get_autowrap_mode(): int;
+  wrap_mode: _GDNativeEnums.TextEdit.LineWrappingMode;
+  set_autowrap_mode(value: _GDNativeEnums.TextServer.AutowrapMode): void;
+  get_autowrap_mode(): _GDNativeEnums.TextServer.AutowrapMode;
   set_backspace_deletes_composite_character_enabled(value: boolean): void;
   is_backspace_deletes_composite_character_enabled(): boolean;
   set_caret_blink_enabled(value: boolean): void;
@@ -156,8 +160,8 @@ declare class TextEdit extends Control {
   is_move_caret_on_right_click_enabled(): boolean;
   set_multiple_carets_enabled(value: boolean): void;
   is_multiple_carets_enabled(): boolean;
-  set_caret_type(value: int): void;
-  get_caret_type(): int;
+  set_caret_type(value: _GDNativeEnums.TextEdit.CaretType): void;
+  get_caret_type(): _GDNativeEnums.TextEdit.CaretType;
   set_context_menu_enabled(value: boolean): void;
   is_context_menu_enabled(): boolean;
   set_custom_word_separators(value: string | NodePath): void;
@@ -210,10 +214,12 @@ declare class TextEdit extends Control {
   get_v_scroll(): float;
   set_selecting_enabled(value: boolean): void;
   is_selecting_enabled(): boolean;
+  set_selection_handle_enabled(value: boolean): void;
+  is_selection_handle_enabled(): boolean;
   set_shortcut_keys_enabled(value: boolean): void;
   is_shortcut_keys_enabled(): boolean;
-  set_structured_text_bidi_override(value: int): void;
-  get_structured_text_bidi_override(): int;
+  set_structured_text_bidi_override(value: _GDNativeEnums.TextServer.StructuredTextParser): void;
+  get_structured_text_bidi_override(): _GDNativeEnums.TextServer.StructuredTextParser;
   set_structured_text_bidi_override_options(value: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): void;
   get_structured_text_bidi_override_options(): Array<unknown>;
   set_syntax_highlighter(value: SyntaxHighlighter | null): void;
@@ -222,8 +228,8 @@ declare class TextEdit extends Control {
   get_tab_input_mode(): boolean;
   set_text(value: string | NodePath): void;
   get_text(): string;
-  set_text_direction(value: int): void;
-  get_text_direction(): int;
+  set_text_direction(value: _GDNativeEnums.Control.TextDirection): void;
+  get_text_direction(): _GDNativeEnums.Control.TextDirection;
   set_use_custom_word_separators(value: boolean): void;
   is_custom_word_separators_enabled(): boolean;
   set_use_default_word_separators(value: boolean): void;
@@ -232,8 +238,8 @@ declare class TextEdit extends Control {
   is_virtual_keyboard_enabled(): boolean;
   set_virtual_keyboard_show_on_focus(value: boolean): void;
   get_virtual_keyboard_show_on_focus(): boolean;
-  set_line_wrapping_mode(value: int): void;
-  get_line_wrapping_mode(): int;
+  set_line_wrapping_mode(value: _GDNativeEnums.TextEdit.LineWrappingMode): void;
+  get_line_wrapping_mode(): _GDNativeEnums.TextEdit.LineWrappingMode;
 
   /** Override this method to define what happens when the user presses the backspace key. */
   _backspace(caret_index: int): void;
@@ -292,7 +298,9 @@ declare class TextEdit extends Control {
    * Centers the viewport on the line the editing caret is at. This also resets the {@link scroll_horizontal} value to `0`.
    */
   center_viewport_to_caret(caret_index?: int): void;
-  /** Performs a full reset of {@link TextEdit}, including undo history. */
+  /**
+   * Clears all text and related state. This clears the text content, selections, carets, and gutter line data. If {@link editable} is `false`, clears the undo history, otherwise preserves it. Does **not** reset other values (such as {@link placeholder_text}, font, colors) to their defaults.
+   */
   clear(): void;
   /** Clears the undo history. */
   clear_undo_history(): void;
@@ -305,7 +313,7 @@ declare class TextEdit extends Control {
   collapse_carets(from_line: int, from_column: int, to_line: int, to_column: int, inclusive?: boolean): void;
   /** Copies the current text selection. Can be overridden with {@link _copy}. */
   copy(caret_index?: int): void;
-  /** Cut's the current selection. Can be overridden with {@link _cut}. */
+  /** Cuts the current selection. Can be overridden with {@link _cut}. */
   cut(caret_index?: int): void;
   /** Deletes the selected text. */
   delete_selection(caret_index?: int): void;
@@ -348,7 +356,7 @@ declare class TextEdit extends Control {
   /**
    * Returns the type of the gutter at the given index. Gutters can contain icons, text, or custom visuals.
    */
-  get_gutter_type(gutter: int): int;
+  get_gutter_type(gutter: int): _GDNativeEnums.TextEdit.GutterType;
   /** Returns the width of the gutter at the given index. */
   get_gutter_width(gutter: int): int;
   /** Returns the {@link HScrollBar} used by {@link TextEdit}. */
@@ -475,7 +483,7 @@ declare class TextEdit extends Control {
   /** Returns the original start line of the selection. */
   get_selection_line(caret_index?: int): int;
   /** Returns the current selection mode. */
-  get_selection_mode(): int;
+  get_selection_mode(): _GDNativeEnums.TextEdit.SelectionMode;
   /** Returns the origin column of the selection. This is the opposite end from the caret. */
   get_selection_origin_column(caret_index?: int): int;
   /** Returns the origin line of the selection. This is the opposite end from the caret. */
@@ -489,7 +497,7 @@ declare class TextEdit extends Control {
    * If `include_ignored_carets` is `false`, carets from {@link multicaret_edit_ignore_caret} will be ignored.
    */
   get_sorted_carets(include_ignored_carets?: boolean): PackedInt32Array;
-  /** Returns the {@link TextEdit}'s' tab size. */
+  /** Returns the {@link TextEdit}'s tab size. */
   get_tab_size(): int;
   /** Returns the total width of all gutters and internal padding. */
   get_total_gutter_width(): int;
@@ -509,7 +517,7 @@ declare class TextEdit extends Control {
    * Returns the total number of lines between `from_line` and `to_line` (inclusive) in the text. This includes wrapped lines and excludes folded lines. If the range covers all lines it is equivalent to {@link get_total_visible_line_count}.
    */
   get_visible_line_count_in_range(from_line: int, to_line: int): int;
-  /** Returns the word at `position`. */
+  /** Returns the word at `position` (in pixels). */
   get_word_at_pos(position: Vector2 | Vector2i): string;
   /** Returns a {@link String} text with the word under the caret's location. */
   get_word_under_caret(caret_index?: int): string;
@@ -665,7 +673,7 @@ declare class TextEdit extends Control {
    */
   set_gutter_overwritable(gutter: int, overwritable: boolean): void;
   /** Sets the type of gutter at the given index. Gutters can contain icons, text, or custom visuals. */
-  set_gutter_type(gutter: int, type_: int): void;
+  set_gutter_type(gutter: int, type_: _GDNativeEnums.TextEdit.GutterType): void;
   /** Set the width of the gutter at the given index. */
   set_gutter_width(gutter: int, width: int): void;
   /**
@@ -710,7 +718,7 @@ declare class TextEdit extends Control {
   /** Sets the search text. See {@link set_search_flags}. */
   set_search_text(search_text: string | NodePath): void;
   /** Sets the current selection mode. */
-  set_selection_mode(mode: int): void;
+  set_selection_mode(mode: _GDNativeEnums.TextEdit.SelectionMode): void;
   /**
    * Sets the selection origin column to the `column` for the given `caret_index`. If the selection origin is moved to the caret position, the selection will deselect.
    */
@@ -735,7 +743,7 @@ declare class TextEdit extends Control {
    * Starts an action, will end the current action if `action` is different.
    * An action will also end after a call to {@link end_action}, after {@link ProjectSettings.gui/timers/text_edit_idle_detect_sec} is triggered or a new undoable step outside the {@link start_action} and {@link end_action} calls.
    */
-  start_action(action: int): void;
+  start_action(action: _GDNativeEnums.TextEdit.EditAction): void;
   /** Swaps the two lines. Carets will be swapped with the lines. */
   swap_lines(from_line: int, to_line: int): void;
   /** Tag the current version as saved. */
@@ -763,117 +771,229 @@ declare class TextEdit extends Control {
 
   // enum MenuItems
   /** Cuts (copies and clears) the selected text. */
-  static readonly MENU_CUT: int;
+  static readonly MENU_CUT: _GDNativeEnums.TextEdit.MenuItems;
   /** Copies the selected text. */
-  static readonly MENU_COPY: int;
+  static readonly MENU_COPY: _GDNativeEnums.TextEdit.MenuItems;
   /** Pastes the clipboard text over the selected text (or at the cursor's position). */
-  static readonly MENU_PASTE: int;
+  static readonly MENU_PASTE: _GDNativeEnums.TextEdit.MenuItems;
   /** Erases the whole {@link TextEdit} text. */
-  static readonly MENU_CLEAR: int;
+  static readonly MENU_CLEAR: _GDNativeEnums.TextEdit.MenuItems;
   /** Selects the whole {@link TextEdit} text. */
-  static readonly MENU_SELECT_ALL: int;
+  static readonly MENU_SELECT_ALL: _GDNativeEnums.TextEdit.MenuItems;
   /** Undoes the previous action. */
-  static readonly MENU_UNDO: int;
+  static readonly MENU_UNDO: _GDNativeEnums.TextEdit.MenuItems;
   /** Redoes the previous action. */
-  static readonly MENU_REDO: int;
+  static readonly MENU_REDO: _GDNativeEnums.TextEdit.MenuItems;
   /** ID of "Text Writing Direction" submenu. */
-  static readonly MENU_SUBMENU_TEXT_DIR: int;
+  static readonly MENU_SUBMENU_TEXT_DIR: _GDNativeEnums.TextEdit.MenuItems;
   /** Sets text direction to inherited. */
-  static readonly MENU_DIR_INHERITED: int;
+  static readonly MENU_DIR_INHERITED: _GDNativeEnums.TextEdit.MenuItems;
   /** Sets text direction to automatic. */
-  static readonly MENU_DIR_AUTO: int;
+  static readonly MENU_DIR_AUTO: _GDNativeEnums.TextEdit.MenuItems;
   /** Sets text direction to left-to-right. */
-  static readonly MENU_DIR_LTR: int;
+  static readonly MENU_DIR_LTR: _GDNativeEnums.TextEdit.MenuItems;
   /** Sets text direction to right-to-left. */
-  static readonly MENU_DIR_RTL: int;
+  static readonly MENU_DIR_RTL: _GDNativeEnums.TextEdit.MenuItems;
   /** Toggles control character display. */
-  static readonly MENU_DISPLAY_UCC: int;
+  static readonly MENU_DISPLAY_UCC: _GDNativeEnums.TextEdit.MenuItems;
   /** ID of "Insert Control Character" submenu. */
-  static readonly MENU_SUBMENU_INSERT_UCC: int;
+  static readonly MENU_SUBMENU_INSERT_UCC: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts left-to-right mark (LRM) character. */
-  static readonly MENU_INSERT_LRM: int;
+  static readonly MENU_INSERT_LRM: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts right-to-left mark (RLM) character. */
-  static readonly MENU_INSERT_RLM: int;
+  static readonly MENU_INSERT_RLM: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts start of left-to-right embedding (LRE) character. */
-  static readonly MENU_INSERT_LRE: int;
+  static readonly MENU_INSERT_LRE: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts start of right-to-left embedding (RLE) character. */
-  static readonly MENU_INSERT_RLE: int;
+  static readonly MENU_INSERT_RLE: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts start of left-to-right override (LRO) character. */
-  static readonly MENU_INSERT_LRO: int;
+  static readonly MENU_INSERT_LRO: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts start of right-to-left override (RLO) character. */
-  static readonly MENU_INSERT_RLO: int;
+  static readonly MENU_INSERT_RLO: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts pop direction formatting (PDF) character. */
-  static readonly MENU_INSERT_PDF: int;
+  static readonly MENU_INSERT_PDF: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts Arabic letter mark (ALM) character. */
-  static readonly MENU_INSERT_ALM: int;
+  static readonly MENU_INSERT_ALM: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts left-to-right isolate (LRI) character. */
-  static readonly MENU_INSERT_LRI: int;
+  static readonly MENU_INSERT_LRI: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts right-to-left isolate (RLI) character. */
-  static readonly MENU_INSERT_RLI: int;
+  static readonly MENU_INSERT_RLI: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts first strong isolate (FSI) character. */
-  static readonly MENU_INSERT_FSI: int;
+  static readonly MENU_INSERT_FSI: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts pop direction isolate (PDI) character. */
-  static readonly MENU_INSERT_PDI: int;
+  static readonly MENU_INSERT_PDI: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts zero width joiner (ZWJ) character. */
-  static readonly MENU_INSERT_ZWJ: int;
+  static readonly MENU_INSERT_ZWJ: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts zero width non-joiner (ZWNJ) character. */
-  static readonly MENU_INSERT_ZWNJ: int;
+  static readonly MENU_INSERT_ZWNJ: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts word joiner (WJ) character. */
-  static readonly MENU_INSERT_WJ: int;
+  static readonly MENU_INSERT_WJ: _GDNativeEnums.TextEdit.MenuItems;
   /** Inserts soft hyphen (SHY) character. */
-  static readonly MENU_INSERT_SHY: int;
+  static readonly MENU_INSERT_SHY: _GDNativeEnums.TextEdit.MenuItems;
   /** Opens system emoji and symbol picker. */
-  static readonly MENU_EMOJI_AND_SYMBOL: int;
+  static readonly MENU_EMOJI_AND_SYMBOL: _GDNativeEnums.TextEdit.MenuItems;
   /** Represents the size of the {@link MenuItems} enum. */
-  static readonly MENU_MAX: int;
+  static readonly MENU_MAX: _GDNativeEnums.TextEdit.MenuItems;
   // enum EditAction
   /** No current action. */
-  static readonly ACTION_NONE: int;
+  static readonly ACTION_NONE: _GDNativeEnums.TextEdit.EditAction;
   /** A typing action. */
-  static readonly ACTION_TYPING: int;
+  static readonly ACTION_TYPING: _GDNativeEnums.TextEdit.EditAction;
   /** A backwards delete action. */
-  static readonly ACTION_BACKSPACE: int;
+  static readonly ACTION_BACKSPACE: _GDNativeEnums.TextEdit.EditAction;
   /** A forward delete action. */
-  static readonly ACTION_DELETE: int;
+  static readonly ACTION_DELETE: _GDNativeEnums.TextEdit.EditAction;
   // enum SearchFlags
   /** Match case when searching. */
-  static readonly SEARCH_MATCH_CASE: int;
+  static readonly SEARCH_MATCH_CASE: _GDNativeEnums.TextEdit.SearchFlags;
   /** Match whole words when searching. */
-  static readonly SEARCH_WHOLE_WORDS: int;
+  static readonly SEARCH_WHOLE_WORDS: _GDNativeEnums.TextEdit.SearchFlags;
   /** Search from end to beginning. */
-  static readonly SEARCH_BACKWARDS: int;
+  static readonly SEARCH_BACKWARDS: _GDNativeEnums.TextEdit.SearchFlags;
   // enum CaretType
   /** Vertical line caret. */
-  static readonly CARET_TYPE_LINE: int;
+  static readonly CARET_TYPE_LINE: _GDNativeEnums.TextEdit.CaretType;
   /** Block caret. */
-  static readonly CARET_TYPE_BLOCK: int;
+  static readonly CARET_TYPE_BLOCK: _GDNativeEnums.TextEdit.CaretType;
   // enum SelectionMode
   /** Not selecting. */
-  static readonly SELECTION_MODE_NONE: int;
+  static readonly SELECTION_MODE_NONE: _GDNativeEnums.TextEdit.SelectionMode;
   /** Select as if `shift` is pressed. */
-  static readonly SELECTION_MODE_SHIFT: int;
+  static readonly SELECTION_MODE_SHIFT: _GDNativeEnums.TextEdit.SelectionMode;
   /** Select single characters as if the user single clicked. */
-  static readonly SELECTION_MODE_POINTER: int;
+  static readonly SELECTION_MODE_POINTER: _GDNativeEnums.TextEdit.SelectionMode;
   /** Select whole words as if the user double clicked. */
-  static readonly SELECTION_MODE_WORD: int;
+  static readonly SELECTION_MODE_WORD: _GDNativeEnums.TextEdit.SelectionMode;
   /** Select whole lines as if the user triple clicked. */
-  static readonly SELECTION_MODE_LINE: int;
+  static readonly SELECTION_MODE_LINE: _GDNativeEnums.TextEdit.SelectionMode;
   // enum LineWrappingMode
   /** Line wrapping is disabled. */
-  static readonly LINE_WRAPPING_NONE: int;
+  static readonly LINE_WRAPPING_NONE: _GDNativeEnums.TextEdit.LineWrappingMode;
   /** Line wrapping occurs at the control boundary, beyond what would normally be visible. */
-  static readonly LINE_WRAPPING_BOUNDARY: int;
+  static readonly LINE_WRAPPING_BOUNDARY: _GDNativeEnums.TextEdit.LineWrappingMode;
   // enum GutterType
   /**
    * When a gutter is set to string using {@link set_gutter_type}, it is used to contain text set via the {@link set_line_gutter_text} method.
    */
-  static readonly GUTTER_TYPE_STRING: int;
+  static readonly GUTTER_TYPE_STRING: _GDNativeEnums.TextEdit.GutterType;
   /**
    * When a gutter is set to icon using {@link set_gutter_type}, it is used to contain an icon set via the {@link set_line_gutter_icon} method.
    */
-  static readonly GUTTER_TYPE_ICON: int;
+  static readonly GUTTER_TYPE_ICON: _GDNativeEnums.TextEdit.GutterType;
   /**
    * When a gutter is set to custom using {@link set_gutter_type}, it is used to contain custom visuals controlled by a callback method set via the {@link set_gutter_custom_draw} method.
    */
-  static readonly GUTTER_TYPE_CUSTOM: int;
+  static readonly GUTTER_TYPE_CUSTOM: _GDNativeEnums.TextEdit.GutterType;
+  static readonly MenuItems: typeof _GDNativeEnums.TextEdit.MenuItems;
+  static readonly EditAction: typeof _GDNativeEnums.TextEdit.EditAction;
+  static readonly SearchFlags: typeof _GDNativeEnums.TextEdit.SearchFlags;
+  static readonly CaretType: typeof _GDNativeEnums.TextEdit.CaretType;
+  static readonly SelectionMode: typeof _GDNativeEnums.TextEdit.SelectionMode;
+  static readonly LineWrappingMode: typeof _GDNativeEnums.TextEdit.LineWrappingMode;
+  static readonly GutterType: typeof _GDNativeEnums.TextEdit.GutterType;
+  static readonly [__native_enum_qualifiers]: Record<"MenuItems" | "EditAction" | "SearchFlags" | "CaretType" | "SelectionMode" | "LineWrappingMode" | "GutterType" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface TextEdit extends _GDGetClassStaticProps<typeof TextEdit> {}
+
+declare namespace TextEdit {
+  export type MenuItems = _GDNativeEnums.TextEdit.MenuItems;
+  export type EditAction = _GDNativeEnums.TextEdit.EditAction;
+  export type SearchFlags = _GDNativeEnums.TextEdit.SearchFlags;
+  export type CaretType = _GDNativeEnums.TextEdit.CaretType;
+  export type SelectionMode = _GDNativeEnums.TextEdit.SelectionMode;
+  export type LineWrappingMode = _GDNativeEnums.TextEdit.LineWrappingMode;
+  export type GutterType = _GDNativeEnums.TextEdit.GutterType;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.TextEdit {
+  const enum MenuItems {
+    MENU_CUT = 0,
+    MENU_COPY = 1,
+    MENU_PASTE = 2,
+    MENU_CLEAR = 3,
+    MENU_SELECT_ALL = 4,
+    MENU_UNDO = 5,
+    MENU_REDO = 6,
+    MENU_SUBMENU_TEXT_DIR = 7,
+    MENU_DIR_INHERITED = 8,
+    MENU_DIR_AUTO = 9,
+    MENU_DIR_LTR = 10,
+    MENU_DIR_RTL = 11,
+    MENU_DISPLAY_UCC = 12,
+    MENU_SUBMENU_INSERT_UCC = 13,
+    MENU_INSERT_LRM = 14,
+    MENU_INSERT_RLM = 15,
+    MENU_INSERT_LRE = 16,
+    MENU_INSERT_RLE = 17,
+    MENU_INSERT_LRO = 18,
+    MENU_INSERT_RLO = 19,
+    MENU_INSERT_PDF = 20,
+    MENU_INSERT_ALM = 21,
+    MENU_INSERT_LRI = 22,
+    MENU_INSERT_RLI = 23,
+    MENU_INSERT_FSI = 24,
+    MENU_INSERT_PDI = 25,
+    MENU_INSERT_ZWJ = 26,
+    MENU_INSERT_ZWNJ = 27,
+    MENU_INSERT_WJ = 28,
+    MENU_INSERT_SHY = 29,
+    MENU_EMOJI_AND_SYMBOL = 30,
+    MENU_MAX = 31,
+  }
+  const enum EditAction {
+    ACTION_NONE = 0,
+    ACTION_TYPING = 1,
+    ACTION_BACKSPACE = 2,
+    ACTION_DELETE = 3,
+  }
+  const enum SearchFlags {
+    SEARCH_MATCH_CASE = 1,
+    SEARCH_WHOLE_WORDS = 2,
+    SEARCH_BACKWARDS = 4,
+  }
+  const enum CaretType {
+    CARET_TYPE_LINE = 0,
+    CARET_TYPE_BLOCK = 1,
+  }
+  const enum SelectionMode {
+    SELECTION_MODE_NONE = 0,
+    SELECTION_MODE_SHIFT = 1,
+    SELECTION_MODE_POINTER = 2,
+    SELECTION_MODE_WORD = 3,
+    SELECTION_MODE_LINE = 4,
+  }
+  const enum LineWrappingMode {
+    LINE_WRAPPING_NONE = 0,
+    LINE_WRAPPING_BOUNDARY = 1,
+  }
+  const enum GutterType {
+    GUTTER_TYPE_STRING = 0,
+    GUTTER_TYPE_ICON = 1,
+    GUTTER_TYPE_CUSTOM = 2,
+  }
 }

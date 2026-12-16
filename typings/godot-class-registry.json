@@ -1,5 +1,5 @@
 {
-  "version": "4.7",
+  "version": "4.8",
   "classes": {
     "AABB": {
       "name": "AABB",
@@ -73,8 +73,6 @@
         "get_flag",
         "set_ok_button_text",
         "get_ok_button_text",
-        "set_title",
-        "get_title",
         "set_transient",
         "is_transient",
         "set_visible",
@@ -92,7 +90,6 @@
         "maximize_disabled",
         "minimize_disabled",
         "ok_button_text",
-        "title",
         "transient",
         "visible",
         "wrap_controls"
@@ -1048,6 +1045,14 @@
             {
               "name": "INTERPOLATION_CUBIC_ANGLE",
               "value": "4"
+            },
+            {
+              "name": "INTERPOLATION_MAKIMA",
+              "value": "5"
+            },
+            {
+              "name": "INTERPOLATION_MAKIMA_ANGLE",
+              "value": "6"
             }
           ]
         },
@@ -1767,6 +1772,97 @@
       "constants": [],
       "enums": []
     },
+    "AnimationNodeObserver": {
+      "name": "AnimationNodeObserver",
+      "inherits": "Resource",
+      "description": "Base class for observer types which relay [AnimationNode] events for a particular [AnimationTree] node.",
+      "methods": [
+        "set_local_to_scene",
+        "is_local_to_scene"
+      ],
+      "properties": [
+        "resource_local_to_scene"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "AnimationNodeObserverBlendSpace": {
+      "name": "AnimationNodeObserverBlendSpace",
+      "inherits": "AnimationNodeObserver",
+      "description": "Observer for events from [AnimationNodeBlendSpace1D] and [AnimationNodeBlendSpace2D] instances.",
+      "methods": [],
+      "properties": [],
+      "signals": [
+        {
+          "name": "closest_point_changed",
+          "parameters": [
+            {
+              "name": "closest_point_name",
+              "type": "StringName"
+            }
+          ]
+        }
+      ],
+      "constants": [],
+      "enums": []
+    },
+    "AnimationNodeObserverOneShot": {
+      "name": "AnimationNodeObserverOneShot",
+      "inherits": "AnimationNodeObserver",
+      "description": "Observer for events from [AnimationNodeOneShot] instances.",
+      "methods": [],
+      "properties": [],
+      "signals": [
+        {
+          "name": "fade_in_finished",
+          "parameters": []
+        },
+        {
+          "name": "fade_out_started",
+          "parameters": []
+        },
+        {
+          "name": "finished",
+          "parameters": []
+        },
+        {
+          "name": "started",
+          "parameters": []
+        }
+      ],
+      "constants": [],
+      "enums": []
+    },
+    "AnimationNodeObserverTransition": {
+      "name": "AnimationNodeObserverTransition",
+      "inherits": "AnimationNodeObserver",
+      "description": "Observer for events from [AnimationNodeTransition] instances.",
+      "methods": [],
+      "properties": [],
+      "signals": [
+        {
+          "name": "state_finished",
+          "parameters": [
+            {
+              "name": "state",
+              "type": "String"
+            }
+          ]
+        },
+        {
+          "name": "state_started",
+          "parameters": [
+            {
+              "name": "state",
+              "type": "String"
+            }
+          ]
+        }
+      ],
+      "constants": [],
+      "enums": []
+    },
     "AnimationNodeOneShot": {
       "name": "AnimationNodeOneShot",
       "inherits": "AnimationNodeSync",
@@ -2161,6 +2257,8 @@
         "get_assigned_animation",
         "set_autoplay",
         "get_autoplay",
+        "set_clear_cache_on_stop_enabled",
+        "is_clear_cache_on_stop_enabled",
         "set_current_animation",
         "get_current_animation",
         "get_current_animation_length",
@@ -2183,6 +2281,7 @@
       "properties": [
         "assigned_animation",
         "autoplay",
+        "clear_cache_on_stop",
         "current_animation",
         "current_animation_length",
         "current_animation_position",
@@ -4787,6 +4886,7 @@
         "_toggled",
         "get_draw_mode",
         "is_hovered",
+        "press",
         "set_pressed_no_signal",
         "set_action_mode",
         "get_action_mode",
@@ -5126,6 +5226,7 @@
         "normal_scale",
         "normal_texture",
         "orm_texture",
+        "particles_anim_enabled",
         "particles_anim_h_frames",
         "particles_anim_loop",
         "particles_anim_v_frames",
@@ -5422,8 +5523,12 @@
               "value": "12"
             },
             {
-              "name": "FEATURE_MAX",
+              "name": "FEATURE_PARTICLES_ANIMATION",
               "value": "13"
+            },
+            {
+              "name": "FEATURE_MAX",
+              "value": "14"
             }
           ]
         },
@@ -5921,6 +6026,10 @@
             {
               "name": "BLEND_MODE_DISABLED",
               "value": "4"
+            },
+            {
+              "name": "BLEND_MODE_PREMULTIPLIED_ALPHA",
+              "value": "5"
             }
           ]
         }
@@ -6051,6 +6160,33 @@
       "constants": [],
       "enums": []
     },
+    "BoneSpaceAdjuster3D": {
+      "name": "BoneSpaceAdjuster3D",
+      "inherits": "SkeletonModifier3D",
+      "description": "Inputs a scale and converts it to the position of a child bone.",
+      "methods": [
+        "clear_setting",
+        "get_bone",
+        "get_bone_name",
+        "get_bone_scale",
+        "is_using_bone_skin_scale",
+        "set_bone",
+        "set_bone_name",
+        "set_bone_scale",
+        "set_use_bone_skin_scale",
+        "set_setting_size",
+        "get_setting_size",
+        "set_use_bone_skin_scale_for_all_bones",
+        "are_all_bones_using_bone_skin_scale"
+      ],
+      "properties": [
+        "setting_size",
+        "use_bone_skin_scale_for_all_bones"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
     "BoneTwistDisperser3D": {
       "name": "BoneTwistDisperser3D",
       "inherits": "SkeletonModifier3D",
@@ -6140,11 +6276,14 @@
         "add_spacer",
         "set_alignment",
         "get_alignment",
+        "set_reverse_sort",
+        "is_reverse_sort",
         "set_vertical",
         "is_vertical"
       ],
       "properties": [
         "alignment",
+        "reverse_sort",
         "vertical"
       ],
       "signals": [],
@@ -7787,6 +7926,7 @@
         "instantiate",
         "is_class_enabled",
         "is_class_enum_bitfield",
+        "is_class_exposed",
         "is_parent_class"
       ],
       "properties": [],
@@ -9201,15 +9341,12 @@
         "set_min_size",
         "get_min_size",
         "set_size",
-        "get_size",
-        "set_title",
-        "get_title"
+        "get_size"
       ],
       "properties": [
         "cancel_button_text",
         "min_size",
-        "size",
-        "title"
+        "size"
       ],
       "signals": [],
       "constants": [],
@@ -9279,6 +9416,7 @@
         "add_theme_font_override",
         "add_theme_font_size_override",
         "add_theme_icon_override",
+        "add_theme_sound_override",
         "add_theme_stylebox_override",
         "begin_bulk_theme_override",
         "end_bulk_theme_override",
@@ -9313,6 +9451,7 @@
         "get_theme_font",
         "get_theme_font_size",
         "get_theme_icon",
+        "get_theme_sound",
         "get_theme_stylebox",
         "get_tooltip",
         "grab_click_focus",
@@ -9328,16 +9467,20 @@
         "has_theme_font_size_override",
         "has_theme_icon",
         "has_theme_icon_override",
+        "has_theme_sound",
+        "has_theme_sound_override",
         "has_theme_stylebox",
         "has_theme_stylebox_override",
         "is_drag_successful",
         "is_layout_rtl",
+        "play_theme_sound",
         "release_focus",
         "remove_theme_color_override",
         "remove_theme_constant_override",
         "remove_theme_font_override",
         "remove_theme_font_size_override",
         "remove_theme_icon_override",
+        "remove_theme_sound_override",
         "remove_theme_stylebox_override",
         "reset_size",
         "set_anchor",
@@ -9831,6 +9974,10 @@
             {
               "name": "SIZE_SHRINK_END",
               "value": "8"
+            },
+            {
+              "name": "SIZE_MAXIMIZE",
+              "value": "16"
             }
           ]
         },
@@ -9951,12 +10098,14 @@
         "get_reference_range_min",
         "get_reference_transform_mode",
         "is_additive",
+        "is_global",
         "is_relative",
         "set_additive",
         "set_apply_axis",
         "set_apply_range_max",
         "set_apply_range_min",
         "set_apply_transform_mode",
+        "set_global",
         "set_reference_axis",
         "set_reference_range_max",
         "set_reference_range_min",
@@ -10036,6 +10185,7 @@
         "is_axis_y_inverted",
         "is_axis_z_enabled",
         "is_axis_z_inverted",
+        "is_global",
         "is_position_copying",
         "is_relative",
         "is_rotation_copying",
@@ -10052,6 +10202,7 @@
         "set_copy_position",
         "set_copy_rotation",
         "set_copy_scale",
+        "set_global",
         "set_invert_flags",
         "set_relative",
         "set_setting_count",
@@ -11532,6 +11683,7 @@
         "has_feature",
         "has_hardware_keyboard",
         "help_set_search_callbacks",
+        "hide_toast_notification",
         "ime_get_selection",
         "ime_get_text",
         "is_dark_mode",
@@ -11569,6 +11721,7 @@
         "screen_is_kept_on",
         "screen_set_keep_on",
         "screen_set_orientation",
+        "send_toast_notification",
         "set_hardware_keyboard_connection_change_callback",
         "set_icon",
         "set_native_icon",
@@ -11639,6 +11792,7 @@
         "window_set_icon",
         "window_set_ime_active",
         "window_set_ime_position",
+        "window_set_ime_rect",
         "window_set_input_event_callback",
         "window_set_input_text_callback",
         "window_set_max_size",
@@ -11679,7 +11833,8 @@
         "SCREEN_OF_MAIN_WINDOW",
         "MAIN_WINDOW_ID",
         "INVALID_WINDOW_ID",
-        "INVALID_INDICATOR_ID"
+        "INVALID_INDICATOR_ID",
+        "INVALID_NOTIFICATION_ID"
       ],
       "enums": [
         {
@@ -11828,6 +11983,10 @@
             {
               "name": "FEATURE_PIP_MODE",
               "value": "36"
+            },
+            {
+              "name": "FEATURE_EMBEDDED",
+              "value": "37"
             }
           ]
         },
@@ -12313,6 +12472,23 @@
           ]
         },
         {
+          "name": "SensorOrientation",
+          "values": [
+            {
+              "name": "SENSOR_ORIENTATION_UNDEFINED",
+              "value": "0"
+            },
+            {
+              "name": "SENSOR_ORIENTATION_PORTRAIT",
+              "value": "1"
+            },
+            {
+              "name": "SENSOR_ORIENTATION_LANDSCAPE",
+              "value": "2"
+            }
+          ]
+        },
+        {
           "name": "VirtualKeyboardType",
           "values": [
             {
@@ -12649,6 +12825,23 @@
           ]
         },
         {
+          "name": "NotificationStatus",
+          "values": [
+            {
+              "name": "NOTIFICATION_ACTIVATED",
+              "value": "0"
+            },
+            {
+              "name": "NOTIFICATION_DISMISSED",
+              "value": "1"
+            },
+            {
+              "name": "NOTIFICATION_FAILED",
+              "value": "2"
+            }
+          ]
+        },
+        {
           "name": "VSyncMode",
           "values": [
             {
@@ -12839,6 +13032,7 @@
       "inherits": "RefCounted",
       "description": "Plugin for adding custom context menus in the editor.",
       "methods": [
+        "_get_menu_options",
         "_popup_menu",
         "add_context_menu_item",
         "add_context_menu_item_from_shortcut",
@@ -12956,11 +13150,14 @@
         "_load_layout_from_config",
         "_save_layout_to_config",
         "_update_layout",
+        "_update_layout_and_slot",
         "close",
         "make_visible",
         "open",
         "set_accessibility_region",
         "is_accessibility_region",
+        "set_allow_switch_screen",
+        "is_allow_switch_screen",
         "set_available_layouts",
         "get_available_layouts",
         "set_closable",
@@ -12988,6 +13185,7 @@
       ],
       "properties": [
         "accessibility_region",
+        "allow_switch_screen",
         "available_layouts",
         "closable",
         "default_slot",
@@ -13027,6 +13225,10 @@
             {
               "name": "DOCK_LAYOUT_FLOATING",
               "value": "4"
+            },
+            {
+              "name": "DOCK_LAYOUT_MAIN_SCREEN",
+              "value": "8"
             },
             {
               "name": "DOCK_LAYOUT_ALL",
@@ -13086,8 +13288,12 @@
               "value": "10"
             },
             {
-              "name": "DOCK_SLOT_MAX",
+              "name": "DOCK_SLOT_MAIN_SCREEN",
               "value": "11"
+            },
+            {
+              "name": "DOCK_SLOT_MAX",
+              "value": "12"
             }
           ]
         }
@@ -13282,6 +13488,7 @@
         "add_apple_embedded_platform_linker_flags",
         "add_apple_embedded_platform_plist_content",
         "add_apple_embedded_platform_project_static_lib",
+        "add_apple_embedded_platform_spm_package",
         "add_file",
         "add_ios_bundle_file",
         "add_ios_cpp_code",
@@ -13331,7 +13538,8 @@
         "has",
         "has_export_file",
         "is_dedicated_server",
-        "is_runnable"
+        "is_runnable",
+        "resolve_encryption_key"
       ],
       "properties": [],
       "signals": [],
@@ -13636,8 +13844,10 @@
         "expand_all_folding",
         "expand_revertable",
         "get_edited_object",
+        "get_property_clipboard",
         "get_selected_path",
         "instantiate_property_editor",
+        "set_property_clipboard",
         "set_draw_focus_border",
         "get_draw_focus_border",
         "set_focus_mode",
@@ -13780,6 +13990,7 @@
         "get_current_directory",
         "get_current_feature_profile",
         "get_current_path",
+        "get_dock_by_name",
         "get_edited_scene_root",
         "get_editor_language",
         "get_editor_main_screen",
@@ -13801,11 +14012,13 @@
         "get_playing_scene",
         "get_resource_filesystem",
         "get_resource_previewer",
+        "get_scene_paint_2d",
         "get_script_editor",
         "get_selected_paths",
         "get_selection",
         "get_unsaved_scenes",
         "inspect_object",
+        "is_exiting",
         "is_multi_window_enabled",
         "is_node_3d_snap_enabled",
         "is_object_edited",
@@ -13877,6 +14090,7 @@
         "get_node_3d",
         "get_plugin",
         "get_subgizmo_selection",
+        "is_selected",
         "is_subgizmo_selected",
         "set_hidden",
         "set_node_3d"
@@ -14748,6 +14962,7 @@
       ],
       "properties": [
         "asset_store/available_urls",
+        "asset_store/show_incompatible_assets",
         "asset_store/use_threads",
         "debugger/auto_switch_to_remote_scene_tree",
         "debugger/auto_switch_to_stack_trace",
@@ -14771,6 +14986,7 @@
         "docks/scene_tree/ask_before_revoking_unique_name",
         "docks/scene_tree/auto_expand_to_selected",
         "docks/scene_tree/center_node_on_reparent",
+        "docks/scene_tree/derive_script_globals_by_name",
         "docks/scene_tree/hide_filtered_out_parents",
         "docks/scene_tree/start_create_dialog_fully_expanded",
         "editors/2d/auto_resample_delay",
@@ -14967,6 +15183,7 @@
         "interface/editor/appearance/display_scale",
         "interface/editor/appearance/editor_screen",
         "interface/editor/appearance/expand_to_title",
+        "interface/editor/appearance/max_sticky_tree_items",
         "interface/editor/appearance/project_manager_screen",
         "interface/editor/appearance/show_renderer_selector",
         "interface/editor/appearance/show_update_spinner",
@@ -14984,6 +15201,7 @@
         "interface/editor/display/vsync_mode",
         "interface/editor/docks/bottom_dock_tab_style",
         "interface/editor/docks/dock_tab_style",
+        "interface/editor/docks/main_screen_dock_tab_style",
         "interface/editor/fonts/code_font",
         "interface/editor/fonts/code_font_contextual_ligatures",
         "interface/editor/fonts/code_font_custom_opentype_features",
@@ -15006,7 +15224,6 @@
         "interface/editor/timers/dragging_hover_wait_seconds",
         "interface/editor/timers/low_processor_mode_sleep_usec",
         "interface/editor/timers/unfocused_low_processor_mode_sleep_usec",
-        "interface/editors/derive_script_globals_by_name",
         "interface/inspector/auto_unfold_foreign_scenes",
         "interface/inspector/color_picker_show_intensity",
         "interface/inspector/default_color_picker_mode",
@@ -15109,6 +15326,7 @@
         "text_editor/appearance/whitespace/draw_spaces",
         "text_editor/appearance/whitespace/draw_tabs",
         "text_editor/appearance/whitespace/line_spacing",
+        "text_editor/behavior/diagnostics/enable_tooltips",
         "text_editor/behavior/documentation/enable_tooltips",
         "text_editor/behavior/files/auto_reload_and_parse_scripts_on_save",
         "text_editor/behavior/files/auto_reload_scripts_on_external_change",
@@ -15120,6 +15338,7 @@
         "text_editor/behavior/files/trim_final_newlines_on_save",
         "text_editor/behavior/files/trim_trailing_whitespace_on_save",
         "text_editor/behavior/general/empty_selection_clipboard",
+        "text_editor/behavior/general/find_in_file_extensions",
         "text_editor/behavior/indent/auto_indent",
         "text_editor/behavior/indent/indent_wrapped_lines",
         "text_editor/behavior/indent/size",
@@ -15154,6 +15373,7 @@
         "text_editor/help/help_source_font_size",
         "text_editor/help/help_title_font_size",
         "text_editor/help/show_help_index",
+        "text_editor/help/show_property_setters_and_getters",
         "text_editor/help/sort_functions_alphabetically",
         "text_editor/script_list/group_help_pages",
         "text_editor/script_list/highlight_scene_scripts",
@@ -15189,6 +15409,7 @@
         "text_editor/theme/highlighting/current_line_color",
         "text_editor/theme/highlighting/doc_comment_color",
         "text_editor/theme/highlighting/engine_type_color",
+        "text_editor/theme/highlighting/error_underline_color",
         "text_editor/theme/highlighting/executing_line_color",
         "text_editor/theme/highlighting/folded_code_region_color",
         "text_editor/theme/highlighting/function_color",
@@ -15215,6 +15436,7 @@
         "text_editor/theme/highlighting/text_selected_color",
         "text_editor/theme/highlighting/user_type_color",
         "text_editor/theme/highlighting/warning_color",
+        "text_editor/theme/highlighting/warning_underline_color",
         "text_editor/theme/highlighting/word_highlighted_color",
         "version_control/ssh_private_key_path",
         "version_control/ssh_public_key_path",
@@ -16372,8 +16594,6 @@
         "is_showing_hidden_files",
         "set_size",
         "get_size",
-        "set_title",
-        "get_title",
         "set_use_native_dialog",
         "get_use_native_dialog"
       ],
@@ -16385,16 +16605,19 @@
         "deleting_enabled",
         "dialog_hide_on_ok",
         "display_mode",
+        "drive_selector_enabled",
         "favorites_enabled",
         "file_filter_toggle_enabled",
         "file_mode",
         "file_sort_options_enabled",
         "filename_filter",
         "filters",
+        "filters_enabled",
         "folder_creation_enabled",
         "hidden_files_toggle_enabled",
         "layout_toggle_enabled",
         "mode_overrides_title",
+        "navigation_buttons_enabled",
         "option_count",
         "option_{index}/default",
         "option_{index}/name",
@@ -16404,7 +16627,6 @@
         "root_subfolder",
         "show_hidden_files",
         "size",
-        "title",
         "use_native_dialog"
       ],
       "signals": [
@@ -16540,6 +16762,18 @@
             {
               "name": "CUSTOMIZATION_DELETE",
               "value": "8"
+            },
+            {
+              "name": "CUSTOMIZATION_NAVIGATION_BUTTONS",
+              "value": "9"
+            },
+            {
+              "name": "CUSTOMIZATION_DRIVE_SELECTOR",
+              "value": "10"
+            },
+            {
+              "name": "CUSTOMIZATION_FILTERS",
+              "value": "11"
             }
           ]
         }
@@ -16782,6 +17016,8 @@
         "add_title_bar_control",
         "expand",
         "fold",
+        "get_title_bar_control",
+        "get_title_bar_control_count",
         "remove_title_bar_control",
         "set_focus_mode",
         "get_focus_mode",
@@ -17129,6 +17365,66 @@
       "constants": [],
       "enums": []
     },
+    "FuzzySearch": {
+      "name": "FuzzySearch",
+      "inherits": "RefCounted",
+      "description": "Provides fuzzy string searching and matching capabilities.",
+      "methods": [
+        "search",
+        "search_all",
+        "set_case_sensitive",
+        "get_case_sensitive",
+        "set_filter_cutoff",
+        "get_filter_cutoff",
+        "set_filter_factor",
+        "get_filter_factor",
+        "set_filter_low_scores",
+        "get_filter_low_scores",
+        "set_max_misses",
+        "get_max_misses",
+        "set_max_results",
+        "get_max_results",
+        "set_start_offset",
+        "get_start_offset",
+        "set_use_exact_tokens",
+        "get_use_exact_tokens"
+      ],
+      "properties": [
+        "case_sensitive",
+        "filter_cutoff",
+        "filter_factor",
+        "filter_low_scores",
+        "max_misses",
+        "max_results",
+        "start_offset",
+        "use_exact_tokens"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "FuzzySearchMatch": {
+      "name": "FuzzySearchMatch",
+      "inherits": "RefCounted",
+      "description": "Result returned by [FuzzySearch] containing match information.",
+      "methods": [
+        "get_matched_substrings",
+        "set_original_index",
+        "get_original_index",
+        "set_score",
+        "get_score",
+        "set_target",
+        "get_target"
+      ],
+      "properties": [
+        "original_index",
+        "score",
+        "target"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
     "GDExtension": {
       "name": "GDExtension",
       "inherits": "Resource",
@@ -17236,12 +17532,16 @@
       "inherits": "Joint3D",
       "description": "A physics joint that allows for complex movement and rotation between two 3D physics bodies.",
       "methods": [
+        "clear_angular_target_rotation",
+        "get_angular_target_rotation",
         "get_flag_x",
         "get_flag_y",
         "get_flag_z",
         "get_param_x",
         "get_param_y",
         "get_param_z",
+        "has_target_rotation",
+        "set_angular_target_rotation",
         "set_flag_x",
         "set_flag_y",
         "set_flag_z",
@@ -17250,6 +17550,9 @@
         "set_param_z"
       ],
       "properties": [
+        "angular_drive_x/torque_limit",
+        "angular_drive_y/torque_limit",
+        "angular_drive_z/torque_limit",
         "angular_limit_x/damping",
         "angular_limit_x/enabled",
         "angular_limit_x/erp",
@@ -17295,6 +17598,9 @@
         "angular_spring_z/enabled",
         "angular_spring_z/equilibrium_point",
         "angular_spring_z/stiffness",
+        "linear_drive_x/force_limit",
+        "linear_drive_y/force_limit",
+        "linear_drive_z/force_limit",
         "linear_limit_x/damping",
         "linear_limit_x/enabled",
         "linear_limit_x/lower_distance",
@@ -17430,8 +17736,16 @@
               "value": "21"
             },
             {
-              "name": "PARAM_MAX",
+              "name": "PARAM_LINEAR_DRIVE_FORCE_LIMIT",
               "value": "22"
+            },
+            {
+              "name": "PARAM_ANGULAR_DRIVE_TORQUE_LIMIT",
+              "value": "23"
+            },
+            {
+              "name": "PARAM_MAX",
+              "value": "24"
             }
           ]
         },
@@ -17453,6 +17767,10 @@
             {
               "name": "FLAG_ENABLE_ANGULAR_SPRING",
               "value": "2"
+            },
+            {
+              "name": "FLAG_ENABLE_ANGULAR_MOTOR",
+              "value": "4"
             },
             {
               "name": "FLAG_ENABLE_MOTOR",
@@ -19693,12 +20011,16 @@
         "set_tls_options",
         "set_accept_gzip",
         "is_accepting_gzip",
+        "set_append_to_download_file",
+        "is_appending_to_download_file",
         "set_body_size_limit",
         "get_body_size_limit",
         "set_download_chunk_size",
         "get_download_chunk_size",
         "set_download_file",
         "get_download_file",
+        "set_keep_partial_download",
+        "is_keeping_partial_download",
         "set_max_redirects",
         "get_max_redirects",
         "set_timeout",
@@ -19708,9 +20030,11 @@
       ],
       "properties": [
         "accept_gzip",
+        "append_to_download_file",
         "body_size_limit",
         "download_chunk_size",
         "download_file",
+        "keep_partial_download",
         "max_redirects",
         "timeout",
         "use_threads"
@@ -20107,8 +20431,16 @@
               "value": "46"
             },
             {
-              "name": "FORMAT_MAX",
+              "name": "FORMAT_ASTC_6x6",
               "value": "47"
+            },
+            {
+              "name": "FORMAT_ASTC_6x6_HDR",
+              "value": "48"
+            },
+            {
+              "name": "FORMAT_MAX",
+              "value": "49"
             }
           ]
         },
@@ -20226,6 +20558,31 @@
             {
               "name": "COMPRESS_SOURCE_NORMAL",
               "value": "2"
+            }
+          ]
+        },
+        {
+          "name": "CompressProfile",
+          "values": [
+            {
+              "name": "COMPRESS_PROFILE_AUTOMATIC",
+              "value": "0"
+            },
+            {
+              "name": "COMPRESS_PROFILE_MAX_QUALITY",
+              "value": "1"
+            },
+            {
+              "name": "COMPRESS_PROFILE_COMPRESSED",
+              "value": "2"
+            },
+            {
+              "name": "COMPRESS_PROFILE_MAX_COMPRESSION",
+              "value": "3"
+            },
+            {
+              "name": "COMPRESS_PROFILE_MAX",
+              "value": "4"
             }
           ]
         },
@@ -20446,6 +20803,7 @@
         "get_axis",
         "get_connected_joypads",
         "get_current_cursor_shape",
+        "get_device_orientation",
         "get_gravity",
         "get_gyroscope",
         "get_joy_accelerometer",
@@ -20457,6 +20815,10 @@
         "get_joy_motion_sensors_calibration",
         "get_joy_motion_sensors_rate",
         "get_joy_name",
+        "get_joy_num_touchpads",
+        "get_joy_touchpad_finger_position",
+        "get_joy_touchpad_finger_pressure",
+        "get_joy_touchpad_fingers",
         "get_joy_vibration_duration",
         "get_joy_vibration_remaining_duration",
         "get_joy_vibration_strength",
@@ -20476,6 +20838,7 @@
         "is_anything_pressed",
         "is_joy_button_pressed",
         "is_joy_known",
+        "is_joy_motion_sensors_auto_calibration_enabled",
         "is_joy_motion_sensors_calibrated",
         "is_joy_motion_sensors_calibrating",
         "is_joy_motion_sensors_enabled",
@@ -20489,9 +20852,11 @@
         "set_accelerometer",
         "set_custom_mouse_cursor",
         "set_default_cursor_shape",
+        "set_device_orientation",
         "set_gravity",
         "set_gyroscope",
         "set_joy_light",
+        "set_joy_motion_sensors_auto_calibration_enabled",
         "set_joy_motion_sensors_calibration",
         "set_joy_motion_sensors_enabled",
         "set_magnetometer",
@@ -21009,6 +21374,8 @@
         "is_double_tap",
         "set_index",
         "get_index",
+        "set_long_press",
+        "is_long_press",
         "set_position",
         "get_position",
         "set_pressed",
@@ -21018,6 +21385,7 @@
         "canceled",
         "double_tap",
         "index",
+        "long_press",
         "position",
         "pressed"
       ],
@@ -21460,12 +21828,14 @@
         "get_joint_rotation_axis",
         "get_joint_rotation_axis_vector",
         "get_target_node",
+        "is_joint_using_rest_for_limitation",
         "set_joint_limitation",
         "set_joint_limitation_right_axis",
         "set_joint_limitation_right_axis_vector",
         "set_joint_limitation_rotation_offset",
         "set_joint_rotation_axis",
         "set_joint_rotation_axis_vector",
+        "set_joint_use_rest_for_limitation",
         "set_target_node",
         "set_angular_delta_limit",
         "get_angular_delta_limit",
@@ -21789,6 +22159,7 @@
         "get_character_bounds",
         "get_line_count",
         "get_line_height",
+        "get_rendered_font_size",
         "get_total_character_count",
         "get_visible_line_count",
         "set_autowrap_mode",
@@ -21811,10 +22182,16 @@
         "get_lines_skipped",
         "set_max_lines_visible",
         "get_max_lines_visible",
+        "set_maximum_font_size",
+        "get_maximum_font_size",
+        "set_minimum_font_size",
+        "get_minimum_font_size",
         "set_mouse_filter",
         "get_mouse_filter",
         "set_paragraph_separator",
         "get_paragraph_separator",
+        "set_resize_font_to_fit",
+        "is_resize_font_to_fit_enabled",
         "set_v_size_flags",
         "get_v_size_flags",
         "set_structured_text_bidi_override",
@@ -21851,8 +22228,11 @@
         "language",
         "lines_skipped",
         "max_lines_visible",
+        "maximum_font_size",
+        "minimum_font_size",
         "mouse_filter",
         "paragraph_separator",
+        "resize_font_to_fit",
         "size_flags_vertical",
         "structured_text_bidi_override",
         "structured_text_bidi_override_options",
@@ -22224,6 +22604,8 @@
         "get_temperature",
         "set_shadow_caster_mask",
         "get_shadow_caster_mask",
+        "set_allow_contact_shadows",
+        "get_allow_contact_shadows",
         "set_shadow",
         "has_shadow",
         "set_shadow_reverse_cull_face",
@@ -22252,6 +22634,8 @@
         "shadow_bias",
         "shadow_blur",
         "shadow_caster_mask",
+        "shadow_contact_shadows_allow",
+        "shadow_contact_shadows_blur",
         "shadow_enabled",
         "shadow_normal_bias",
         "shadow_opacity",
@@ -22349,8 +22733,12 @@
               "value": "20"
             },
             {
-              "name": "PARAM_MAX",
+              "name": "PARAM_CONTACT_SHADOW_BLUR",
               "value": "21"
+            },
+            {
+              "name": "PARAM_MAX",
+              "value": "22"
             }
           ]
         },
@@ -22412,6 +22800,8 @@
         "get_bake_quality",
         "set_shadowmask_mode",
         "get_shadowmask_mode",
+        "set_specular_intensity",
+        "get_specular_intensity",
         "set_supersampling_enabled",
         "is_supersampling_enabled",
         "set_supersampling_factor",
@@ -22441,6 +22831,7 @@
         "max_texture_size",
         "quality",
         "shadowmask_mode",
+        "specular_intensity",
         "supersampling",
         "supersampling_factor",
         "texel_scale",
@@ -22546,6 +22937,10 @@
             {
               "name": "BAKE_ERROR_ATLAS_TOO_SMALL",
               "value": "11"
+            },
+            {
+              "name": "BAKE_ERROR_TEXTURE_EXCEEDS_DEVICE_LIMIT",
+              "value": "12"
             }
           ]
         },
@@ -22808,6 +23203,72 @@
             {
               "name": "LINE_TEXTURE_STRETCH",
               "value": "2"
+            }
+          ]
+        }
+      ]
+    },
+    "LineBase3D": {
+      "name": "LineBase3D",
+      "inherits": "GeometryInstance3D",
+      "description": "A base class to draw a 3D line in space.",
+      "methods": [],
+      "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": [
+        {
+          "name": "MeshAlignment",
+          "values": [
+            {
+              "name": "MESH_ALIGNMENT_LOCAL",
+              "value": "0"
+            },
+            {
+              "name": "MESH_ALIGNMENT_BILLBOARD",
+              "value": "1"
+            },
+            {
+              "name": "MESH_ALIGNMENT_MAX",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "name": "TilingMode",
+          "values": [
+            {
+              "name": "TILING_MODE_STRETCH",
+              "value": "0"
+            },
+            {
+              "name": "TILING_MODE_TILE",
+              "value": "1"
+            },
+            {
+              "name": "TILING_MAX",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "name": "MaterialMode",
+          "values": [
+            {
+              "name": "MATERIAL_MODE_MIX",
+              "value": "0"
+            },
+            {
+              "name": "MATERIAL_MODE_ADD",
+              "value": "1"
+            },
+            {
+              "name": "MATERIAL_MODE_CUSTOM",
+              "value": "2"
+            },
+            {
+              "name": "MATERIAL_MODE_MAX",
+              "value": "3"
             }
           ]
         }
@@ -23353,6 +23814,8 @@
         "get_transition_type",
         "set_use_angle_limitation",
         "is_using_angle_limitation",
+        "set_use_rest_for_limitation",
+        "is_using_rest_for_limitation",
         "set_use_secondary_rotation",
         "is_using_secondary_rotation"
       ],
@@ -23386,6 +23849,7 @@
         "target_node",
         "transition_type",
         "use_angle_limitation",
+        "use_rest_for_limitation",
         "use_secondary_rotation"
       ],
       "signals": [],
@@ -23612,6 +24076,7 @@
         "popup/item_{index}/disabled",
         "popup/item_{index}/icon",
         "popup/item_{index}/id",
+        "popup/item_{index}/indeterminate",
         "popup/item_{index}/separator",
         "popup/item_{index}/text",
         "switch_on_hover",
@@ -23903,6 +24368,10 @@
             {
               "name": "ARRAY_FLAG_COMPRESS_ATTRIBUTES",
               "value": "536870912"
+            },
+            {
+              "name": "ARRAY_FLAG_USE_STORAGE_BUFFER",
+              "value": "1073741824"
             }
           ]
         },
@@ -24102,6 +24571,7 @@
         "clear",
         "create_item",
         "find_item_by_name",
+        "get_item_category",
         "get_item_count",
         "get_item_list",
         "get_item_mesh",
@@ -24115,6 +24585,7 @@
         "get_item_shapes",
         "get_last_unused_item_id",
         "remove_item",
+        "set_item_category",
         "set_item_mesh",
         "set_item_mesh_cast_shadow",
         "set_item_mesh_transform",
@@ -24125,7 +24596,18 @@
         "set_item_preview",
         "set_item_shapes"
       ],
-      "properties": [],
+      "properties": [
+        "item/{index}/category",
+        "item/{index}/mesh",
+        "item/{index}/mesh_cast_shadow",
+        "item/{index}/mesh_transform",
+        "item/{index}/name",
+        "item/{index}/navigation_layers",
+        "item/{index}/navigation_mesh",
+        "item/{index}/navigation_mesh_transform",
+        "item/{index}/preview",
+        "item/{index}/shapes"
+      ],
       "signals": [],
       "constants": [],
       "enums": []
@@ -24218,11 +24700,14 @@
         "set_bone",
         "get_bone",
         "set_bone_name",
-        "get_bone_name"
+        "get_bone_name",
+        "set_physics_interpolation_mode",
+        "get_physics_interpolation_mode"
       ],
       "properties": [
         "bone",
-        "bone_name"
+        "bone_name",
+        "physics_interpolation_mode"
       ],
       "signals": [],
       "constants": [],
@@ -24654,6 +25139,7 @@
         "is_item_checked",
         "is_item_disabled",
         "is_item_hidden",
+        "is_item_indeterminate",
         "is_item_radio_checkable",
         "is_opened",
         "is_system_menu",
@@ -24669,6 +25155,7 @@
         "set_item_hover_callbacks",
         "set_item_icon",
         "set_item_indentation_level",
+        "set_item_indeterminate",
         "set_item_index",
         "set_item_key_callback",
         "set_item_max_states",
@@ -27533,6 +28020,7 @@
         "get_memory_info",
         "get_model_name",
         "get_name",
+        "get_preferred_locales",
         "get_process_exit_code",
         "get_process_id",
         "get_processor_count",
@@ -28623,6 +29111,7 @@
         "particle_flag_damping_as_friction",
         "particle_flag_disable_z",
         "particle_flag_inherit_emitter_scale",
+        "particle_flag_preserve_color",
         "particle_flag_rotate_y",
         "radial_accel_curve",
         "radial_accel_max",
@@ -28782,8 +29271,12 @@
               "value": "4"
             },
             {
-              "name": "PARTICLE_FLAG_MAX",
+              "name": "PARTICLE_FLAG_PRESERVE_COLOR",
               "value": "5"
+            },
+            {
+              "name": "PARTICLE_FLAG_MAX",
+              "value": "6"
             }
           ]
         },
@@ -29291,8 +29784,12 @@
               "value": "58"
             },
             {
-              "name": "MONITOR_MAX",
+              "name": "RENDER_STREAMING_TEXTURE_MEM_USED",
               "value": "59"
+            },
+            {
+              "name": "MONITOR_MAX",
+              "value": "60"
             }
           ]
         },
@@ -29357,6 +29854,7 @@
         "apply_central_impulse",
         "apply_impulse",
         "get_bone_id",
+        "get_joint_rid",
         "get_simulate_physics",
         "is_simulating_physics",
         "set_angular_damp",
@@ -29560,6 +30058,74 @@
         "axis_lock_linear_x",
         "axis_lock_linear_y",
         "axis_lock_linear_z"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsCastMotionResult2D": {
+      "name": "PhysicsCastMotionResult2D",
+      "inherits": "RefCounted",
+      "description": "Stores the result of a shape motion cast query.",
+      "methods": [
+        "get_safe_fraction",
+        "get_unsafe_fraction"
+      ],
+      "properties": [
+        "safe_fraction",
+        "unsafe_fraction"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsCastMotionResult3D": {
+      "name": "PhysicsCastMotionResult3D",
+      "inherits": "RefCounted",
+      "description": "Stores the result of a shape motion cast query.",
+      "methods": [
+        "get_safe_fraction",
+        "get_unsafe_fraction"
+      ],
+      "properties": [
+        "safe_fraction",
+        "unsafe_fraction"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsCollideShapeResult2D": {
+      "name": "PhysicsCollideShapeResult2D",
+      "inherits": "RefCounted",
+      "description": "Stores the collision points of a shape collision query.",
+      "methods": [
+        "get_collision_count",
+        "get_point_on_colliding_shape",
+        "get_point_on_queried_shape",
+        "set_max_collisions",
+        "get_max_collisions"
+      ],
+      "properties": [
+        "max_collisions"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsCollideShapeResult3D": {
+      "name": "PhysicsCollideShapeResult3D",
+      "inherits": "RefCounted",
+      "description": "Stores the collision points of a shape collision query.",
+      "methods": [
+        "get_collision_count",
+        "get_point_on_colliding_shape",
+        "get_point_on_queried_shape",
+        "set_max_collisions",
+        "get_max_collisions"
+      ],
+      "properties": [
+        "max_collisions"
       ],
       "signals": [],
       "constants": [],
@@ -29843,11 +30409,17 @@
       "description": "Provides direct access to a physics space in the [PhysicsServer2D].",
       "methods": [
         "cast_motion",
+        "cast_motion_into",
         "collide_shape",
+        "collide_shape_into",
         "get_rest_info",
+        "get_rest_info_into",
         "intersect_point",
+        "intersect_point_into",
         "intersect_ray",
-        "intersect_shape"
+        "intersect_ray_into",
+        "intersect_shape",
+        "intersect_shape_into"
       ],
       "properties": [],
       "signals": [],
@@ -29878,11 +30450,17 @@
       "description": "Provides direct access to a physics space in the [PhysicsServer3D].",
       "methods": [
         "cast_motion",
+        "cast_motion_into",
         "collide_shape",
+        "collide_shape_into",
         "get_rest_info",
+        "get_rest_info_into",
         "intersect_point",
+        "intersect_point_into",
         "intersect_ray",
-        "intersect_shape"
+        "intersect_ray_into",
+        "intersect_shape",
+        "intersect_shape_into"
       ],
       "properties": [],
       "signals": [],
@@ -29904,6 +30482,184 @@
         "is_body_excluded_from_query"
       ],
       "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsGetRestInfoResult2D": {
+      "name": "PhysicsGetRestInfoResult2D",
+      "inherits": "RefCounted",
+      "description": "Stores the nearest collision information of a shape query.",
+      "methods": [
+        "get_collider_id",
+        "get_collider_rid",
+        "get_collider_shape",
+        "get_collider_velocity",
+        "get_normal",
+        "get_point"
+      ],
+      "properties": [
+        "collider_id",
+        "collider_rid",
+        "collider_shape",
+        "collider_velocity",
+        "normal",
+        "point"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsGetRestInfoResult3D": {
+      "name": "PhysicsGetRestInfoResult3D",
+      "inherits": "RefCounted",
+      "description": "Stores the nearest collision information of a shape query.",
+      "methods": [
+        "get_collider_id",
+        "get_collider_rid",
+        "get_collider_shape",
+        "get_collider_velocity",
+        "get_normal",
+        "get_point"
+      ],
+      "properties": [
+        "collider_id",
+        "collider_rid",
+        "collider_shape",
+        "collider_velocity",
+        "normal",
+        "point"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsIntersectPointResult2D": {
+      "name": "PhysicsIntersectPointResult2D",
+      "inherits": "RefCounted",
+      "description": "Stores the results of a point intersection query.",
+      "methods": [
+        "get_collider",
+        "get_collider_id",
+        "get_collider_rid",
+        "get_collider_shape",
+        "get_intersection_count",
+        "set_max_intersections",
+        "get_max_intersections"
+      ],
+      "properties": [
+        "max_intersections"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsIntersectPointResult3D": {
+      "name": "PhysicsIntersectPointResult3D",
+      "inherits": "RefCounted",
+      "description": "Stores the results of a point intersection query.",
+      "methods": [
+        "get_collider",
+        "get_collider_id",
+        "get_collider_rid",
+        "get_collider_shape",
+        "get_intersection_count",
+        "set_max_intersections",
+        "get_max_intersections"
+      ],
+      "properties": [
+        "max_intersections"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsIntersectRayResult2D": {
+      "name": "PhysicsIntersectRayResult2D",
+      "inherits": "RefCounted",
+      "description": "Stores the result of a ray intersection query.",
+      "methods": [
+        "get_collider",
+        "get_collider_id",
+        "get_collider_rid",
+        "get_collider_shape",
+        "get_normal",
+        "get_position"
+      ],
+      "properties": [
+        "collider",
+        "collider_id",
+        "collider_rid",
+        "collider_shape",
+        "normal",
+        "position"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsIntersectRayResult3D": {
+      "name": "PhysicsIntersectRayResult3D",
+      "inherits": "RefCounted",
+      "description": "Stores the result of a ray intersection query.",
+      "methods": [
+        "get_collider",
+        "get_collider_face_index",
+        "get_collider_id",
+        "get_collider_rid",
+        "get_collider_shape",
+        "get_normal",
+        "get_position"
+      ],
+      "properties": [
+        "collider",
+        "collider_face_index",
+        "collider_id",
+        "collider_rid",
+        "collider_shape",
+        "normal",
+        "position"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsIntersectShapeResult2D": {
+      "name": "PhysicsIntersectShapeResult2D",
+      "inherits": "RefCounted",
+      "description": "Stores the results of a shape intersection query.",
+      "methods": [
+        "get_collider",
+        "get_collider_id",
+        "get_collider_rid",
+        "get_collider_shape",
+        "get_intersection_count",
+        "set_max_intersections",
+        "get_max_intersections"
+      ],
+      "properties": [
+        "max_intersections"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "PhysicsIntersectShapeResult3D": {
+      "name": "PhysicsIntersectShapeResult3D",
+      "inherits": "RefCounted",
+      "description": "Stores the results of a shape intersection query.",
+      "methods": [
+        "get_collider",
+        "get_collider_id",
+        "get_collider_rid",
+        "get_collider_shape",
+        "get_intersection_count",
+        "set_max_intersections",
+        "get_max_intersections"
+      ],
+      "properties": [
+        "max_intersections"
+      ],
       "signals": [],
       "constants": [],
       "enums": []
@@ -30847,8 +31603,10 @@
         "custom_shape_create",
         "cylinder_shape_create",
         "free_rid",
+        "generic_6dof_joint_get_angular_target_rotation",
         "generic_6dof_joint_get_flag",
         "generic_6dof_joint_get_param",
+        "generic_6dof_joint_set_angular_target_rotation",
         "generic_6dof_joint_set_flag",
         "generic_6dof_joint_set_param",
         "get_process_info",
@@ -31246,8 +32004,16 @@
               "value": "21"
             },
             {
-              "name": "G6DOF_JOINT_MAX",
+              "name": "G6DOF_JOINT_LINEAR_DRIVE_FORCE_LIMIT",
               "value": "22"
+            },
+            {
+              "name": "G6DOF_JOINT_ANGULAR_DRIVE_TORQUE_LIMIT",
+              "value": "23"
+            },
+            {
+              "name": "G6DOF_JOINT_MAX",
+              "value": "24"
             }
           ]
         },
@@ -31269,6 +32035,10 @@
             {
               "name": "G6DOF_JOINT_FLAG_ENABLE_LINEAR_SPRING",
               "value": "3"
+            },
+            {
+              "name": "G6DOF_JOINT_FLAG_ENABLE_ANGULAR_MOTOR",
+              "value": "4"
             },
             {
               "name": "G6DOF_JOINT_FLAG_ENABLE_MOTOR",
@@ -31729,8 +32499,10 @@
         "_finish",
         "_flush_queries",
         "_free_rid",
+        "_generic_6dof_joint_get_angular_target_rotation",
         "_generic_6dof_joint_get_flag",
         "_generic_6dof_joint_get_param",
+        "_generic_6dof_joint_set_angular_target_rotation",
         "_generic_6dof_joint_set_flag",
         "_generic_6dof_joint_set_param",
         "_get_process_info",
@@ -32530,6 +33302,7 @@
         "is_item_checkable",
         "is_item_checked",
         "is_item_disabled",
+        "is_item_indeterminate",
         "is_item_radio_checkable",
         "is_item_separator",
         "is_item_shortcut_disabled",
@@ -32550,6 +33323,7 @@
         "set_item_icon_modulate",
         "set_item_id",
         "set_item_indent",
+        "set_item_indeterminate",
         "set_item_index",
         "set_item_language",
         "set_item_metadata",
@@ -32614,6 +33388,7 @@
         "item_{index}/disabled",
         "item_{index}/icon",
         "item_{index}/id",
+        "item_{index}/indeterminate",
         "item_{index}/separator",
         "item_{index}/text",
         "prefer_native_menu",
@@ -33056,6 +33831,7 @@
         "audio/buses/channel_disable_threshold_db",
         "audio/buses/channel_disable_time",
         "audio/buses/default_bus_layout",
+        "audio/buses/gui_theme_bus",
         "audio/driver/driver",
         "audio/driver/enable_input",
         "audio/driver/mix_rate",
@@ -33105,6 +33881,7 @@
         "debug/gdscript/warnings/missing_tool",
         "debug/gdscript/warnings/narrowing_conversion",
         "debug/gdscript/warnings/native_method_override",
+        "debug/gdscript/warnings/onready_with_cast",
         "debug/gdscript/warnings/onready_with_export",
         "debug/gdscript/warnings/redundant_await",
         "debug/gdscript/warnings/redundant_static_unload",
@@ -33233,6 +34010,7 @@
         "display/window/per_pixel_transparency/allowed",
         "display/window/size/always_on_top",
         "display/window/size/borderless",
+        "display/window/size/enable_toggle_fullscreen_shortcut",
         "display/window/size/extend_to_title",
         "display/window/size/initial_position",
         "display/window/size/initial_position_type",
@@ -33278,7 +34056,6 @@
         "editor/naming/scene_name_casing",
         "editor/naming/script_name_casing",
         "editor/run/main_run_args",
-        "editor/script/search_in_file_extensions",
         "editor/script/templates_search_path",
         "editor/version_control/autoload_on_startup",
         "editor/version_control/plugin_name",
@@ -33288,12 +34065,14 @@
         "filesystem/import/fbx2gltf/enabled",
         "filesystem/import/fbx2gltf/enabled.android",
         "filesystem/import/fbx2gltf/enabled.web",
+        "gui/common/auto_focus_strategy",
         "gui/common/default_scroll_deadzone",
         "gui/common/drag_threshold",
         "gui/common/show_focus_state_on_pointer_event",
         "gui/common/snap_controls_to_pixels",
         "gui/common/swap_cancel_ok",
         "gui/common/text_edit_undo_stack_max_size",
+        "gui/fonts/compatibility/msdf_legacy_scaling",
         "gui/fonts/dynamic_fonts/use_oversampling",
         "gui/theme/custom",
         "gui/theme/custom_font",
@@ -33330,6 +34109,7 @@
         "input/ui_focus_next",
         "input/ui_focus_prev",
         "input/ui_graph_delete",
+        "input/ui_graph_delete.macos",
         "input/ui_graph_duplicate",
         "input/ui_graph_follow_left",
         "input/ui_graph_follow_left.macos",
@@ -33397,11 +34177,14 @@
         "input/ui_text_skip_selection_for_next_occurrence",
         "input/ui_text_submit",
         "input/ui_text_toggle_insert_mode",
+        "input/ui_toggle_fullscreen",
+        "input/ui_toggle_fullscreen.macos",
         "input/ui_undo",
         "input/ui_unicode_start",
         "input/ui_up",
         "input_devices/buffering/agile_event_flushing",
         "input_devices/compatibility/legacy_just_pressed_behavior",
+        "input_devices/compatibility/windows/disable_raw_event_bulk_processing",
         "input_devices/joypads/ignore_joypad_on_unfocused_application",
         "input_devices/pen_tablet/driver",
         "input_devices/pen_tablet/driver.windows",
@@ -33413,6 +34196,7 @@
         "input_devices/pointing/emulate_mouse_from_touch",
         "input_devices/pointing/emulate_touch_from_mouse",
         "input_devices/sensors/enable_accelerometer",
+        "input_devices/sensors/enable_device_orientation",
         "input_devices/sensors/enable_gravity",
         "input_devices/sensors/enable_gyroscope",
         "input_devices/sensors/enable_magnetometer",
@@ -33817,11 +34601,15 @@
         "rendering/lightmapping/lightmap_gi/use_bicubic_filter",
         "rendering/lightmapping/primitive_meshes/texel_size",
         "rendering/lightmapping/probe_capture/update_speed",
+        "rendering/lights_and_shadows/contact_shadow/enabled",
+        "rendering/lights_and_shadows/contact_shadow/shadow_length",
+        "rendering/lights_and_shadows/contact_shadow/surface_thickness",
         "rendering/lights_and_shadows/directional_shadow/16_bits",
         "rendering/lights_and_shadows/directional_shadow/size",
         "rendering/lights_and_shadows/directional_shadow/size.mobile",
         "rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality",
         "rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile",
+        "rendering/lights_and_shadows/multi_bounce_occlusion/enabled",
         "rendering/lights_and_shadows/positional_shadow/atlas_16_bits",
         "rendering/lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv",
         "rendering/lights_and_shadows/positional_shadow/atlas_quadrant_1_subdiv",
@@ -33835,6 +34623,7 @@
         "rendering/lights_and_shadows/use_physical_light_units",
         "rendering/limits/cluster_builder/max_clustered_elements",
         "rendering/limits/global_shader_variables/buffer_size",
+        "rendering/limits/opengl/max_decals",
         "rendering/limits/opengl/max_lights_per_object",
         "rendering/limits/opengl/max_renderable_elements",
         "rendering/limits/opengl/max_renderable_lights",
@@ -33905,6 +34694,13 @@
         "rendering/textures/default_filters/use_nearest_mipmap_filter",
         "rendering/textures/light_projectors/filter",
         "rendering/textures/lossless_compression/force_png",
+        "rendering/textures/streaming/enabled",
+        "rendering/textures/streaming/inactivity_decay_rate_ms",
+        "rendering/textures/streaming/max_lod",
+        "rendering/textures/streaming/max_ops_per_second",
+        "rendering/textures/streaming/memory_budget_enabled",
+        "rendering/textures/streaming/memory_budget_mb",
+        "rendering/textures/streaming/min_lod",
         "rendering/textures/vram_compression/cache_gpu_compressor",
         "rendering/textures/vram_compression/compress_with_gpu",
         "rendering/textures/vram_compression/import_etc2_astc",
@@ -33919,6 +34715,7 @@
         "threading/worker_pool/max_threads",
         "xr/openxr/binding_modifiers/analog_threshold",
         "xr/openxr/binding_modifiers/dpad_binding",
+        "xr/openxr/create_default_foveated_inset_viewport",
         "xr/openxr/default_action_map",
         "xr/openxr/enabled",
         "xr/openxr/environment_blend_mode",
@@ -33926,21 +34723,25 @@
         "xr/openxr/extensions/debug_utils",
         "xr/openxr/extensions/eye_gaze_interaction",
         "xr/openxr/extensions/frame_synthesis",
+        "xr/openxr/extensions/frame_synthesis/flip_y",
         "xr/openxr/extensions/hand_interaction_profile",
         "xr/openxr/extensions/hand_tracking",
         "xr/openxr/extensions/hand_tracking_controller_data_source",
         "xr/openxr/extensions/hand_tracking_unobstructed_data_source",
         "xr/openxr/extensions/render_model",
-        "xr/openxr/extensions/spatial_entity/april_tag_dict",
-        "xr/openxr/extensions/spatial_entity/aruco_dict",
+        "xr/openxr/extensions/spatial_container/bounds",
+        "xr/openxr/extensions/spatial_container/bounds_mode",
+        "xr/openxr/extensions/spatial_container/enabled",
         "xr/openxr/extensions/spatial_entity/enable_builtin_anchor_detection",
-        "xr/openxr/extensions/spatial_entity/enable_builtin_marker_tracking",
         "xr/openxr/extensions/spatial_entity/enable_builtin_plane_detection",
-        "xr/openxr/extensions/spatial_entity/enable_marker_tracking",
         "xr/openxr/extensions/spatial_entity/enable_persistent_anchors",
         "xr/openxr/extensions/spatial_entity/enable_plane_tracking",
         "xr/openxr/extensions/spatial_entity/enable_spatial_anchors",
         "xr/openxr/extensions/spatial_entity/enabled",
+        "xr/openxr/extensions/spatial_entity/marker_tracking/april_tag_dict",
+        "xr/openxr/extensions/spatial_entity/marker_tracking/aruco_dict",
+        "xr/openxr/extensions/spatial_entity/marker_tracking/enable",
+        "xr/openxr/extensions/spatial_entity/marker_tracking/enable_builtin_for_types",
         "xr/openxr/extensions/user_presence",
         "xr/openxr/form_factor",
         "xr/openxr/foveation_dynamic",
@@ -33952,7 +34753,13 @@
         "xr/openxr/submit_depth_buffer",
         "xr/openxr/target_api_version",
         "xr/openxr/view_configuration",
-        "xr/shaders/enabled"
+        "xr/shaders/enabled",
+        "xr/visionos/dynamic_render_quality/enable",
+        "xr/visionos/dynamic_render_quality/maximum_quality",
+        "xr/visionos/enable_controller_tracking",
+        "xr/visionos/enable_hand_tracking",
+        "xr/visionos/persistent_system_overlays",
+        "xr/visionos/upper_limb_visibility"
       ],
       "signals": [
         {
@@ -35112,6 +35919,49 @@
         }
       ]
     },
+    "RegEx": {
+      "name": "RegEx",
+      "inherits": "RefCounted",
+      "description": "Class for searching text for patterns using regular expressions.",
+      "methods": [
+        "clear",
+        "compile",
+        "create_from_string",
+        "get_group_count",
+        "get_names",
+        "get_pattern",
+        "is_valid",
+        "search",
+        "search_all",
+        "sub"
+      ],
+      "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "RegExMatch": {
+      "name": "RegExMatch",
+      "inherits": "RefCounted",
+      "description": "Contains the results of a [RegEx] search.",
+      "methods": [
+        "get_end",
+        "get_group_count",
+        "get_start",
+        "get_string",
+        "get_names",
+        "get_strings",
+        "get_subject"
+      ],
+      "properties": [
+        "names",
+        "strings",
+        "subject"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
     "RemoteTransform2D": {
       "name": "RemoteTransform2D",
       "inherits": "Node2D",
@@ -35333,6 +36183,7 @@
         "texture_get_data_async",
         "texture_get_format",
         "texture_get_native_handle",
+        "texture_get_nearest_supported_samples",
         "texture_is_discardable",
         "texture_is_format_supported_for_usage",
         "texture_is_shared",
@@ -36638,6 +37489,10 @@
             {
               "name": "TEXTURE_SLICE_3D",
               "value": "2"
+            },
+            {
+              "name": "TEXTURE_SLICE_2D_ARRAY",
+              "value": "3"
             }
           ]
         },
@@ -37488,6 +38343,10 @@
             {
               "name": "SUPPORTS_HDR_OUTPUT",
               "value": "13"
+            },
+            {
+              "name": "SUPPORTS_RASTERIZATION_RATE_MAP",
+              "value": "14"
             }
           ]
         },
@@ -37865,6 +38724,7 @@
         "camera_set_perspective",
         "camera_set_transform",
         "camera_set_use_vertical_aspect",
+        "camera_set_xr_projections",
         "canvas_create",
         "canvas_item_add_animation_slice",
         "canvas_item_add_circle",
@@ -38089,6 +38949,7 @@
         "light_directional_set_sky_mode",
         "light_omni_set_shadow_mode",
         "light_projectors_set_filter",
+        "light_set_allow_contact_shadows",
         "light_set_bake_mode",
         "light_set_color",
         "light_set_cull_mask",
@@ -38134,6 +38995,7 @@
         "mesh_set_custom_aabb",
         "mesh_set_shadow_mesh",
         "mesh_surface_get_arrays",
+        "mesh_surface_get_attribute_buffer_rd_rid",
         "mesh_surface_get_blend_shape_arrays",
         "mesh_surface_get_format_attribute_stride",
         "mesh_surface_get_format_index_stride",
@@ -38141,7 +39003,10 @@
         "mesh_surface_get_format_offset",
         "mesh_surface_get_format_skin_stride",
         "mesh_surface_get_format_vertex_stride",
+        "mesh_surface_get_index_buffer_rd_rid",
         "mesh_surface_get_material",
+        "mesh_surface_get_skin_buffer_rd_rid",
+        "mesh_surface_get_vertex_buffer_rd_rid",
         "mesh_surface_remove",
         "mesh_surface_set_material",
         "mesh_surface_update_attribute_region",
@@ -38303,6 +39168,7 @@
         "texture_proxy_update",
         "texture_rd_create",
         "texture_replace",
+        "texture_replace_compatible",
         "texture_set_force_redraw_if_visible",
         "texture_set_path",
         "texture_set_size_override",
@@ -38747,6 +39613,10 @@
               "value": "536870912"
             },
             {
+              "name": "ARRAY_FLAG_USE_STORAGE_BUFFER",
+              "value": "1073741824"
+            },
+            {
               "name": "ARRAY_FLAG_FORMAT_VERSION_BASE",
               "value": "35"
             },
@@ -38978,8 +39848,12 @@
               "value": "20"
             },
             {
-              "name": "LIGHT_PARAM_MAX",
+              "name": "LIGHT_PARAM_CONTACT_SHADOW_BLUR",
               "value": "21"
+            },
+            {
+              "name": "LIGHT_PARAM_MAX",
+              "value": "22"
             }
           ]
         },
@@ -41260,6 +42134,7 @@
         "compress/channel_pack",
         "compress/hdr_compression",
         "compress/high_quality",
+        "compress/high_quality_mode",
         "compress/lossy_quality",
         "compress/mode",
         "compress/rdo_quality_loss",
@@ -41308,6 +42183,7 @@
         "materials/extract",
         "materials/extract_format",
         "materials/extract_path",
+        "mesh_library/create_categories_from_hierarchy",
         "mesh_library/use_node_names_as_mesh_names",
         "meshes/create_shadow_meshes",
         "meshes/ensure_tangents",
@@ -41339,6 +42215,25 @@
       "constants": [],
       "enums": []
     },
+    "ResourceImporterStreamedTexture": {
+      "name": "ResourceImporterStreamedTexture",
+      "inherits": "ResourceImporter",
+      "description": "Imports an image as a streaming-capable texture for dynamic mipmap loading.",
+      "methods": [],
+      "properties": [
+        "compress/channel_pack",
+        "compress/hdr_compression",
+        "compress/high_quality",
+        "compress/normal_map",
+        "roughness/mode",
+        "roughness/src_normal",
+        "streaming/max_lod_override",
+        "streaming/min_lod_override"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
     "ResourceImporterSVG": {
       "name": "ResourceImporterSVG",
       "inherits": "ResourceImporter",
@@ -41365,6 +42260,7 @@
         "compress/channel_pack",
         "compress/hdr_compression",
         "compress/high_quality",
+        "compress/high_quality_mode",
         "compress/lossy_quality",
         "compress/mode",
         "compress/normal_map",
@@ -41373,8 +42269,10 @@
         "detect_3d/compress_to",
         "editor/convert_colors_with_editor_theme",
         "editor/scale_with_editor_scale",
+        "mipmaps/alpha_test_threshold",
         "mipmaps/generate",
         "mipmaps/limit",
+        "mipmaps/preserve_alpha_test_coverage",
         "process/channel_remap/alpha",
         "process/channel_remap/blue",
         "process/channel_remap/green",
@@ -41439,6 +42337,7 @@
         "get_cached_ref",
         "get_dependencies",
         "get_recognized_extensions_for_type",
+        "get_resource_type",
         "get_resource_uid",
         "has_cached",
         "list_directory",
@@ -41609,6 +42508,8 @@
         "set_position_enabled",
         "set_rotation_enabled",
         "set_scale_enabled",
+        "set_copy_bone_skin_scale",
+        "is_copying_bone_skin_scale",
         "set_enable_flags",
         "get_enable_flags",
         "set_profile",
@@ -41617,6 +42518,7 @@
         "is_using_global_pose"
       ],
       "properties": [
+        "copy_bone_skin_scale",
         "enable",
         "profile",
         "use_global_pose"
@@ -41727,6 +42629,7 @@
         "get_paragraph_count",
         "get_paragraph_offset",
         "get_parsed_text",
+        "get_rendered_font_size",
         "get_selected_text",
         "get_selection_from",
         "get_selection_line_offset",
@@ -41814,10 +42717,18 @@
         "get_justification_flags",
         "set_language",
         "get_language",
+        "set_maximum_font_size",
+        "get_maximum_font_size",
         "set_meta_underline",
         "is_meta_underlined",
+        "set_minimum_font_size",
+        "get_minimum_font_size",
         "set_progress_bar_delay",
         "get_progress_bar_delay",
+        "set_resize_font_to_fit",
+        "is_resize_font_to_fit_enabled",
+        "set_resource_access_flags",
+        "get_resource_access_flags",
         "set_scroll_active",
         "is_scroll_active",
         "set_scroll_follow",
@@ -41866,8 +42777,12 @@
         "horizontal_alignment",
         "justification_flags",
         "language",
+        "maximum_font_size",
         "meta_underlined",
+        "minimum_font_size",
         "progress_bar_delay",
+        "resize_font_to_fit",
+        "resource_access_flags",
         "scroll_active",
         "scroll_following",
         "scroll_following_visible_characters",
@@ -42013,6 +42928,31 @@
           ]
         },
         {
+          "name": "ResourceAccessFlag",
+          "values": [
+            {
+              "name": "RESOURCE_ACCESS_RESOURCES",
+              "value": "1"
+            },
+            {
+              "name": "RESOURCE_ACCESS_USERDATA",
+              "value": "2"
+            },
+            {
+              "name": "RESOURCE_ACCESS_FILESYSTEM",
+              "value": "4"
+            },
+            {
+              "name": "RESOURCE_ACCESS_PIPE",
+              "value": "8"
+            },
+            {
+              "name": "RESOURCE_ACCESS_NETWORK",
+              "value": "16"
+            }
+          ]
+        },
+        {
           "name": "ImageUnit",
           "values": [
             {
@@ -42064,6 +43004,8 @@
         "apply_torque_impulse",
         "get_colliding_bodies",
         "get_contact_count",
+        "get_velocity_at_local_position",
+        "get_velocity_at_position",
         "set_axis_velocity",
         "set_angular_damp",
         "get_angular_damp",
@@ -42281,6 +43223,8 @@
         "get_colliding_bodies",
         "get_contact_count",
         "get_inverse_inertia_tensor",
+        "get_velocity_at_local_position",
+        "get_velocity_at_position",
         "set_axis_velocity",
         "set_angular_damp",
         "get_angular_damp",
@@ -42487,6 +43431,31 @@
         "zero_y"
       ],
       "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "ScenePaint2DEditor": {
+      "name": "ScenePaint2DEditor",
+      "inherits": "Control",
+      "description": "Class for interacting with the 2D editor's Scene Paint Mode.",
+      "methods": [
+        "get_painted_scene",
+        "register_scene_provider",
+        "set_painted_scene",
+        "unregister_scene_provider"
+      ],
+      "properties": [],
+      "signals": [
+        {
+          "name": "scene_painted",
+          "parameters": [
+            {
+              "name": "node",
+              "type": "Node2D"
+            }
+          ]
+        }
+      ],
       "constants": [],
       "enums": []
     },
@@ -42808,7 +43777,7 @@
     },
     "ScriptEditor": {
       "name": "ScriptEditor",
-      "inherits": "PanelContainer",
+      "inherits": "EditorDock",
       "description": "Godot editor's script editor.",
       "methods": [
         "clear_docs_from_script",
@@ -43367,6 +44336,30 @@
             {
               "name": "SCROLL_HINT_MODE_BOTTOM_AND_RIGHT",
               "value": "3"
+            },
+            {
+              "name": "SCROLL_HINT_MODE_TOP_AND_BOTTOM",
+              "value": "4"
+            },
+            {
+              "name": "SCROLL_HINT_MODE_LEFT_AND_RIGHT",
+              "value": "5"
+            },
+            {
+              "name": "SCROLL_HINT_MODE_TOP",
+              "value": "6"
+            },
+            {
+              "name": "SCROLL_HINT_MODE_BOTTOM",
+              "value": "7"
+            },
+            {
+              "name": "SCROLL_HINT_MODE_LEFT",
+              "value": "8"
+            },
+            {
+              "name": "SCROLL_HINT_MODE_RIGHT",
+              "value": "9"
             }
           ]
         }
@@ -43460,6 +44453,7 @@
         "get_shader_uniform_list",
         "inspect_native_shader_code",
         "set_default_texture_parameter",
+        "set_include_path",
         "set_code",
         "get_code"
       ],
@@ -43810,6 +44804,7 @@
         "get_bone_pose_rotation",
         "get_bone_pose_scale",
         "get_bone_rest",
+        "get_bone_skin_scale",
         "get_concatenated_bone_names",
         "get_parentless_bones",
         "get_version",
@@ -43834,6 +44829,7 @@
         "set_bone_pose_rotation",
         "set_bone_pose_scale",
         "set_bone_rest",
+        "set_bone_skin_scale",
         "unparent_bone_and_rest",
         "set_animate_physical_bones",
         "get_animate_physical_bones",
@@ -44466,6 +45462,7 @@
     "Skin": {
       "name": "Skin",
       "inherits": "Resource",
+      "description": "A list of inverse bind poses and corresponding bones.",
       "methods": [
         "add_bind",
         "add_named_bind",
@@ -44829,6 +45826,7 @@
         "get_linear_stiffness",
         "set_parent_collision_ignore",
         "get_parent_collision_ignore",
+        "get_point_count",
         "set_pressure_coefficient",
         "get_pressure_coefficient",
         "set_ray_pickable",
@@ -44848,6 +45846,7 @@
         "drag_coefficient",
         "linear_stiffness",
         "parent_collision_ignore",
+        "point_count",
         "pressure_coefficient",
         "ray_pickable",
         "shrinking_factor",
@@ -44944,6 +45943,12 @@
         "get_custom_arrow_step",
         "set_editable",
         "is_editable",
+        "set_format",
+        "get_format",
+        "set_format_auto_translate_mode",
+        "get_format_auto_translate_mode",
+        "set_plural_format",
+        "get_plural_format",
         "set_prefix",
         "get_prefix",
         "set_select_all_on_focus",
@@ -44962,6 +45967,9 @@
         "custom_arrow_round",
         "custom_arrow_step",
         "editable",
+        "format",
+        "format_auto_translate_mode",
+        "plural_format",
         "prefix",
         "select_all_on_focus",
         "size_flags_vertical",
@@ -45154,6 +46162,8 @@
         "get_bone",
         "set_bone_name",
         "get_bone_name",
+        "set_physics_interpolation_mode",
+        "get_physics_interpolation_mode",
         "set_position_offset",
         "get_position_offset",
         "set_rotation_offset",
@@ -45162,6 +46172,7 @@
       "properties": [
         "bone",
         "bone_name",
+        "physics_interpolation_mode",
         "position_offset",
         "rotation_offset"
       ],
@@ -45659,7 +46670,7 @@
     "StatusIndicator": {
       "name": "StatusIndicator",
       "inherits": "Node",
-      "description": "Application status indicator (aka notification area icon).\n\t\t[b]Note:[/b] Status indicator is implemented on macOS and Windows.",
+      "description": "Application status indicator (also known as notification area icon, or tray icon).",
       "methods": [
         "get_rect",
         "set_icon",
@@ -45692,6 +46703,30 @@
           ]
         }
       ],
+      "constants": [],
+      "enums": []
+    },
+    "StreamedTexture2D": {
+      "name": "StreamedTexture2D",
+      "inherits": "Texture2D",
+      "description": "A texture that supports dynamic mipmap streaming for optimized VRAM usage.",
+      "methods": [
+        "load",
+        "get_load_path",
+        "set_max_lod_override",
+        "get_max_lod_override",
+        "set_min_lod_override",
+        "get_min_lod_override",
+        "set_local_to_scene",
+        "is_local_to_scene"
+      ],
+      "properties": [
+        "load_path",
+        "max_lod_override",
+        "min_lod_override",
+        "resource_local_to_scene"
+      ],
+      "signals": [],
       "constants": [],
       "enums": []
     },
@@ -46711,6 +47746,8 @@
         "get_tab_close_display_policy",
         "set_tab_count",
         "get_tab_count",
+        "set_tab_sizing",
+        "get_tab_sizing",
         "set_tabs_rearrange_group",
         "get_tabs_rearrange_group"
       ],
@@ -46729,6 +47766,7 @@
         "tab_alignment",
         "tab_close_display_policy",
         "tab_count",
+        "tab_sizing",
         "tab_{index}/disabled",
         "tab_{index}/icon",
         "tab_{index}/title",
@@ -46833,6 +47871,31 @@
           ]
         },
         {
+          "name": "SizingMode",
+          "values": [
+            {
+              "name": "TAB_SIZING_FIT_CONTENT",
+              "value": "0"
+            },
+            {
+              "name": "TAB_SIZING_UNIFORM",
+              "value": "1"
+            },
+            {
+              "name": "TAB_SIZING_JUSTIFY",
+              "value": "2"
+            },
+            {
+              "name": "TAB_SIZING_EXPAND",
+              "value": "3"
+            },
+            {
+              "name": "TAB_SIZING_MAX",
+              "value": "4"
+            }
+          ]
+        },
+        {
           "name": "CloseButtonDisplayPolicy",
           "values": [
             {
@@ -46903,6 +47966,8 @@
         "get_tab_alignment",
         "set_tab_focus_mode",
         "get_tab_focus_mode",
+        "set_tab_sizing",
+        "get_tab_sizing",
         "set_tabs_position",
         "get_tabs_position",
         "set_tabs_rearrange_group",
@@ -46921,6 +47986,7 @@
         "switch_on_drag_hover",
         "tab_alignment",
         "tab_focus_mode",
+        "tab_sizing",
         "tab_{index}/disabled",
         "tab_{index}/hidden",
         "tab_{index}/icon",
@@ -47265,6 +48331,8 @@
         "get_v_scroll",
         "set_selecting_enabled",
         "is_selecting_enabled",
+        "set_selection_handle_enabled",
+        "is_selection_handle_enabled",
         "set_shortcut_keys_enabled",
         "is_shortcut_keys_enabled",
         "set_structured_text_bidi_override",
@@ -47328,6 +48396,7 @@
         "scroll_v_scroll_speed",
         "scroll_vertical",
         "selecting_enabled",
+        "selection_handle_enabled",
         "shortcut_keys_enabled",
         "structured_text_bidi_override",
         "structured_text_bidi_override_options",
@@ -47989,6 +49058,7 @@
         "get_features",
         "get_hex_code_box_size",
         "get_name",
+        "get_short_name",
         "get_support_data",
         "get_support_data_filename",
         "get_support_data_info",
@@ -48807,11 +49877,13 @@
         "_font_set_weight",
         "_font_supported_feature_list",
         "_font_supported_variation_list",
+        "_font_validate",
         "_format_number",
         "_free_rid",
         "_get_features",
         "_get_hex_code_box_size",
         "_get_name",
+        "_get_short_name",
         "_get_support_data",
         "_get_support_data_filename",
         "_get_support_data_info",
@@ -49439,6 +50511,34 @@
         }
       ]
     },
+    "TextureStreaming": {
+      "name": "TextureStreaming",
+      "inherits": "Object",
+      "description": "Manages dynamic texture mipmap streaming to optimize VRAM usage.",
+      "methods": [
+        "flush_texture_streaming",
+        "get_memory_budget_bytes_used",
+        "set_max_lod_override",
+        "get_max_lod_override",
+        "set_memory_budget_mb_override",
+        "get_memory_budget_mb_override",
+        "set_min_lod_override",
+        "get_min_lod_override"
+      ],
+      "properties": [
+        "max_lod_override",
+        "memory_budget_mb_override",
+        "min_lod_override"
+      ],
+      "signals": [
+        {
+          "name": "flush_completed",
+          "parameters": []
+        }
+      ],
+      "constants": [],
+      "enums": []
+    },
     "Theme": {
       "name": "Theme",
       "inherits": "Resource",
@@ -49451,6 +50551,7 @@
         "clear_font",
         "clear_font_size",
         "clear_icon",
+        "clear_sound",
         "clear_stylebox",
         "clear_theme_item",
         "clear_type_variation",
@@ -49469,6 +50570,9 @@
         "get_icon",
         "get_icon_list",
         "get_icon_type_list",
+        "get_sound",
+        "get_sound_list",
+        "get_sound_type_list",
         "get_stylebox",
         "get_stylebox_list",
         "get_stylebox_type_list",
@@ -49486,6 +50590,7 @@
         "has_font",
         "has_font_size",
         "has_icon",
+        "has_sound",
         "has_stylebox",
         "has_theme_item",
         "is_type_variation",
@@ -49496,6 +50601,7 @@
         "rename_font",
         "rename_font_size",
         "rename_icon",
+        "rename_sound",
         "rename_stylebox",
         "rename_theme_item",
         "rename_type",
@@ -49504,6 +50610,7 @@
         "set_font",
         "set_font_size",
         "set_icon",
+        "set_sound",
         "set_stylebox",
         "set_theme_item",
         "set_type_variation",
@@ -49550,8 +50657,12 @@
               "value": "5"
             },
             {
-              "name": "DATA_TYPE_MAX",
+              "name": "DATA_TYPE_SOUND",
               "value": "6"
+            },
+            {
+              "name": "DATA_TYPE_MAX",
+              "value": "7"
             }
           ]
         }
@@ -49572,6 +50683,8 @@
         "get_fallback_font_size",
         "set_fallback_icon",
         "get_fallback_icon",
+        "set_fallback_sound",
+        "get_fallback_sound",
         "set_fallback_stylebox",
         "get_fallback_stylebox"
       ],
@@ -49580,6 +50693,7 @@
         "fallback_font",
         "fallback_font_size",
         "fallback_icon",
+        "fallback_sound",
         "fallback_stylebox"
       ],
       "signals": [
@@ -49626,694 +50740,6 @@
           ]
         }
       ]
-    },
-    "TileData": {
-      "name": "TileData",
-      "inherits": "Object",
-      "description": "Settings for a single tile in a [TileSet].",
-      "methods": [
-        "add_collision_polygon",
-        "add_occluder_polygon",
-        "get_collision_polygon_one_way_margin",
-        "get_collision_polygon_points",
-        "get_collision_polygons_count",
-        "get_constant_angular_velocity",
-        "get_constant_linear_velocity",
-        "get_custom_data",
-        "get_custom_data_by_layer_id",
-        "get_navigation_polygon",
-        "get_occluder",
-        "get_occluder_polygon",
-        "get_occluder_polygons_count",
-        "get_terrain_peering_bit",
-        "has_custom_data",
-        "is_collision_polygon_one_way",
-        "is_valid_terrain_peering_bit",
-        "remove_collision_polygon",
-        "remove_occluder_polygon",
-        "set_collision_polygon_one_way",
-        "set_collision_polygon_one_way_margin",
-        "set_collision_polygon_points",
-        "set_collision_polygons_count",
-        "set_constant_angular_velocity",
-        "set_constant_linear_velocity",
-        "set_custom_data",
-        "set_custom_data_by_layer_id",
-        "set_navigation_polygon",
-        "set_occluder",
-        "set_occluder_polygon",
-        "set_occluder_polygons_count",
-        "set_terrain_peering_bit",
-        "set_flip_h",
-        "get_flip_h",
-        "set_flip_v",
-        "get_flip_v",
-        "set_material",
-        "get_material",
-        "set_modulate",
-        "get_modulate",
-        "set_probability",
-        "get_probability",
-        "set_terrain",
-        "get_terrain",
-        "set_terrain_set",
-        "get_terrain_set",
-        "set_texture_origin",
-        "get_texture_origin",
-        "set_transpose",
-        "get_transpose",
-        "set_y_sort_origin",
-        "get_y_sort_origin",
-        "set_z_index",
-        "get_z_index"
-      ],
-      "properties": [
-        "flip_h",
-        "flip_v",
-        "material",
-        "modulate",
-        "probability",
-        "terrain",
-        "terrain_set",
-        "texture_origin",
-        "transpose",
-        "y_sort_origin",
-        "z_index"
-      ],
-      "signals": [
-        {
-          "name": "changed",
-          "parameters": []
-        }
-      ],
-      "constants": [],
-      "enums": []
-    },
-    "TileMap": {
-      "name": "TileMap",
-      "inherits": "Node2D",
-      "description": "Node for 2D tile-based maps.",
-      "methods": [
-        "_tile_data_runtime_update",
-        "_use_tile_data_runtime_update",
-        "add_layer",
-        "clear",
-        "clear_layer",
-        "erase_cell",
-        "fix_invalid_tiles",
-        "force_update",
-        "get_cell_alternative_tile",
-        "get_cell_atlas_coords",
-        "get_cell_source_id",
-        "get_cell_tile_data",
-        "get_coords_for_body_rid",
-        "get_layer_for_body_rid",
-        "get_layer_modulate",
-        "get_layer_name",
-        "get_layer_navigation_map",
-        "get_layer_y_sort_origin",
-        "get_layer_z_index",
-        "get_layers_count",
-        "get_navigation_map",
-        "get_neighbor_cell",
-        "get_pattern",
-        "get_surrounding_cells",
-        "get_used_cells",
-        "get_used_cells_by_id",
-        "get_used_rect",
-        "is_cell_flipped_h",
-        "is_cell_flipped_v",
-        "is_cell_transposed",
-        "is_layer_enabled",
-        "is_layer_navigation_enabled",
-        "is_layer_y_sort_enabled",
-        "local_to_map",
-        "map_pattern",
-        "map_to_local",
-        "move_layer",
-        "notify_runtime_tile_data_update",
-        "remove_layer",
-        "set_cell",
-        "set_cells_terrain_connect",
-        "set_cells_terrain_path",
-        "set_layer_enabled",
-        "set_layer_modulate",
-        "set_layer_name",
-        "set_layer_navigation_enabled",
-        "set_layer_navigation_map",
-        "set_layer_y_sort_enabled",
-        "set_layer_y_sort_origin",
-        "set_layer_z_index",
-        "set_navigation_map",
-        "set_pattern",
-        "update_internals",
-        "set_collision_animatable",
-        "is_collision_animatable",
-        "set_collision_visibility_mode",
-        "get_collision_visibility_mode",
-        "set_navigation_visibility_mode",
-        "get_navigation_visibility_mode",
-        "set_rendering_quadrant_size",
-        "get_rendering_quadrant_size",
-        "set_tileset",
-        "get_tileset"
-      ],
-      "properties": [
-        "collision_animatable",
-        "collision_visibility_mode",
-        "navigation_visibility_mode",
-        "rendering_quadrant_size",
-        "tile_set"
-      ],
-      "signals": [
-        {
-          "name": "changed",
-          "parameters": []
-        }
-      ],
-      "constants": [],
-      "enums": [
-        {
-          "name": "VisibilityMode",
-          "values": [
-            {
-              "name": "VISIBILITY_MODE_DEFAULT",
-              "value": "0"
-            },
-            {
-              "name": "VISIBILITY_MODE_FORCE_HIDE",
-              "value": "2"
-            },
-            {
-              "name": "VISIBILITY_MODE_FORCE_SHOW",
-              "value": "1"
-            }
-          ]
-        }
-      ]
-    },
-    "TileMapLayer": {
-      "name": "TileMapLayer",
-      "inherits": "Node2D",
-      "description": "Node for 2D tile-based maps.",
-      "methods": [
-        "_tile_data_runtime_update",
-        "_update_cells",
-        "_use_tile_data_runtime_update",
-        "clear",
-        "erase_cell",
-        "fix_invalid_tiles",
-        "get_cell_alternative_tile",
-        "get_cell_atlas_coords",
-        "get_cell_source_id",
-        "get_cell_tile_data",
-        "get_coords_for_body_rid",
-        "get_navigation_map",
-        "get_neighbor_cell",
-        "get_pattern",
-        "get_surrounding_cells",
-        "get_used_cells",
-        "get_used_cells_by_id",
-        "get_used_rect",
-        "has_body_rid",
-        "is_cell_flipped_h",
-        "is_cell_flipped_v",
-        "is_cell_transposed",
-        "local_to_map",
-        "map_pattern",
-        "map_to_local",
-        "notify_runtime_tile_data_update",
-        "set_cell",
-        "set_cells_terrain_connect",
-        "set_cells_terrain_path",
-        "set_navigation_map",
-        "set_pattern",
-        "update_internals",
-        "set_collision_enabled",
-        "is_collision_enabled",
-        "set_collision_visibility_mode",
-        "get_collision_visibility_mode",
-        "set_enabled",
-        "is_enabled",
-        "set_navigation_enabled",
-        "is_navigation_enabled",
-        "set_navigation_visibility_mode",
-        "get_navigation_visibility_mode",
-        "set_occlusion_enabled",
-        "is_occlusion_enabled",
-        "set_physics_quadrant_size",
-        "get_physics_quadrant_size",
-        "set_rendering_quadrant_size",
-        "get_rendering_quadrant_size",
-        "set_tile_map_data_from_array",
-        "get_tile_map_data_as_array",
-        "set_tile_set",
-        "get_tile_set",
-        "set_use_kinematic_bodies",
-        "is_using_kinematic_bodies",
-        "set_x_draw_order_reversed",
-        "is_x_draw_order_reversed",
-        "set_y_sort_origin",
-        "get_y_sort_origin"
-      ],
-      "properties": [
-        "collision_enabled",
-        "collision_visibility_mode",
-        "enabled",
-        "navigation_enabled",
-        "navigation_visibility_mode",
-        "occlusion_enabled",
-        "physics_quadrant_size",
-        "rendering_quadrant_size",
-        "tile_map_data",
-        "tile_set",
-        "use_kinematic_bodies",
-        "x_draw_order_reversed",
-        "y_sort_origin"
-      ],
-      "signals": [
-        {
-          "name": "changed",
-          "parameters": []
-        }
-      ],
-      "constants": [],
-      "enums": [
-        {
-          "name": "DebugVisibilityMode",
-          "values": [
-            {
-              "name": "DEBUG_VISIBILITY_MODE_DEFAULT",
-              "value": "0"
-            },
-            {
-              "name": "DEBUG_VISIBILITY_MODE_FORCE_HIDE",
-              "value": "2"
-            },
-            {
-              "name": "DEBUG_VISIBILITY_MODE_FORCE_SHOW",
-              "value": "1"
-            }
-          ]
-        }
-      ]
-    },
-    "TileMapPattern": {
-      "name": "TileMapPattern",
-      "inherits": "Resource",
-      "description": "Holds a pattern to be copied from or pasted into [TileMap]s.",
-      "methods": [
-        "get_cell_alternative_tile",
-        "get_cell_atlas_coords",
-        "get_cell_source_id",
-        "get_size",
-        "get_used_cells",
-        "has_cell",
-        "is_empty",
-        "remove_cell",
-        "set_cell",
-        "set_size"
-      ],
-      "properties": [],
-      "signals": [],
-      "constants": [],
-      "enums": []
-    },
-    "TileSet": {
-      "name": "TileSet",
-      "inherits": "Resource",
-      "description": "Tile library for tilemaps.",
-      "methods": [
-        "add_custom_data_layer",
-        "add_navigation_layer",
-        "add_occlusion_layer",
-        "add_pattern",
-        "add_physics_layer",
-        "add_source",
-        "add_terrain",
-        "add_terrain_set",
-        "cleanup_invalid_tile_proxies",
-        "clear_terrains",
-        "clear_tile_proxies",
-        "get_alternative_level_tile_proxy",
-        "get_coords_level_tile_proxy",
-        "get_custom_data_layer_by_name",
-        "get_custom_data_layer_name",
-        "get_custom_data_layer_type",
-        "get_custom_data_layers_count",
-        "get_navigation_layer_layer_value",
-        "get_navigation_layer_layers",
-        "get_navigation_layers_count",
-        "get_next_source_id",
-        "get_occlusion_layer_light_mask",
-        "get_occlusion_layer_sdf_collision",
-        "get_occlusion_layers_count",
-        "get_pattern",
-        "get_patterns_count",
-        "get_physics_layer_collision_layer",
-        "get_physics_layer_collision_mask",
-        "get_physics_layer_collision_priority",
-        "get_physics_layer_physics_material",
-        "get_physics_layers_count",
-        "get_source",
-        "get_source_count",
-        "get_source_id",
-        "get_source_level_tile_proxy",
-        "get_terrain_color",
-        "get_terrain_name",
-        "get_terrain_set_mode",
-        "get_terrain_sets_count",
-        "get_terrains_count",
-        "has_alternative_level_tile_proxy",
-        "has_coords_level_tile_proxy",
-        "has_custom_data_layer_by_name",
-        "has_source",
-        "has_source_level_tile_proxy",
-        "map_tile_proxy",
-        "move_custom_data_layer",
-        "move_navigation_layer",
-        "move_occlusion_layer",
-        "move_physics_layer",
-        "move_terrain",
-        "move_terrain_set",
-        "remove_alternative_level_tile_proxy",
-        "remove_coords_level_tile_proxy",
-        "remove_custom_data_layer",
-        "remove_navigation_layer",
-        "remove_occlusion_layer",
-        "remove_pattern",
-        "remove_physics_layer",
-        "remove_source",
-        "remove_source_level_tile_proxy",
-        "remove_terrain",
-        "remove_terrain_set",
-        "set_alternative_level_tile_proxy",
-        "set_coords_level_tile_proxy",
-        "set_custom_data_layer_name",
-        "set_custom_data_layer_type",
-        "set_navigation_layer_layer_value",
-        "set_navigation_layer_layers",
-        "set_occlusion_layer_light_mask",
-        "set_occlusion_layer_sdf_collision",
-        "set_physics_layer_collision_layer",
-        "set_physics_layer_collision_mask",
-        "set_physics_layer_collision_priority",
-        "set_physics_layer_physics_material",
-        "set_source_id",
-        "set_source_level_tile_proxy",
-        "set_terrain_color",
-        "set_terrain_name",
-        "set_terrain_set_mode",
-        "set_tile_layout",
-        "get_tile_layout",
-        "set_tile_offset_axis",
-        "get_tile_offset_axis",
-        "set_tile_shape",
-        "get_tile_shape",
-        "set_tile_size",
-        "get_tile_size",
-        "set_uv_clipping",
-        "is_uv_clipping"
-      ],
-      "properties": [
-        "tile_layout",
-        "tile_offset_axis",
-        "tile_shape",
-        "tile_size",
-        "uv_clipping"
-      ],
-      "signals": [],
-      "constants": [],
-      "enums": [
-        {
-          "name": "TileShape",
-          "values": [
-            {
-              "name": "TILE_SHAPE_SQUARE",
-              "value": "0"
-            },
-            {
-              "name": "TILE_SHAPE_ISOMETRIC",
-              "value": "1"
-            },
-            {
-              "name": "TILE_SHAPE_HALF_OFFSET_SQUARE",
-              "value": "2"
-            },
-            {
-              "name": "TILE_SHAPE_HEXAGON",
-              "value": "3"
-            }
-          ]
-        },
-        {
-          "name": "TileLayout",
-          "values": [
-            {
-              "name": "TILE_LAYOUT_STACKED",
-              "value": "0"
-            },
-            {
-              "name": "TILE_LAYOUT_STACKED_OFFSET",
-              "value": "1"
-            },
-            {
-              "name": "TILE_LAYOUT_STAIRS_RIGHT",
-              "value": "2"
-            },
-            {
-              "name": "TILE_LAYOUT_STAIRS_DOWN",
-              "value": "3"
-            },
-            {
-              "name": "TILE_LAYOUT_DIAMOND_RIGHT",
-              "value": "4"
-            },
-            {
-              "name": "TILE_LAYOUT_DIAMOND_DOWN",
-              "value": "5"
-            }
-          ]
-        },
-        {
-          "name": "TileOffsetAxis",
-          "values": [
-            {
-              "name": "TILE_OFFSET_AXIS_HORIZONTAL",
-              "value": "0"
-            },
-            {
-              "name": "TILE_OFFSET_AXIS_VERTICAL",
-              "value": "1"
-            }
-          ]
-        },
-        {
-          "name": "CellNeighbor",
-          "values": [
-            {
-              "name": "CELL_NEIGHBOR_RIGHT_SIDE",
-              "value": "0"
-            },
-            {
-              "name": "CELL_NEIGHBOR_RIGHT_CORNER",
-              "value": "1"
-            },
-            {
-              "name": "CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE",
-              "value": "2"
-            },
-            {
-              "name": "CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER",
-              "value": "3"
-            },
-            {
-              "name": "CELL_NEIGHBOR_BOTTOM_SIDE",
-              "value": "4"
-            },
-            {
-              "name": "CELL_NEIGHBOR_BOTTOM_CORNER",
-              "value": "5"
-            },
-            {
-              "name": "CELL_NEIGHBOR_BOTTOM_LEFT_SIDE",
-              "value": "6"
-            },
-            {
-              "name": "CELL_NEIGHBOR_BOTTOM_LEFT_CORNER",
-              "value": "7"
-            },
-            {
-              "name": "CELL_NEIGHBOR_LEFT_SIDE",
-              "value": "8"
-            },
-            {
-              "name": "CELL_NEIGHBOR_LEFT_CORNER",
-              "value": "9"
-            },
-            {
-              "name": "CELL_NEIGHBOR_TOP_LEFT_SIDE",
-              "value": "10"
-            },
-            {
-              "name": "CELL_NEIGHBOR_TOP_LEFT_CORNER",
-              "value": "11"
-            },
-            {
-              "name": "CELL_NEIGHBOR_TOP_SIDE",
-              "value": "12"
-            },
-            {
-              "name": "CELL_NEIGHBOR_TOP_CORNER",
-              "value": "13"
-            },
-            {
-              "name": "CELL_NEIGHBOR_TOP_RIGHT_SIDE",
-              "value": "14"
-            },
-            {
-              "name": "CELL_NEIGHBOR_TOP_RIGHT_CORNER",
-              "value": "15"
-            }
-          ]
-        },
-        {
-          "name": "TerrainMode",
-          "values": [
-            {
-              "name": "TERRAIN_MODE_MATCH_CORNERS_AND_SIDES",
-              "value": "0"
-            },
-            {
-              "name": "TERRAIN_MODE_MATCH_CORNERS",
-              "value": "1"
-            },
-            {
-              "name": "TERRAIN_MODE_MATCH_SIDES",
-              "value": "2"
-            }
-          ]
-        }
-      ]
-    },
-    "TileSetAtlasSource": {
-      "name": "TileSetAtlasSource",
-      "inherits": "TileSetSource",
-      "description": "Exposes a 2D atlas texture as a set of tiles for a [TileSet] resource.",
-      "methods": [
-        "clear_tiles_outside_texture",
-        "create_alternative_tile",
-        "create_tile",
-        "get_atlas_grid_size",
-        "get_next_alternative_tile_id",
-        "get_runtime_texture",
-        "get_runtime_tile_texture_region",
-        "get_tile_animation_columns",
-        "get_tile_animation_frame_duration",
-        "get_tile_animation_frames_count",
-        "get_tile_animation_mode",
-        "get_tile_animation_separation",
-        "get_tile_animation_speed",
-        "get_tile_animation_total_duration",
-        "get_tile_at_coords",
-        "get_tile_data",
-        "get_tile_size_in_atlas",
-        "get_tile_texture_region",
-        "get_tiles_to_be_removed_on_change",
-        "has_room_for_tile",
-        "has_tiles_outside_texture",
-        "move_tile_in_atlas",
-        "remove_alternative_tile",
-        "remove_tile",
-        "set_alternative_tile_id",
-        "set_tile_animation_columns",
-        "set_tile_animation_frame_duration",
-        "set_tile_animation_frames_count",
-        "set_tile_animation_mode",
-        "set_tile_animation_separation",
-        "set_tile_animation_speed",
-        "set_margins",
-        "get_margins",
-        "set_separation",
-        "get_separation",
-        "set_texture",
-        "get_texture",
-        "set_texture_region_size",
-        "get_texture_region_size",
-        "set_use_texture_padding",
-        "get_use_texture_padding"
-      ],
-      "properties": [
-        "margins",
-        "separation",
-        "texture",
-        "texture_region_size",
-        "use_texture_padding"
-      ],
-      "signals": [],
-      "constants": [
-        "TRANSFORM_FLIP_H",
-        "TRANSFORM_FLIP_V",
-        "TRANSFORM_TRANSPOSE"
-      ],
-      "enums": [
-        {
-          "name": "TileAnimationMode",
-          "values": [
-            {
-              "name": "TILE_ANIMATION_MODE_DEFAULT",
-              "value": "0"
-            },
-            {
-              "name": "TILE_ANIMATION_MODE_RANDOM_START_TIMES",
-              "value": "1"
-            },
-            {
-              "name": "TILE_ANIMATION_MODE_MAX",
-              "value": "2"
-            }
-          ]
-        }
-      ]
-    },
-    "TileSetScenesCollectionSource": {
-      "name": "TileSetScenesCollectionSource",
-      "inherits": "TileSetSource",
-      "description": "Exposes a set of scenes as tiles for a [TileSet] resource.",
-      "methods": [
-        "create_scene_tile",
-        "get_next_scene_tile_id",
-        "get_scene_tile_display_placeholder",
-        "get_scene_tile_id",
-        "get_scene_tile_scene",
-        "get_scene_tiles_count",
-        "has_scene_tile_id",
-        "remove_scene_tile",
-        "set_scene_tile_display_placeholder",
-        "set_scene_tile_id",
-        "set_scene_tile_scene"
-      ],
-      "properties": [],
-      "signals": [],
-      "constants": [],
-      "enums": []
-    },
-    "TileSetSource": {
-      "name": "TileSetSource",
-      "inherits": "Resource",
-      "description": "Exposes a set of tiles for a [TileSet] resource.",
-      "methods": [
-        "get_alternative_tile_id",
-        "get_alternative_tiles_count",
-        "get_tile_id",
-        "get_tiles_count",
-        "has_alternative_tile",
-        "has_tile"
-      ],
-      "properties": [],
-      "signals": [],
-      "constants": [],
-      "enums": []
     },
     "Time": {
       "name": "Time",
@@ -50590,6 +51016,83 @@
             {
               "name": "VISIBILITY_TOUCHSCREEN_ONLY",
               "value": "1"
+            }
+          ]
+        }
+      ]
+    },
+    "Trail3D": {
+      "name": "Trail3D",
+      "inherits": "LineBase3D",
+      "description": "A node to draw lines behind moving objects.",
+      "methods": [
+        "clear",
+        "get_current_length",
+        "set_color",
+        "get_color",
+        "set_color_gradient",
+        "get_color_gradient",
+        "set_emitting",
+        "is_emitting",
+        "set_lifetime",
+        "get_lifetime",
+        "set_limit_mode",
+        "get_limit_mode",
+        "set_material",
+        "get_material",
+        "set_material_mode",
+        "get_material_mode",
+        "set_max_length",
+        "get_max_length",
+        "set_mesh_alignment",
+        "get_mesh_alignment",
+        "set_min_section_length",
+        "get_min_section_length",
+        "set_pin_uv",
+        "get_pin_uv",
+        "set_tiling_mode",
+        "get_tiling_mode",
+        "set_tiling_multiplier",
+        "get_tiling_multiplier",
+        "set_width",
+        "get_width",
+        "set_width_curve",
+        "get_width_curve"
+      ],
+      "properties": [
+        "color",
+        "color_gradient",
+        "emitting",
+        "lifetime",
+        "limit_mode",
+        "material",
+        "material_mode",
+        "max_length",
+        "mesh_alignment",
+        "min_section_length",
+        "pin_uv",
+        "tiling_mode",
+        "tiling_multiplier",
+        "width",
+        "width_curve"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": [
+        {
+          "name": "LimitMode",
+          "values": [
+            {
+              "name": "LIMIT_MODE_LIFETIME",
+              "value": "0"
+            },
+            {
+              "name": "LIMIT_MODE_MAX_LENGTH",
+              "value": "1"
+            },
+            {
+              "name": "LIMIT_MODE_MAX",
+              "value": "2"
             }
           ]
         }
@@ -51702,6 +52205,7 @@
         "dot",
         "floor",
         "from_angle",
+        "inverse",
         "is_equal_approx",
         "is_finite",
         "is_normalized",
@@ -53261,6 +53765,96 @@
       "constants": [],
       "enums": []
     },
+    "VisualShaderGroup": {
+      "name": "VisualShaderGroup",
+      "inherits": "Resource",
+      "description": "A reusable group of [VisualShaderNode]s similar to a function in programming.",
+      "methods": [
+        "add_node",
+        "attach_node_to_frame",
+        "can_connect_nodes",
+        "connect_nodes",
+        "connect_nodes_forced",
+        "detach_node_from_frame",
+        "disconnect_nodes",
+        "get_input_port_name",
+        "get_input_port_type",
+        "get_node",
+        "get_node_connections",
+        "get_node_list",
+        "get_node_position",
+        "get_output_port_name",
+        "get_output_port_type",
+        "get_valid_node_id",
+        "insert_input_port",
+        "insert_output_port",
+        "is_node_connection",
+        "move_input_port",
+        "move_output_port",
+        "remove_input_port",
+        "remove_node",
+        "remove_output_port",
+        "replace_node",
+        "set_input_port_name",
+        "set_input_port_type",
+        "set_node_position",
+        "set_output_port_name",
+        "set_output_port_type",
+        "set_group_name",
+        "get_group_name",
+        "set_input_port_count",
+        "get_input_port_count",
+        "set_output_port_count",
+        "get_output_port_count"
+      ],
+      "properties": [
+        "group_name",
+        "input_port_count",
+        "input_port_{index}/name",
+        "input_port_{index}/type",
+        "output_port_count",
+        "output_port_{index}/name",
+        "output_port_{index}/type"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "VisualShaderNodeGroup": {
+      "name": "VisualShaderNodeGroup",
+      "inherits": "VisualShaderNode",
+      "description": "A visual shader node that instances a [VisualShaderGroup].",
+      "methods": [
+        "set_group",
+        "get_group"
+      ],
+      "properties": [
+        "group"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "VisualShaderNodeGroupInput": {
+      "name": "VisualShaderNodeGroupInput",
+      "inherits": "VisualShaderNode",
+      "description": "Represents the input ports of a [VisualShaderGroup] within its graph.",
+      "methods": [],
+      "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "VisualShaderNodeGroupOutput": {
+      "name": "VisualShaderNodeGroupOutput",
+      "inherits": "VisualShaderNode",
+      "description": "Represents the output ports of a [VisualShaderGroup] within its graph.",
+      "methods": [],
+      "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
     "VoxelGI": {
       "name": "VoxelGI",
       "inherits": "VisualInstance3D",
@@ -53432,6 +54026,7 @@
         "add_theme_font_override",
         "add_theme_font_size_override",
         "add_theme_icon_override",
+        "add_theme_sound_override",
         "add_theme_stylebox_override",
         "begin_bulk_theme_override",
         "can_draw",
@@ -53452,6 +54047,7 @@
         "get_theme_font",
         "get_theme_font_size",
         "get_theme_icon",
+        "get_theme_sound",
         "get_theme_stylebox",
         "get_window_id",
         "grab_focus",
@@ -53466,6 +54062,8 @@
         "has_theme_font_size_override",
         "has_theme_icon",
         "has_theme_icon_override",
+        "has_theme_sound",
+        "has_theme_sound_override",
         "has_theme_stylebox",
         "has_theme_stylebox_override",
         "hide",
@@ -53490,12 +54088,14 @@
         "remove_theme_font_override",
         "remove_theme_font_size_override",
         "remove_theme_icon_override",
+        "remove_theme_sound_override",
         "remove_theme_stylebox_override",
         "request_attention",
         "reset_size",
         "set_flag",
         "set_ime_active",
         "set_ime_position",
+        "set_ime_rect",
         "set_layout_direction",
         "set_taskbar_progress_state",
         "set_taskbar_progress_value",
@@ -53526,6 +54126,8 @@
         "is_exclusive",
         "set_force_native",
         "get_force_native",
+        "set_fullscreen_shortcut_enabled",
+        "is_fullscreen_shortcut_enabled",
         "set_hdr_output_requested",
         "is_hdr_output_requested",
         "set_initial_position",
@@ -53577,6 +54179,7 @@
         "exclusive",
         "extend_to_title",
         "force_native",
+        "fullscreen_shortcut_enabled",
         "hdr_output_requested",
         "initial_position",
         "keep_title_visible",
@@ -54596,10 +55199,16 @@
       "description": "A camera node which automatically positions itself based on XR tracking data.",
       "methods": [
         "set_physics_interpolation_mode",
-        "get_physics_interpolation_mode"
+        "get_physics_interpolation_mode",
+        "set_process_mode",
+        "get_process_mode",
+        "set_tracker",
+        "get_tracker"
       ],
       "properties": [
-        "physics_interpolation_mode"
+        "physics_interpolation_mode",
+        "process_mode",
+        "tracker"
       ],
       "signals": [],
       "constants": [],
@@ -55554,6 +56163,8 @@
       "description": "Base class for an XR interface implementation.",
       "methods": [
         "get_camera_feed_id",
+        "get_camera_offsets",
+        "get_camera_projections",
         "get_capabilities",
         "get_name",
         "get_play_area",
@@ -55719,6 +56330,10 @@
             {
               "name": "XR_VRS_TEXTURE_FORMAT_FRAGMENT_DENSITY_MAP",
               "value": "2"
+            },
+            {
+              "name": "XR_VRS_TEXTURE_FORMAT_RASTERIZATION_RATE_MAP",
+              "value": "3"
             }
           ]
         }
@@ -55732,6 +56347,8 @@
         "_end_frame",
         "_get_anchor_detection_is_enabled",
         "_get_camera_feed_id",
+        "_get_camera_offsets",
+        "_get_camera_projections",
         "_get_camera_transform",
         "_get_capabilities",
         "_get_color_texture",
@@ -56005,6 +56622,8 @@
         "center_on_hmd",
         "clear_reference_frame",
         "find_interface",
+        "get_camera_offsets",
+        "get_camera_projections",
         "get_hmd_transform",
         "get_interface",
         "get_interface_count",
@@ -56102,7 +56721,7 @@
           "name": "TrackerType",
           "values": [
             {
-              "name": "TRACKER_HEAD",
+              "name": "TRACKER_CAMERA",
               "value": "1"
             },
             {
@@ -56140,6 +56759,10 @@
             {
               "name": "TRACKER_ANY",
               "value": "255"
+            },
+            {
+              "name": "TRACKER_HEAD",
+              "value": "1"
             }
           ]
         },
@@ -56881,8 +57504,6 @@
       "inherits": "RefCounted",
       "description": "Document related language server functionality.",
       "methods": [
-        "codeLens",
-        "colorPresentation",
         "completion",
         "declaration",
         "definition",
@@ -56892,7 +57513,6 @@
         "didSave",
         "documentLink",
         "documentSymbol",
-        "foldingRange",
         "hover",
         "nativeSymbol",
         "prepareRename",
@@ -57930,6 +58550,10 @@
         "get_collision_priority",
         "set_collision_visibility_mode",
         "get_collision_visibility_mode",
+        "set_debug_octant_color",
+        "get_debug_octant_color",
+        "set_debug_show_octants",
+        "get_debug_show_octants",
         "set_mesh_library",
         "get_mesh_library",
         "set_physics_material",
@@ -57947,6 +58571,8 @@
         "collision_mask",
         "collision_priority",
         "collision_visibility_mode",
+        "debug_octant_color",
+        "debug_show_octants",
         "mesh_library",
         "physics_material"
       ],
@@ -59116,6 +59742,7 @@
         "get_openxr_version",
         "get_play_space",
         "get_predicted_display_time",
+        "get_primary_view_count",
         "get_projection_layer",
         "get_render_state_z_far",
         "get_render_state_z_near",
@@ -59502,6 +60129,8 @@
       "inherits": "Object",
       "description": "Allows implementing OpenXR extensions with GDExtension.",
       "methods": [
+        "_get_camera_offsets",
+        "_get_camera_projections",
         "_get_composition_layer",
         "_get_composition_layer_count",
         "_get_composition_layer_order",
@@ -59542,6 +60171,8 @@
         "_set_projection_views_and_get_next_pointer",
         "_set_reference_space_create_info_and_get_next_pointer",
         "_set_session_create_and_get_next_pointer",
+        "_set_spatial_container_create_info_and_get_next_pointer",
+        "_set_spatial_container_views_locate_info_and_get_next_pointer",
         "_set_swapchain_create_info_and_get_next_pointer",
         "_set_system_properties_and_get_next_pointer",
         "_set_view_configuration_and_get_next_pointer",
@@ -59561,6 +60192,26 @@
       "description": "Allows implementing OpenXR extensions with GDExtension.",
       "methods": [],
       "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "OpenXRFoveatedInsetViewport": {
+      "name": "OpenXRFoveatedInsetViewport",
+      "inherits": "SubViewport",
+      "description": "This viewport is used for rendering our foveated inset.",
+      "methods": [
+        "get_xr_camera3d",
+        "get_xr_origin3d",
+        "set_process_priority",
+        "get_process_priority",
+        "set_update_mode",
+        "get_update_mode"
+      ],
+      "properties": [
+        "process_priority",
+        "render_target_update_mode"
+      ],
       "signals": [],
       "constants": [],
       "enums": []
@@ -59839,6 +60490,7 @@
       "description": "Our OpenXR interface.",
       "methods": [
         "get_action_sets",
+        "get_active_view_configuration",
         "get_available_display_refresh_rates",
         "get_hand_joint_angular_velocity",
         "get_hand_joint_flags",
@@ -59848,6 +60500,7 @@
         "get_hand_joint_rotation",
         "get_hand_tracking_source",
         "get_motion_range",
+        "get_recommended_target_size",
         "get_session_state",
         "is_action_set_active",
         "is_eye_gaze_interaction_supported",
@@ -60010,6 +60663,31 @@
             {
               "name": "SESSION_STATE_EXITING",
               "value": "8"
+            }
+          ]
+        },
+        {
+          "name": "ViewConfiguration",
+          "values": [
+            {
+              "name": "VIEW_CONFIGURATION_MONO",
+              "value": "0"
+            },
+            {
+              "name": "VIEW_CONFIGURATION_STEREO",
+              "value": "1"
+            },
+            {
+              "name": "VIEW_CONFIGURATION_STEREO_WITH_INSET",
+              "value": "2"
+            },
+            {
+              "name": "VIEW_CONFIGURATION_UNSET",
+              "value": "254"
+            },
+            {
+              "name": "VIEW_CONFIGURATION_UNKNOWN",
+              "value": "255"
             }
           ]
         },
@@ -60340,9 +61018,11 @@
       "description": "Spatial entity tracker for our spatial entity plane tracking extension.",
       "methods": [
         "clear_mesh_data",
+        "get_indices",
         "get_mesh",
         "get_mesh_offset",
         "get_shape",
+        "get_vertices",
         "set_mesh_data",
         "set_bounds_size",
         "get_bounds_size",
@@ -60588,7 +61268,7 @@
     "OpenXRSpatialCapabilityConfigurationAruco": {
       "name": "OpenXRSpatialCapabilityConfigurationAruco",
       "inherits": "OpenXRSpatialCapabilityConfigurationBaseHeader",
-      "description": "Configuration header for Aruco markers.",
+      "description": "Configuration header for ArUco markers.",
       "methods": [
         "get_enabled_components",
         "set_aruco_dict",
@@ -60960,6 +61640,139 @@
       "constants": [],
       "enums": []
     },
+    "OpenXRSpatialContainerExtension": {
+      "name": "OpenXRSpatialContainerExtension",
+      "inherits": "OpenXRExtensionWrapper",
+      "description": "OpenXR extension that handles spatial containers.",
+      "methods": [
+        "get_spatial_container_bounds",
+        "get_spatial_container_state",
+        "get_supported_bounds_modes",
+        "is_enabled",
+        "is_spatial_container_active",
+        "request_spatial_container_bounds_mode",
+        "request_spatial_container_visible"
+      ],
+      "properties": [],
+      "signals": [
+        {
+          "name": "spatial_container_bounds_changed",
+          "parameters": [
+            {
+              "name": "spatial_container_rid",
+              "type": "RID"
+            },
+            {
+              "name": "spatial_container_infinite_bounds",
+              "type": "bool"
+            },
+            {
+              "name": "spatial_container_bounds_mode",
+              "type": "int"
+            },
+            {
+              "name": "spatial_container_bounds",
+              "type": "Vector3"
+            }
+          ]
+        },
+        {
+          "name": "spatial_container_bounds_mode_request_denied",
+          "parameters": [
+            {
+              "name": "spatial_container_rid",
+              "type": "RID"
+            }
+          ]
+        },
+        {
+          "name": "spatial_container_closed",
+          "parameters": [
+            {
+              "name": "spatial_container_rid",
+              "type": "RID"
+            }
+          ]
+        },
+        {
+          "name": "spatial_container_interactable_changed",
+          "parameters": [
+            {
+              "name": "spatial_container_rid",
+              "type": "RID"
+            },
+            {
+              "name": "spatial_container_interactable",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "name": "spatial_container_visible_changed",
+          "parameters": [
+            {
+              "name": "spatial_container_rid",
+              "type": "RID"
+            },
+            {
+              "name": "spatial_container_visible",
+              "type": "bool"
+            }
+          ]
+        },
+        {
+          "name": "spatial_container_visible_request_denied",
+          "parameters": [
+            {
+              "name": "spatial_container_rid",
+              "type": "RID"
+            }
+          ]
+        }
+      ],
+      "constants": [],
+      "enums": []
+    },
+    "OpenXRSpatialContainerSelfRenderingExtension": {
+      "name": "OpenXRSpatialContainerSelfRenderingExtension",
+      "inherits": "OpenXRExtensionWrapper",
+      "description": "OpenXR extension that defines \"self rendering\" for spatial containers.",
+      "methods": [
+        "is_enabled"
+      ],
+      "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "OpenXRSpatialContainerState": {
+      "name": "OpenXRSpatialContainerState",
+      "inherits": "RefCounted",
+      "description": "An object representing the state of an OpenXR spatial container.",
+      "methods": [
+        "get_bounds_mode",
+        "is_interactable",
+        "is_visible"
+      ],
+      "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": [
+        {
+          "name": "BoundsMode",
+          "values": [
+            {
+              "name": "BOUNDS_MODE_BOUNDED",
+              "value": "0"
+            },
+            {
+              "name": "BOUNDS_MODE_IMMERSIVE",
+              "value": "1"
+            }
+          ]
+        }
+      ]
+    },
     "OpenXRSpatialContextPersistenceConfig": {
       "name": "OpenXRSpatialContextPersistenceConfig",
       "inherits": "OpenXRStructureBase",
@@ -61097,6 +61910,35 @@
               "value": "1000763000"
             }
           ]
+        },
+        {
+          "name": "TrackingState",
+          "values": [
+            {
+              "name": "TRACKING_UNSUPPORTED_CAPABILITY",
+              "value": "-3"
+            },
+            {
+              "name": "TRACKING_NO_PERMISSION",
+              "value": "-2"
+            },
+            {
+              "name": "TRACKING_SETUP_FAILED",
+              "value": "-1"
+            },
+            {
+              "name": "TRACKING_NOT_ACTIVE",
+              "value": "0"
+            },
+            {
+              "name": "TRACKING_SETTING_UP",
+              "value": "1"
+            },
+            {
+              "name": "TRACKING_ENABLED",
+              "value": "2"
+            }
+          ]
         }
       ]
     },
@@ -61164,24 +62006,52 @@
       "description": "Implementation for handling spatial entity marker tracking logic.",
       "methods": [
         "do_entity_update",
+        "get_built_in_tracking_state",
         "is_april_tag_supported",
         "is_aruco_supported",
         "is_micro_qrcode_supported",
         "is_qrcode_supported",
-        "start_entity_discovery"
+        "start_built_in_tracking",
+        "start_entity_discovery",
+        "stop_built_in_tracking"
       ],
       "properties": [],
       "signals": [],
       "constants": [],
-      "enums": []
+      "enums": [
+        {
+          "name": "MarkerTypeFlags",
+          "values": [
+            {
+              "name": "MARKER_QR_CODE",
+              "value": "1"
+            },
+            {
+              "name": "MARKER_MICRO_QR_CODE",
+              "value": "2"
+            },
+            {
+              "name": "MARKER_ARUCO",
+              "value": "4"
+            },
+            {
+              "name": "MARKER_APRIL_TAG",
+              "value": "8"
+            }
+          ]
+        }
+      ]
     },
     "OpenXRSpatialPlaneTrackingCapability": {
       "name": "OpenXRSpatialPlaneTrackingCapability",
       "inherits": "OpenXRExtensionWrapper",
       "description": "Implementation for handling spatial entity plane tracking logic.",
       "methods": [
+        "get_built_in_tracking_state",
         "is_supported",
-        "start_entity_discovery"
+        "start_built_in_tracking",
+        "start_entity_discovery",
+        "stop_built_in_tracking"
       ],
       "properties": [],
       "signals": [],
@@ -61208,6 +62078,7 @@
       "description": "Object for storing OpenXR structure data.",
       "methods": [
         "_get_header",
+        "get_header",
         "get_structure_type",
         "set_next",
         "get_next"
@@ -61225,49 +62096,6 @@
       "description": "Draws a stereo correct visibility mask.",
       "methods": [],
       "properties": [],
-      "signals": [],
-      "constants": [],
-      "enums": []
-    },
-    "RegEx": {
-      "name": "RegEx",
-      "inherits": "RefCounted",
-      "description": "Class for searching text for patterns using regular expressions.",
-      "methods": [
-        "clear",
-        "compile",
-        "create_from_string",
-        "get_group_count",
-        "get_names",
-        "get_pattern",
-        "is_valid",
-        "search",
-        "search_all",
-        "sub"
-      ],
-      "properties": [],
-      "signals": [],
-      "constants": [],
-      "enums": []
-    },
-    "RegExMatch": {
-      "name": "RegExMatch",
-      "inherits": "RefCounted",
-      "description": "Contains the results of a [RegEx] search.",
-      "methods": [
-        "get_end",
-        "get_group_count",
-        "get_start",
-        "get_string",
-        "get_names",
-        "get_strings",
-        "get_subject"
-      ],
-      "properties": [
-        "names",
-        "strings",
-        "subject"
-      ],
       "signals": [],
       "constants": [],
       "enums": []
@@ -61297,6 +62125,694 @@
       "inherits": "VideoStream",
       "description": "[VideoStream] resource for Ogg Theora videos.",
       "methods": [],
+      "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "TileData": {
+      "name": "TileData",
+      "inherits": "Object",
+      "description": "Settings for a single tile in a [TileSet].",
+      "methods": [
+        "add_collision_polygon",
+        "add_occluder_polygon",
+        "get_collision_polygon_one_way_margin",
+        "get_collision_polygon_points",
+        "get_collision_polygons_count",
+        "get_constant_angular_velocity",
+        "get_constant_linear_velocity",
+        "get_custom_data",
+        "get_custom_data_by_layer_id",
+        "get_navigation_polygon",
+        "get_occluder",
+        "get_occluder_polygon",
+        "get_occluder_polygons_count",
+        "get_terrain_peering_bit",
+        "has_custom_data",
+        "is_collision_polygon_one_way",
+        "is_valid_terrain_peering_bit",
+        "remove_collision_polygon",
+        "remove_occluder_polygon",
+        "set_collision_polygon_one_way",
+        "set_collision_polygon_one_way_margin",
+        "set_collision_polygon_points",
+        "set_collision_polygons_count",
+        "set_constant_angular_velocity",
+        "set_constant_linear_velocity",
+        "set_custom_data",
+        "set_custom_data_by_layer_id",
+        "set_navigation_polygon",
+        "set_occluder",
+        "set_occluder_polygon",
+        "set_occluder_polygons_count",
+        "set_terrain_peering_bit",
+        "set_flip_h",
+        "get_flip_h",
+        "set_flip_v",
+        "get_flip_v",
+        "set_material",
+        "get_material",
+        "set_modulate",
+        "get_modulate",
+        "set_probability",
+        "get_probability",
+        "set_terrain",
+        "get_terrain",
+        "set_terrain_set",
+        "get_terrain_set",
+        "set_texture_origin",
+        "get_texture_origin",
+        "set_transpose",
+        "get_transpose",
+        "set_y_sort_origin",
+        "get_y_sort_origin",
+        "set_z_index",
+        "get_z_index"
+      ],
+      "properties": [
+        "flip_h",
+        "flip_v",
+        "material",
+        "modulate",
+        "probability",
+        "terrain",
+        "terrain_set",
+        "texture_origin",
+        "transpose",
+        "y_sort_origin",
+        "z_index"
+      ],
+      "signals": [
+        {
+          "name": "changed",
+          "parameters": []
+        }
+      ],
+      "constants": [],
+      "enums": []
+    },
+    "TileMap": {
+      "name": "TileMap",
+      "inherits": "Node2D",
+      "description": "Node for 2D tile-based maps.",
+      "methods": [
+        "_tile_data_runtime_update",
+        "_use_tile_data_runtime_update",
+        "add_layer",
+        "clear",
+        "clear_layer",
+        "erase_cell",
+        "fix_invalid_tiles",
+        "force_update",
+        "get_cell_alternative_tile",
+        "get_cell_atlas_coords",
+        "get_cell_source_id",
+        "get_cell_tile_data",
+        "get_coords_for_body_rid",
+        "get_layer_for_body_rid",
+        "get_layer_modulate",
+        "get_layer_name",
+        "get_layer_navigation_map",
+        "get_layer_y_sort_origin",
+        "get_layer_z_index",
+        "get_layers_count",
+        "get_navigation_map",
+        "get_neighbor_cell",
+        "get_pattern",
+        "get_surrounding_cells",
+        "get_used_cells",
+        "get_used_cells_by_id",
+        "get_used_rect",
+        "is_cell_flipped_h",
+        "is_cell_flipped_v",
+        "is_cell_transposed",
+        "is_layer_enabled",
+        "is_layer_navigation_enabled",
+        "is_layer_y_sort_enabled",
+        "local_to_map",
+        "map_pattern",
+        "map_to_local",
+        "move_layer",
+        "notify_runtime_tile_data_update",
+        "remove_layer",
+        "set_cell",
+        "set_cells_terrain_connect",
+        "set_cells_terrain_path",
+        "set_layer_enabled",
+        "set_layer_modulate",
+        "set_layer_name",
+        "set_layer_navigation_enabled",
+        "set_layer_navigation_map",
+        "set_layer_y_sort_enabled",
+        "set_layer_y_sort_origin",
+        "set_layer_z_index",
+        "set_navigation_map",
+        "set_pattern",
+        "update_internals",
+        "set_collision_animatable",
+        "is_collision_animatable",
+        "set_collision_visibility_mode",
+        "get_collision_visibility_mode",
+        "set_navigation_visibility_mode",
+        "get_navigation_visibility_mode",
+        "set_rendering_quadrant_size",
+        "get_rendering_quadrant_size",
+        "set_tileset",
+        "get_tileset"
+      ],
+      "properties": [
+        "collision_animatable",
+        "collision_visibility_mode",
+        "navigation_visibility_mode",
+        "rendering_quadrant_size",
+        "tile_set"
+      ],
+      "signals": [
+        {
+          "name": "changed",
+          "parameters": []
+        }
+      ],
+      "constants": [],
+      "enums": [
+        {
+          "name": "VisibilityMode",
+          "values": [
+            {
+              "name": "VISIBILITY_MODE_DEFAULT",
+              "value": "0"
+            },
+            {
+              "name": "VISIBILITY_MODE_FORCE_HIDE",
+              "value": "2"
+            },
+            {
+              "name": "VISIBILITY_MODE_FORCE_SHOW",
+              "value": "1"
+            }
+          ]
+        }
+      ]
+    },
+    "TileMapLayer": {
+      "name": "TileMapLayer",
+      "inherits": "Node2D",
+      "description": "Node for 2D tile-based maps.",
+      "methods": [
+        "_tile_data_runtime_update",
+        "_update_cells",
+        "_use_tile_data_runtime_update",
+        "clear",
+        "erase_cell",
+        "fix_invalid_tiles",
+        "get_cell_alternative_tile",
+        "get_cell_atlas_coords",
+        "get_cell_source_id",
+        "get_cell_tile_data",
+        "get_coords_for_body_rid",
+        "get_navigation_map",
+        "get_neighbor_cell",
+        "get_pattern",
+        "get_surrounding_cells",
+        "get_used_cells",
+        "get_used_cells_by_id",
+        "get_used_rect",
+        "has_body_rid",
+        "is_cell_flipped_h",
+        "is_cell_flipped_v",
+        "is_cell_transposed",
+        "local_to_map",
+        "map_pattern",
+        "map_to_local",
+        "notify_runtime_tile_data_update",
+        "set_cell",
+        "set_cells_terrain_connect",
+        "set_cells_terrain_path",
+        "set_navigation_map",
+        "set_pattern",
+        "update_internals",
+        "set_collision_enabled",
+        "is_collision_enabled",
+        "set_collision_visibility_mode",
+        "get_collision_visibility_mode",
+        "set_enabled",
+        "is_enabled",
+        "set_navigation_enabled",
+        "is_navigation_enabled",
+        "set_navigation_visibility_mode",
+        "get_navigation_visibility_mode",
+        "set_occlusion_enabled",
+        "is_occlusion_enabled",
+        "set_physics_quadrant_size",
+        "get_physics_quadrant_size",
+        "set_rendering_quadrant_size",
+        "get_rendering_quadrant_size",
+        "set_tile_map_data_from_array",
+        "get_tile_map_data_as_array",
+        "set_tile_set",
+        "get_tile_set",
+        "set_use_kinematic_bodies",
+        "is_using_kinematic_bodies",
+        "set_x_draw_order_reversed",
+        "is_x_draw_order_reversed",
+        "set_y_sort_origin",
+        "get_y_sort_origin"
+      ],
+      "properties": [
+        "collision_enabled",
+        "collision_visibility_mode",
+        "enabled",
+        "navigation_enabled",
+        "navigation_visibility_mode",
+        "occlusion_enabled",
+        "physics_quadrant_size",
+        "rendering_quadrant_size",
+        "tile_map_data",
+        "tile_set",
+        "use_kinematic_bodies",
+        "x_draw_order_reversed",
+        "y_sort_origin"
+      ],
+      "signals": [
+        {
+          "name": "changed",
+          "parameters": []
+        }
+      ],
+      "constants": [],
+      "enums": [
+        {
+          "name": "DebugVisibilityMode",
+          "values": [
+            {
+              "name": "DEBUG_VISIBILITY_MODE_DEFAULT",
+              "value": "0"
+            },
+            {
+              "name": "DEBUG_VISIBILITY_MODE_FORCE_HIDE",
+              "value": "2"
+            },
+            {
+              "name": "DEBUG_VISIBILITY_MODE_FORCE_SHOW",
+              "value": "1"
+            }
+          ]
+        }
+      ]
+    },
+    "TileMapPattern": {
+      "name": "TileMapPattern",
+      "inherits": "Resource",
+      "description": "Holds a pattern to be copied from or pasted into [TileMap]s.",
+      "methods": [
+        "get_cell_alternative_tile",
+        "get_cell_atlas_coords",
+        "get_cell_source_id",
+        "get_size",
+        "get_used_cells",
+        "has_cell",
+        "is_empty",
+        "remove_cell",
+        "set_cell",
+        "set_size"
+      ],
+      "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "TileSet": {
+      "name": "TileSet",
+      "inherits": "Resource",
+      "description": "Tile library for tilemaps.",
+      "methods": [
+        "add_custom_data_layer",
+        "add_navigation_layer",
+        "add_occlusion_layer",
+        "add_pattern",
+        "add_physics_layer",
+        "add_source",
+        "add_terrain",
+        "add_terrain_set",
+        "cleanup_invalid_tile_proxies",
+        "clear_terrains",
+        "clear_tile_proxies",
+        "get_alternative_level_tile_proxy",
+        "get_coords_level_tile_proxy",
+        "get_custom_data_layer_by_name",
+        "get_custom_data_layer_name",
+        "get_custom_data_layer_type",
+        "get_custom_data_layers_count",
+        "get_navigation_layer_layer_value",
+        "get_navigation_layer_layers",
+        "get_navigation_layers_count",
+        "get_next_source_id",
+        "get_occlusion_layer_light_mask",
+        "get_occlusion_layer_sdf_collision",
+        "get_occlusion_layers_count",
+        "get_pattern",
+        "get_patterns_count",
+        "get_physics_layer_collision_layer",
+        "get_physics_layer_collision_mask",
+        "get_physics_layer_collision_priority",
+        "get_physics_layer_physics_material",
+        "get_physics_layers_count",
+        "get_source",
+        "get_source_count",
+        "get_source_id",
+        "get_source_level_tile_proxy",
+        "get_terrain_color",
+        "get_terrain_name",
+        "get_terrain_set_mode",
+        "get_terrain_sets_count",
+        "get_terrains_count",
+        "has_alternative_level_tile_proxy",
+        "has_coords_level_tile_proxy",
+        "has_custom_data_layer_by_name",
+        "has_source",
+        "has_source_level_tile_proxy",
+        "map_tile_proxy",
+        "move_custom_data_layer",
+        "move_navigation_layer",
+        "move_occlusion_layer",
+        "move_physics_layer",
+        "move_terrain",
+        "move_terrain_set",
+        "remove_alternative_level_tile_proxy",
+        "remove_coords_level_tile_proxy",
+        "remove_custom_data_layer",
+        "remove_navigation_layer",
+        "remove_occlusion_layer",
+        "remove_pattern",
+        "remove_physics_layer",
+        "remove_source",
+        "remove_source_level_tile_proxy",
+        "remove_terrain",
+        "remove_terrain_set",
+        "set_alternative_level_tile_proxy",
+        "set_coords_level_tile_proxy",
+        "set_custom_data_layer_name",
+        "set_custom_data_layer_type",
+        "set_navigation_layer_layer_value",
+        "set_navigation_layer_layers",
+        "set_occlusion_layer_light_mask",
+        "set_occlusion_layer_sdf_collision",
+        "set_physics_layer_collision_layer",
+        "set_physics_layer_collision_mask",
+        "set_physics_layer_collision_priority",
+        "set_physics_layer_physics_material",
+        "set_source_id",
+        "set_source_level_tile_proxy",
+        "set_terrain_color",
+        "set_terrain_name",
+        "set_terrain_set_mode",
+        "set_tile_layout",
+        "get_tile_layout",
+        "set_tile_offset_axis",
+        "get_tile_offset_axis",
+        "set_tile_shape",
+        "get_tile_shape",
+        "set_tile_size",
+        "get_tile_size",
+        "set_uv_clipping",
+        "is_uv_clipping"
+      ],
+      "properties": [
+        "tile_layout",
+        "tile_offset_axis",
+        "tile_shape",
+        "tile_size",
+        "uv_clipping"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": [
+        {
+          "name": "TileShape",
+          "values": [
+            {
+              "name": "TILE_SHAPE_SQUARE",
+              "value": "0"
+            },
+            {
+              "name": "TILE_SHAPE_ISOMETRIC",
+              "value": "1"
+            },
+            {
+              "name": "TILE_SHAPE_HALF_OFFSET_SQUARE",
+              "value": "2"
+            },
+            {
+              "name": "TILE_SHAPE_HEXAGON",
+              "value": "3"
+            }
+          ]
+        },
+        {
+          "name": "TileLayout",
+          "values": [
+            {
+              "name": "TILE_LAYOUT_STACKED",
+              "value": "0"
+            },
+            {
+              "name": "TILE_LAYOUT_STACKED_OFFSET",
+              "value": "1"
+            },
+            {
+              "name": "TILE_LAYOUT_STAIRS_RIGHT",
+              "value": "2"
+            },
+            {
+              "name": "TILE_LAYOUT_STAIRS_DOWN",
+              "value": "3"
+            },
+            {
+              "name": "TILE_LAYOUT_DIAMOND_RIGHT",
+              "value": "4"
+            },
+            {
+              "name": "TILE_LAYOUT_DIAMOND_DOWN",
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "name": "TileOffsetAxis",
+          "values": [
+            {
+              "name": "TILE_OFFSET_AXIS_HORIZONTAL",
+              "value": "0"
+            },
+            {
+              "name": "TILE_OFFSET_AXIS_VERTICAL",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "name": "CellNeighbor",
+          "values": [
+            {
+              "name": "CELL_NEIGHBOR_RIGHT_SIDE",
+              "value": "0"
+            },
+            {
+              "name": "CELL_NEIGHBOR_RIGHT_CORNER",
+              "value": "1"
+            },
+            {
+              "name": "CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE",
+              "value": "2"
+            },
+            {
+              "name": "CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER",
+              "value": "3"
+            },
+            {
+              "name": "CELL_NEIGHBOR_BOTTOM_SIDE",
+              "value": "4"
+            },
+            {
+              "name": "CELL_NEIGHBOR_BOTTOM_CORNER",
+              "value": "5"
+            },
+            {
+              "name": "CELL_NEIGHBOR_BOTTOM_LEFT_SIDE",
+              "value": "6"
+            },
+            {
+              "name": "CELL_NEIGHBOR_BOTTOM_LEFT_CORNER",
+              "value": "7"
+            },
+            {
+              "name": "CELL_NEIGHBOR_LEFT_SIDE",
+              "value": "8"
+            },
+            {
+              "name": "CELL_NEIGHBOR_LEFT_CORNER",
+              "value": "9"
+            },
+            {
+              "name": "CELL_NEIGHBOR_TOP_LEFT_SIDE",
+              "value": "10"
+            },
+            {
+              "name": "CELL_NEIGHBOR_TOP_LEFT_CORNER",
+              "value": "11"
+            },
+            {
+              "name": "CELL_NEIGHBOR_TOP_SIDE",
+              "value": "12"
+            },
+            {
+              "name": "CELL_NEIGHBOR_TOP_CORNER",
+              "value": "13"
+            },
+            {
+              "name": "CELL_NEIGHBOR_TOP_RIGHT_SIDE",
+              "value": "14"
+            },
+            {
+              "name": "CELL_NEIGHBOR_TOP_RIGHT_CORNER",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "TerrainMode",
+          "values": [
+            {
+              "name": "TERRAIN_MODE_MATCH_CORNERS_AND_SIDES",
+              "value": "0"
+            },
+            {
+              "name": "TERRAIN_MODE_MATCH_CORNERS",
+              "value": "1"
+            },
+            {
+              "name": "TERRAIN_MODE_MATCH_SIDES",
+              "value": "2"
+            }
+          ]
+        }
+      ]
+    },
+    "TileSetAtlasSource": {
+      "name": "TileSetAtlasSource",
+      "inherits": "TileSetSource",
+      "description": "Exposes a 2D atlas texture as a set of tiles for a [TileSet] resource.",
+      "methods": [
+        "clear_tiles_outside_texture",
+        "create_alternative_tile",
+        "create_tile",
+        "get_atlas_grid_size",
+        "get_next_alternative_tile_id",
+        "get_runtime_texture",
+        "get_runtime_tile_texture_region",
+        "get_tile_animation_columns",
+        "get_tile_animation_frame_duration",
+        "get_tile_animation_frames_count",
+        "get_tile_animation_mode",
+        "get_tile_animation_separation",
+        "get_tile_animation_speed",
+        "get_tile_animation_total_duration",
+        "get_tile_at_coords",
+        "get_tile_data",
+        "get_tile_size_in_atlas",
+        "get_tile_texture_region",
+        "get_tiles_to_be_removed_on_change",
+        "has_room_for_tile",
+        "has_tiles_outside_texture",
+        "move_tile_in_atlas",
+        "remove_alternative_tile",
+        "remove_tile",
+        "set_alternative_tile_id",
+        "set_tile_animation_columns",
+        "set_tile_animation_frame_duration",
+        "set_tile_animation_frames_count",
+        "set_tile_animation_mode",
+        "set_tile_animation_separation",
+        "set_tile_animation_speed",
+        "set_margins",
+        "get_margins",
+        "set_separation",
+        "get_separation",
+        "set_texture",
+        "get_texture",
+        "set_texture_region_size",
+        "get_texture_region_size",
+        "set_use_texture_padding",
+        "get_use_texture_padding"
+      ],
+      "properties": [
+        "margins",
+        "separation",
+        "texture",
+        "texture_region_size",
+        "use_texture_padding"
+      ],
+      "signals": [],
+      "constants": [
+        "TRANSFORM_FLIP_H",
+        "TRANSFORM_FLIP_V",
+        "TRANSFORM_TRANSPOSE"
+      ],
+      "enums": [
+        {
+          "name": "TileAnimationMode",
+          "values": [
+            {
+              "name": "TILE_ANIMATION_MODE_DEFAULT",
+              "value": "0"
+            },
+            {
+              "name": "TILE_ANIMATION_MODE_RANDOM_START_TIMES",
+              "value": "1"
+            },
+            {
+              "name": "TILE_ANIMATION_MODE_MAX",
+              "value": "2"
+            }
+          ]
+        }
+      ]
+    },
+    "TileSetScenesCollectionSource": {
+      "name": "TileSetScenesCollectionSource",
+      "inherits": "TileSetSource",
+      "description": "Exposes a set of scenes as tiles for a [TileSet] resource.",
+      "methods": [
+        "create_scene_tile",
+        "get_next_scene_tile_id",
+        "get_scene_tile_display_placeholder",
+        "get_scene_tile_id",
+        "get_scene_tile_scene",
+        "get_scene_tiles_count",
+        "has_scene_tile_id",
+        "remove_scene_tile",
+        "set_scene_tile_display_placeholder",
+        "set_scene_tile_id",
+        "set_scene_tile_scene"
+      ],
+      "properties": [],
+      "signals": [],
+      "constants": [],
+      "enums": []
+    },
+    "TileSetSource": {
+      "name": "TileSetSource",
+      "inherits": "Resource",
+      "description": "Exposes a set of tiles for a [TileSet] resource.",
+      "methods": [
+        "get_alternative_tile_id",
+        "get_alternative_tiles_count",
+        "get_tile_id",
+        "get_tiles_count",
+        "has_alternative_tile",
+        "has_tile"
+      ],
       "properties": [],
       "signals": [],
       "constants": [],
@@ -61531,6 +63047,65 @@
             {
               "name": "IGD_STATUS_UNKNOWN_ERROR",
               "value": "9"
+            }
+          ]
+        }
+      ]
+    },
+    "VisionOSXRInterface": {
+      "name": "VisionOSXRInterface",
+      "inherits": "XRInterface",
+      "description": "visionOS XR implementation for rendering in immersive mode, hand tracking, and controller tracking.",
+      "methods": [
+        "set_immersion_style",
+        "get_immersion_style",
+        "set_persistent_system_overlays",
+        "get_persistent_system_overlays",
+        "set_upper_limb_visibility",
+        "get_upper_limb_visibility",
+        "set_play_area_mode",
+        "get_play_area_mode"
+      ],
+      "properties": [
+        "immersion_style",
+        "persistent_system_overlays",
+        "upper_limb_visibility",
+        "xr_play_area_mode"
+      ],
+      "signals": [],
+      "constants": [],
+      "enums": [
+        {
+          "name": "ImmersionStyle",
+          "values": [
+            {
+              "name": "IMMERSION_STYLE_FULL",
+              "value": "0"
+            },
+            {
+              "name": "IMMERSION_STYLE_MIXED",
+              "value": "1"
+            },
+            {
+              "name": "IMMERSION_STYLE_PROGRESSIVE",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "name": "Visibility",
+          "values": [
+            {
+              "name": "VISIBILITY_AUTOMATIC",
+              "value": "0"
+            },
+            {
+              "name": "VISIBILITY_VISIBLE",
+              "value": "1"
+            },
+            {
+              "name": "VISIBILITY_HIDDEN",
+              "value": "2"
             }
           ]
         }
@@ -65436,6 +67011,8 @@
         "is_input_source_active",
         "is_session_supported",
         "set_display_refresh_rate",
+        "set_disable_webxr_layers",
+        "get_disable_webxr_layers",
         "get_enabled_features",
         "set_optional_features",
         "get_optional_features",
@@ -65449,6 +67026,7 @@
         "get_visibility_state"
       ],
       "properties": [
+        "disable_webxr_layers",
         "enabled_features",
         "optional_features",
         "reference_space_type",
@@ -65677,6 +67255,7 @@
         "gradle_build/export_format",
         "gradle_build/gradle_build_directory",
         "gradle_build/min_sdk",
+        "gradle_build/minification",
         "gradle_build/target_sdk",
         "gradle_build/use_gradle_build",
         "graphics/opengl_debug",
@@ -66139,6 +67718,7 @@
         "custom_template/debug",
         "custom_template/release",
         "debug/export_console_wrapper",
+        "debug/export_debug_symbols",
         "shader_baker/enabled",
         "ssh_remote_deploy/cleanup_script",
         "ssh_remote_deploy/enabled",
@@ -66211,6 +67791,7 @@
         "custom_template/debug",
         "custom_template/release",
         "debug/export_console_wrapper",
+        "debug/export_debug_symbols",
         "display/high_res",
         "export/distribution_type",
         "notarization/api_key",
@@ -66409,6 +67990,7 @@
       "methods": [],
       "properties": [
         "application/additional_plist_content",
+        "application/app_role",
         "application/app_store_team_id",
         "application/bundle_identifier",
         "application/code_sign_identity_debug",
@@ -66418,6 +68000,7 @@
         "application/export_method_release",
         "application/export_project_only",
         "application/icon_interpolation",
+        "application/immersion_style",
         "application/min_visionos_version",
         "application/provisioning_profile_specifier_debug",
         "application/provisioning_profile_specifier_release",
@@ -66429,8 +68012,6 @@
         "architectures/arm64",
         "capabilities/access_wifi",
         "capabilities/additional",
-        "capabilities/performance_a12",
-        "capabilities/performance_gaming_tier",
         "custom_template/debug",
         "custom_template/release",
         "entitlements/additional",
@@ -66440,7 +68021,12 @@
         "icons/icon_1024x1024",
         "icons/icon_1024x1024_dark",
         "icons/icon_1024x1024_tinted",
+        "icons/icon_back_layer_1024x1024",
+        "icons/icon_front_layer_1024x1024",
+        "icons/icon_middle_layer_1024x1024",
         "modules/camera",
+        "privacy/accessory_tracking_usage_description",
+        "privacy/accessory_tracking_usage_description_localized",
         "privacy/active_keyboard_access_reasons",
         "privacy/camera_usage_description",
         "privacy/camera_usage_description_localized",
@@ -66586,6 +68172,8 @@
         "privacy/collected_data/user_id/used_for_tracking",
         "privacy/disk_space_access_reasons",
         "privacy/file_timestamp_access_reasons",
+        "privacy/hand_tracking_usage_description",
+        "privacy/hand_tracking_usage_description_localized",
         "privacy/microphone_usage_description",
         "privacy/microphone_usage_description_localized",
         "privacy/photolibrary_usage_description",
@@ -66670,6 +68258,7 @@
         "custom_template/debug",
         "custom_template/release",
         "debug/export_console_wrapper",
+        "debug/export_debug_symbols",
         "shader_baker/enabled",
         "ssh_remote_deploy/cleanup_script",
         "ssh_remote_deploy/enabled",
@@ -68557,8 +70146,12 @@
           "value": "44"
         },
         {
-          "name": "PROPERTY_HINT_MAX",
+          "name": "PROPERTY_HINT_AUDIO_BUS",
           "value": "45"
+        },
+        {
+          "name": "PROPERTY_HINT_MAX",
+          "value": "46"
         }
       ]
     },
@@ -69194,6 +70787,10 @@
     {
       "name": "TextServerManager",
       "type": "TextServerManager"
+    },
+    {
+      "name": "TextureStreaming",
+      "type": "TextureStreaming"
     },
     {
       "name": "ThemeDB",

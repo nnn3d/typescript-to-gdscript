@@ -105,3 +105,8 @@ declare class EditorNode3DGizmoPlugin extends Resource {
    */
   get_material(name: string | NodePath, gizmo?: EditorNode3DGizmo): StandardMaterial3D | null;
 }
+
+declare namespace EditorNode3DGizmoPlugin {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

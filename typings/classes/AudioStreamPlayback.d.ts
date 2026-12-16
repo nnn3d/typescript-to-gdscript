@@ -67,3 +67,7 @@ declare class AudioStreamPlayback extends RefCounted {
   /** Stops the stream. */
   stop(): void;
 }
+
+declare namespace AudioStreamPlayback {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

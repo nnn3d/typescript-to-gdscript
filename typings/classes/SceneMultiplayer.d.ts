@@ -64,7 +64,7 @@ declare class SceneMultiplayer extends MultiplayerAPI {
    * Mark the authentication step as completed for the remote peer identified by `id`. The {@link MultiplayerAPI.peer_connected} signal will be emitted for this peer once the remote side also completes the authentication. No further authentication messages are expected to be received from this peer.
    * If a peer disconnects before completing authentication, either due to a network issue, the {@link auth_timeout} expiring, or manually calling {@link disconnect_peer}, the {@link peer_authentication_failed} signal will be emitted instead of {@link MultiplayerAPI.peer_disconnected}.
    */
-  complete_auth(id: int): int;
+  complete_auth(id: int): Error;
   /**
    * Disconnects the peer identified by `id`, removing it from the list of connected peers, and closing the underlying connection with it.
    */
@@ -74,11 +74,11 @@ declare class SceneMultiplayer extends MultiplayerAPI {
   /**
    * Sends the specified `data` to the remote peer identified by `id` as part of an authentication message. This can be used to authenticate peers, and control when {@link MultiplayerAPI.peer_connected} is emitted (and the remote peer accepted as one of the connected peers).
    */
-  send_auth(id: int, data: PackedByteArray | Array<unknown>): int;
+  send_auth(id: int, data: PackedByteArray | Array<unknown>): Error;
   /**
    * Sends the given raw `bytes` to a specific peer identified by `id` (see {@link MultiplayerPeer.set_target_peer}). Default ID is `0`, i.e. broadcast to all peers.
    */
-  send_bytes(bytes: PackedByteArray | Array<unknown>, id?: int, mode?: int, channel?: int): int;
+  send_bytes(bytes: PackedByteArray | Array<unknown>, id?: int, mode?: _GDNativeEnums.MultiplayerPeer.TransferMode, channel?: int): Error;
 
   /**
    * Emitted when this MultiplayerAPI's {@link MultiplayerAPI.multiplayer_peer} connects to a new peer and a valid {@link auth_callback} is set. In this case, the {@link MultiplayerAPI.peer_connected} will not be emitted until {@link complete_auth} is called with given peer `id`. While in this state, the peer will not be included in the list returned by {@link MultiplayerAPI.get_peers} (but in the one returned by {@link get_authenticating_peers}), and only authentication data will be sent or received. See {@link send_auth} for sending authentication data.
@@ -92,4 +92,9 @@ declare class SceneMultiplayer extends MultiplayerAPI {
    * Emitted when this MultiplayerAPI's {@link MultiplayerAPI.multiplayer_peer} receives a `packet` with custom data (see {@link send_bytes}). ID is the peer ID of the peer that sent the packet.
    */
   peer_packet: Signal<[int, PackedByteArray]>;
+}
+
+declare namespace SceneMultiplayer {
+  export type RPCMode = _GDNativeEnums.MultiplayerAPI.RPCMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

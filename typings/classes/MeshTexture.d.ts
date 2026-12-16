@@ -17,3 +17,8 @@ declare class MeshTexture extends Texture2D {
   set_mesh(value: Mesh | null): void;
   get_mesh(): Mesh | null;
 }
+
+declare namespace MeshTexture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

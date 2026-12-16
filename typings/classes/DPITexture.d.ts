@@ -46,3 +46,10 @@ declare class DPITexture extends Texture2D {
   /** Sets this SVG texture's source code. */
   set_source(source: string | NodePath): void;
 }
+
+declare interface DPITexture extends _GDGetClassStaticProps<typeof DPITexture> {}
+
+declare namespace DPITexture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

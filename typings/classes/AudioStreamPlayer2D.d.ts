@@ -31,7 +31,7 @@ declare class AudioStreamPlayer2D extends Node2D {
   /**
    * The playback type of the stream player. If set other than to the default value, it will force that playback type.
    */
-  playback_type: int;
+  playback_type: _GDNativeEnums.AudioServer.PlaybackType;
   /** If `true`, audio is playing or is queued to be played (see {@link play}). */
   playing: boolean;
   /** The {@link AudioStream} object to be played. */
@@ -61,8 +61,8 @@ declare class AudioStreamPlayer2D extends Node2D {
   get_panning_strength(): float;
   set_pitch_scale(value: float): void;
   get_pitch_scale(): float;
-  set_playback_type(value: int): void;
-  get_playback_type(): int;
+  set_playback_type(value: _GDNativeEnums.AudioServer.PlaybackType): void;
+  get_playback_type(): _GDNativeEnums.AudioServer.PlaybackType;
   set_playing(value: boolean): void;
   is_playing(): boolean;
   set_stream(value: AudioStream | null): void;
@@ -93,4 +93,19 @@ declare class AudioStreamPlayer2D extends Node2D {
 
   /** Emitted when the audio stops playing. */
   finished: Signal<[]>;
+}
+
+declare namespace AudioStreamPlayer2D {
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

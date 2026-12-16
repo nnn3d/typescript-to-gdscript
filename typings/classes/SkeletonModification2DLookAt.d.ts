@@ -46,3 +46,8 @@ declare class SkeletonModification2DLookAt extends SkeletonModification2D {
    */
   set_enable_constraint(enable_constraint: boolean): void;
 }
+
+declare namespace SkeletonModification2DLookAt {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

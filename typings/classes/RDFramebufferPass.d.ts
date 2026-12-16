@@ -31,3 +31,9 @@ declare class RDFramebufferPass extends RefCounted {
   /** Attachment is unused. */
   static readonly ATTACHMENT_UNUSED: int;
 }
+
+declare interface RDFramebufferPass extends _GDGetClassStaticProps<typeof RDFramebufferPass> {}
+
+declare namespace RDFramebufferPass {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -8,3 +8,9 @@ declare class VisualShaderNodeParameterRef extends VisualShaderNode {
   set_parameter_name(value: string | NodePath): void;
   get_parameter_name(): string;
 }
+
+declare namespace VisualShaderNodeParameterRef {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

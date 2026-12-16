@@ -16,7 +16,7 @@ declare class PacketPeer extends RefCounted {
   /** Gets a raw packet. */
   get_packet(): PackedByteArray;
   /** Returns the error state of the last packet received (via {@link get_packet} and {@link get_var}). */
-  get_packet_error(): int;
+  get_packet_error(): Error;
   /**
    * Gets a Variant. If `allow_objects` is `true`, decoding objects is allowed.
    * Internally, this uses the same decoding mechanism as the {@link @GlobalScope.bytes_to_var} method.
@@ -24,10 +24,14 @@ declare class PacketPeer extends RefCounted {
    */
   get_var(allow_objects?: boolean): unknown;
   /** Sends a raw packet. */
-  put_packet(buffer: PackedByteArray | Array<unknown>): int;
+  put_packet(buffer: PackedByteArray | Array<unknown>): Error;
   /**
    * Sends a {@link Variant} as a packet. If `full_objects` is `true`, encoding objects is allowed (and can potentially include code).
    * Internally, this uses the same encoding mechanism as the {@link @GlobalScope.var_to_bytes} method.
    */
-  put_var(var_: unknown, full_objects?: boolean): int;
+  put_var(var_: unknown, full_objects?: boolean): Error;
+}
+
+declare namespace PacketPeer {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

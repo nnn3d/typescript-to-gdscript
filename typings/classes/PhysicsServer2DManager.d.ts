@@ -12,5 +12,10 @@ declare interface PhysicsServer2DManager extends GodotObject {
    */
   set_default_server(name: string | NodePath, priority: int): void;
 }
-declare const PhysicsServer2DManager: PhysicsServer2DManager;
+declare const PhysicsServer2DManager: PhysicsServer2DManager & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace PhysicsServer2DManager {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

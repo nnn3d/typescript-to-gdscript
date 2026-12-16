@@ -58,6 +58,11 @@ declare class Theme extends Resource {
    */
   clear_icon(name: string, theme_type: string): void;
   /**
+   * Removes the sound property defined by `name` and `theme_type`, if it exists.
+   * Fails if it doesn't exist. Use {@link has_sound} to check for existence.
+   */
+  clear_sound(name: string, theme_type: string): void;
+  /**
    * Removes the {@link StyleBox} property defined by `name` and `theme_type`, if it exists.
    * Fails if it doesn't exist. Use {@link has_stylebox} to check for existence.
    */
@@ -67,7 +72,7 @@ declare class Theme extends Resource {
    * Fails if it doesn't exist. Use {@link has_theme_item} to check for existence.
    * **Note:** This method is analogous to calling the corresponding data type specific method, but can be used for more generalized logic.
    */
-  clear_theme_item(data_type: int, name: string, theme_type: string): void;
+  clear_theme_item(data_type: _GDNativeEnums.Theme.DataType, name: string, theme_type: string): void;
   /** Unmarks `theme_type` as being a variation of another theme type. See {@link set_type_variation}. */
   clear_type_variation(theme_type: string): void;
   /**
@@ -138,6 +143,19 @@ declare class Theme extends Resource {
    */
   get_icon_type_list(): PackedStringArray;
   /**
+   * Returns the sound property defined by `name` and `theme_type`, if it exists.
+   * Returns the engine fallback sound value if the property doesn't exist (see {@link ThemeDB.fallback_sound}). Use {@link has_sound} to check for existence.
+   */
+  get_sound(name: string, theme_type: string): AudioStream | null;
+  /**
+   * Returns a list of names for sound properties defined with `theme_type`. Use {@link get_sound_type_list} to get a list of possible theme type names.
+   */
+  get_sound_list(theme_type: string | NodePath): PackedStringArray;
+  /**
+   * Returns a list of all unique theme type names for sound properties. Use {@link get_type_list} to get a list of all unique theme types.
+   */
+  get_sound_type_list(): PackedStringArray;
+  /**
    * Returns the {@link StyleBox} property defined by `name` and `theme_type`, if it exists.
    * Returns the engine fallback stylebox value if the property doesn't exist (see {@link ThemeDB.fallback_stylebox}). Use {@link has_stylebox} to check for existence.
    */
@@ -155,17 +173,17 @@ declare class Theme extends Resource {
    * Returns the engine fallback value if the property doesn't exist (see {@link ThemeDB}). Use {@link has_theme_item} to check for existence.
    * **Note:** This method is analogous to calling the corresponding data type specific method, but can be used for more generalized logic.
    */
-  get_theme_item(data_type: int, name: string, theme_type: string): unknown;
+  get_theme_item(data_type: _GDNativeEnums.Theme.DataType, name: string, theme_type: string): unknown;
   /**
    * Returns a list of names for properties of `data_type` defined with `theme_type`. Use {@link get_theme_item_type_list} to get a list of possible theme type names.
    * **Note:** This method is analogous to calling the corresponding data type specific method, but can be used for more generalized logic.
    */
-  get_theme_item_list(data_type: int, theme_type: string | NodePath): PackedStringArray;
+  get_theme_item_list(data_type: _GDNativeEnums.Theme.DataType, theme_type: string | NodePath): PackedStringArray;
   /**
    * Returns a list of all unique theme type names for `data_type` properties. Use {@link get_type_list} to get a list of all unique theme types.
    * **Note:** This method is analogous to calling the corresponding data type specific method, but can be used for more generalized logic.
    */
-  get_theme_item_type_list(data_type: int): PackedStringArray;
+  get_theme_item_type_list(data_type: _GDNativeEnums.Theme.DataType): PackedStringArray;
   /**
    * Returns a list of all unique theme type names. Use the appropriate `get_*_type_list` method to get a list of unique theme types for a single data type.
    */
@@ -217,6 +235,11 @@ declare class Theme extends Resource {
    */
   has_icon(name: string, theme_type: string): boolean;
   /**
+   * Returns `true` if the sound property defined by `name` and `theme_type` exists.
+   * Returns `false` if it doesn't exist. Use {@link set_sound} to define it.
+   */
+  has_sound(name: string, theme_type: string): boolean;
+  /**
    * Returns `true` if the {@link StyleBox} property defined by `name` and `theme_type` exists.
    * Returns `false` if it doesn't exist. Use {@link set_stylebox} to define it.
    */
@@ -226,7 +249,7 @@ declare class Theme extends Resource {
    * Returns `false` if it doesn't exist. Use {@link set_theme_item} to define it.
    * **Note:** This method is analogous to calling the corresponding data type specific method, but can be used for more generalized logic.
    */
-  has_theme_item(data_type: int, name: string, theme_type: string): boolean;
+  has_theme_item(data_type: _GDNativeEnums.Theme.DataType, name: string, theme_type: string): boolean;
   /** Returns `true` if `theme_type` is marked as a variation of `base_type`. */
   is_type_variation(theme_type: string, base_type: string): boolean;
   /**
@@ -264,6 +287,11 @@ declare class Theme extends Resource {
    */
   rename_icon(old_name: string, name: string, theme_type: string): void;
   /**
+   * Renames the sound property defined by `old_name` and `theme_type` to `name`, if it exists.
+   * Fails if it doesn't exist, or if a similar property with the new name already exists. Use {@link has_sound} to check for existence, and {@link clear_sound} to remove the existing property.
+   */
+  rename_sound(old_name: string, name: string, theme_type: string): void;
+  /**
    * Renames the {@link StyleBox} property defined by `old_name` and `theme_type` to `name`, if it exists.
    * Fails if it doesn't exist, or if a similar property with the new name already exists. Use {@link has_stylebox} to check for existence, and {@link clear_stylebox} to remove the existing property.
    */
@@ -273,7 +301,7 @@ declare class Theme extends Resource {
    * Fails if it doesn't exist, or if a similar property with the new name already exists. Use {@link has_theme_item} to check for existence, and {@link clear_theme_item} to remove the existing property.
    * **Note:** This method is analogous to calling the corresponding data type specific method, but can be used for more generalized logic.
    */
-  rename_theme_item(data_type: int, old_name: string, name: string, theme_type: string): void;
+  rename_theme_item(data_type: _GDNativeEnums.Theme.DataType, old_name: string, name: string, theme_type: string): void;
   /**
    * Renames the theme type `old_theme_type` to `theme_type`, if the old type exists and the new one doesn't exist.
    * **Note:** Renaming a theme type to an empty name or a variation to a type associated with a built-in class removes type variation connections in a way that cannot be undone by reversing the rename alone.
@@ -300,6 +328,10 @@ declare class Theme extends Resource {
    */
   set_icon(name: string, theme_type: string, texture: Texture2D): void;
   /**
+   * Creates or changes the value of the sound property defined by `name` and `theme_type`. Use {@link clear_sound} to remove the property.
+   */
+  set_sound(name: string, theme_type: string, sound: AudioStream): void;
+  /**
    * Creates or changes the value of the {@link StyleBox} property defined by `name` and `theme_type`. Use {@link clear_stylebox} to remove the property.
    */
   set_stylebox(name: string, theme_type: string, texture: StyleBox): void;
@@ -308,28 +340,52 @@ declare class Theme extends Resource {
    * Fails if the `value` type is not accepted by `data_type`.
    * **Note:** This method is analogous to calling the corresponding data type specific method, but can be used for more generalized logic.
    */
-  set_theme_item(data_type: int, name: string, theme_type: string, value: unknown): void;
+  set_theme_item(data_type: _GDNativeEnums.Theme.DataType, name: string, theme_type: string, value: unknown): void;
   /**
    * Marks `theme_type` as a variation of `base_type`.
    * This adds `theme_type` as a suggested option for {@link Control.theme_type_variation} on a {@link Control} that is of the `base_type` class.
    * Variations can also be nested, i.e. `base_type` can be another variation. If a chain of variations ends with a `base_type` matching the class of the {@link Control}, the whole chain is going to be suggested as options.
-   * **Note:** Suggestions only show up if this theme resource is set as the project default theme. See {@link ProjectSettings.gui/theme/custom}.
    */
   set_type_variation(theme_type: string, base_type: string): void;
 
   // enum DataType
   /** Theme's {@link Color} item type. */
-  static readonly DATA_TYPE_COLOR: int;
+  static readonly DATA_TYPE_COLOR: _GDNativeEnums.Theme.DataType;
   /** Theme's constant item type. */
-  static readonly DATA_TYPE_CONSTANT: int;
+  static readonly DATA_TYPE_CONSTANT: _GDNativeEnums.Theme.DataType;
   /** Theme's {@link Font} item type. */
-  static readonly DATA_TYPE_FONT: int;
+  static readonly DATA_TYPE_FONT: _GDNativeEnums.Theme.DataType;
   /** Theme's font size item type. */
-  static readonly DATA_TYPE_FONT_SIZE: int;
+  static readonly DATA_TYPE_FONT_SIZE: _GDNativeEnums.Theme.DataType;
   /** Theme's icon {@link Texture2D} item type. */
-  static readonly DATA_TYPE_ICON: int;
+  static readonly DATA_TYPE_ICON: _GDNativeEnums.Theme.DataType;
   /** Theme's {@link StyleBox} item type. */
-  static readonly DATA_TYPE_STYLEBOX: int;
+  static readonly DATA_TYPE_STYLEBOX: _GDNativeEnums.Theme.DataType;
+  /** Theme's {@link AudioStream} item type. */
+  static readonly DATA_TYPE_SOUND: _GDNativeEnums.Theme.DataType;
   /** Maximum value for the DataType enum. */
-  static readonly DATA_TYPE_MAX: int;
+  static readonly DATA_TYPE_MAX: _GDNativeEnums.Theme.DataType;
+  static readonly DataType: typeof _GDNativeEnums.Theme.DataType;
+  static readonly [__native_enum_qualifiers]: Record<"DataType" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface Theme extends _GDGetClassStaticProps<typeof Theme> {}
+
+declare namespace Theme {
+  export type DataType = _GDNativeEnums.Theme.DataType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Theme {
+  const enum DataType {
+    DATA_TYPE_COLOR = 0,
+    DATA_TYPE_CONSTANT = 1,
+    DATA_TYPE_FONT = 2,
+    DATA_TYPE_FONT_SIZE = 3,
+    DATA_TYPE_ICON = 4,
+    DATA_TYPE_STYLEBOX = 5,
+    DATA_TYPE_SOUND = 6,
+    DATA_TYPE_MAX = 7,
+  }
 }

@@ -1,10 +1,7 @@
 // AUTO-GENERATED from Godot class documentation.
 // Manual overrides applied from typings-overrides/*.d.ts
 
-/**
- * Application status indicator (aka notification area icon).
- * **Note:** Status indicator is implemented on macOS and Windows.
- */
+/** Application status indicator (also known as notification area icon, or tray icon). */
 declare class StatusIndicator extends Node {
   /** Status indicator icon. */
   icon: Texture2D | null;
@@ -33,4 +30,15 @@ declare class StatusIndicator extends Node {
 
   /** Emitted when the status indicator is pressed. */
   pressed: Signal<[int, Vector2i]>;
+}
+
+declare namespace StatusIndicator {
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

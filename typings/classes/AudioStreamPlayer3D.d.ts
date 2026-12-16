@@ -16,7 +16,7 @@ declare class AudioStreamPlayer3D extends Node3D {
   /**
    * Decides if audio should get quieter with distance linearly, quadratically, logarithmically, or not be affected by distance, effectively disabling attenuation.
    */
-  attenuation_model: int;
+  attenuation_model: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
   /** If `true`, audio plays when the AudioStreamPlayer3D node is added to scene tree. */
   autoplay: boolean;
   /**
@@ -28,7 +28,7 @@ declare class AudioStreamPlayer3D extends Node3D {
    * Decides in which step the Doppler effect should be calculated.
    * **Note:** If {@link doppler_tracking} is not {@link DOPPLER_TRACKING_DISABLED} but the current {@link Camera3D}/{@link AudioListener3D} has doppler tracking disabled, the Doppler effect will be heard but will not take the movement of the current listener into account. If accurate Doppler effect is desired, doppler tracking should be enabled on both the {@link AudioStreamPlayer3D} and the current {@link Camera3D}/{@link AudioListener3D}.
    */
-  doppler_tracking: int;
+  doppler_tracking: _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
   /** The angle in which the audio reaches a listener unattenuated. */
   emission_angle_degrees: float;
   /** If `true`, the audio should be attenuated according to the direction of the sound. */
@@ -58,7 +58,7 @@ declare class AudioStreamPlayer3D extends Node3D {
   /**
    * The playback type of the stream player. If set other than to the default value, it will force that playback type.
    */
-  playback_type: int;
+  playback_type: _GDNativeEnums.AudioServer.PlaybackType;
   /** If `true`, audio is playing or is queued to be played (see {@link play}). */
   playing: boolean;
   /** The {@link AudioStream} resource to be played. */
@@ -80,14 +80,14 @@ declare class AudioStreamPlayer3D extends Node3D {
   get_attenuation_filter_cutoff_hz(): float;
   set_attenuation_filter_db(value: float): void;
   get_attenuation_filter_db(): float;
-  set_attenuation_model(value: int): void;
-  get_attenuation_model(): int;
+  set_attenuation_model(value: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel): void;
+  get_attenuation_model(): _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
   set_autoplay(value: boolean): void;
   is_autoplay_enabled(): boolean;
   set_bus(value: string): void;
   get_bus(): string;
-  set_doppler_tracking(value: int): void;
-  get_doppler_tracking(): int;
+  set_doppler_tracking(value: _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking): void;
+  get_doppler_tracking(): _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
   set_emission_angle(value: float): void;
   get_emission_angle(): float;
   set_emission_angle_enabled(value: boolean): void;
@@ -104,8 +104,8 @@ declare class AudioStreamPlayer3D extends Node3D {
   get_panning_strength(): float;
   set_pitch_scale(value: float): void;
   get_pitch_scale(): float;
-  set_playback_type(value: int): void;
-  get_playback_type(): int;
+  set_playback_type(value: _GDNativeEnums.AudioServer.PlaybackType): void;
+  get_playback_type(): _GDNativeEnums.AudioServer.PlaybackType;
   set_playing(value: boolean): void;
   is_playing(): boolean;
   set_stream(value: AudioStream | null): void;
@@ -141,22 +141,55 @@ declare class AudioStreamPlayer3D extends Node3D {
 
   // enum AttenuationModel
   /** Attenuation of loudness according to linear distance. */
-  static readonly ATTENUATION_INVERSE_DISTANCE: int;
+  static readonly ATTENUATION_INVERSE_DISTANCE: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
   /** Attenuation of loudness according to squared distance. */
-  static readonly ATTENUATION_INVERSE_SQUARE_DISTANCE: int;
+  static readonly ATTENUATION_INVERSE_SQUARE_DISTANCE: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
   /** Attenuation of loudness according to logarithmic distance. */
-  static readonly ATTENUATION_LOGARITHMIC: int;
+  static readonly ATTENUATION_LOGARITHMIC: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
   /**
    * No attenuation of loudness according to distance. The sound will still be heard positionally, unlike an {@link AudioStreamPlayer}. {@link ATTENUATION_DISABLED} can be combined with a {@link max_distance} value greater than `0.0` to achieve linear attenuation clamped to a sphere of a defined size.
    */
-  static readonly ATTENUATION_DISABLED: int;
+  static readonly ATTENUATION_DISABLED: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
   // enum DopplerTracking
   /** Disables doppler tracking. */
-  static readonly DOPPLER_TRACKING_DISABLED: int;
+  static readonly DOPPLER_TRACKING_DISABLED: _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
   /** Executes doppler tracking during process frames (see {@link Node.NOTIFICATION_INTERNAL_PROCESS}). */
-  static readonly DOPPLER_TRACKING_IDLE_STEP: int;
+  static readonly DOPPLER_TRACKING_IDLE_STEP: _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
   /**
    * Executes doppler tracking during physics frames (see {@link Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS}).
    */
-  static readonly DOPPLER_TRACKING_PHYSICS_STEP: int;
+  static readonly DOPPLER_TRACKING_PHYSICS_STEP: _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
+  static readonly AttenuationModel: typeof _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
+  static readonly DopplerTracking: typeof _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
+  static readonly [__native_enum_qualifiers]: Record<"AttenuationModel" | "DopplerTracking" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface AudioStreamPlayer3D extends _GDGetClassStaticProps<typeof AudioStreamPlayer3D> {}
+
+declare namespace AudioStreamPlayer3D {
+  export type AttenuationModel = _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
+  export type DopplerTracking = _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.AudioStreamPlayer3D {
+  const enum AttenuationModel {
+    ATTENUATION_INVERSE_DISTANCE = 0,
+    ATTENUATION_INVERSE_SQUARE_DISTANCE = 1,
+    ATTENUATION_LOGARITHMIC = 2,
+    ATTENUATION_DISABLED = 3,
+  }
+  const enum DopplerTracking {
+    DOPPLER_TRACKING_DISABLED = 0,
+    DOPPLER_TRACKING_IDLE_STEP = 1,
+    DOPPLER_TRACKING_PHYSICS_STEP = 2,
+  }
 }

@@ -52,6 +52,8 @@ func chase(node: Node2D):
 
 The class name becomes `class_name`, and `extends` works as in GDScript. Lifecycle methods (`_ready`, `_process`, `_physics_process`, `_input`, …) are ordinary methods: write them, and Godot calls them as usual. Fields become `var`s; see [Variables and types](/typescript-to-gdscript/guide/variables-and-types/) for the types.
 
+Use `this.queue_free()` to remove the current node at the end of the frame. Godot 4.8 rejects the `self.free()` generated from `this.free()`.
+
 ## Comments
 
 `//` comments become `#`, and a `/** … */` comment becomes a `##` doc comment, which Godot shows in inspector tooltips, as for `speed` above.

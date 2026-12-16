@@ -62,5 +62,10 @@ declare interface EngineDebugger extends GodotObject {
   /** Unregisters a profiler with given `name`. */
   unregister_profiler(name: string): void;
 }
-declare const EngineDebugger: EngineDebugger;
+declare const EngineDebugger: EngineDebugger & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace EngineDebugger {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

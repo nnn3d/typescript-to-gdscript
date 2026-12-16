@@ -23,7 +23,7 @@ declare class SurfaceTool extends RefCounted {
   /**
    * Called before adding any vertices. Takes the primitive type as an argument (e.g. {@link Mesh.PRIMITIVE_TRIANGLES}).
    */
-  begin(primitive: int): void;
+  begin(primitive: _GDNativeEnums.Mesh.PrimitiveType): void;
   /** Clear all information passed into the surface tool so far. */
   clear(): void;
   /**
@@ -40,7 +40,7 @@ declare class SurfaceTool extends RefCounted {
   /**
    * Creates this SurfaceTool from existing vertex arrays such as returned by {@link commit_to_arrays}, {@link Mesh.surface_get_arrays}, {@link Mesh.surface_get_blend_shape_arrays}, {@link ImporterMesh.get_surface_arrays}, and {@link ImporterMesh.get_surface_blend_shape_arrays}. `primitive_type` controls the type of mesh data, defaulting to {@link Mesh.PRIMITIVE_TRIANGLES}.
    */
-  create_from_arrays(arrays: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, primitive_type: int): void;
+  create_from_arrays(arrays: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, primitive_type?: _GDNativeEnums.Mesh.PrimitiveType): void;
   /**
    * Creates a vertex array from the specified blend shape of an existing {@link Mesh}. This can be used to extract a specific pose from a blend shape.
    */
@@ -66,15 +66,15 @@ declare class SurfaceTool extends RefCounted {
   /**
    * Returns the format for custom `channel_index` (currently up to 4). Returns {@link CUSTOM_MAX} if this custom channel is unused.
    */
-  get_custom_format(channel_index: int): int;
+  get_custom_format(channel_index: int): _GDNativeEnums.SurfaceTool.CustomFormat;
   /** Returns the type of mesh geometry, such as {@link Mesh.PRIMITIVE_TRIANGLES}. */
-  get_primitive_type(): int;
+  get_primitive_type(): _GDNativeEnums.Mesh.PrimitiveType;
   /**
    * By default, returns {@link SKIN_4_WEIGHTS} to indicate only 4 bone influences per vertex are used.
    * Returns {@link SKIN_8_WEIGHTS} if up to 8 influences are used.
    * **Note:** This function returns an enum, not the exact number of weights.
    */
-  get_skin_weight_count(): int;
+  get_skin_weight_count(): _GDNativeEnums.SurfaceTool.SkinWeightCount;
   /**
    * Shrinks the vertex array by creating an index array. This can improve performance by avoiding vertex reuse.
    */
@@ -99,7 +99,7 @@ declare class SurfaceTool extends RefCounted {
    * Sets the color format for this custom `channel_index`. Use {@link CUSTOM_MAX} to disable.
    * Must be invoked after {@link begin} and should be set before {@link commit} or {@link commit_to_arrays}.
    */
-  set_custom_format(channel_index: int, format: int): void;
+  set_custom_format(channel_index: int, format: _GDNativeEnums.SurfaceTool.CustomFormat): void;
   /** Sets {@link Material} to be used by the {@link Mesh} you are constructing. */
   set_material(material: Material): void;
   /**
@@ -111,7 +111,7 @@ declare class SurfaceTool extends RefCounted {
    * By default, only 4 bone influences are used ({@link SKIN_4_WEIGHTS}).
    * **Note:** This function takes an enum, not the exact number of weights.
    */
-  set_skin_weight_count(count: int): void;
+  set_skin_weight_count(count: _GDNativeEnums.SurfaceTool.SkinWeightCount): void;
   /**
    * Specifies the smooth group to use for the *next* vertex. If this is never called, all vertices will have the default smooth group of `0` and will be smoothed with adjacent vertices of the same group. To produce a mesh with flat normals, set the smooth group to `-1`.
    * **Note:** This function actually takes a `uint32_t`, so C# users should use `uint32.MaxValue` instead of `-1` to produce a mesh with flat normals.
@@ -139,40 +139,69 @@ declare class SurfaceTool extends RefCounted {
   /**
    * Limits range of data passed to {@link set_custom} to unsigned normalized 0 to 1 stored in 8 bits per channel. See {@link Mesh.ARRAY_CUSTOM_RGBA8_UNORM}.
    */
-  static readonly CUSTOM_RGBA8_UNORM: int;
+  static readonly CUSTOM_RGBA8_UNORM: _GDNativeEnums.SurfaceTool.CustomFormat;
   /**
    * Limits range of data passed to {@link set_custom} to signed normalized -1 to 1 stored in 8 bits per channel. See {@link Mesh.ARRAY_CUSTOM_RGBA8_SNORM}.
    */
-  static readonly CUSTOM_RGBA8_SNORM: int;
+  static readonly CUSTOM_RGBA8_SNORM: _GDNativeEnums.SurfaceTool.CustomFormat;
   /**
    * Stores data passed to {@link set_custom} as half precision floats, and uses only red and green color channels. See {@link Mesh.ARRAY_CUSTOM_RG_HALF}.
    */
-  static readonly CUSTOM_RG_HALF: int;
+  static readonly CUSTOM_RG_HALF: _GDNativeEnums.SurfaceTool.CustomFormat;
   /**
    * Stores data passed to {@link set_custom} as half precision floats and uses all color channels. See {@link Mesh.ARRAY_CUSTOM_RGBA_HALF}.
    */
-  static readonly CUSTOM_RGBA_HALF: int;
+  static readonly CUSTOM_RGBA_HALF: _GDNativeEnums.SurfaceTool.CustomFormat;
   /**
    * Stores data passed to {@link set_custom} as full precision floats, and uses only red color channel. See {@link Mesh.ARRAY_CUSTOM_R_FLOAT}.
    */
-  static readonly CUSTOM_R_FLOAT: int;
+  static readonly CUSTOM_R_FLOAT: _GDNativeEnums.SurfaceTool.CustomFormat;
   /**
    * Stores data passed to {@link set_custom} as full precision floats, and uses only red and green color channels. See {@link Mesh.ARRAY_CUSTOM_RG_FLOAT}.
    */
-  static readonly CUSTOM_RG_FLOAT: int;
+  static readonly CUSTOM_RG_FLOAT: _GDNativeEnums.SurfaceTool.CustomFormat;
   /**
    * Stores data passed to {@link set_custom} as full precision floats, and uses only red, green and blue color channels. See {@link Mesh.ARRAY_CUSTOM_RGB_FLOAT}.
    */
-  static readonly CUSTOM_RGB_FLOAT: int;
+  static readonly CUSTOM_RGB_FLOAT: _GDNativeEnums.SurfaceTool.CustomFormat;
   /**
    * Stores data passed to {@link set_custom} as full precision floats, and uses all color channels. See {@link Mesh.ARRAY_CUSTOM_RGBA_FLOAT}.
    */
-  static readonly CUSTOM_RGBA_FLOAT: int;
+  static readonly CUSTOM_RGBA_FLOAT: _GDNativeEnums.SurfaceTool.CustomFormat;
   /** Used to indicate a disabled custom channel. */
-  static readonly CUSTOM_MAX: int;
+  static readonly CUSTOM_MAX: _GDNativeEnums.SurfaceTool.CustomFormat;
   // enum SkinWeightCount
   /** Each individual vertex can be influenced by only 4 bone weights. */
-  static readonly SKIN_4_WEIGHTS: int;
+  static readonly SKIN_4_WEIGHTS: _GDNativeEnums.SurfaceTool.SkinWeightCount;
   /** Each individual vertex can be influenced by up to 8 bone weights. */
-  static readonly SKIN_8_WEIGHTS: int;
+  static readonly SKIN_8_WEIGHTS: _GDNativeEnums.SurfaceTool.SkinWeightCount;
+  static readonly CustomFormat: typeof _GDNativeEnums.SurfaceTool.CustomFormat;
+  static readonly SkinWeightCount: typeof _GDNativeEnums.SurfaceTool.SkinWeightCount;
+  static readonly [__native_enum_qualifiers]: Record<"CustomFormat" | "SkinWeightCount" | "ConnectFlags", true>;
+}
+
+declare interface SurfaceTool extends _GDGetClassStaticProps<typeof SurfaceTool> {}
+
+declare namespace SurfaceTool {
+  export type CustomFormat = _GDNativeEnums.SurfaceTool.CustomFormat;
+  export type SkinWeightCount = _GDNativeEnums.SurfaceTool.SkinWeightCount;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.SurfaceTool {
+  const enum CustomFormat {
+    CUSTOM_RGBA8_UNORM = 0,
+    CUSTOM_RGBA8_SNORM = 1,
+    CUSTOM_RG_HALF = 2,
+    CUSTOM_RGBA_HALF = 3,
+    CUSTOM_R_FLOAT = 4,
+    CUSTOM_RG_FLOAT = 5,
+    CUSTOM_RGB_FLOAT = 6,
+    CUSTOM_RGBA_FLOAT = 7,
+    CUSTOM_MAX = 8,
+  }
+  const enum SkinWeightCount {
+    SKIN_4_WEIGHTS = 0,
+    SKIN_8_WEIGHTS = 1,
+  }
 }

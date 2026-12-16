@@ -4,7 +4,7 @@
 /** Container for {@link Animation} resources. */
 declare class AnimationLibrary extends Resource {
   /** Adds the `animation` to the library, accessible by the key `name`. */
-  add_animation(name: string, animation: Animation): int;
+  add_animation(name: string, animation: Animation): Error;
   /**
    * Returns the {@link Animation} with the key `name`. If the animation does not exist, `null` is returned and an error is logged.
    */
@@ -31,4 +31,9 @@ declare class AnimationLibrary extends Resource {
   animation_removed: Signal<[string]>;
   /** Emitted when the key for an {@link Animation} is changed, from `old_name` to `new_name`. */
   animation_renamed: Signal<[string, string]>;
+}
+
+declare namespace AnimationLibrary {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

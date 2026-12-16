@@ -21,3 +21,8 @@ declare class ArrayOccluder3D extends Occluder3D {
    */
   set_arrays(vertices: PackedVector3Array | Array<unknown>, indices: PackedInt32Array | Array<unknown>): void;
 }
+
+declare namespace ArrayOccluder3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

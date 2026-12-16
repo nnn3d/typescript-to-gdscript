@@ -17,7 +17,7 @@ declare class OpenXRSpatialAnchorCapability extends OpenXRExtensionWrapper {
    * Creates a new persistence context for storing persistent data.
    * **Note:** This is an asynchronous method and returns an {@link OpenXRFutureResult} object with which to track the status, discarding this object will not cancel the creation process. On success `user_callback` will be called if specified. The result value for this function is the {@link RID} for our persistence context.
    */
-  create_persistence_context(scope: int, user_callback?: Callable): OpenXRFutureResult | null;
+  create_persistence_context(scope: _GDNativeEnums.OpenXRSpatialAnchorCapability.PersistenceScope, user_callback?: Callable): OpenXRFutureResult | null;
   /**
    * Calls {@link OpenXRSpatialEntityExtension.update_spatial_entities} and {@link OpenXRSpatialEntityExtension.query_snapshot} with the anchor entities associated with `spatial_context`.
    * `component_data` are the {@link OpenXRSpatialComponentData}s to update for this anchor capability.
@@ -36,7 +36,7 @@ declare class OpenXRSpatialAnchorCapability extends OpenXRExtensionWrapper {
    * Returns `true` if this persistence scope is supported by our spatial anchor capability.
    * **Note:** Only valid after an OpenXR instance has been created.
    */
-  is_persistence_scope_supported(scope: int): boolean;
+  is_persistence_scope_supported(scope: _GDNativeEnums.OpenXRSpatialAnchorCapability.PersistenceScope): boolean;
   /**
    * Returns `true` if spatial anchors are supported by the hardware. Only returns a valid value after OpenXR has been initialized.
    */
@@ -73,9 +73,25 @@ declare class OpenXRSpatialAnchorCapability extends OpenXRExtensionWrapper {
   /**
    * Provides the application with read-only access (i.e. application cannot modify this scope) to spatial entities persisted and managed by the system. The application can use the UUID in the persistence component for this scope to correlate entities across spatial contexts and device reboots.
    */
-  static readonly PERSISTENCE_SCOPE_SYSTEM_MANAGED: int;
+  static readonly PERSISTENCE_SCOPE_SYSTEM_MANAGED: _GDNativeEnums.OpenXRSpatialAnchorCapability.PersistenceScope;
   /**
    * Persistence operations and data access is limited to spatial anchors, on the same device, for the same user and same app (using {@link persist_anchor} and {@link unpersist_anchor} functions)
    */
-  static readonly PERSISTENCE_SCOPE_LOCAL_ANCHORS: int;
+  static readonly PERSISTENCE_SCOPE_LOCAL_ANCHORS: _GDNativeEnums.OpenXRSpatialAnchorCapability.PersistenceScope;
+  static readonly PersistenceScope: typeof _GDNativeEnums.OpenXRSpatialAnchorCapability.PersistenceScope;
+  static readonly [__native_enum_qualifiers]: Record<"PersistenceScope" | "ConnectFlags", true>;
+}
+
+declare interface OpenXRSpatialAnchorCapability extends _GDGetClassStaticProps<typeof OpenXRSpatialAnchorCapability> {}
+
+declare namespace OpenXRSpatialAnchorCapability {
+  export type PersistenceScope = _GDNativeEnums.OpenXRSpatialAnchorCapability.PersistenceScope;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.OpenXRSpatialAnchorCapability {
+  const enum PersistenceScope {
+    PERSISTENCE_SCOPE_SYSTEM_MANAGED = 1,
+    PERSISTENCE_SCOPE_LOCAL_ANCHORS = 1000781000,
+  }
 }

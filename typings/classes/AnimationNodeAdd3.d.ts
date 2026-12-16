@@ -4,3 +4,9 @@
 /** Blends two of three animations additively inside of an {@link AnimationNodeBlendTree}. */
 declare class AnimationNodeAdd3 extends AnimationNodeSync {
 }
+
+declare namespace AnimationNodeAdd3 {
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

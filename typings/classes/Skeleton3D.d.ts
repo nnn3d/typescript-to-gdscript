@@ -9,7 +9,7 @@ declare class Skeleton3D extends Node3D {
    */
   animate_physical_bones: boolean;
   /** Sets the processing timing for the Modifier. */
-  modifier_callback_mode_process: int;
+  modifier_callback_mode_process: _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
   /**
    * Multiplies the 3D position track animation.
    * **Note:** Unless this value is `1.0`, the key value in animation will not match the actual position value.
@@ -21,8 +21,8 @@ declare class Skeleton3D extends Node3D {
   show_rest_only: boolean;
   set_animate_physical_bones(value: boolean): void;
   get_animate_physical_bones(): boolean;
-  set_modifier_callback_mode_process(value: int): void;
-  get_modifier_callback_mode_process(): int;
+  set_modifier_callback_mode_process(value: _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess): void;
+  get_modifier_callback_mode_process(): _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
   set_motion_scale(value: float): void;
   get_motion_scale(): float;
   set_show_rest_only(value: boolean): void;
@@ -87,7 +87,7 @@ declare class Skeleton3D extends Node3D {
    */
   get_bone_pose(bone_idx: int): Transform3D;
   /**
-   * Returns the pose position of the bone at `bone_idx`. The returned {@link Vector3} is in the local coordinate space of the {@link Skeleton3D} node.
+   * Returns the pose position of the bone at `bone_idx`. The returned {@link Vector3} is in the local coordinate space of the bone's parent, or of the {@link Skeleton3D} node if the bone has no parent.
    */
   get_bone_pose_position(bone_idx: int): Vector3;
   /**
@@ -98,6 +98,8 @@ declare class Skeleton3D extends Node3D {
   get_bone_pose_scale(bone_idx: int): Vector3;
   /** Returns the rest transform for a bone `bone_idx`. */
   get_bone_rest(bone_idx: int): Transform3D;
+  /** Returns the skin scale of the bone at `bone_idx`. */
+  get_bone_skin_scale(bone_idx: int): Vector3;
   /**
    * Returns all bone names concatenated with commas (`,`) as a single {@link StringName}.
    * It is useful to set it as a hint for the enum property.
@@ -139,9 +141,9 @@ declare class Skeleton3D extends Node3D {
   /** Binds the given Skin to the Skeleton. */
   register_skin(skin: Skin): SkinReference;
   /** Sets the bone pose to rest for `bone_idx`. */
-  reset_bone_pose(bone_idx: int): void;
+  reset_bone_pose(bone_idx: int, reset_bone_skin_scale?: boolean): void;
   /** Sets all bone poses to rests. */
-  reset_bone_poses(): void;
+  reset_bone_poses(reset_bone_skin_scale?: boolean): void;
   /** Disables the pose for the bone at `bone_idx` if `false`, enables the bone pose if `true`. */
   set_bone_enabled(bone_idx: int, enabled?: boolean): void;
   /**
@@ -167,7 +169,7 @@ declare class Skeleton3D extends Node3D {
   /** Sets the pose transform, `pose`, for the bone at `bone_idx`. */
   set_bone_pose(bone_idx: int, pose: Transform3D | Projection): void;
   /**
-   * Sets the pose position of the bone at `bone_idx` to `position`. `position` is a {@link Vector3} describing a position local to the {@link Skeleton3D} node.
+   * Sets the pose position of the bone at `bone_idx` to `position`. `position` is a {@link Vector3} describing a position in the local coordinate space of the bone's parent, or of the {@link Skeleton3D} node if the bone has no parent.
    */
   set_bone_pose_position(bone_idx: int, position: Vector3 | Vector3i): void;
   /**
@@ -178,6 +180,12 @@ declare class Skeleton3D extends Node3D {
   set_bone_pose_scale(bone_idx: int, scale: Vector3 | Vector3i): void;
   /** Sets the rest transform for bone `bone_idx`. */
   set_bone_rest(bone_idx: int, rest: Transform3D | Projection): void;
+  /**
+   * Sets the skin scale of the bone at `bone_idx` to `skin_scale`. This scale does not affect bone children. This is useful for modifying the visual thickness of a skin.
+   * Even if the skin is visually deformed, neither scaling nor repositioning of the bones occurs. This means that you may need to adjust the origin of the child bone to synchronize its joint position with the scaling by using {@link BoneSpaceAdjuster3D}.
+   * **Note:** The skin scaling may corrupt the appearance of the gizmo for some SkeletonModifier classes, such as SpringBoneSimulator and IKModifier3D, which rely on bone lengths for skinning.
+   */
+  set_bone_skin_scale(bone_idx: int, skin_scale: Vector3 | Vector3i): void;
   /**
    * Unparents the bone at `bone_idx` and sets its rest position to that of its parent prior to being reset.
    */
@@ -210,16 +218,41 @@ declare class Skeleton3D extends Node3D {
   /**
    * Set a flag to process modification during physics frames (see {@link Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS}).
    */
-  static readonly MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS: int;
+  static readonly MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS: _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
   /**
    * Set a flag to process modification during process frames (see {@link Node.NOTIFICATION_INTERNAL_PROCESS}).
    */
-  static readonly MODIFIER_CALLBACK_MODE_PROCESS_IDLE: int;
+  static readonly MODIFIER_CALLBACK_MODE_PROCESS_IDLE: _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
   /** Do not process modification. Use {@link advance} to process the modification manually. */
-  static readonly MODIFIER_CALLBACK_MODE_PROCESS_MANUAL: int;
+  static readonly MODIFIER_CALLBACK_MODE_PROCESS_MANUAL: _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
+  static readonly ModifierCallbackModeProcess: typeof _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
+  static readonly [__native_enum_qualifiers]: Record<"ModifierCallbackModeProcess" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 
   /**
    * Notification received when this skeleton's pose needs to be updated. In that case, this is called only once per frame in a deferred process.
    */
   static readonly NOTIFICATION_UPDATE_SKELETON: int;
+}
+
+declare interface Skeleton3D extends _GDGetClassStaticProps<typeof Skeleton3D> {}
+
+declare namespace Skeleton3D {
+  export type ModifierCallbackModeProcess = _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Skeleton3D {
+  const enum ModifierCallbackModeProcess {
+    MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS = 0,
+    MODIFIER_CALLBACK_MODE_PROCESS_IDLE = 1,
+    MODIFIER_CALLBACK_MODE_PROCESS_MANUAL = 2,
+  }
 }

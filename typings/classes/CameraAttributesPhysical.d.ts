@@ -59,3 +59,8 @@ declare class CameraAttributesPhysical extends CameraAttributes {
    */
   get_fov(): float;
 }
+
+declare namespace CameraAttributesPhysical {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

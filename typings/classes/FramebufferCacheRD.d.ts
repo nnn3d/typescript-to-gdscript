@@ -8,3 +8,9 @@ declare class FramebufferCacheRD extends GodotObject {
    */
   static get_cache_multipass(textures: Array<RID>, passes: Array<RDFramebufferPass>, views: int): RID;
 }
+
+declare interface FramebufferCacheRD extends _GDGetClassStaticProps<typeof FramebufferCacheRD> {}
+
+declare namespace FramebufferCacheRD {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

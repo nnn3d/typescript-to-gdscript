@@ -49,3 +49,7 @@ declare class PhysicsShapeQueryParameters2D extends RefCounted {
   set_transform(value: Transform2D): void;
   get_transform(): Transform2D;
 }
+
+declare namespace PhysicsShapeQueryParameters2D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

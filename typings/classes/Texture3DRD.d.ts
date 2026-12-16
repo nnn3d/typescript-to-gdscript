@@ -8,3 +8,8 @@ declare class Texture3DRD extends Texture3D {
   set_texture_rd_rid(value: RID): void;
   get_texture_rd_rid(): RID;
 }
+
+declare namespace Texture3DRD {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

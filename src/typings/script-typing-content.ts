@@ -67,7 +67,7 @@ export function generateScriptTypingContent(
   // — and applies to EVERY class, regardless of whether it extends
   // Node. The Node-specific typed `get_node`/`get_parent` overloads
   // below are conditional on `extendsNode`.
-  lines.push(`type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;\n`);
+  lines.push('type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;\n');
 
   if (extendsNode) {
     // ScriptTree / ScriptPaths only feed the typed Node tree-method

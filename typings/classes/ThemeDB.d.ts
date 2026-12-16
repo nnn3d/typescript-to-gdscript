@@ -25,6 +25,10 @@ declare interface ThemeDB extends GodotObject {
    */
   fallback_icon: Texture2D | null;
   /**
+   * The fallback sound of every {@link Control} node and {@link Theme} resource. Used when no other value is available to the control.
+   */
+  fallback_sound: AudioStream | null;
+  /**
    * The fallback stylebox of every {@link Control} node and {@link Theme} resource. Used when no other value is available to the control.
    */
   fallback_stylebox: StyleBox | null;
@@ -36,6 +40,8 @@ declare interface ThemeDB extends GodotObject {
   get_fallback_font_size(): int;
   set_fallback_icon(value: Texture2D | null): void;
   get_fallback_icon(): Texture2D | null;
+  set_fallback_sound(value: AudioStream | null): void;
+  get_fallback_sound(): AudioStream | null;
   set_fallback_stylebox(value: StyleBox | null): void;
   get_fallback_stylebox(): StyleBox | null;
 
@@ -54,5 +60,10 @@ declare interface ThemeDB extends GodotObject {
    */
   fallback_changed: Signal<[]>;
 }
-declare const ThemeDB: ThemeDB;
+declare const ThemeDB: ThemeDB & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace ThemeDB {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

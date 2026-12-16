@@ -22,3 +22,8 @@ declare class GLTFTextureSampler extends Resource {
   set_wrap_t(value: int): void;
   get_wrap_t(): int;
 }
+
+declare namespace GLTFTextureSampler {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

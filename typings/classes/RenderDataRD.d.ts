@@ -4,3 +4,7 @@
 /** Render data implementation for the RenderingDevice based renderers. */
 declare class RenderDataRD extends RenderData {
 }
+
+declare namespace RenderDataRD {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -12,5 +12,10 @@ declare interface NavigationServer2DManager extends GodotObject {
    */
   set_default_server(name: string | NodePath, priority: int): void;
 }
-declare const NavigationServer2DManager: NavigationServer2DManager;
+declare const NavigationServer2DManager: NavigationServer2DManager & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace NavigationServer2DManager {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -16,3 +16,8 @@ declare class GLTFTexture extends Resource {
   set_src_image(value: int): void;
   get_src_image(): int;
 }
+
+declare namespace GLTFTexture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

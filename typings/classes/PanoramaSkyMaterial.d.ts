@@ -16,3 +16,8 @@ declare class PanoramaSkyMaterial extends Material {
   set_panorama(value: Texture2D | null): void;
   get_panorama(): Texture2D | null;
 }
+
+declare namespace PanoramaSkyMaterial {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -14,3 +14,8 @@ declare class ResourceImporterBitMap extends ResourceImporter {
    */
   threshold: float;
 }
+
+declare namespace ResourceImporterBitMap {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

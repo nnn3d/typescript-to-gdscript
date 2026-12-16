@@ -86,3 +86,7 @@ declare class CharFXTransform extends RefCounted {
   set_visibility(value: boolean): void;
   is_visible(): boolean;
 }
+
+declare namespace CharFXTransform {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

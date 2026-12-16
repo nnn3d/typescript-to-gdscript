@@ -16,7 +16,7 @@ declare interface ClassDB extends GodotObject {
   /** Returns whether the specified `class` is available or not. */
   class_exists(class_: string): boolean;
   /** Returns the API type of the specified `class`. */
-  class_get_api_type(class_: string): int;
+  class_get_api_type(class_: string): _GDNativeEnums.ClassDB.APIType;
   /** Returns an array with all the keys in `enum` of `class` or its ancestry. */
   class_get_enum_constants(class_: string, enum_: string, no_inheritance?: boolean): PackedStringArray;
   /** Returns an array with all the enums of `class` or its ancestry. */
@@ -73,7 +73,7 @@ declare interface ClassDB extends GodotObject {
   /** Returns whether `class` or its ancestry has a signal called `signal` or not. */
   class_has_signal(class_: string, signal: string): boolean;
   /** Sets `property` value of `object` to `value`. */
-  class_set_property(object: GodotObject, property: string, value: unknown): int;
+  class_set_property(object: GodotObject, property: string, value: unknown): Error;
   /**
    * Returns the names of all engine classes available.
    * **Note:** Script-defined classes with `class_name` are not included in this list. Use {@link ProjectSettings.get_global_class_list} to get a list of script-defined classes instead.
@@ -91,20 +91,42 @@ declare interface ClassDB extends GodotObject {
    * Returns whether `class` (or its ancestor classes if `no_inheritance` is `false`) has an enum called `enum` that is a bitfield.
    */
   is_class_enum_bitfield(class_: string, enum_: string, no_inheritance?: boolean): boolean;
+  /**
+   * Returns whether this `class` is exposed or not.
+   * Godot uses internal and platform specific classes at run time. {@link ClassDB} is able to work with those and lists them like any other class. This method can be used to filter them out if your use-case requires it.
+   */
+  is_class_exposed(class_: string): boolean;
   /** Returns whether `inherits` is an ancestor of `class` or not. */
   is_parent_class(class_: string, inherits: string): boolean;
 
   // enum APIType
   /** Native Core class type. */
-  readonly API_CORE: int;
+  readonly API_CORE: _GDNativeEnums.ClassDB.APIType;
   /** Native Editor class type. */
-  readonly API_EDITOR: int;
+  readonly API_EDITOR: _GDNativeEnums.ClassDB.APIType;
   /** GDExtension class type. */
-  readonly API_EXTENSION: int;
+  readonly API_EXTENSION: _GDNativeEnums.ClassDB.APIType;
   /** GDExtension Editor class type. */
-  readonly API_EDITOR_EXTENSION: int;
+  readonly API_EDITOR_EXTENSION: _GDNativeEnums.ClassDB.APIType;
   /** Unknown class type. */
-  readonly API_NONE: int;
+  readonly API_NONE: _GDNativeEnums.ClassDB.APIType;
 }
-declare const ClassDB: ClassDB;
+declare const ClassDB: ClassDB & {
+  readonly APIType: typeof _GDNativeEnums.ClassDB.APIType;
+  readonly [__native_enum_qualifiers]: Record<"APIType" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace ClassDB {
+  export type APIType = _GDNativeEnums.ClassDB.APIType;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.ClassDB {
+  const enum APIType {
+    API_CORE = 0,
+    API_EDITOR = 1,
+    API_EXTENSION = 2,
+    API_EDITOR_EXTENSION = 3,
+    API_NONE = 4,
+  }
+}

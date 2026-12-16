@@ -24,3 +24,8 @@ declare class CurveXYZTexture extends Texture2D {
   get_curve_z(): Curve | null;
   set_width(value: int): void;
 }
+
+declare namespace CurveXYZTexture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

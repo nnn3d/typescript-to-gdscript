@@ -6,3 +6,7 @@ declare class OpenXRSpatialComponentAnchorList extends OpenXRSpatialComponentDat
   /** Returns the transform for the entity at this `index`. */
   get_entity_pose(index: int): Transform3D;
 }
+
+declare namespace OpenXRSpatialComponentAnchorList {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -13,3 +13,7 @@ declare class SkinReference extends RefCounted {
    */
   get_skin(): Skin | null;
 }
+
+declare namespace SkinReference {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

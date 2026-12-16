@@ -8,3 +8,8 @@ declare class SphereShape3D extends Shape3D {
   set_radius(value: float): void;
   get_radius(): float;
 }
+
+declare namespace SphereShape3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

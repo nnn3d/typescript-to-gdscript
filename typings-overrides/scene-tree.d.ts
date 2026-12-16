@@ -52,6 +52,6 @@ declare class SceneTree {
   ): void;
 
   // Scene navigation
-  change_scene_to_file(path: GodotScenePaths): int;
-  change_scene_to_file(path: string): int;
+  change_scene_to_file(path: GodotScenePaths): Error;
+  change_scene_to_file(path: string): Error;
 }

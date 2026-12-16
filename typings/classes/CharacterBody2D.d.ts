@@ -31,7 +31,7 @@ declare class CharacterBody2D extends PhysicsBody2D {
    */
   max_slides: int;
   /** Sets the motion mode which defines the behavior of {@link move_and_slide}. */
-  motion_mode: int;
+  motion_mode: _GDNativeEnums.CharacterBody2D.MotionMode;
   /**
    * Collision layers that will be included for detecting floor bodies that will act as moving platforms to be followed by the {@link CharacterBody2D}. By default, all floor bodies are detected and propagate their velocity.
    */
@@ -39,7 +39,7 @@ declare class CharacterBody2D extends PhysicsBody2D {
   /**
    * Sets the behavior to apply when you leave a moving platform. By default, to be physically accurate, when you leave the last platform velocity is applied.
    */
-  platform_on_leave: int;
+  platform_on_leave: _GDNativeEnums.CharacterBody2D.PlatformOnLeave;
   /**
    * Collision layers that will be included for detecting wall bodies that will act as moving platforms to be followed by the {@link CharacterBody2D}. By default, all wall bodies are ignored.
    */
@@ -80,12 +80,12 @@ declare class CharacterBody2D extends PhysicsBody2D {
   is_floor_stop_on_slope_enabled(): boolean;
   set_max_slides(value: int): void;
   get_max_slides(): int;
-  set_motion_mode(value: int): void;
-  get_motion_mode(): int;
+  set_motion_mode(value: _GDNativeEnums.CharacterBody2D.MotionMode): void;
+  get_motion_mode(): _GDNativeEnums.CharacterBody2D.MotionMode;
   set_platform_floor_layers(value: int): void;
   get_platform_floor_layers(): int;
-  set_platform_on_leave(value: int): void;
-  get_platform_on_leave(): int;
+  set_platform_on_leave(value: _GDNativeEnums.CharacterBody2D.PlatformOnLeave): void;
+  get_platform_on_leave(): _GDNativeEnums.CharacterBody2D.PlatformOnLeave;
   set_platform_wall_layers(value: int): void;
   get_platform_wall_layers(): int;
   set_safe_margin(value: float): void;
@@ -182,18 +182,53 @@ declare class CharacterBody2D extends PhysicsBody2D {
   /**
    * Apply when notions of walls, ceiling and floor are relevant. In this mode the body motion will react to slopes (acceleration/slowdown). This mode is suitable for sided games like platformers.
    */
-  static readonly MOTION_MODE_GROUNDED: int;
+  static readonly MOTION_MODE_GROUNDED: _GDNativeEnums.CharacterBody2D.MotionMode;
   /**
    * Apply when there is no notion of floor or ceiling. All collisions will be reported as `on_wall`. In this mode, when you slide, the speed will always be constant. This mode is suitable for top-down games.
    */
-  static readonly MOTION_MODE_FLOATING: int;
+  static readonly MOTION_MODE_FLOATING: _GDNativeEnums.CharacterBody2D.MotionMode;
   // enum PlatformOnLeave
   /** Add the last platform velocity to the {@link velocity} when you leave a moving platform. */
-  static readonly PLATFORM_ON_LEAVE_ADD_VELOCITY: int;
+  static readonly PLATFORM_ON_LEAVE_ADD_VELOCITY: _GDNativeEnums.CharacterBody2D.PlatformOnLeave;
   /**
    * Add the last platform velocity to the {@link velocity} when you leave a moving platform, but any downward motion is ignored. It's useful to keep full jump height even when the platform is moving down.
    */
-  static readonly PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY: int;
+  static readonly PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY: _GDNativeEnums.CharacterBody2D.PlatformOnLeave;
   /** Do nothing when leaving a platform. */
-  static readonly PLATFORM_ON_LEAVE_DO_NOTHING: int;
+  static readonly PLATFORM_ON_LEAVE_DO_NOTHING: _GDNativeEnums.CharacterBody2D.PlatformOnLeave;
+  static readonly MotionMode: typeof _GDNativeEnums.CharacterBody2D.MotionMode;
+  static readonly PlatformOnLeave: typeof _GDNativeEnums.CharacterBody2D.PlatformOnLeave;
+  static readonly [__native_enum_qualifiers]: Record<"MotionMode" | "PlatformOnLeave" | "DisableMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface CharacterBody2D extends _GDGetClassStaticProps<typeof CharacterBody2D> {}
+
+declare namespace CharacterBody2D {
+  export type MotionMode = _GDNativeEnums.CharacterBody2D.MotionMode;
+  export type PlatformOnLeave = _GDNativeEnums.CharacterBody2D.PlatformOnLeave;
+  export type DisableMode = _GDNativeEnums.CollisionObject2D.DisableMode;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.CharacterBody2D {
+  const enum MotionMode {
+    MOTION_MODE_GROUNDED = 0,
+    MOTION_MODE_FLOATING = 1,
+  }
+  const enum PlatformOnLeave {
+    PLATFORM_ON_LEAVE_ADD_VELOCITY = 0,
+    PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY = 1,
+    PLATFORM_ON_LEAVE_DO_NOTHING = 2,
+  }
 }

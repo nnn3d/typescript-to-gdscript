@@ -7,7 +7,7 @@ declare class Node extends GodotObject {
    * Defines if any text should automatically change to its translated version depending on the current locale (for nodes such as {@link Label}, {@link RichTextLabel}, {@link Window}, etc.). Also decides if the node's strings should be parsed for translation template generation.
    * **Note:** For the root node, auto translate mode can also be set via {@link ProjectSettings.internationalization/rendering/root_node_auto_translate}.
    */
-  auto_translate_mode: int;
+  auto_translate_mode: _GDNativeEnums.Node.AutoTranslateMode;
   /**
    * An optional description to the node. It will be displayed as a tooltip when hovering over the node in the editor's Scene dock.
    */
@@ -16,7 +16,7 @@ declare class Node extends GodotObject {
    * The {@link MultiplayerAPI} instance associated with this node. See {@link SceneTree.get_multiplayer}.
    * **Note:** Renaming the node, or moving it in the tree, will not move the {@link MultiplayerAPI} to the new path, you will have to update this manually.
    */
-  multiplayer: MultiplayerAPI | null;
+  readonly multiplayer: MultiplayerAPI | null;
   /**
    * The name of the node. This name must be unique among the siblings (other child nodes from the same parent). When set to an existing sibling's name, the node is automatically renamed.
    * **Note:** When changing the name, the following characters will be replaced with an underscore: (`.` `:` `@` `/` `"` `%`). In particular, the `@` character is reserved for auto-generated names. See also {@link String.validate_node_name}.
@@ -34,11 +34,11 @@ declare class Node extends GodotObject {
    * **Note:** Some node types like {@link VehicleWheel3D} have physics interpolation disabled by default, as they rely on their own custom solution.
    * **Note:** When teleporting a node to a distant position, it's recommended to temporarily disable interpolation with {@link Node.reset_physics_interpolation} *after* moving the node. This avoids creating a visual streak between the old and new positions.
    */
-  physics_interpolation_mode: int;
+  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
   /**
    * The node's processing behavior. To check if the node can process in its current mode, use {@link can_process}.
    */
-  process_mode: int;
+  process_mode: _GDNativeEnums.Node.ProcessMode;
   /**
    * Similar to {@link process_priority} but for {@link NOTIFICATION_PHYSICS_PROCESS}, {@link _physics_process}, or {@link NOTIFICATION_INTERNAL_PHYSICS_PROCESS}.
    */
@@ -53,7 +53,7 @@ declare class Node extends GodotObject {
    * During processing in a sub-thread, accessing most functions in nodes outside the thread group is forbidden (and it will result in an error in debug mode). Use {@link Object.call_deferred}, {@link call_thread_safe}, {@link call_deferred_thread_group} and the likes in order to communicate from the thread groups to the main thread (or to other thread groups).
    * To better understand process thread groups, the idea is that any node set to any other value than {@link PROCESS_THREAD_GROUP_INHERIT} will include any child (and grandchild) nodes set to inherit into its process thread group. This means that the processing of all the nodes in the group will happen together, at the same time as the node including them.
    */
-  process_thread_group: int;
+  process_thread_group: _GDNativeEnums.Node.ProcessThreadGroup;
   /**
    * Change the process thread group order. Groups with a lesser order will process before groups with a greater order. This is useful when a large amount of nodes process in sub thread and, afterwards, another group wants to collect their result in the main thread, as an example.
    */
@@ -71,8 +71,8 @@ declare class Node extends GodotObject {
    * **Note:** If another node with the same {@link owner} shares the same {@link name} as this node, the other node will no longer be accessible as unique.
    */
   unique_name_in_owner: boolean;
-  set_auto_translate_mode(value: int): void;
-  get_auto_translate_mode(): int;
+  set_auto_translate_mode(value: _GDNativeEnums.Node.AutoTranslateMode): void;
+  get_auto_translate_mode(): _GDNativeEnums.Node.AutoTranslateMode;
   set_editor_description(value: string | NodePath): void;
   get_editor_description(): string;
   get_multiplayer(): MultiplayerAPI | null;
@@ -80,16 +80,16 @@ declare class Node extends GodotObject {
   get_name(): string;
   set_owner(value: Node | null): void;
   get_owner(): Node | null;
-  set_physics_interpolation_mode(value: int): void;
-  get_physics_interpolation_mode(): int;
-  set_process_mode(value: int): void;
-  get_process_mode(): int;
+  set_physics_interpolation_mode(value: _GDNativeEnums.Node.PhysicsInterpolationMode): void;
+  get_physics_interpolation_mode(): _GDNativeEnums.Node.PhysicsInterpolationMode;
+  set_process_mode(value: _GDNativeEnums.Node.ProcessMode): void;
+  get_process_mode(): _GDNativeEnums.Node.ProcessMode;
   set_physics_process_priority(value: int): void;
   get_physics_process_priority(): int;
   set_process_priority(value: int): void;
   get_process_priority(): int;
-  set_process_thread_group(value: int): void;
-  get_process_thread_group(): int;
+  set_process_thread_group(value: _GDNativeEnums.Node.ProcessThreadGroup): void;
+  get_process_thread_group(): _GDNativeEnums.Node.ProcessThreadGroup;
   set_process_thread_group_order(value: int): void;
   get_process_thread_group_order(): int;
   set_process_thread_messages(value: int): void;
@@ -192,7 +192,7 @@ declare class Node extends GodotObject {
    * If you need the child node to be added below a specific node in the list of children, use {@link add_sibling} instead of this method.
    * **Note:** If you want a child to be persisted to a {@link PackedScene}, you must set {@link owner} in addition to calling {@link add_child}. This is typically relevant for tool scripts ($DOCS_URL/tutorials/plugins/running_code_in_the_editor.html) and editor plugins ($DOCS_URL/tutorials/plugins/editor/index.html). If {@link add_child} is called without setting {@link owner}, the newly added {@link Node} will not be visible in the scene tree, though it will be visible in the 2D/3D view.
    */
-  add_child(node: Node, force_readable_name?: boolean, internal?: int): void;
+  add_child(node: Node, force_readable_name?: boolean, internal?: _GDNativeEnums.Node.InternalMode): void;
   /**
    * Adds a `sibling` node to this node's parent, and moves the added sibling right below this node.
    * If `force_readable_name` is `true`, improves the readability of the added `sibling`. If not named, the `sibling` is renamed to its type, and if it shares {@link name} with a sibling, a number is suffixed more appropriately. This operation is very slow. As such, it is recommended leaving this to `false`, which assigns a dummy name featuring `@` in both situations.
@@ -325,18 +325,6 @@ declare class Node extends GodotObject {
    * Fetches a node. The {@link NodePath} can either be a relative path (from this node), or an absolute path (from the {@link SceneTree.root}) to a node. If `path` does not point to a valid node, generates an error and returns `null`. Attempts to access methods on the return value will result in an *"Attempt to call <method> on a null instance."* error.
    * **Note:** Fetching by absolute path only works when the node is inside the scene tree (see {@link is_inside_tree}).
    * **Example:** Assume this method is called from the Character node, inside the following tree:
-   * [codeblock lang=text]
-   * ┖╴root
-   * ┠╴Character (you are here!)
-   * ┃  ┠╴Sword
-   * ┃  ┖╴Backpack
-   * ┃     ┖╴Dagger
-   * ┠╴MyGame
-   * ┖╴Swamp
-   * ┠╴Alligator
-   * ┠╴Mosquito
-   * ┖╴Goblin
-   * [/codeblock]
    * The following calls will return a valid node:
    */
   get_node(path: NodePath | string): Node | null;
@@ -395,27 +383,11 @@ declare class Node extends GodotObject {
   /**
    * Returns the tree as a {@link String}. Used mainly for debugging purposes. This version displays the path relative to the current node, and is good for copy/pasting into the {@link get_node} function. It also can be used in game UI/UX.
    * May print, for example:
-   * [codeblock lang=text]
-   * TheGame
-   * TheGame/Menu
-   * TheGame/Menu/Label
-   * TheGame/Menu/Camera2D
-   * TheGame/SplashScreen
-   * TheGame/SplashScreen/Camera2D
-   * [/codeblock]
    */
   get_tree_string(): string;
   /**
    * Similar to {@link get_tree_string}, this returns the tree as a {@link String}. This version displays a more graphical representation similar to what is displayed in the Scene Dock. It is useful for inspecting larger trees.
    * May print, for example:
-   * [codeblock lang=text]
-   * ┖╴TheGame
-   * ┠╴Menu
-   * ┃  ┠╴Label
-   * ┃  ┖╴Camera2D
-   * ┖╴SplashScreen
-   * ┖╴Camera2D
-   * [/codeblock]
    */
   get_tree_string_pretty(): string;
   /**
@@ -510,27 +482,11 @@ declare class Node extends GodotObject {
   /**
    * Prints the node and its children to the console, recursively. The node does not have to be inside the tree. This method outputs {@link NodePath}s relative to this node, and is good for copy/pasting into {@link get_node}. See also {@link print_tree_pretty}.
    * May print, for example:
-   * [codeblock lang=text]
-   * .
-   * Menu
-   * Menu/Label
-   * Menu/Camera2D
-   * SplashScreen
-   * SplashScreen/Camera2D
-   * [/codeblock]
    */
   print_tree(): void;
   /**
    * Prints the node and its children to the console, recursively. The node does not have to be inside the tree. Similar to {@link print_tree}, but the graphical representation looks like what is displayed in the editor's Scene dock. It is useful for inspecting larger trees.
    * May print, for example:
-   * [codeblock lang=text]
-   * ┖╴TheGame
-   * ┠╴Menu
-   * ┃  ┠╴Label
-   * ┃  ┖╴Camera2D
-   * ┖╴SplashScreen
-   * ┖╴Camera2D
-   * [/codeblock]
    */
   print_tree_pretty(): void;
   /**
@@ -587,7 +543,7 @@ declare class Node extends GodotObject {
    * May return {@link OK} if the call is successful, {@link ERR_INVALID_PARAMETER} if the arguments passed in the `method` do not match, {@link ERR_UNCONFIGURED} if the node's {@link multiplayer} cannot be fetched (such as when the node is not inside the tree), {@link ERR_CONNECTION_ERROR} if {@link multiplayer}'s connection is not available.
    * **Note:** You can only safely use RPCs on clients after you received the {@link MultiplayerAPI.connected_to_server} signal from the {@link MultiplayerAPI}. You also need to keep track of the connection state, either by the {@link MultiplayerAPI} signals like {@link MultiplayerAPI.server_disconnected} or by checking (`get_multiplayer().peer.get_connection_status() == CONNECTION_CONNECTED`).
    */
-  rpc(method: string, ...args: any[]): int;
+  rpc(method: string, ...args: any[]): Error;
   /**
    * Changes the RPC configuration for the given `method`. `config` should either be `null` to disable the feature (as by default), or a {@link Dictionary} containing the following entries:
    * - `rpc_mode`: see {@link MultiplayerAPI.RPCMode};
@@ -601,7 +557,7 @@ declare class Node extends GodotObject {
    * Sends a {@link rpc} to a specific peer identified by `peer_id` (see {@link MultiplayerPeer.set_target_peer}).
    * May return {@link OK} if the call is successful, {@link ERR_INVALID_PARAMETER} if the arguments passed in the `method` do not match, {@link ERR_UNCONFIGURED} if the node's {@link multiplayer} cannot be fetched (such as when the node is not inside the tree), {@link ERR_CONNECTION_ERROR} if {@link multiplayer}'s connection is not available.
    */
-  rpc_id(peer_id: int, method: string, ...args: any[]): int;
+  rpc_id(peer_id: int, method: string, ...args: any[]): Error;
   /** Similar to {@link call_deferred_thread_group}, but for setting properties. */
   set_deferred_thread_group(property: string, value: unknown): void;
   /**
@@ -724,36 +680,36 @@ declare class Node extends GodotObject {
   /**
    * Inherits {@link process_mode} from the node's parent. This is the default for any newly created node.
    */
-  static readonly PROCESS_MODE_INHERIT: int;
+  static readonly PROCESS_MODE_INHERIT: _GDNativeEnums.Node.ProcessMode;
   /**
    * Processes when {@link SceneTree.paused} is `false`. This is the inverse of {@link PROCESS_MODE_WHEN_PAUSED}, and the default for the root node.
    */
-  static readonly PROCESS_MODE_PAUSABLE: int;
+  static readonly PROCESS_MODE_PAUSABLE: _GDNativeEnums.Node.ProcessMode;
   /**
    * Processes **only** when {@link SceneTree.paused} is `true`. This is the inverse of {@link PROCESS_MODE_PAUSABLE}.
    */
-  static readonly PROCESS_MODE_WHEN_PAUSED: int;
+  static readonly PROCESS_MODE_WHEN_PAUSED: _GDNativeEnums.Node.ProcessMode;
   /**
    * Always processes. Keeps processing, ignoring {@link SceneTree.paused}. This is the inverse of {@link PROCESS_MODE_DISABLED}.
    */
-  static readonly PROCESS_MODE_ALWAYS: int;
+  static readonly PROCESS_MODE_ALWAYS: _GDNativeEnums.Node.ProcessMode;
   /**
    * Never processes. Completely disables processing, ignoring {@link SceneTree.paused}. This is the inverse of {@link PROCESS_MODE_ALWAYS}.
    */
-  static readonly PROCESS_MODE_DISABLED: int;
+  static readonly PROCESS_MODE_DISABLED: _GDNativeEnums.Node.ProcessMode;
   // enum ProcessThreadGroup
   /**
    * Process this node based on the thread group mode of the first parent (or grandparent) node that has a thread group mode that is not inherit. See {@link process_thread_group} for more information.
    */
-  static readonly PROCESS_THREAD_GROUP_INHERIT: int;
+  static readonly PROCESS_THREAD_GROUP_INHERIT: _GDNativeEnums.Node.ProcessThreadGroup;
   /**
    * Process this node (and child nodes set to inherit) on the main thread. See {@link process_thread_group} for more information.
    */
-  static readonly PROCESS_THREAD_GROUP_MAIN_THREAD: int;
+  static readonly PROCESS_THREAD_GROUP_MAIN_THREAD: _GDNativeEnums.Node.ProcessThreadGroup;
   /**
    * Process this node (and child nodes set to inherit) on a sub-thread. See {@link process_thread_group} for more information.
    */
-  static readonly PROCESS_THREAD_GROUP_SUB_THREAD: int;
+  static readonly PROCESS_THREAD_GROUP_SUB_THREAD: _GDNativeEnums.Node.ProcessThreadGroup;
   // enum ProcessThreadMessages
   /**
    * Allows this node to process threaded messages created with {@link call_deferred_thread_group} right before {@link _process} is called.
@@ -771,57 +727,65 @@ declare class Node extends GodotObject {
   /**
    * Inherits {@link physics_interpolation_mode} from the node's parent. This is the default for any newly created node.
    */
-  static readonly PHYSICS_INTERPOLATION_MODE_INHERIT: int;
+  static readonly PHYSICS_INTERPOLATION_MODE_INHERIT: _GDNativeEnums.Node.PhysicsInterpolationMode;
   /**
    * Enables physics interpolation for this node and for children set to {@link PHYSICS_INTERPOLATION_MODE_INHERIT}. This is the default for the root node.
    */
-  static readonly PHYSICS_INTERPOLATION_MODE_ON: int;
+  static readonly PHYSICS_INTERPOLATION_MODE_ON: _GDNativeEnums.Node.PhysicsInterpolationMode;
   /**
    * Disables physics interpolation for this node and for children set to {@link PHYSICS_INTERPOLATION_MODE_INHERIT}.
    */
-  static readonly PHYSICS_INTERPOLATION_MODE_OFF: int;
+  static readonly PHYSICS_INTERPOLATION_MODE_OFF: _GDNativeEnums.Node.PhysicsInterpolationMode;
   // enum DuplicateFlags
   /**
    * Duplicate the node's signal connections that are connected with the {@link Object.CONNECT_PERSIST} flag.
    */
-  static readonly DUPLICATE_SIGNALS: int;
+  static readonly DUPLICATE_SIGNALS: _GDNativeEnums.Node.DuplicateFlags;
   /** Duplicate the node's groups. */
-  static readonly DUPLICATE_GROUPS: int;
+  static readonly DUPLICATE_GROUPS: _GDNativeEnums.Node.DuplicateFlags;
   /**
    * Duplicate the node's script (also overriding the duplicated children's scripts, if combined with {@link DUPLICATE_USE_INSTANTIATION}).
    */
-  static readonly DUPLICATE_SCRIPTS: int;
+  static readonly DUPLICATE_SCRIPTS: _GDNativeEnums.Node.DuplicateFlags;
   /**
    * Duplicate using {@link PackedScene.instantiate}. If the node comes from a scene saved on disk, reuses {@link PackedScene.instantiate} as the base for the duplicated node and its children.
    */
-  static readonly DUPLICATE_USE_INSTANTIATION: int;
+  static readonly DUPLICATE_USE_INSTANTIATION: _GDNativeEnums.Node.DuplicateFlags;
   /**
    * Duplicate also non-serializable variables (i.e. without {@link @GlobalScope.PROPERTY_USAGE_STORAGE}).
    */
-  static readonly DUPLICATE_INTERNAL_STATE: int;
+  static readonly DUPLICATE_INTERNAL_STATE: _GDNativeEnums.Node.DuplicateFlags;
   /** Duplicate using default flags. This constant is useful to add or remove a single flag. */
-  static readonly DUPLICATE_DEFAULT: int;
+  static readonly DUPLICATE_DEFAULT: _GDNativeEnums.Node.DuplicateFlags;
   // enum InternalMode
   /** The node will not be internal. */
-  static readonly INTERNAL_MODE_DISABLED: int;
+  static readonly INTERNAL_MODE_DISABLED: _GDNativeEnums.Node.InternalMode;
   /** The node will be placed at the beginning of the parent's children, before any non-internal sibling. */
-  static readonly INTERNAL_MODE_FRONT: int;
+  static readonly INTERNAL_MODE_FRONT: _GDNativeEnums.Node.InternalMode;
   /** The node will be placed at the end of the parent's children, after any non-internal sibling. */
-  static readonly INTERNAL_MODE_BACK: int;
+  static readonly INTERNAL_MODE_BACK: _GDNativeEnums.Node.InternalMode;
   // enum AutoTranslateMode
   /**
    * Inherits {@link auto_translate_mode} from the node's parent. This is the default for any newly created node.
    */
-  static readonly AUTO_TRANSLATE_MODE_INHERIT: int;
+  static readonly AUTO_TRANSLATE_MODE_INHERIT: _GDNativeEnums.Node.AutoTranslateMode;
   /**
    * Always automatically translate. This is the inverse of {@link AUTO_TRANSLATE_MODE_DISABLED}, and the default for the root node.
    */
-  static readonly AUTO_TRANSLATE_MODE_ALWAYS: int;
+  static readonly AUTO_TRANSLATE_MODE_ALWAYS: _GDNativeEnums.Node.AutoTranslateMode;
   /**
    * Never automatically translate. This is the inverse of {@link AUTO_TRANSLATE_MODE_ALWAYS}.
    * String parsing for translation template generation will be skipped for this node and children that are set to {@link AUTO_TRANSLATE_MODE_INHERIT}.
    */
-  static readonly AUTO_TRANSLATE_MODE_DISABLED: int;
+  static readonly AUTO_TRANSLATE_MODE_DISABLED: _GDNativeEnums.Node.AutoTranslateMode;
+  static readonly ProcessMode: typeof _GDNativeEnums.Node.ProcessMode;
+  static readonly ProcessThreadGroup: typeof _GDNativeEnums.Node.ProcessThreadGroup;
+  static readonly ProcessThreadMessages: typeof _GDNativeEnums.Node.ProcessThreadMessages;
+  static readonly PhysicsInterpolationMode: typeof _GDNativeEnums.Node.PhysicsInterpolationMode;
+  static readonly DuplicateFlags: typeof _GDNativeEnums.Node.DuplicateFlags;
+  static readonly InternalMode: typeof _GDNativeEnums.Node.InternalMode;
+  static readonly AutoTranslateMode: typeof _GDNativeEnums.Node.AutoTranslateMode;
+  static readonly [__native_enum_qualifiers]: Record<"ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 
   /**
    * Notification received when the node enters a {@link SceneTree}. See {@link _enter_tree}.
@@ -1024,4 +988,60 @@ declare class Node extends GodotObject {
    * Notification received when accessibility elements are invalidated. All node accessibility elements are automatically deleted after receiving this message, therefore all existing references to such elements should be discarded.
    */
   static readonly NOTIFICATION_ACCESSIBILITY_INVALIDATE: int;
+}
+
+declare interface Node extends _GDGetClassStaticProps<typeof Node> {}
+
+declare namespace Node {
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Node {
+  const enum ProcessMode {
+    PROCESS_MODE_INHERIT = 0,
+    PROCESS_MODE_PAUSABLE = 1,
+    PROCESS_MODE_WHEN_PAUSED = 2,
+    PROCESS_MODE_ALWAYS = 3,
+    PROCESS_MODE_DISABLED = 4,
+  }
+  const enum ProcessThreadGroup {
+    PROCESS_THREAD_GROUP_INHERIT = 0,
+    PROCESS_THREAD_GROUP_MAIN_THREAD = 1,
+    PROCESS_THREAD_GROUP_SUB_THREAD = 2,
+  }
+  const enum ProcessThreadMessages {
+    FLAG_PROCESS_THREAD_MESSAGES = 1,
+    FLAG_PROCESS_THREAD_MESSAGES_PHYSICS = 2,
+    FLAG_PROCESS_THREAD_MESSAGES_ALL = 3,
+  }
+  const enum PhysicsInterpolationMode {
+    PHYSICS_INTERPOLATION_MODE_INHERIT = 0,
+    PHYSICS_INTERPOLATION_MODE_ON = 1,
+    PHYSICS_INTERPOLATION_MODE_OFF = 2,
+  }
+  const enum DuplicateFlags {
+    DUPLICATE_SIGNALS = 1,
+    DUPLICATE_GROUPS = 2,
+    DUPLICATE_SCRIPTS = 4,
+    DUPLICATE_USE_INSTANTIATION = 8,
+    DUPLICATE_INTERNAL_STATE = 16,
+    DUPLICATE_DEFAULT = 15,
+  }
+  const enum InternalMode {
+    INTERNAL_MODE_DISABLED = 0,
+    INTERNAL_MODE_FRONT = 1,
+    INTERNAL_MODE_BACK = 2,
+  }
+  const enum AutoTranslateMode {
+    AUTO_TRANSLATE_MODE_INHERIT = 0,
+    AUTO_TRANSLATE_MODE_ALWAYS = 1,
+    AUTO_TRANSLATE_MODE_DISABLED = 2,
+  }
 }

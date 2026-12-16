@@ -12,7 +12,7 @@ declare class OpenXRFutureResult extends RefCounted {
    */
   get_result_value(): unknown;
   /** Returns the status of this result. */
-  get_status(): int;
+  get_status(): _GDNativeEnums.OpenXRFutureResult.ResultStatus;
   /**
    * Stores the result value we expose to the user.
    * **Note:** This method should only be called by an OpenXR extension that implements an asynchronous function.
@@ -24,9 +24,26 @@ declare class OpenXRFutureResult extends RefCounted {
 
   // enum ResultStatus
   /** The asynchronous function is running. */
-  static readonly RESULT_RUNNING: int;
+  static readonly RESULT_RUNNING: _GDNativeEnums.OpenXRFutureResult.ResultStatus;
   /** The asynchronous function has finished. */
-  static readonly RESULT_FINISHED: int;
+  static readonly RESULT_FINISHED: _GDNativeEnums.OpenXRFutureResult.ResultStatus;
   /** The asynchronous function has been cancelled. */
-  static readonly RESULT_CANCELLED: int;
+  static readonly RESULT_CANCELLED: _GDNativeEnums.OpenXRFutureResult.ResultStatus;
+  static readonly ResultStatus: typeof _GDNativeEnums.OpenXRFutureResult.ResultStatus;
+  static readonly [__native_enum_qualifiers]: Record<"ResultStatus" | "ConnectFlags", true>;
+}
+
+declare interface OpenXRFutureResult extends _GDGetClassStaticProps<typeof OpenXRFutureResult> {}
+
+declare namespace OpenXRFutureResult {
+  export type ResultStatus = _GDNativeEnums.OpenXRFutureResult.ResultStatus;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.OpenXRFutureResult {
+  const enum ResultStatus {
+    RESULT_RUNNING = 0,
+    RESULT_FINISHED = 1,
+    RESULT_CANCELLED = 2,
+  }
 }

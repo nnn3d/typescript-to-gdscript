@@ -29,5 +29,10 @@ declare interface JavaClassWrapper extends GodotObject {
    */
   wrap(name: string | NodePath): JavaClass | null;
 }
-declare const JavaClassWrapper: JavaClassWrapper;
+declare const JavaClassWrapper: JavaClassWrapper & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace JavaClassWrapper {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

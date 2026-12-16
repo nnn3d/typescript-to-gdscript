@@ -8,3 +8,9 @@ declare class VisualShaderNodeIntConstant extends VisualShaderNodeConstant {
   set_constant(value: int): void;
   get_constant(): int;
 }
+
+declare namespace VisualShaderNodeIntConstant {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

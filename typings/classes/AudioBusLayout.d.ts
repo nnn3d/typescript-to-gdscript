@@ -4,3 +4,8 @@
 /** Stores information about the audio buses. */
 declare class AudioBusLayout extends Resource {
 }
+
+declare namespace AudioBusLayout {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

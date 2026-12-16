@@ -10,3 +10,9 @@ declare class VisualShaderNodeExpression extends VisualShaderNodeGroupBase {
   set_expression(value: string | NodePath): void;
   get_expression(): string;
 }
+
+declare namespace VisualShaderNodeExpression {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

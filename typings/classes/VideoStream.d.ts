@@ -16,3 +16,8 @@ declare class VideoStream extends Resource {
    */
   _instantiate_playback(): VideoStreamPlayback;
 }
+
+declare namespace VideoStream {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

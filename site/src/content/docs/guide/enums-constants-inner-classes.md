@@ -145,7 +145,7 @@ A file holds one class, the script class. An `enum`, a class or a `const` writte
 
 Godot's global enums keep their GDScript names, dots included: `Key.KEY_SPACE`, or `Variant.Type.TYPE_VECTOR3` to compare with `gd.typeof(x)`, which becomes `typeof(x)`.
 
-An enum that belongs to an engine class, such as `Node.ProcessMode`, is different: the typings have only its values (`Node.PROCESS_MODE_DISABLED`), typed as `int`, and no `Node.ProcessMode` type. Annotate a variable that holds one as `int`.
+For autocomplete, write the enum name with dots on both sides, as in `Node.ProcessMode.PROCESS_MODE_DISABLED`. The shorter `Node.PROCESS_MODE_DISABLED` works too. Use `Node.ProcessMode` as a type annotation. Use the flat form on an object instance (`node.PROCESS_MODE_DISABLED`) or when you store the class in a local variable (`const C = Node; C.PROCESS_MODE_DISABLED`). Qualified enum members also work on singleton names such as `Input.ConnectFlags.CONNECT_DEFERRED` and value type names such as `Vector2.Axis.AXIS_X`.
 
 ## Details
 

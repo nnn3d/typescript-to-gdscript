@@ -47,27 +47,46 @@ declare class ResourceFormatLoader extends RefCounted {
    * If implemented, renames dependencies within the given resource and saves it. `renames` is a dictionary `{ String => String }` mapping old dependency paths to new paths.
    * Returns {@link OK} on success, or an {@link Error} constant in case of failure.
    */
-  _rename_dependencies(path: string | NodePath, renames: Dictionary): int;
+  _rename_dependencies(path: string | NodePath, renames: Dictionary): Error;
 
   // enum CacheMode
   /**
    * Neither the main resource (the one requested to be loaded) nor any of its subresources are retrieved from cache nor stored into it. Dependencies (external resources) are loaded with {@link CACHE_MODE_REUSE}.
    */
-  static readonly CACHE_MODE_IGNORE: int;
+  static readonly CACHE_MODE_IGNORE: _GDNativeEnums.ResourceFormatLoader.CacheMode;
   /**
    * The main resource (the one requested to be loaded), its subresources, and its dependencies (external resources) are retrieved from cache if present, instead of loaded. Those not cached are loaded and then stored into the cache. The same rules are propagated recursively down the tree of dependencies (external resources).
    */
-  static readonly CACHE_MODE_REUSE: int;
+  static readonly CACHE_MODE_REUSE: _GDNativeEnums.ResourceFormatLoader.CacheMode;
   /**
    * Like {@link CACHE_MODE_REUSE}, but the cache is checked for the main resource (the one requested to be loaded) as well as for each of its subresources. Those already in the cache, as long as the loaded and cached types match, have their data refreshed from storage into the already existing instances. Otherwise, they are recreated as completely new objects.
    */
-  static readonly CACHE_MODE_REPLACE: int;
+  static readonly CACHE_MODE_REPLACE: _GDNativeEnums.ResourceFormatLoader.CacheMode;
   /**
    * Like {@link CACHE_MODE_IGNORE}, but propagated recursively down the tree of dependencies (external resources).
    */
-  static readonly CACHE_MODE_IGNORE_DEEP: int;
+  static readonly CACHE_MODE_IGNORE_DEEP: _GDNativeEnums.ResourceFormatLoader.CacheMode;
   /**
    * Like {@link CACHE_MODE_REPLACE}, but propagated recursively down the tree of dependencies (external resources).
    */
-  static readonly CACHE_MODE_REPLACE_DEEP: int;
+  static readonly CACHE_MODE_REPLACE_DEEP: _GDNativeEnums.ResourceFormatLoader.CacheMode;
+  static readonly CacheMode: typeof _GDNativeEnums.ResourceFormatLoader.CacheMode;
+  static readonly [__native_enum_qualifiers]: Record<"CacheMode" | "ConnectFlags", true>;
+}
+
+declare interface ResourceFormatLoader extends _GDGetClassStaticProps<typeof ResourceFormatLoader> {}
+
+declare namespace ResourceFormatLoader {
+  export type CacheMode = _GDNativeEnums.ResourceFormatLoader.CacheMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.ResourceFormatLoader {
+  const enum CacheMode {
+    CACHE_MODE_IGNORE = 0,
+    CACHE_MODE_REUSE = 1,
+    CACHE_MODE_REPLACE = 2,
+    CACHE_MODE_IGNORE_DEEP = 3,
+    CACHE_MODE_REPLACE_DEEP = 4,
+  }
 }

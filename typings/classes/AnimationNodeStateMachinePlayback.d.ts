@@ -65,3 +65,8 @@ declare class AnimationNodeStateMachinePlayback extends Resource {
    */
   state_started: Signal<[string]>;
 }
+
+declare namespace AnimationNodeStateMachinePlayback {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

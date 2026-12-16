@@ -8,7 +8,7 @@ declare class Texture3D extends Texture {
   /** Called when the {@link Texture3D}'s depth is queried. */
   _get_depth(): int;
   /** Called when the {@link Texture3D}'s format is queried. */
-  _get_format(): int;
+  _get_format(): _GDNativeEnums.Image.Format;
   /** Called when the {@link Texture3D}'s height is queried. */
   _get_height(): int;
   /** Called when the {@link Texture3D}'s width is queried. */
@@ -26,11 +26,16 @@ declare class Texture3D extends Texture {
    */
   get_depth(): int;
   /** Returns the current format being used by this texture. */
-  get_format(): int;
+  get_format(): _GDNativeEnums.Image.Format;
   /** Returns the {@link Texture3D}'s height in pixels. Width is typically represented by the Y axis. */
   get_height(): int;
   /** Returns the {@link Texture3D}'s width in pixels. Width is typically represented by the X axis. */
   get_width(): int;
   /** Returns `true` if the {@link Texture3D} has generated mipmaps. */
   has_mipmaps(): boolean;
+}
+
+declare namespace Texture3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

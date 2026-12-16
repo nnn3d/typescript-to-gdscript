@@ -8,3 +8,8 @@ declare class CircleShape2D extends Shape2D {
   set_radius(value: float): void;
   get_radius(): float;
 }
+
+declare namespace CircleShape2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

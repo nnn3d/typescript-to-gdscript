@@ -42,7 +42,12 @@ declare class ScriptExtension extends Script {
   _is_valid(): boolean;
   _placeholder_erased(placeholder: void): void;
   _placeholder_instance_create(for_object: GodotObject): void;
-  _reload(keep_state: boolean): int;
+  _reload(keep_state: boolean): Error;
   _set_source_code(code: string | NodePath): void;
   _update_exports(): void;
+}
+
+declare namespace ScriptExtension {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

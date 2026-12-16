@@ -9,3 +9,7 @@ declare class OpenXRSpatialCapabilityConfigurationQrCode extends OpenXRSpatialCa
    */
   get_enabled_components(): PackedInt64Array;
 }
+
+declare namespace OpenXRSpatialCapabilityConfigurationQrCode {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

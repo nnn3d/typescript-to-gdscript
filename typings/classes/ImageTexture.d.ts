@@ -23,3 +23,10 @@ declare class ImageTexture extends Texture2D {
    */
   update(image: Image): void;
 }
+
+declare interface ImageTexture extends _GDGetClassStaticProps<typeof ImageTexture> {}
+
+declare namespace ImageTexture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

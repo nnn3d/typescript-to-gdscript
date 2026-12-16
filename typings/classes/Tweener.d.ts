@@ -9,3 +9,7 @@ declare class Tweener extends RefCounted {
    */
   finished: Signal<[]>;
 }
+
+declare namespace Tweener {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

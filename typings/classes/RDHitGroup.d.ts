@@ -18,3 +18,7 @@ declare class RDHitGroup extends RefCounted {
   set_intersection_shader(value: RDPipelineShader | null): void;
   get_intersection_shader(): RDPipelineShader | null;
 }
+
+declare namespace RDHitGroup {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

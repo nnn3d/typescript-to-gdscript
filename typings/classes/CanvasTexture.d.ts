@@ -24,9 +24,9 @@ declare class CanvasTexture extends Texture2D {
    */
   specular_texture: Texture2D | null;
   /** The texture filtering mode to use when drawing this {@link CanvasTexture}. */
-  texture_filter: int;
+  texture_filter: _GDNativeEnums.CanvasItem.TextureFilter;
   /** The texture repeat mode to use when drawing this {@link CanvasTexture}. */
-  texture_repeat: int;
+  texture_repeat: _GDNativeEnums.CanvasItem.TextureRepeat;
   set_diffuse_texture(value: Texture2D | null): void;
   get_diffuse_texture(): Texture2D | null;
   set_normal_texture(value: Texture2D | null): void;
@@ -37,8 +37,13 @@ declare class CanvasTexture extends Texture2D {
   get_specular_shininess(): float;
   set_specular_texture(value: Texture2D | null): void;
   get_specular_texture(): Texture2D | null;
-  set_texture_filter(value: int): void;
-  get_texture_filter(): int;
-  set_texture_repeat(value: int): void;
-  get_texture_repeat(): int;
+  set_texture_filter(value: _GDNativeEnums.CanvasItem.TextureFilter): void;
+  get_texture_filter(): _GDNativeEnums.CanvasItem.TextureFilter;
+  set_texture_repeat(value: _GDNativeEnums.CanvasItem.TextureRepeat): void;
+  get_texture_repeat(): _GDNativeEnums.CanvasItem.TextureRepeat;
+}
+
+declare namespace CanvasTexture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

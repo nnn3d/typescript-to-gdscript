@@ -12,3 +12,7 @@ declare class SocketServer extends RefCounted {
   /** If a connection is available, returns a StreamPeerSocket with the connection. */
   take_socket_connection(): StreamPeerSocket | null;
 }
+
+declare namespace SocketServer {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

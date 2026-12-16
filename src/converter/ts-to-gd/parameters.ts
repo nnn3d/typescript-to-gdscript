@@ -1,7 +1,7 @@
 import ts from 'typescript';
-import { tsTypeNodeToGdType } from '../common/index.ts';
+import { nullableGdType, tsTypeNodeToGdType } from '../common/index.ts';
 import { isOrNullCall } from './gd-cast.ts';
-import { isGdClassType, isGdVariantType } from './diagnostics.ts';
+import { isGdVariantType } from './diagnostics.ts';
 import type { TransformerDelegate } from './transformer-types.ts';
 
 /** Check a type node for `undefined` keyword and emit a diagnostic. */
@@ -104,11 +104,14 @@ export function emitParameters(
         return `...${name}${typeAnnotation}`;
       }
 
-      const isNullDefault = p.initializer?.kind === ts.SyntaxKind.NullKeyword;
-
-      // A `T | null` union keeps `T` only for a reference type, the same rule
-      // as fields and return types (see `tsTypeNodeToGdType`).
-      const gdType = tsTypeNodeToGdType(
+      // An omitted argument defaults to null, just like an unset optional field.
+      const needsNullDefault =
+        (p.questionToken && !p.initializer) ||
+        p.initializer?.kind === ts.SyntaxKind.NullKeyword;
+      const resolveType = needsNullDefault
+        ? nullableGdType
+        : tsTypeNodeToGdType;
+      const gdType = resolveType(
         p.type,
         t.ctx.checker,
         t.ctx.sourceFile,
@@ -116,15 +119,8 @@ export function emitParameters(
         t.ctx.registry,
       );
 
-      // Nullable param with `?` or `= null` -> `= null` in GDScript.
-      // Add type annotation only for class types (not primitives/variant types).
-      const needsNullDefault =
-        (p.questionToken && !p.initializer) || isNullDefault;
       if (needsNullDefault) {
-        if (gdType && isGdClassType(gdType, t.ctx.diagInfo)) {
-          return `${name}: ${gdType} = null`;
-        }
-        return `${name} = null`;
+        return `${name}${gdType ? `: ${gdType}` : ''} = null`;
       }
 
       const defaultValue = p.initializer
@@ -133,10 +129,7 @@ export function emitParameters(
       // Omit type annotation for variant/constructor types with non-null defaults
       // (GDScript infers type from the constructor call, e.g. Vector2.DOWN -> Vector2)
       const omitType =
-        gdType &&
-        p.initializer &&
-        !isNullDefault &&
-        isGdVariantType(gdType, t.ctx.diagInfo);
+        gdType && p.initializer && isGdVariantType(gdType, t.ctx.diagInfo);
       const typeAnnotation = gdType && !omitType ? `: ${gdType}` : '';
       return `${name}${typeAnnotation}${defaultValue}`;
     })

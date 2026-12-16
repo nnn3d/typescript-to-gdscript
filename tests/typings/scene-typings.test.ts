@@ -160,7 +160,7 @@ describe('Scene typings generation', () => {
     expect(playerScript).toContain('type ScriptPaths = _GDGetTreePaths<ScriptTree>;');
 
     // StaticProps for static fields on instances
-    expect(playerScript).toContain("type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;");
+    expect(playerScript).toContain('type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;');
 
     // Module augmentation with typed overloads using pre-computed ScriptPaths
     expect(playerScript).toContain('declare module "../Player"');

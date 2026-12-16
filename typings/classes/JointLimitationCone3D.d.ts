@@ -11,3 +11,8 @@ declare class JointLimitationCone3D extends JointLimitation3D {
   set_angle(value: float): void;
   get_angle(): float;
 }
+
+declare namespace JointLimitationCone3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

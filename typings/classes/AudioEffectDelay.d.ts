@@ -69,3 +69,8 @@ declare class AudioEffectDelay extends AudioEffect {
   set_tap2_pan(value: float): void;
   get_tap2_pan(): float;
 }
+
+declare namespace AudioEffectDelay {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

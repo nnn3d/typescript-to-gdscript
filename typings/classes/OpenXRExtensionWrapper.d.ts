@@ -4,6 +4,14 @@
 /** Allows implementing OpenXR extensions with GDExtension. */
 declare class OpenXRExtensionWrapper extends GodotObject {
   /**
+   * Returns an array of offsets for each view rendered for the given camera, if this camera is handled by this extension. `tracker_name` refers to the camera tracker for which we're retrieving this.
+   */
+  _get_camera_offsets(tracker_name: string): Array<Transform3D>;
+  /**
+   * Returns an array of projections for each view rendered for the given camera, if this camera is handled by this extension. `tracker_name` refers to the camera tracker for which we're retrieving this.
+   */
+  _get_camera_projections(tracker_name: string, aspect: float, z_near: float, z_far: float): Array<Projection>;
+  /**
    * Returns a pointer to an `XrCompositionLayerBaseHeader` struct to provide the given composition layer.
    * This will only be called if the extension previously registered itself with {@link OpenXRAPIExtension.register_composition_layer_provider}.
    * **Note:** This virtual method will be called on the render thread. Additionally, the data it returns will be used shortly after this method is called, so it needs to remain valid until the next time {@link _on_pre_render} runs.
@@ -176,6 +184,14 @@ declare class OpenXRExtensionWrapper extends GodotObject {
   _set_reference_space_create_info_and_get_next_pointer(reference_space_type: int, next_pointer: void): int;
   /** Add additional data structures when the OpenXR session is created. */
   _set_session_create_and_get_next_pointer(next_pointer: void): int;
+  /** Add additional data structures when the spatial container is created. */
+  _set_spatial_container_create_info_and_get_next_pointer(spatial_container: RID, next_pointer: void): int;
+  /**
+   * Add additional data structures to `XrSpatialContainerViewsLocateInfoEXT` for the spatial container specified by `spatial_container`.
+   * This will only be called if the extension previously registered itself with {@link OpenXRAPIExtension.register_frame_info_extension}.
+   * **Note:** This virtual method will be called on the render thread. Additionally, the data it returns will be used shortly after this method is called, so it needs to remain valid until the next time {@link _on_pre_render} runs.
+   */
+  _set_spatial_container_views_locate_info_and_get_next_pointer(spatial_container: RID, next_pointer: void): int;
   /** Add additional data structures when creating OpenXR swapchains. */
   _set_swapchain_create_info_and_get_next_pointer(next_pointer: void): int;
   /** Add additional data structures when querying OpenXR system abilities. */
@@ -202,4 +218,8 @@ declare class OpenXRExtensionWrapper extends GodotObject {
    * **Note:** This cannot be called once OpenXR has been initialized.
    */
   register_extension_wrapper(): void;
+}
+
+declare namespace OpenXRExtensionWrapper {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

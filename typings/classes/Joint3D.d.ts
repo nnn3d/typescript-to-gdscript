@@ -16,8 +16,10 @@ declare class Joint3D extends Node3D {
    */
   node_b: NodePath;
   /**
-   * The priority used to define which solver is executed first for multiple joints. The lower the value, the higher the priority.
-   * **Note:** Only supported when using GodotPhysics3D. This property is ignored when using Jolt Physics.
+   * The priority specifies how accurately a joint is solved. Generally, higher values improve accuracy. This has very different implementations between Godot Physics and Jolt Physics:
+   * **Godot Physics:** *Values above 1 have a performance impact*. Joint is solved `max(1, solver_priority) * iterations` times. A value of `4` would solve the same joint *4× additional times per physics step*.
+   * **Jolt Physics:** Aside from sorting the joints, there is no performance impact with higher values. Joints with *high* priorities are solved *later*. A value of `4` would solve *after priorities of 0, 1, 2, and 3*. Later joints have the final say between the two bodies they connect.
+   * Negative values are not allowed and will be silently `max(0, solver_priority)` when set.
    */
   solver_priority: int;
   set_exclude_nodes_from_collision(value: boolean): void;
@@ -31,4 +33,16 @@ declare class Joint3D extends Node3D {
 
   /** Returns the joint's internal {@link RID} from the {@link PhysicsServer3D}. */
   get_rid(): RID;
+}
+
+declare namespace Joint3D {
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

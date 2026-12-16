@@ -10,3 +10,8 @@ declare class InputEventMagnifyGesture extends InputEventGesture {
   set_factor(value: float): void;
   get_factor(): float;
 }
+
+declare namespace InputEventMagnifyGesture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

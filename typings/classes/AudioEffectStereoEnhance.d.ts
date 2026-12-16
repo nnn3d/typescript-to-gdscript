@@ -25,3 +25,8 @@ declare class AudioEffectStereoEnhance extends AudioEffect {
   set_time_pullout(value: float): void;
   get_time_pullout(): float;
 }
+
+declare namespace AudioEffectStereoEnhance {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

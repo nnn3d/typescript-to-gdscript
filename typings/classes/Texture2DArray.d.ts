@@ -8,3 +8,9 @@ declare class Texture2DArray extends ImageTextureLayered {
   /** Creates a placeholder version of this resource ({@link PlaceholderTexture2DArray}). */
   create_placeholder(): Resource;
 }
+
+declare namespace Texture2DArray {
+  export type LayeredType = _GDNativeEnums.TextureLayered.LayeredType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -169,17 +169,18 @@ declare interface ProjectionConstructor {
 
   // enum Planes
   /** The index value of the projection's near clipping plane. */
-  readonly PLANE_NEAR: int;
+  readonly PLANE_NEAR: _GDNativeEnums.Projection.Planes;
   /** The index value of the projection's far clipping plane. */
-  readonly PLANE_FAR: int;
+  readonly PLANE_FAR: _GDNativeEnums.Projection.Planes;
   /** The index value of the projection's left clipping plane. */
-  readonly PLANE_LEFT: int;
+  readonly PLANE_LEFT: _GDNativeEnums.Projection.Planes;
   /** The index value of the projection's top clipping plane. */
-  readonly PLANE_TOP: int;
+  readonly PLANE_TOP: _GDNativeEnums.Projection.Planes;
   /** The index value of the projection's right clipping plane. */
-  readonly PLANE_RIGHT: int;
+  readonly PLANE_RIGHT: _GDNativeEnums.Projection.Planes;
   /** The index value of the projection bottom clipping plane. */
-  readonly PLANE_BOTTOM: int;
+  readonly PLANE_BOTTOM: _GDNativeEnums.Projection.Planes;
+  readonly Planes: typeof _GDNativeEnums.Projection.Planes;
 
   /**
    * A {@link Projection} with no transformation defined. When applied to other data structures, no transformation is performed.
@@ -191,3 +192,18 @@ declare interface ProjectionConstructor {
   readonly ZERO: Projection;
 }
 declare const Projection: ProjectionConstructor;
+
+declare namespace Projection {
+  export type Planes = _GDNativeEnums.Projection.Planes;
+}
+
+declare namespace _GDNativeEnums.Projection {
+  const enum Planes {
+    PLANE_NEAR = 0,
+    PLANE_FAR = 1,
+    PLANE_LEFT = 2,
+    PLANE_TOP = 3,
+    PLANE_RIGHT = 4,
+    PLANE_BOTTOM = 5,
+  }
+}

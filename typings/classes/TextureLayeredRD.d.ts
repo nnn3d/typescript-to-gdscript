@@ -8,3 +8,9 @@ declare class TextureLayeredRD extends TextureLayered {
   set_texture_rd_rid(value: RID): void;
   get_texture_rd_rid(): RID;
 }
+
+declare namespace TextureLayeredRD {
+  export type LayeredType = _GDNativeEnums.TextureLayered.LayeredType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

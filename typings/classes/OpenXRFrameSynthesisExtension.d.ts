@@ -23,3 +23,7 @@ declare class OpenXRFrameSynthesisExtension extends OpenXRExtensionWrapper {
    */
   skip_next_frame(): void;
 }
+
+declare namespace OpenXRFrameSynthesisExtension {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

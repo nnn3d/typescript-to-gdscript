@@ -42,7 +42,7 @@ declare class UndoRedo extends GodotObject {
    * The way actions are merged is dictated by `merge_mode`.
    * The way undo operation are ordered in actions is dictated by `backward_undo_ops`. When `backward_undo_ops` is `false` undo option are ordered in the same order they were added. Which means the first operation to be added will be the first to be undone.
    */
-  create_action(name: string | NodePath, merge_mode: int, backward_undo_ops?: boolean): void;
+  create_action(name: string | NodePath, merge_mode?: _GDNativeEnums.UndoRedo.MergeMode, backward_undo_ops?: boolean): void;
   /**
    * Stops marking operations as to be processed even if the action gets merged with another in the {@link MERGE_ENDS} mode. See {@link start_force_keep_in_merge_ends}.
    */
@@ -57,7 +57,7 @@ declare class UndoRedo extends GodotObject {
   get_history_count(): int;
   /**
    * Gets the version. Every time a new action is committed, the {@link UndoRedo}'s version number is increased automatically.
-   * This is useful mostly to check if something changed from a saved version.
+   * This is useful mostly to check if something changed from a saved version. The initial version is `1`.
    */
   get_version(): int;
   /** Returns `true` if a "redo" action is available. */
@@ -82,11 +82,28 @@ declare class UndoRedo extends GodotObject {
 
   // enum MergeMode
   /** Makes "do"/"undo" operations stay in separate actions. */
-  static readonly MERGE_DISABLE: int;
+  static readonly MERGE_DISABLE: _GDNativeEnums.UndoRedo.MergeMode;
   /**
    * Merges this action with the previous one if they have the same name. Keeps only the first action's "undo" operations and the last action's "do" operations. Useful for sequential changes to a single value.
    */
-  static readonly MERGE_ENDS: int;
+  static readonly MERGE_ENDS: _GDNativeEnums.UndoRedo.MergeMode;
   /** Merges this action with the previous one if they have the same name. */
-  static readonly MERGE_ALL: int;
+  static readonly MERGE_ALL: _GDNativeEnums.UndoRedo.MergeMode;
+  static readonly MergeMode: typeof _GDNativeEnums.UndoRedo.MergeMode;
+  static readonly [__native_enum_qualifiers]: Record<"MergeMode" | "ConnectFlags", true>;
+}
+
+declare interface UndoRedo extends _GDGetClassStaticProps<typeof UndoRedo> {}
+
+declare namespace UndoRedo {
+  export type MergeMode = _GDNativeEnums.UndoRedo.MergeMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.UndoRedo {
+  const enum MergeMode {
+    MERGE_DISABLE = 0,
+    MERGE_ENDS = 1,
+    MERGE_ALL = 2,
+  }
 }

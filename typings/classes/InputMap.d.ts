@@ -46,5 +46,10 @@ declare interface InputMap extends GodotObject {
   /** Emitted when the {@link ProjectSettings} {@link InputMap} has been loaded. */
   project_settings_loaded: Signal<[]>;
 }
-declare const InputMap: InputMap;
+declare const InputMap: InputMap & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace InputMap {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

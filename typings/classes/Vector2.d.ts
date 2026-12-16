@@ -40,7 +40,7 @@ declare interface Vector2 {
   bezier_interpolate(control_1: Vector2 | Vector2i, control_2: Vector2 | Vector2i, end: Vector2 | Vector2i, t: float): Vector2;
   /**
    * Returns the vector "bounced off" from a line defined by the given normal `n` perpendicular to the line.
-   * **Note:** {@link bounce} performs the operation that most engines and frameworks call [code skip-lint]reflect()[/code].
+   * **Note:** {@link bounce} performs the operation that most engines and frameworks call `reflect()`.
    */
   bounce(n: Vector2 | Vector2i): Vector2;
   /** Returns a new vector with all components rounded up (towards positive infinity). */
@@ -60,11 +60,11 @@ declare interface Vector2 {
    */
   cross(with_: Vector2 | Vector2i): float;
   /**
-   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of 0.0 to 1.0, representing the amount of interpolation.
+   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of `0.0` to `1.0`, representing the amount of interpolation.
    */
   cubic_interpolate(b: Vector2 | Vector2i, pre_a: Vector2 | Vector2i, post_b: Vector2 | Vector2i, weight: float): Vector2;
   /**
-   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of 0.0 to 1.0, representing the amount of interpolation.
+   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of `0.0` to `1.0`, representing the amount of interpolation.
    * It can perform smoother interpolation than {@link cubic_interpolate} by the time values.
    */
   cubic_interpolate_in_time(b: Vector2 | Vector2i, pre_a: Vector2 | Vector2i, post_b: Vector2 | Vector2i, weight: float, b_t: float, pre_a_t: float, post_b_t: float): Vector2;
@@ -91,6 +91,8 @@ declare interface Vector2 {
   dot(with_: Vector2 | Vector2i): float;
   /** Returns a new vector with all components rounded down (towards negative infinity). */
   floor(): Vector2;
+  /** Returns the inverse of the vector. This is the same as `Vector2(1.0 / v.x, 1.0 / v.y)`. */
+  inverse(): Vector2;
   /**
    * Returns `true` if this vector and `to` are approximately equal, by running {@link @GlobalScope.is_equal_approx} on each component.
    */
@@ -173,7 +175,7 @@ declare interface Vector2 {
   project(b: Vector2 | Vector2i): Vector2;
   /**
    * Returns the result of reflecting the vector from a line defined by the given direction vector `line`.
-   * **Note:** {@link reflect} differs from what other engines and frameworks call [code skip-lint]reflect()[/code]. In other engines, [code skip-lint]reflect()[/code] takes a normal direction which is a direction perpendicular to the line. In Godot, you specify the direction of the line directly. See also {@link bounce} which does what most engines call [code skip-lint]reflect()[/code].
+   * **Note:** {@link reflect} differs from what other engines and frameworks call `reflect()`. In other engines, `reflect()` takes a normal direction which is a direction perpendicular to the line. In Godot, you specify the direction of the line directly. See also {@link bounce} which does what most engines call `reflect()`.
    */
   reflect(line: Vector2 | Vector2i): Vector2;
   /**
@@ -278,9 +280,10 @@ declare interface Vector2Constructor {
 
   // enum Axis
   /** Enumerated value for the X axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_X: int;
+  readonly AXIS_X: _GDNativeEnums.Vector2.Axis;
   /** Enumerated value for the Y axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Y: int;
+  readonly AXIS_Y: _GDNativeEnums.Vector2.Axis;
+  readonly Axis: typeof _GDNativeEnums.Vector2.Axis;
 
   /** Zero vector, a vector with all components set to `0`. */
   readonly ZERO: Vector2;
@@ -298,3 +301,14 @@ declare interface Vector2Constructor {
   readonly DOWN: Vector2;
 }
 declare const Vector2: Vector2Constructor;
+
+declare namespace Vector2 {
+  export type Axis = _GDNativeEnums.Vector2.Axis;
+}
+
+declare namespace _GDNativeEnums.Vector2 {
+  const enum Axis {
+    AXIS_X = 0,
+    AXIS_Y = 1,
+  }
+}

@@ -6,25 +6,25 @@ declare class TileSet extends Resource {
   /**
    * For all half-offset shapes (Isometric, Hexagonal and Half-Offset square), changes the way tiles are indexed in the {@link TileMapLayer} grid.
    */
-  tile_layout: int;
+  tile_layout: _GDNativeEnums.TileSet.TileLayout;
   /**
    * For all half-offset shapes (Isometric, Hexagonal and Half-Offset square), determines the offset axis.
    */
-  tile_offset_axis: int;
+  tile_offset_axis: _GDNativeEnums.TileSet.TileOffsetAxis;
   /** The tile shape. */
-  tile_shape: int;
+  tile_shape: _GDNativeEnums.TileSet.TileShape;
   /**
    * The tile size, in pixels. For all tile shapes, this size corresponds to the encompassing rectangle of the tile shape. This is thus the minimal cell size required in an atlas.
    */
   tile_size: Vector2i;
   /** Enables/Disable uv clipping when rendering the tiles. */
   uv_clipping: boolean;
-  set_tile_layout(value: int): void;
-  get_tile_layout(): int;
-  set_tile_offset_axis(value: int): void;
-  get_tile_offset_axis(): int;
-  set_tile_shape(value: int): void;
-  get_tile_shape(): int;
+  set_tile_layout(value: _GDNativeEnums.TileSet.TileLayout): void;
+  get_tile_layout(): _GDNativeEnums.TileSet.TileLayout;
+  set_tile_offset_axis(value: _GDNativeEnums.TileSet.TileOffsetAxis): void;
+  get_tile_offset_axis(): _GDNativeEnums.TileSet.TileOffsetAxis;
+  set_tile_shape(value: _GDNativeEnums.TileSet.TileShape): void;
+  get_tile_shape(): _GDNativeEnums.TileSet.TileShape;
   set_tile_size(value: Vector2i | Vector2): void;
   get_tile_size(): Vector2i;
   set_uv_clipping(value: boolean): void;
@@ -75,7 +75,7 @@ declare class TileSet extends Resource {
   /** Clears all tile proxies. */
   clear_tile_proxies(): void;
   /**
-   * Returns the alternative-level proxy for the given identifiers. The returned array contains the three proxie's target identifiers (source ID, atlas coords ID and alternative tile ID).
+   * Returns the alternative-level proxy for the given identifiers. The returned array contains the three proxies' target identifiers (source ID, atlas coordinate ID, and alternative tile ID).
    * If the TileSet has no proxy for the given identifiers, returns an empty Array.
    */
   get_alternative_level_tile_proxy(source_from: int, coords_from: Vector2i | Vector2, alternative_from: int): Array<unknown>;
@@ -89,7 +89,7 @@ declare class TileSet extends Resource {
   /** Returns the name of the custom data layer identified by the given index. */
   get_custom_data_layer_name(layer_index: int): string;
   /** Returns the type of the custom data layer identified by the given index. */
-  get_custom_data_layer_type(layer_index: int): int;
+  get_custom_data_layer_type(layer_index: int): Variant.Type;
   /** Returns the custom data layers count. */
   get_custom_data_layers_count(): int;
   /**
@@ -142,7 +142,7 @@ declare class TileSet extends Resource {
   /** Returns a terrain's name. */
   get_terrain_name(terrain_set: int, terrain_index: int): string;
   /** Returns a terrain set mode. */
-  get_terrain_set_mode(terrain_set: int): int;
+  get_terrain_set_mode(terrain_set: int): _GDNativeEnums.TileSet.TerrainMode;
   /** Returns the terrain sets count. */
   get_terrain_sets_count(): int;
   /** Returns the number of terrains in the given terrain set. */
@@ -226,7 +226,7 @@ declare class TileSet extends Resource {
    */
   set_custom_data_layer_name(layer_index: int, layer_name: string | NodePath): void;
   /** Sets the type of the custom data layer identified by the given index. */
-  set_custom_data_layer_type(layer_index: int, layer_type: int): void;
+  set_custom_data_layer_type(layer_index: int, layer_type: Variant.Type): void;
   /**
    * Based on `value`, enables or disables the specified navigation layer of the TileSet navigation data layer identified by the given `layer_index`, given a navigation_layers `layer_number` between 1 and 32.
    */
@@ -265,86 +265,148 @@ declare class TileSet extends Resource {
   /**
    * Sets a terrain mode. Each mode determines which bits of a tile shape is used to match the neighboring tiles' terrains.
    */
-  set_terrain_set_mode(terrain_set: int, mode: int): void;
+  set_terrain_set_mode(terrain_set: int, mode: _GDNativeEnums.TileSet.TerrainMode): void;
 
   // enum TileShape
   /** Rectangular tile shape. */
-  static readonly TILE_SHAPE_SQUARE: int;
+  static readonly TILE_SHAPE_SQUARE: _GDNativeEnums.TileSet.TileShape;
   /**
    * Diamond tile shape (for isometric look).
    * **Note:** Isometric {@link TileSet} works best if all sibling {@link TileMapLayer}s and their parent inheriting from {@link Node2D} have Y-sort enabled.
    */
-  static readonly TILE_SHAPE_ISOMETRIC: int;
+  static readonly TILE_SHAPE_ISOMETRIC: _GDNativeEnums.TileSet.TileShape;
   /** Rectangular tile shape with one row/column out of two offset by half a tile. */
-  static readonly TILE_SHAPE_HALF_OFFSET_SQUARE: int;
+  static readonly TILE_SHAPE_HALF_OFFSET_SQUARE: _GDNativeEnums.TileSet.TileShape;
   /** Hexagonal tile shape. */
-  static readonly TILE_SHAPE_HEXAGON: int;
+  static readonly TILE_SHAPE_HEXAGON: _GDNativeEnums.TileSet.TileShape;
   // enum TileLayout
   /**
    * Tile coordinates layout where both axis stay consistent with their respective local horizontal and vertical axis.
    */
-  static readonly TILE_LAYOUT_STACKED: int;
+  static readonly TILE_LAYOUT_STACKED: _GDNativeEnums.TileSet.TileLayout;
   /** Same as {@link TILE_LAYOUT_STACKED}, but the first half-offset is negative instead of positive. */
-  static readonly TILE_LAYOUT_STACKED_OFFSET: int;
+  static readonly TILE_LAYOUT_STACKED_OFFSET: _GDNativeEnums.TileSet.TileLayout;
   /**
    * Tile coordinates layout where the horizontal axis stay horizontal, and the vertical one goes down-right.
    */
-  static readonly TILE_LAYOUT_STAIRS_RIGHT: int;
+  static readonly TILE_LAYOUT_STAIRS_RIGHT: _GDNativeEnums.TileSet.TileLayout;
   /**
    * Tile coordinates layout where the vertical axis stay vertical, and the horizontal one goes down-right.
    */
-  static readonly TILE_LAYOUT_STAIRS_DOWN: int;
+  static readonly TILE_LAYOUT_STAIRS_DOWN: _GDNativeEnums.TileSet.TileLayout;
   /**
    * Tile coordinates layout where the horizontal axis goes up-right, and the vertical one goes down-right.
    */
-  static readonly TILE_LAYOUT_DIAMOND_RIGHT: int;
+  static readonly TILE_LAYOUT_DIAMOND_RIGHT: _GDNativeEnums.TileSet.TileLayout;
   /**
    * Tile coordinates layout where the horizontal axis goes down-right, and the vertical one goes down-left.
    */
-  static readonly TILE_LAYOUT_DIAMOND_DOWN: int;
+  static readonly TILE_LAYOUT_DIAMOND_DOWN: _GDNativeEnums.TileSet.TileLayout;
   // enum TileOffsetAxis
   /** Horizontal half-offset. */
-  static readonly TILE_OFFSET_AXIS_HORIZONTAL: int;
+  static readonly TILE_OFFSET_AXIS_HORIZONTAL: _GDNativeEnums.TileSet.TileOffsetAxis;
   /** Vertical half-offset. */
-  static readonly TILE_OFFSET_AXIS_VERTICAL: int;
+  static readonly TILE_OFFSET_AXIS_VERTICAL: _GDNativeEnums.TileSet.TileOffsetAxis;
   // enum CellNeighbor
   /** Neighbor on the right side. */
-  static readonly CELL_NEIGHBOR_RIGHT_SIDE: int;
+  static readonly CELL_NEIGHBOR_RIGHT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor in the right corner. */
-  static readonly CELL_NEIGHBOR_RIGHT_CORNER: int;
+  static readonly CELL_NEIGHBOR_RIGHT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor on the bottom right side. */
-  static readonly CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE: int;
+  static readonly CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor in the bottom right corner. */
-  static readonly CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER: int;
+  static readonly CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor on the bottom side. */
-  static readonly CELL_NEIGHBOR_BOTTOM_SIDE: int;
+  static readonly CELL_NEIGHBOR_BOTTOM_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor in the bottom corner. */
-  static readonly CELL_NEIGHBOR_BOTTOM_CORNER: int;
+  static readonly CELL_NEIGHBOR_BOTTOM_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor on the bottom left side. */
-  static readonly CELL_NEIGHBOR_BOTTOM_LEFT_SIDE: int;
+  static readonly CELL_NEIGHBOR_BOTTOM_LEFT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor in the bottom left corner. */
-  static readonly CELL_NEIGHBOR_BOTTOM_LEFT_CORNER: int;
+  static readonly CELL_NEIGHBOR_BOTTOM_LEFT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor on the left side. */
-  static readonly CELL_NEIGHBOR_LEFT_SIDE: int;
+  static readonly CELL_NEIGHBOR_LEFT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor in the left corner. */
-  static readonly CELL_NEIGHBOR_LEFT_CORNER: int;
+  static readonly CELL_NEIGHBOR_LEFT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor on the top left side. */
-  static readonly CELL_NEIGHBOR_TOP_LEFT_SIDE: int;
+  static readonly CELL_NEIGHBOR_TOP_LEFT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor in the top left corner. */
-  static readonly CELL_NEIGHBOR_TOP_LEFT_CORNER: int;
+  static readonly CELL_NEIGHBOR_TOP_LEFT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor on the top side. */
-  static readonly CELL_NEIGHBOR_TOP_SIDE: int;
+  static readonly CELL_NEIGHBOR_TOP_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor in the top corner. */
-  static readonly CELL_NEIGHBOR_TOP_CORNER: int;
+  static readonly CELL_NEIGHBOR_TOP_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor on the top right side. */
-  static readonly CELL_NEIGHBOR_TOP_RIGHT_SIDE: int;
+  static readonly CELL_NEIGHBOR_TOP_RIGHT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
   /** Neighbor in the top right corner. */
-  static readonly CELL_NEIGHBOR_TOP_RIGHT_CORNER: int;
+  static readonly CELL_NEIGHBOR_TOP_RIGHT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
   // enum TerrainMode
   /** Requires both corners and side to match with neighboring tiles' terrains. */
-  static readonly TERRAIN_MODE_MATCH_CORNERS_AND_SIDES: int;
+  static readonly TERRAIN_MODE_MATCH_CORNERS_AND_SIDES: _GDNativeEnums.TileSet.TerrainMode;
   /** Requires corners to match with neighboring tiles' terrains. */
-  static readonly TERRAIN_MODE_MATCH_CORNERS: int;
+  static readonly TERRAIN_MODE_MATCH_CORNERS: _GDNativeEnums.TileSet.TerrainMode;
   /** Requires sides to match with neighboring tiles' terrains. */
-  static readonly TERRAIN_MODE_MATCH_SIDES: int;
+  static readonly TERRAIN_MODE_MATCH_SIDES: _GDNativeEnums.TileSet.TerrainMode;
+  static readonly TileShape: typeof _GDNativeEnums.TileSet.TileShape;
+  static readonly TileLayout: typeof _GDNativeEnums.TileSet.TileLayout;
+  static readonly TileOffsetAxis: typeof _GDNativeEnums.TileSet.TileOffsetAxis;
+  static readonly CellNeighbor: typeof _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly TerrainMode: typeof _GDNativeEnums.TileSet.TerrainMode;
+  static readonly [__native_enum_qualifiers]: Record<"TileShape" | "TileLayout" | "TileOffsetAxis" | "CellNeighbor" | "TerrainMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface TileSet extends _GDGetClassStaticProps<typeof TileSet> {}
+
+declare namespace TileSet {
+  export type TileShape = _GDNativeEnums.TileSet.TileShape;
+  export type TileLayout = _GDNativeEnums.TileSet.TileLayout;
+  export type TileOffsetAxis = _GDNativeEnums.TileSet.TileOffsetAxis;
+  export type CellNeighbor = _GDNativeEnums.TileSet.CellNeighbor;
+  export type TerrainMode = _GDNativeEnums.TileSet.TerrainMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.TileSet {
+  const enum TileShape {
+    TILE_SHAPE_SQUARE = 0,
+    TILE_SHAPE_ISOMETRIC = 1,
+    TILE_SHAPE_HALF_OFFSET_SQUARE = 2,
+    TILE_SHAPE_HEXAGON = 3,
+  }
+  const enum TileLayout {
+    TILE_LAYOUT_STACKED = 0,
+    TILE_LAYOUT_STACKED_OFFSET = 1,
+    TILE_LAYOUT_STAIRS_RIGHT = 2,
+    TILE_LAYOUT_STAIRS_DOWN = 3,
+    TILE_LAYOUT_DIAMOND_RIGHT = 4,
+    TILE_LAYOUT_DIAMOND_DOWN = 5,
+  }
+  const enum TileOffsetAxis {
+    TILE_OFFSET_AXIS_HORIZONTAL = 0,
+    TILE_OFFSET_AXIS_VERTICAL = 1,
+  }
+  const enum CellNeighbor {
+    CELL_NEIGHBOR_RIGHT_SIDE = 0,
+    CELL_NEIGHBOR_RIGHT_CORNER = 1,
+    CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE = 2,
+    CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER = 3,
+    CELL_NEIGHBOR_BOTTOM_SIDE = 4,
+    CELL_NEIGHBOR_BOTTOM_CORNER = 5,
+    CELL_NEIGHBOR_BOTTOM_LEFT_SIDE = 6,
+    CELL_NEIGHBOR_BOTTOM_LEFT_CORNER = 7,
+    CELL_NEIGHBOR_LEFT_SIDE = 8,
+    CELL_NEIGHBOR_LEFT_CORNER = 9,
+    CELL_NEIGHBOR_TOP_LEFT_SIDE = 10,
+    CELL_NEIGHBOR_TOP_LEFT_CORNER = 11,
+    CELL_NEIGHBOR_TOP_SIDE = 12,
+    CELL_NEIGHBOR_TOP_CORNER = 13,
+    CELL_NEIGHBOR_TOP_RIGHT_SIDE = 14,
+    CELL_NEIGHBOR_TOP_RIGHT_CORNER = 15,
+  }
+  const enum TerrainMode {
+    TERRAIN_MODE_MATCH_CORNERS_AND_SIDES = 0,
+    TERRAIN_MODE_MATCH_CORNERS = 1,
+    TERRAIN_MODE_MATCH_SIDES = 2,
+  }
 }

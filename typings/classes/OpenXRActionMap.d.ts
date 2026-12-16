@@ -37,3 +37,8 @@ declare class OpenXRActionMap extends Resource {
   /** Remove an interaction profile. */
   remove_interaction_profile(interaction_profile: OpenXRInteractionProfile): void;
 }
+
+declare namespace OpenXRActionMap {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

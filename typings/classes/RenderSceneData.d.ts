@@ -27,3 +27,7 @@ declare class RenderSceneData extends GodotObject {
    */
   get_view_projection(view: int): Projection;
 }
+
+declare namespace RenderSceneData {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

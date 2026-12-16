@@ -55,5 +55,10 @@ declare interface ResourceUID extends GodotObject {
    */
   readonly INVALID_ID: int;
 }
-declare const ResourceUID: ResourceUID;
+declare const ResourceUID: ResourceUID & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace ResourceUID {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

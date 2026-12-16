@@ -48,3 +48,13 @@ declare class TubeTrailMesh extends PrimitiveMesh {
   set_sections(value: int): void;
   get_sections(): int;
 }
+
+declare namespace TubeTrailMesh {
+  export type PrimitiveType = _GDNativeEnums.Mesh.PrimitiveType;
+  export type ArrayType = _GDNativeEnums.Mesh.ArrayType;
+  export type ArrayCustomFormat = _GDNativeEnums.Mesh.ArrayCustomFormat;
+  export type ArrayFormat = _GDNativeEnums.Mesh.ArrayFormat;
+  export type BlendShapeMode = _GDNativeEnums.Mesh.BlendShapeMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

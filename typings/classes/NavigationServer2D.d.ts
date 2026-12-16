@@ -82,15 +82,15 @@ declare interface NavigationServer2D extends GodotObject {
   /** Sets the radius of the agent. */
   agent_set_radius(agent: RID, radius: float): void;
   /**
-   * The minimal amount of time for which the agent's velocities that are computed by the simulation are safe with respect to other agents. The larger this number, the sooner this agent will respond to the presence of other agents, but the less freedom this agent has in choosing its velocities. A too high value will slow down agents movement considerably. Must be positive.
+   * The minimal amount of time for which the agent's velocities that are computed by the simulation are safe with respect to other agents. The larger this number, the sooner this agent will respond to the presence of other agents, but the less freedom this agent has in choosing its velocities. A too high value will slow down agent movement considerably. Must be positive.
    */
   agent_set_time_horizon_agents(agent: RID, time_horizon: float): void;
   /**
-   * The minimal amount of time for which the agent's velocities that are computed by the simulation are safe with respect to static avoidance obstacles. The larger this number, the sooner this agent will respond to the presence of static avoidance obstacles, but the less freedom this agent has in choosing its velocities. A too high value will slow down agents movement considerably. Must be positive.
+   * The minimal amount of time for which the agent's velocities that are computed by the simulation are safe with respect to static avoidance obstacles. The larger this number, the sooner this agent will respond to the presence of static avoidance obstacles, but the less freedom this agent has in choosing its velocities. A too high value will slow down agent movement considerably. Must be positive.
    */
   agent_set_time_horizon_obstacles(agent: RID, time_horizon: float): void;
   /**
-   * Sets `velocity` as the new wanted velocity for the specified `agent`. The avoidance simulation will try to fulfill this velocity if possible but will modify it to avoid collision with other agent's and obstacles. When an agent is teleported to a new position far away use {@link agent_set_velocity_forced} instead to reset the internal velocity state.
+   * Sets `velocity` as the new wanted velocity for the specified `agent`. The avoidance simulation will try to achieve this velocity if possible, but will adjust it to avoid colliding with other agents and obstacles. When an agent is teleported to a new position far away, use {@link agent_set_velocity_forced} instead to reset the internal velocity state.
    */
   agent_set_velocity(agent: RID, velocity: Vector2 | Vector2i): void;
   /**
@@ -114,7 +114,7 @@ declare interface NavigationServer2D extends GodotObject {
    */
   get_maps(): Array<RID>;
   /** Returns information about the current state of the NavigationServer. */
-  get_process_info(process_info: int): int;
+  get_process_info(process_info: _GDNativeEnums.NavigationServer2D.ProcessInfo): int;
   /** Returns `true` when the provided navigation polygon is being baked on a background thread. */
   is_baking_navigation_polygon(navigation_polygon: NavigationPolygon): boolean;
   /** Create a new link between two positions on a map. */
@@ -153,7 +153,7 @@ declare interface NavigationServer2D extends GodotObject {
   /** Sets the navigation map {@link RID} for the link. */
   link_set_map(link: RID, map: RID): void;
   /**
-   * Set the links's navigation layers. This allows selecting links from a path request (when using {@link NavigationServer2D.map_get_path}).
+   * Sets the given `link`'s navigation layers to `navigation_layers`. This allows selecting links from a path request (when using {@link NavigationServer2D.map_get_path}).
    */
   link_set_navigation_layers(link: RID, navigation_layers: int): void;
   /** Set the `ObjectID` of the object which manages this link. */
@@ -166,13 +166,13 @@ declare interface NavigationServer2D extends GodotObject {
   map_create(): RID;
   /**
    * This function immediately forces synchronization of the specified navigation `map` {@link RID}. By default navigation maps are only synchronized at the end of each physics frame. This function can be used to immediately (re)calculate all the navigation meshes and region connections of the navigation map. This makes it possible to query a navigation path for a changed map immediately and in the same frame (multiple times if needed).
-   * Due to technical restrictions the current NavigationServer command queue will be flushed. This means all already queued update commands for this physics frame will be executed, even those intended for other maps, regions and agents not part of the specified map. The expensive computation of the navigation meshes and region connections of a map will only be done for the specified map. Other maps will receive the normal synchronization at the end of the physics frame. Should the specified map receive changes after the forced update it will update again as well when the other maps receive their update.
+   * Due to technical restrictions the current NavigationServer command queue will be flushed. This means all already queued update commands for this physics frame will be executed, even those intended for other maps, regions, and agents not part of the specified map. The expensive computation of the navigation meshes and region connections of a map will only be done for the specified map. Other maps will receive the normal synchronization at the end of the physics frame. Should the specified map receive changes after the forced update it will update again as well when the other maps receive their update.
    * Avoidance processing and dispatch of the `safe_velocity` signals is unaffected by this function and continues to happen for all maps and agents at the end of the physics frame.
    * **Note:** With great power comes great responsibility. This function should only be used by users that really know what they are doing and have a good reason for it. Forcing an immediate update of a navigation map requires locking the NavigationServer and flushing the entire NavigationServer command queue. Not only can this severely impact the performance of a game but it can also introduce bugs if used inappropriately without much foresight.
    */
   map_force_update(map: RID): void;
   /**
-   * Returns all navigation agents {@link RID}s that are currently assigned to the requested navigation `map`.
+   * Returns all navigation agent {@link RID}s that are currently assigned to the requested navigation `map`.
    */
   map_get_agents(map: RID): Array<RID>;
   /** Returns the map cell size used to rasterize the navigation mesh vertices. */
@@ -202,7 +202,7 @@ declare interface NavigationServer2D extends GodotObject {
    * Returns all navigation link {@link RID}s that are currently assigned to the requested navigation `map`.
    */
   map_get_links(map: RID): Array<RID>;
-  /** Returns map's internal merge rasterizer cell scale. */
+  /** Returns the map's internal merge rasterizer cell scale. */
   map_get_merge_rasterizer_cell_scale(map: RID): float;
   /**
    * Returns all navigation obstacle {@link RID}s that are currently assigned to the requested navigation `map`.
@@ -219,7 +219,7 @@ declare interface NavigationServer2D extends GodotObject {
    */
   map_get_random_point(map: RID, navigation_layers: int, uniformly: boolean): Vector2;
   /**
-   * Returns all navigation regions {@link RID}s that are currently assigned to the requested navigation `map`.
+   * Returns all navigation region {@link RID}s that are currently assigned to the requested navigation `map`.
    */
   map_get_regions(map: RID): Array<RID>;
   /** Returns `true` if the `map` synchronization uses an async process that runs on a background thread. */
@@ -270,7 +270,7 @@ declare interface NavigationServer2D extends GodotObject {
   obstacle_get_vertices(obstacle: RID): PackedVector2Array;
   /** If `enabled` is `true`, the provided `obstacle` affects avoidance using agents. */
   obstacle_set_avoidance_enabled(obstacle: RID, enabled: boolean): void;
-  /** Set the obstacles's `avoidance_layers` bitmask. */
+  /** Sets the given `obstacle`'s avoidance layers to `layers`. */
   obstacle_set_avoidance_layers(obstacle: RID, layers: int): void;
   /** Sets the navigation map {@link RID} for the obstacle. */
   obstacle_set_map(obstacle: RID, map: RID): void;
@@ -388,7 +388,7 @@ declare interface NavigationServer2D extends GodotObject {
   /** If `true` enables debug mode on the NavigationServer. */
   set_debug_enabled(enabled: boolean): void;
   /**
-   * Returns a simplified version of `path` with less critical path points removed. The simplification amount is in worlds units and controlled by `epsilon`. The simplification uses a variant of Ramer-Douglas-Peucker algorithm for curve point decimation.
+   * Returns a simplified version of `path` with less critical path points removed. The simplification amount is in world units and controlled by `epsilon`. The simplification uses a variant of Ramer-Douglas-Peucker algorithm for curve point decimation.
    * Path simplification can be helpful to mitigate various path following issues that can arise with certain agent types and script behaviors. E.g. "steering" agents or avoidance in "open fields".
    */
   simplify_path(path: PackedVector2Array | Array<unknown>, epsilon: float): PackedVector2Array;
@@ -413,31 +413,53 @@ declare interface NavigationServer2D extends GodotObject {
 
   // enum ProcessInfo
   /** Constant to get the number of active navigation maps. */
-  readonly INFO_ACTIVE_MAPS: int;
+  readonly INFO_ACTIVE_MAPS: _GDNativeEnums.NavigationServer2D.ProcessInfo;
   /** Constant to get the number of active navigation regions. */
-  readonly INFO_REGION_COUNT: int;
+  readonly INFO_REGION_COUNT: _GDNativeEnums.NavigationServer2D.ProcessInfo;
   /** Constant to get the number of active navigation agents processing avoidance. */
-  readonly INFO_AGENT_COUNT: int;
+  readonly INFO_AGENT_COUNT: _GDNativeEnums.NavigationServer2D.ProcessInfo;
   /** Constant to get the number of active navigation links. */
-  readonly INFO_LINK_COUNT: int;
+  readonly INFO_LINK_COUNT: _GDNativeEnums.NavigationServer2D.ProcessInfo;
   /** Constant to get the number of navigation mesh polygons. */
-  readonly INFO_POLYGON_COUNT: int;
+  readonly INFO_POLYGON_COUNT: _GDNativeEnums.NavigationServer2D.ProcessInfo;
   /** Constant to get the number of navigation mesh polygon edges. */
-  readonly INFO_EDGE_COUNT: int;
+  readonly INFO_EDGE_COUNT: _GDNativeEnums.NavigationServer2D.ProcessInfo;
   /**
    * Constant to get the number of navigation mesh polygon edges that were merged due to edge key overlap.
    */
-  readonly INFO_EDGE_MERGE_COUNT: int;
+  readonly INFO_EDGE_MERGE_COUNT: _GDNativeEnums.NavigationServer2D.ProcessInfo;
   /**
    * Constant to get the number of navigation mesh polygon edges that are considered connected by edge proximity.
    */
-  readonly INFO_EDGE_CONNECTION_COUNT: int;
+  readonly INFO_EDGE_CONNECTION_COUNT: _GDNativeEnums.NavigationServer2D.ProcessInfo;
   /**
    * Constant to get the number of navigation mesh polygon edges that could not be merged but may be still connected by edge proximity or with links.
    */
-  readonly INFO_EDGE_FREE_COUNT: int;
+  readonly INFO_EDGE_FREE_COUNT: _GDNativeEnums.NavigationServer2D.ProcessInfo;
   /** Constant to get the number of active navigation obstacles. */
-  readonly INFO_OBSTACLE_COUNT: int;
+  readonly INFO_OBSTACLE_COUNT: _GDNativeEnums.NavigationServer2D.ProcessInfo;
 }
-declare const NavigationServer2D: NavigationServer2D;
+declare const NavigationServer2D: NavigationServer2D & {
+  readonly ProcessInfo: typeof _GDNativeEnums.NavigationServer2D.ProcessInfo;
+  readonly [__native_enum_qualifiers]: Record<"ProcessInfo" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace NavigationServer2D {
+  export type ProcessInfo = _GDNativeEnums.NavigationServer2D.ProcessInfo;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.NavigationServer2D {
+  const enum ProcessInfo {
+    INFO_ACTIVE_MAPS = 0,
+    INFO_REGION_COUNT = 1,
+    INFO_AGENT_COUNT = 2,
+    INFO_LINK_COUNT = 3,
+    INFO_POLYGON_COUNT = 4,
+    INFO_EDGE_COUNT = 5,
+    INFO_EDGE_MERGE_COUNT = 6,
+    INFO_EDGE_CONNECTION_COUNT = 7,
+    INFO_EDGE_FREE_COUNT = 8,
+    INFO_OBSTACLE_COUNT = 9,
+  }
+}

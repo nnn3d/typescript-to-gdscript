@@ -2,7 +2,7 @@
 
 import type { _Foo as ScriptClass } from "./underscore_addon";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 declare module "./underscore_addon" {
   interface _Foo extends StaticProps {}

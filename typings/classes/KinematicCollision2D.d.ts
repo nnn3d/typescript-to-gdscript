@@ -34,3 +34,7 @@ declare class KinematicCollision2D extends RefCounted {
   /** Returns the moving object's travel before collision. */
   get_travel(): Vector2;
 }
+
+declare namespace KinematicCollision2D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

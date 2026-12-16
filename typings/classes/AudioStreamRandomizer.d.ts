@@ -4,9 +4,9 @@
 /** Wraps a pool of audio streams with pitch and volume shifting. */
 declare class AudioStreamRandomizer extends AudioStream {
   /** Controls how this AudioStreamRandomizer picks which AudioStream to play next. */
-  playback_mode: int;
+  playback_mode: _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
   /**
-   * The largest possible frequency multiplier of the random pitch variation. Pitch will be randomly chosen within a range of [code skip-lint]1.0 / random_pitch[/code] and [code skip-lint]random_pitch[/code]. A value of `1.0` means no variation. A value of `2.0` means pitch will be randomized between double and half.
+   * The largest possible frequency multiplier of the random pitch variation. Pitch will be randomly chosen within a range of `1.0 / random_pitch` and `random_pitch`. A value of `1.0` means no variation. A value of `2.0` means pitch will be randomized between double and half.
    * **Note:** Setting this property also sets {@link random_pitch_semitones}.
    */
   random_pitch: float;
@@ -16,7 +16,7 @@ declare class AudioStreamRandomizer extends AudioStream {
    */
   random_pitch_semitones: float;
   /**
-   * The intensity of random volume variation. Volume will be increased or decreased by a random value up to [code skip-lint]random_volume_offset_db[/code]. A value of `0.0` means no variation. A value of `3.0` means volume will be randomized between `-3.0 dB` and `+3.0 dB`.
+   * The intensity of random volume variation. Volume will be increased or decreased by a random value up to `random_volume_offset_db`. A value of `0.0` means no variation. A value of `3.0` means volume will be randomized between `-3.0 dB` and `+3.0 dB`.
    */
   random_volume_offset_db: float;
   /**
@@ -31,8 +31,8 @@ declare class AudioStreamRandomizer extends AudioStream {
   'stream_{index}/weight': float;
   /** The number of streams in the stream pool. */
   streams_count: int;
-  set_playback_mode(value: int): void;
-  get_playback_mode(): int;
+  set_playback_mode(value: _GDNativeEnums.AudioStreamRandomizer.PlaybackMode): void;
+  get_playback_mode(): _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
   set_random_pitch(value: float): void;
   get_random_pitch(): float;
   set_random_pitch_semitones(value: float): void;
@@ -65,13 +65,31 @@ declare class AudioStreamRandomizer extends AudioStream {
   /**
    * Pick a stream at random according to the probability weights chosen for each stream, but avoid playing the same stream twice in a row whenever possible. If only 1 sound is present in the pool, the same sound will always play, effectively allowing repeats to occur.
    */
-  static readonly PLAYBACK_RANDOM_NO_REPEATS: int;
+  static readonly PLAYBACK_RANDOM_NO_REPEATS: _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
   /**
    * Pick a stream at random according to the probability weights chosen for each stream. If only 1 sound is present in the pool, the same sound will always play.
    */
-  static readonly PLAYBACK_RANDOM: int;
+  static readonly PLAYBACK_RANDOM: _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
   /**
    * Play streams in the order they appear in the stream pool. If only 1 sound is present in the pool, the same sound will always play.
    */
-  static readonly PLAYBACK_SEQUENTIAL: int;
+  static readonly PLAYBACK_SEQUENTIAL: _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
+  static readonly PlaybackMode: typeof _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
+  static readonly [__native_enum_qualifiers]: Record<"PlaybackMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface AudioStreamRandomizer extends _GDGetClassStaticProps<typeof AudioStreamRandomizer> {}
+
+declare namespace AudioStreamRandomizer {
+  export type PlaybackMode = _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.AudioStreamRandomizer {
+  const enum PlaybackMode {
+    PLAYBACK_RANDOM_NO_REPEATS = 0,
+    PLAYBACK_RANDOM = 1,
+    PLAYBACK_SEQUENTIAL = 2,
+  }
 }

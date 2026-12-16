@@ -10,7 +10,7 @@ declare class ColorPicker extends VBoxContainer {
   /** The currently selected color. */
   color: Color;
   /** The currently selected color mode. */
-  color_mode: int;
+  color_mode: _GDNativeEnums.ColorPicker.ColorModeType;
   /** If `true`, the color mode buttons are visible. */
   color_modes_visible: boolean;
   /**
@@ -26,7 +26,7 @@ declare class ColorPicker extends VBoxContainer {
   /** If `true`, the hex color code input field is visible. */
   hex_visible: boolean;
   /** The shape of the color space view. */
-  picker_shape: int;
+  picker_shape: _GDNativeEnums.ColorPicker.PickerShapeType;
   /** If `true`, the Swatches and Recent Colors presets are visible. */
   presets_visible: boolean;
   /** If `true`, the color sampler and color preview are visible. */
@@ -37,8 +37,8 @@ declare class ColorPicker extends VBoxContainer {
   are_swatches_enabled(): boolean;
   set_pick_color(value: Color): void;
   get_pick_color(): Color;
-  set_color_mode(value: int): void;
-  get_color_mode(): int;
+  set_color_mode(value: _GDNativeEnums.ColorPicker.ColorModeType): void;
+  get_color_mode(): _GDNativeEnums.ColorPicker.ColorModeType;
   set_modes_visible(value: boolean): void;
   are_modes_visible(): boolean;
   set_deferred_mode(value: boolean): void;
@@ -49,8 +49,8 @@ declare class ColorPicker extends VBoxContainer {
   is_editing_intensity(): boolean;
   set_hex_visible(value: boolean): void;
   is_hex_visible(): boolean;
-  set_picker_shape(value: int): void;
-  get_picker_shape(): int;
+  set_picker_shape(value: _GDNativeEnums.ColorPicker.PickerShapeType): void;
+  get_picker_shape(): _GDNativeEnums.ColorPicker.PickerShapeType;
   set_presets_visible(value: boolean): void;
   are_presets_visible(): boolean;
   set_sampler_visible(value: boolean): void;
@@ -86,33 +86,87 @@ declare class ColorPicker extends VBoxContainer {
 
   // enum ColorModeType
   /** Allows editing the color with Red/Green/Blue sliders in sRGB color space. */
-  static readonly MODE_RGB: int;
+  static readonly MODE_RGB: _GDNativeEnums.ColorPicker.ColorModeType;
   /** Allows editing the color with Hue/Saturation/Value sliders. */
-  static readonly MODE_HSV: int;
-  static readonly MODE_RAW: int;
+  static readonly MODE_HSV: _GDNativeEnums.ColorPicker.ColorModeType;
+  static readonly MODE_RAW: _GDNativeEnums.ColorPicker.ColorModeType;
   /** Allows editing the color with Red/Green/Blue sliders in linear color space. */
-  static readonly MODE_LINEAR: int;
+  static readonly MODE_LINEAR: _GDNativeEnums.ColorPicker.ColorModeType;
   /**
    * Allows editing the color with Hue/Saturation/Lightness sliders.
    * OKHSL is a new color space similar to HSL but that better match perception by leveraging the Oklab color space which is designed to be simple to use, while doing a good job at predicting perceived lightness, chroma and hue.
    * Okhsv and Okhsl color spaces (https://bottosson.github.io/posts/colorpicker/)
    */
-  static readonly MODE_OKHSL: int;
+  static readonly MODE_OKHSL: _GDNativeEnums.ColorPicker.ColorModeType;
   // enum PickerShapeType
   /** HSV Color Model rectangle color space. */
-  static readonly SHAPE_HSV_RECTANGLE: int;
+  static readonly SHAPE_HSV_RECTANGLE: _GDNativeEnums.ColorPicker.PickerShapeType;
   /** HSV Color Model rectangle color space with a wheel. */
-  static readonly SHAPE_HSV_WHEEL: int;
+  static readonly SHAPE_HSV_WHEEL: _GDNativeEnums.ColorPicker.PickerShapeType;
   /** HSV Color Model circle color space. Use Saturation as a radius. */
-  static readonly SHAPE_VHS_CIRCLE: int;
+  static readonly SHAPE_VHS_CIRCLE: _GDNativeEnums.ColorPicker.PickerShapeType;
   /** HSL OK Color Model circle color space. */
-  static readonly SHAPE_OKHSL_CIRCLE: int;
+  static readonly SHAPE_OKHSL_CIRCLE: _GDNativeEnums.ColorPicker.PickerShapeType;
   /**
    * The color space shape and the shape select button are hidden. Can't be selected from the shapes popup.
    */
-  static readonly SHAPE_NONE: int;
+  static readonly SHAPE_NONE: _GDNativeEnums.ColorPicker.PickerShapeType;
   /** OKHSL Color Model rectangle with constant lightness. */
-  static readonly SHAPE_OK_HS_RECTANGLE: int;
+  static readonly SHAPE_OK_HS_RECTANGLE: _GDNativeEnums.ColorPicker.PickerShapeType;
   /** OKHSL Color Model rectangle with constant saturation. */
-  static readonly SHAPE_OK_HL_RECTANGLE: int;
+  static readonly SHAPE_OK_HL_RECTANGLE: _GDNativeEnums.ColorPicker.PickerShapeType;
+  static readonly ColorModeType: typeof _GDNativeEnums.ColorPicker.ColorModeType;
+  static readonly PickerShapeType: typeof _GDNativeEnums.ColorPicker.PickerShapeType;
+  static readonly [__native_enum_qualifiers]: Record<"ColorModeType" | "PickerShapeType" | "AlignmentMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface ColorPicker extends _GDGetClassStaticProps<typeof ColorPicker> {}
+
+declare namespace ColorPicker {
+  export type ColorModeType = _GDNativeEnums.ColorPicker.ColorModeType;
+  export type PickerShapeType = _GDNativeEnums.ColorPicker.PickerShapeType;
+  export type AlignmentMode = _GDNativeEnums.BoxContainer.AlignmentMode;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.ColorPicker {
+  const enum ColorModeType {
+    MODE_RGB = 0,
+    MODE_HSV = 1,
+    MODE_RAW = 2,
+    MODE_LINEAR = 2,
+    MODE_OKHSL = 3,
+  }
+  const enum PickerShapeType {
+    SHAPE_HSV_RECTANGLE = 0,
+    SHAPE_HSV_WHEEL = 1,
+    SHAPE_VHS_CIRCLE = 2,
+    SHAPE_OKHSL_CIRCLE = 3,
+    SHAPE_NONE = 4,
+    SHAPE_OK_HS_RECTANGLE = 5,
+    SHAPE_OK_HL_RECTANGLE = 6,
+  }
 }

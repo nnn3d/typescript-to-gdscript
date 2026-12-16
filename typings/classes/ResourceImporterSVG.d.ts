@@ -22,3 +22,8 @@ declare class ResourceImporterSVG extends ResourceImporter {
   /** Overrides texture saturation. */
   saturation: float;
 }
+
+declare namespace ResourceImporterSVG {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

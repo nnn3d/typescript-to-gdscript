@@ -8,3 +8,7 @@ declare class AwaitTweener extends Tweener {
    */
   set_timeout(timeout: float): AwaitTweener;
 }
+
+declare namespace AwaitTweener {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

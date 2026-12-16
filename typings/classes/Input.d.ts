@@ -16,7 +16,7 @@ declare interface Input extends GodotObject {
    */
   ignore_joypad_on_unfocused_application: boolean;
   /** Controls the mouse mode. */
-  mouse_mode: int;
+  mouse_mode: _GDNativeEnums.Input.MouseMode;
   /**
    * If `true`, similar input events sent by the operating system are accumulated. When input accumulation is enabled, all input events generated during a frame will be merged and emitted when the frame is done rendering. Therefore, this limits the number of input method calls per second to the rendering FPS.
    * Input accumulation can be disabled to get slightly more precise/reactive input at the cost of increased CPU usage. In applications where drawing freehand lines is required, input accumulation should generally be disabled while the user is drawing the line to get results that closely follow the actual input.
@@ -29,21 +29,22 @@ declare interface Input extends GodotObject {
   is_emulating_touch_from_mouse(): boolean;
   set_ignore_joypad_on_unfocused_application(value: boolean): void;
   is_ignoring_joypad_on_unfocused_application(): boolean;
-  set_mouse_mode(value: int): void;
-  get_mouse_mode(): int;
+  set_mouse_mode(value: _GDNativeEnums.Input.MouseMode): void;
+  get_mouse_mode(): _GDNativeEnums.Input.MouseMode;
   set_use_accumulated_input(value: boolean): void;
   is_using_accumulated_input(): boolean;
 
   /**
-   * This will simulate pressing the specified action.
-   * The strength can be used for non-boolean actions, it's ranged between 0 and 1 representing the intensity of the given action.
+   * Simulates pressing the specified input action.
+   * The `strength` can be used for non-boolean actions, it's ranged between `0.0` and `1.0` representing the intensity of the given action.
    * **Note:** This method will not cause any {@link Node._input} calls. It is intended to be used with {@link is_action_pressed} and {@link is_action_just_pressed}. If you want to simulate `_input`, use {@link parse_input_event} instead.
    */
   action_press(action: string, strength?: float): void;
-  /** If the specified action is already pressed, this will release it. */
+  /** Releases the specified input action, if the action is currently pressed. */
   action_release(action: string): void;
   /**
-   * Adds a new mapping entry (in SDL2 format) to the mapping database. Optionally update already connected devices.
+   * Adds a new joypad mapping entry (in SDL format) to the mapping database, and optionally updates the already connected devices.
+   * **Note:** See SDL documentation (https://wiki.libsdl.org/SDL3/SDL_AddGamepadMapping#remarks) for more information about the SDL controller mapping format.
    */
   add_joy_mapping(mapping: string | NodePath, update_existing?: boolean): void;
   /**
@@ -53,7 +54,7 @@ declare interface Input extends GodotObject {
    */
   clear_joy_motion_sensors_calibration(device: int): void;
   /**
-   * Sends all input events which are in the current buffer to the game loop. These events may have been buffered as a result of accumulated input ({@link use_accumulated_input}) or agile input flushing ({@link ProjectSettings.input_devices/buffering/agile_event_flushing}).
+   * Sends all buffered input events to the game loop. These events may have been buffered as a result of accumulated input ({@link use_accumulated_input}) or agile input flushing ({@link ProjectSettings.input_devices/buffering/agile_event_flushing}).
    * The engine will already do this itself at key execution points (at least once per frame). However, this can be useful in advanced cases where you want precise control over the timing of event handling.
    */
   flush_buffered_events(): void;
@@ -65,17 +66,17 @@ declare interface Input extends GodotObject {
    */
   get_accelerometer(): Vector3;
   /**
-   * Returns a value between 0 and 1 representing the raw intensity of the given action, ignoring the action's deadzone. In most cases, you should use {@link get_action_strength} instead.
+   * Returns a value between `0.0` and `1.0` representing the raw intensity of the given action, ignoring the action's deadzone. In most cases, you should use {@link get_action_strength} instead.
    * If `exact_match` is `false`, it ignores additional input modifiers for {@link InputEventKey} and {@link InputEventMouseButton} events, and the direction for {@link InputEventJoypadMotion} events.
    */
   get_action_raw_strength(action: string, exact_match?: boolean): float;
   /**
-   * Returns a value between 0 and 1 representing the intensity of the given action. In a joypad, for example, the further away the axis (analog sticks or L2, R2 triggers) is from the dead zone, the closer the value will be to 1. If the action is mapped to a control that has no axis such as the keyboard, the value returned will be 0 or 1.
+   * Returns a value between `0.0` and `1.0` representing the intensity of the given action. In a joypad, for example, the further away the axis (analog sticks or L2, R2 triggers) is from the dead zone, the closer the value will be to `1.0`. If the action is mapped to a control that has no axis such as the keyboard, the value returned will be `0.0` or `1.0`.
    * If `exact_match` is `false`, it ignores additional input modifiers for {@link InputEventKey} and {@link InputEventMouseButton} events, and the direction for {@link InputEventJoypadMotion} events.
    */
   get_action_strength(action: string, exact_match?: boolean): float;
   /**
-   * Get axis input by specifying two actions, one negative and one positive.
+   * Returns axis input value by specifying two actions, one negative and one positive.
    * This is a shorthand for writing `Input.get_action_strength("positive_action") - Input.get_action_strength("negative_action")`.
    */
   get_axis(negative_action: string, positive_action: string): float;
@@ -85,7 +86,14 @@ declare interface Input extends GodotObject {
    */
   get_connected_joypads(): Array<int>;
   /** Returns the currently assigned cursor shape. */
-  get_current_cursor_shape(): int;
+  get_current_cursor_shape(): _GDNativeEnums.Input.CursorShape;
+  /**
+   * Returns the device's orientation as a {@link Quaternion}, using hardware-level sensor fusion for stable, drift-free results. If the device does not support orientation sensing, the method returns {@link Quaternion.IDENTITY}.
+   * The returned quaternion represents the rotation from the device coordinate frame to the world coordinate frame. In portrait mode, the device's coordinate system is: X right, Y up, Z towards viewer.
+   * **Note:** This method only works on Android and iOS. On other platforms, it always returns {@link Quaternion.IDENTITY}.
+   * **Note:** For Android, {@link ProjectSettings.input_devices/sensors/enable_device_orientation} must be enabled.
+   */
+  get_device_orientation(): Quaternion;
   /**
    * Returns the gravity in m/s² of the device's accelerometer sensor, if the device has one. Otherwise, the method returns {@link Vector3.ZERO}.
    * **Note:** This method only works on Android and iOS. On other platforms, it always returns {@link Vector3.ZERO}.
@@ -105,11 +113,11 @@ declare interface Input extends GodotObject {
    * +Y ... -Y: bottom ... top;
    * +Z ... -Z: farther ... closer.
    * The gravity part value is measured as a vector with length of `9.8` away from the center of the Earth, which is a negative Y value.
-   * **Note:** This feature is only supported on Windows, Linux, and macOS. On iOS, joypad accelerometer sensor reading is not supported due to OS limitations.
+   * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
    */
   get_joy_accelerometer(device: int): Vector3;
   /** Returns the current value of the joypad axis at index `axis`. */
-  get_joy_axis(device: int, axis: int): float;
+  get_joy_axis(device: int, axis: JoyAxis): float;
   /**
    * Returns the gravity in m/s² of the joypad's accelerometer sensor, if the joypad has one and it's currently enabled. Otherwise, the method returns {@link Vector3.ZERO}. See also {@link get_joy_accelerometer} and {@link set_joy_motion_sensors_enabled}.
    * For a joypad held in front of you, the returned axes are defined as follows:
@@ -117,12 +125,11 @@ declare interface Input extends GodotObject {
    * +Y ... -Y: bottom ... top;
    * +Z ... -Z: farther ... closer.
    * The gravity part value is measured as a vector with length of `9.8` away from the center of the Earth, which is a negative Y value.
-   * **Note:** This feature is only supported on Windows, Linux, and macOS. On iOS, joypad accelerometer sensor reading is not supported due to OS limitations.
+   * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
    */
   get_joy_gravity(device: int): Vector3;
   /**
    * Returns an SDL-compatible device GUID on platforms that use gamepad remapping, e.g. `030000004c050000c405000000010000`. Returns an empty string if it cannot be found. Godot uses SDL's internal mappings, supplemented by community-contributed mappings, to determine gamepad names and mappings based on this GUID.
-   * On Windows, all XInput joypad GUIDs will be overridden by Godot to `__XINPUT_DEVICE__`, because their mappings are the same.
    */
   get_joy_guid(device: int): string;
   /**
@@ -163,9 +170,32 @@ declare interface Input extends GodotObject {
    */
   get_joy_motion_sensors_rate(device: int): float;
   /**
-   * Returns the name of the joypad at the specified device index, e.g. `PS4 Controller`. Godot uses the SDL2 game controller database (https://github.com/gabomdq/SDL_GameControllerDB) to determine gamepad names.
+   * Returns the name of the joypad at the specified device index, e.g. `PS4 Controller`. Godot uses the SDL game controller database (https://github.com/gabomdq/SDL_GameControllerDB) to determine gamepad names.
    */
   get_joy_name(device: int): string;
+  /**
+   * Returns the number of touchpads on the specified joypad, if it has any. Otherwise, the method returns `0`.
+   * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
+   */
+  get_joy_num_touchpads(device: int): int;
+  /**
+   * Returns the position of the specified finger on the specified touchpad on the joypad. The X and Y values, if the specified finger is touching the specified touchpad, are in the range from `0.0` to `1.0`, with `(0.0, 0.0)` representing the top-left corner of the touchpad and `(1.0, 1.0)` representing the bottom-right corner.
+   * If the joypad doesn't have the specified touchpad or the specified finger is not currently touching the touchpad, this method returns `Vector2(-1.0, -1.0)`.
+   * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
+   */
+  get_joy_touchpad_finger_position(device: int, finger: int, touchpad?: int): Vector2;
+  /**
+   * Returns the pressure of the specified finger on the specified touchpad on the joypad. The return value, if the specified finger is touching the specified touchpad, is in the range from `0.0` to `1.0`.
+   * If the joypad doesn't have the specified touchpad or the specified finger is not currently touching the touchpad, this method returns `-1.0`.
+   * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
+   */
+  get_joy_touchpad_finger_pressure(device: int, finger: int, touchpad?: int): float;
+  /**
+   * Returns an array of finger IDs that are currently touching the specified touchpad on the joypad. If the joypad doesn't have the specified touchpad or no fingers are currently touching this touchpad, this method returns an empty array.
+   * **Note:** To retrieve the positions of the touchpad fingers, use {@link get_joy_touchpad_finger_position}.
+   * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
+   */
+  get_joy_touchpad_fingers(device: int, touchpad?: int): PackedInt32Array;
   /**
    * Returns the duration of the current vibration effect in seconds.
    * **Note:** This method returns the same value that was passed to {@link start_joy_vibration}, and this value does **not** change when the joypad's vibration runs out, it only gets reset after a call to {@link stop_joy_vibration}.
@@ -199,9 +229,9 @@ declare interface Input extends GodotObject {
    */
   get_mouse_button_mask(): int;
   /**
-   * Gets an input vector by specifying four actions for the positive and negative X and Y axes.
-   * This method is useful when getting vector input, such as from a joystick, directional pad, arrows, or WASD. The vector has its length limited to 1 and has a circular deadzone, which is useful for using vector input as movement.
-   * By default, the deadzone is automatically calculated from the average of the action deadzones. However, you can override the deadzone to be whatever you want (on the range of 0 to 1).
+   * Returns an input vector by specifying four actions for the positive and negative X and Y axes.
+   * This method is useful when getting vector input, such as from a joystick, directional pad, arrows, or WASD. The vector has its length limited to `1.0` and has a circular deadzone, which is useful for using vector input as movement.
+   * By default, the deadzone is automatically calculated from the average of the action deadzones. However, you can override the deadzone to be whatever you want (on the range of `0.0` to `1.0`).
    */
   get_vector(negative_x: string, positive_x: string, negative_y: string, positive_y: string, deadzone?: float): Vector2;
   /**
@@ -210,8 +240,7 @@ declare interface Input extends GodotObject {
    */
   has_joy_light(device: int): boolean;
   /**
-   * Returns `true` if the joypad has motion sensors (accelerometer and gyroscope).
-   * **Note:** On iOS, joypad accelerometer sensor reading is not supported due to OS limitations.
+   * Returns `true` if the joypad has motion sensors (gyroscope and/or accelerometer).
    * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
    */
   has_joy_motion_sensors(device: int): boolean;
@@ -265,11 +294,16 @@ declare interface Input extends GodotObject {
    * Returns `true` if you are pressing the joypad button at index `button`.
    * **Note:** If you want to check if a joypad button was just pressed, use Godot's input action system with {@link is_action_just_pressed} or use the {@link Node._input} method like this instead:
    */
-  is_joy_button_pressed(device: int, button: int): boolean;
+  is_joy_button_pressed(device: int, button: JoyButton): boolean;
   /**
    * Returns `true` if the system knows the specified device. This means that it sets all button and axis indices. Unknown joypads are not expected to match these constants, but you can still retrieve events from them.
    */
   is_joy_known(device: int): boolean;
+  /**
+   * Returns `true` if automatic calibration is enabled on the joypad's motion sensors. Automatic calibration is enabled by default. See also {@link set_joy_motion_sensors_auto_calibration_enabled}.
+   * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
+   */
+  is_joy_motion_sensors_auto_calibration_enabled(device: int): boolean;
   /**
    * Returns `true` if the joypad's motion sensors have been calibrated.
    * See {@link start_joy_motion_sensors_calibration} for an example on how to use joypad motion sensors and calibration in your games.
@@ -277,13 +311,13 @@ declare interface Input extends GodotObject {
    */
   is_joy_motion_sensors_calibrated(device: int): boolean;
   /**
-   * Returns `true` if the joypad's motion sensors are currently being calibrated.
+   * Returns `true` if the joypad's motion sensors are currently being manually calibrated.
    * See {@link start_joy_motion_sensors_calibration} for an example on how to use joypad motion sensors and calibration in your games.
    * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
    */
   is_joy_motion_sensors_calibrating(device: int): boolean;
   /**
-   * Returns `true` if the requested joypad has motion sensors (accelerometer and gyroscope) and they are currently enabled. See also {@link set_joy_motion_sensors_enabled} and {@link has_joy_motion_sensors}.
+   * Returns `true` if the requested joypad has motion sensors (gyroscope and/or accelerometer) and they are currently enabled. See also {@link set_joy_motion_sensors_enabled} and {@link has_joy_motion_sensors}.
    * See {@link start_joy_motion_sensors_calibration} for an example on how to use joypad motion sensors and calibration in your games.
    * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
    */
@@ -297,26 +331,26 @@ declare interface Input extends GodotObject {
    * Returns `true` if you are pressing the key with the `keycode` printed on it. You can pass a {@link Key} constant or any Unicode character code.
    * **Note:** If you want to check if a key was just pressed by using its label, use Godot's input action system with {@link is_action_just_pressed} or use the {@link Node._input} method like this instead:
    */
-  is_key_label_pressed(keycode: int): boolean;
+  is_key_label_pressed(keycode: Key): boolean;
   /**
    * Returns `true` if you are pressing the Latin key in the current keyboard layout. You can pass a {@link Key} constant.
    * {@link is_key_pressed} is only recommended over {@link is_physical_key_pressed} in non-game applications. This ensures that shortcut keys behave as expected depending on the user's keyboard layout, as keyboard shortcuts are generally dependent on the keyboard layout in non-game applications. If in doubt, use {@link is_physical_key_pressed}.
    * **Note:** Due to keyboard ghosting, {@link is_key_pressed} may return `false` even if one of the action's keys is pressed. See Input examples ($DOCS_URL/tutorials/inputs/input_examples.html#keyboard-events) in the documentation for more information.
    * **Note:** If you want to check if a key was just pressed by using its keycode, use Godot's input action system with {@link is_action_just_pressed} or use the {@link Node._input} method like this instead:
    */
-  is_key_pressed(keycode: int): boolean;
+  is_key_pressed(keycode: Key): boolean;
   /**
    * Returns `true` if you are pressing the mouse button specified with {@link MouseButton}.
    * **Note:** If you want to check if a mouse button was just pressed, use Godot's input action system with {@link is_action_just_pressed} or use the {@link Node._input} method like this instead:
    */
-  is_mouse_button_pressed(button: int): boolean;
+  is_mouse_button_pressed(button: MouseButton): boolean;
   /**
    * Returns `true` if you are pressing the key in the physical location on the 101/102-key US QWERTY keyboard. You can pass a {@link Key} constant.
    * {@link is_physical_key_pressed} is recommended over {@link is_key_pressed} for in-game actions, as it will make `W`/`A`/`S`/`D` layouts work regardless of the user's keyboard layout. {@link is_physical_key_pressed} will also ensure that the top row number keys work on any keyboard layout. If in doubt, use {@link is_physical_key_pressed}.
    * **Note:** Due to keyboard ghosting, {@link is_physical_key_pressed} may return `false` even if one of the action's keys is pressed. See Input examples ($DOCS_URL/tutorials/inputs/input_examples.html#keyboard-events) in the documentation for more information.
    * **Note:** If you want to check if a key was just pressed by using its physical keycode, use Godot's input action system with {@link is_action_just_pressed} or use the {@link Node._input} method like this instead:
    */
-  is_physical_key_pressed(keycode: int): boolean;
+  is_physical_key_pressed(keycode: Key): boolean;
   /**
    * Feeds an {@link InputEvent} to the game. Can be used to artificially trigger input events from code. Also generates {@link Node._input} calls.
    * **Note:** Calling this function has no influence on the operating system. So for example sending an {@link InputEventMouseMotion} will not move the OS mouse cursor to the specified position (use {@link warp_mouse} instead) and sending `Alt/Cmd + Tab` as {@link InputEventKey} won't toggle between active windows.
@@ -340,13 +374,18 @@ declare interface Input extends GodotObject {
    * **Note:** The **Lossless**, **Lossy** or **Uncompressed** compression modes are recommended. The **Video RAM** compression mode can be used, but it will be decompressed on the CPU, which means loading times are slowed down and no memory is saved compared to lossless modes.
    * **Note:** On the web platform, the maximum allowed cursor image size is 128×128. Cursor images larger than 32×32 will also only be displayed if the mouse cursor image is entirely located within the page for security reasons (https://chromestatus.com/feature/5825971391299584).
    */
-  set_custom_mouse_cursor(image: Resource, shape: int, hotspot?: Vector2 | Vector2i): void;
+  set_custom_mouse_cursor(image: Resource, shape?: _GDNativeEnums.Input.CursorShape, hotspot?: Vector2 | Vector2i): void;
   /**
    * Sets the default cursor shape to be used in the viewport instead of {@link CURSOR_ARROW}.
    * **Note:** If you want to change the default cursor shape for {@link Control}'s nodes, use {@link Control.mouse_default_cursor_shape} instead.
    * **Note:** This method generates an {@link InputEventMouseMotion} to update cursor immediately.
    */
-  set_default_cursor_shape(shape: int): void;
+  set_default_cursor_shape(shape?: _GDNativeEnums.Input.CursorShape): void;
+  /**
+   * Sets the device orientation quaternion. Can be used for debugging on devices without a hardware sensor, for example in an editor on a PC.
+   * **Note:** This value can be immediately overwritten by the hardware sensor value on Android and iOS.
+   */
+  set_device_orientation(value: Quaternion | Basis): void;
   /**
    * Sets the gravity value of the accelerometer sensor. Can be used for debugging on devices without a hardware sensor, for example in an editor on a PC.
    * **Note:** This value can be immediately overwritten by the hardware sensor value on Android and iOS.
@@ -364,13 +403,21 @@ declare interface Input extends GodotObject {
    */
   set_joy_light(device: int, color: Color): void;
   /**
+   * Enables or disables automatic calibration of the joypad's gyroscope. Automatic calibration is enabled by default, so most games don't need to call this or perform any calibration.
+   * While enabled, the gyroscope calibration is continuously refined whenever the joypad is detected to be held still, easing corrections in gradually. This removes the need for a dedicated calibration step in most games and keeps up with calibration drift, e.g. from the controller warming up during play.
+   * When automatic calibration is disabled, the last calibrated values remain in effect.
+   * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
+   */
+  set_joy_motion_sensors_auto_calibration_enabled(device: int, enable: boolean): void;
+  /**
    * Sets the specified joypad's calibration information. See also {@link get_joy_motion_sensors_calibration}.
    * See {@link start_joy_motion_sensors_calibration} for an example on how to use joypad motion sensors and calibration in your games.
    * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
    */
   set_joy_motion_sensors_calibration(device: int, calibration_info: Dictionary): void;
   /**
-   * Enables or disables the motion sensors (accelerometer and gyroscope), if available, on the specified joypad.
+   * Enables or disables the motion sensors (gyroscope and/or accelerometer), if available, on the specified joypad.
+   * While the motion sensors are enabled, the gyroscope is calibrated automatically by default; see {@link set_joy_motion_sensors_auto_calibration_enabled}.
    * See {@link start_joy_motion_sensors_calibration} for an example on how to use joypad motion sensors and calibration in your games.
    * It's recommended to disable the motion sensors when they're no longer being used, because otherwise it might drain the controller battery faster.
    * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
@@ -382,20 +429,21 @@ declare interface Input extends GodotObject {
    */
   set_magnetometer(value: Vector3 | Vector3i): void;
   /**
-   * Queries whether an input device should be ignored or not. Devices can be ignored by setting the environment variable `SDL_GAMECONTROLLER_IGNORE_DEVICES`. Read the SDL documentation (https://wiki.libsdl.org/SDL2) for more information.
+   * Queries whether an input device should be ignored or not. Devices can be ignored by setting the environment variable `SDL_GAMECONTROLLER_IGNORE_DEVICES`. See SDL documentation (https://wiki.libsdl.org/SDL3/SDL_HINT_GAMECONTROLLER_IGNORE_DEVICES) for more information.
    * **Note:** Some 3rd party tools can contribute to the list of ignored devices. For example, *SteamInput* creates virtual devices from physical devices for remapping purposes. To avoid handling the same input device twice, the original device is added to the ignore list.
    */
   should_ignore_device(vendor_id: int, product_id: int): boolean;
   /**
-   * Starts the process of calibrating the specified joypad's gyroscope, if it has one.
+   * Starts the process of manually calibrating the specified joypad's gyroscope, if it has one.
    * Once a joypad's gyroscope has been calibrated correctly (e.g. laying still on a table without being rotated), {@link get_joy_gyroscope} will return values close or equal to {@link Vector3.ZERO} when the joypad is not being rotated.
+   * Since the gyroscope is calibrated automatically by default (see {@link set_joy_motion_sensors_auto_calibration_enabled}), most games don't need to calibrate manually. If automatic calibration is enabled, it's paused while the manual calibration is in progress, and resumes when {@link stop_joy_motion_sensors_calibration} is called.
    * Here's an example of how to use joypad gyroscope and gyroscope calibration in your games:
    * **Note:** Accelerometer sensor doesn't usually require calibration.
    * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
    */
   start_joy_motion_sensors_calibration(device: int): void;
   /**
-   * Starts to vibrate the joypad. See also {@link has_joy_vibration} and {@link is_joy_vibrating}.
+   * Starts vibrating the joypad. See also {@link has_joy_vibration} and {@link is_joy_vibrating}.
    * Joypads usually come with two rumble motors, a strong and a weak one.
    * `weak_magnitude` is the strength of the weak motor (between `0.0` and `1.0`).
    * `strong_magnitude` is the strength of the strong motor (between `0.0` and `1.0`).
@@ -406,7 +454,7 @@ declare interface Input extends GodotObject {
    */
   start_joy_vibration(device: int, weak_magnitude: float, strong_magnitude: float, duration?: float): void;
   /**
-   * Stops the calibration process of the specified joypad's motion sensors.
+   * Stops the manual calibration process of the specified joypad's motion sensors.
    * See {@link start_joy_motion_sensors_calibration} for an example on how to use joypad motion sensors and calibration in your games.
    * **Note:** This feature is only supported on Windows, Linux, macOS, and iOS.
    */
@@ -414,7 +462,7 @@ declare interface Input extends GodotObject {
   /** Stops the vibration of the joypad started with {@link start_joy_vibration}. */
   stop_joy_vibration(device: int): void;
   /**
-   * Vibrate the handheld device for the specified duration in milliseconds.
+   * Starts vibrating the handheld device for the specified duration in milliseconds.
    * `amplitude` is the strength of the vibration, as a value between `0.0` and `1.0`. If set to `-1.0`, the default vibration strength of the device is used.
    * **Note:** This method is implemented on Android, iOS, and Web. It has no effect on other platforms.
    * **Note:** For Android, {@link vibrate_handheld} requires enabling the `VIBRATE` permission in the export preset. Otherwise, {@link vibrate_handheld} will have no effect.
@@ -436,78 +484,118 @@ declare interface Input extends GodotObject {
 
   // enum MouseMode
   /** Makes the mouse cursor visible if it is hidden. */
-  readonly MOUSE_MODE_VISIBLE: int;
+  readonly MOUSE_MODE_VISIBLE: _GDNativeEnums.Input.MouseMode;
   /** Makes the mouse cursor hidden if it is visible. */
-  readonly MOUSE_MODE_HIDDEN: int;
+  readonly MOUSE_MODE_HIDDEN: _GDNativeEnums.Input.MouseMode;
   /**
    * Captures the mouse. The mouse will be hidden and its position locked at the center of the window manager's window.
-   * **Note:** If you want to process the mouse's movement in this mode, you need to use {@link InputEventMouseMotion.relative}.
+   * **Note:** If you want to process the mouse's movement in this mode, you need to use {@link InputEventMouseMotion.relative} or {@link InputEventMouseMotion.screen_relative}.
+   * **Note:** Even when captured, the mouse cursor is still able to press buttons if they overlap with the center of the window.
    */
-  readonly MOUSE_MODE_CAPTURED: int;
+  readonly MOUSE_MODE_CAPTURED: _GDNativeEnums.Input.MouseMode;
   /** Confines the mouse cursor to the game window, and make it visible. */
-  readonly MOUSE_MODE_CONFINED: int;
+  readonly MOUSE_MODE_CONFINED: _GDNativeEnums.Input.MouseMode;
   /** Confines the mouse cursor to the game window, and make it hidden. */
-  readonly MOUSE_MODE_CONFINED_HIDDEN: int;
+  readonly MOUSE_MODE_CONFINED_HIDDEN: _GDNativeEnums.Input.MouseMode;
   /** Max value of the {@link MouseMode}. */
-  readonly MOUSE_MODE_MAX: int;
+  readonly MOUSE_MODE_MAX: _GDNativeEnums.Input.MouseMode;
   // enum CursorShape
   /** Arrow cursor. Standard, default pointing cursor. */
-  readonly CURSOR_ARROW: int;
+  readonly CURSOR_ARROW: _GDNativeEnums.Input.CursorShape;
   /** I-beam cursor. Usually used to show where the text cursor will appear when the mouse is clicked. */
-  readonly CURSOR_IBEAM: int;
+  readonly CURSOR_IBEAM: _GDNativeEnums.Input.CursorShape;
   /**
    * Pointing hand cursor. Usually used to indicate the pointer is over a link or other interactable item.
    */
-  readonly CURSOR_POINTING_HAND: int;
+  readonly CURSOR_POINTING_HAND: _GDNativeEnums.Input.CursorShape;
   /**
    * Cross cursor. Typically appears over regions in which a drawing operation can be performed or for selections.
    */
-  readonly CURSOR_CROSS: int;
+  readonly CURSOR_CROSS: _GDNativeEnums.Input.CursorShape;
   /**
    * Wait cursor. Indicates that the application is busy performing an operation, and that it cannot be used during the operation (e.g. something is blocking its main thread).
    */
-  readonly CURSOR_WAIT: int;
+  readonly CURSOR_WAIT: _GDNativeEnums.Input.CursorShape;
   /**
    * Busy cursor. Indicates that the application is busy performing an operation, and that it is still usable during the operation.
    */
-  readonly CURSOR_BUSY: int;
+  readonly CURSOR_BUSY: _GDNativeEnums.Input.CursorShape;
   /**
    * Drag cursor. Usually displayed when dragging something.
    * **Note:** Windows lacks a dragging cursor, so {@link CURSOR_DRAG} is the same as {@link CURSOR_MOVE} for this platform.
    */
-  readonly CURSOR_DRAG: int;
+  readonly CURSOR_DRAG: _GDNativeEnums.Input.CursorShape;
   /**
    * Can drop cursor. Usually displayed when dragging something to indicate that it can be dropped at the current position.
    */
-  readonly CURSOR_CAN_DROP: int;
+  readonly CURSOR_CAN_DROP: _GDNativeEnums.Input.CursorShape;
   /**
    * Forbidden cursor. Indicates that the current action is forbidden (for example, when dragging something) or that the control at a position is disabled.
    */
-  readonly CURSOR_FORBIDDEN: int;
+  readonly CURSOR_FORBIDDEN: _GDNativeEnums.Input.CursorShape;
   /**
    * Vertical resize mouse cursor. A double-headed vertical arrow. It tells the user they can resize the window or the panel vertically.
    */
-  readonly CURSOR_VSIZE: int;
+  readonly CURSOR_VSIZE: _GDNativeEnums.Input.CursorShape;
   /**
    * Horizontal resize mouse cursor. A double-headed horizontal arrow. It tells the user they can resize the window or the panel horizontally.
    */
-  readonly CURSOR_HSIZE: int;
+  readonly CURSOR_HSIZE: _GDNativeEnums.Input.CursorShape;
   /**
    * Window resize mouse cursor. The cursor is a double-headed arrow that goes from the bottom left to the top right. It tells the user they can resize the window or the panel both horizontally and vertically.
    */
-  readonly CURSOR_BDIAGSIZE: int;
+  readonly CURSOR_BDIAGSIZE: _GDNativeEnums.Input.CursorShape;
   /**
    * Window resize mouse cursor. The cursor is a double-headed arrow that goes from the top left to the bottom right, the opposite of {@link CURSOR_BDIAGSIZE}. It tells the user they can resize the window or the panel both horizontally and vertically.
    */
-  readonly CURSOR_FDIAGSIZE: int;
+  readonly CURSOR_FDIAGSIZE: _GDNativeEnums.Input.CursorShape;
   /** Move cursor. Indicates that something can be moved. */
-  readonly CURSOR_MOVE: int;
+  readonly CURSOR_MOVE: _GDNativeEnums.Input.CursorShape;
   /** Vertical split mouse cursor. On Windows, it's the same as {@link CURSOR_VSIZE}. */
-  readonly CURSOR_VSPLIT: int;
+  readonly CURSOR_VSPLIT: _GDNativeEnums.Input.CursorShape;
   /** Horizontal split mouse cursor. On Windows, it's the same as {@link CURSOR_HSIZE}. */
-  readonly CURSOR_HSPLIT: int;
+  readonly CURSOR_HSPLIT: _GDNativeEnums.Input.CursorShape;
   /** Help cursor. Usually a question mark. */
-  readonly CURSOR_HELP: int;
+  readonly CURSOR_HELP: _GDNativeEnums.Input.CursorShape;
 }
-declare const Input: Input;
+declare const Input: Input & {
+  readonly MouseMode: typeof _GDNativeEnums.Input.MouseMode;
+  readonly CursorShape: typeof _GDNativeEnums.Input.CursorShape;
+  readonly [__native_enum_qualifiers]: Record<"MouseMode" | "CursorShape" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace Input {
+  export type MouseMode = _GDNativeEnums.Input.MouseMode;
+  export type CursorShape = _GDNativeEnums.Input.CursorShape;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Input {
+  const enum MouseMode {
+    MOUSE_MODE_VISIBLE = 0,
+    MOUSE_MODE_HIDDEN = 1,
+    MOUSE_MODE_CAPTURED = 2,
+    MOUSE_MODE_CONFINED = 3,
+    MOUSE_MODE_CONFINED_HIDDEN = 4,
+    MOUSE_MODE_MAX = 5,
+  }
+  const enum CursorShape {
+    CURSOR_ARROW = 0,
+    CURSOR_IBEAM = 1,
+    CURSOR_POINTING_HAND = 2,
+    CURSOR_CROSS = 3,
+    CURSOR_WAIT = 4,
+    CURSOR_BUSY = 5,
+    CURSOR_DRAG = 6,
+    CURSOR_CAN_DROP = 7,
+    CURSOR_FORBIDDEN = 8,
+    CURSOR_VSIZE = 9,
+    CURSOR_HSIZE = 10,
+    CURSOR_BDIAGSIZE = 11,
+    CURSOR_FDIAGSIZE = 12,
+    CURSOR_MOVE = 13,
+    CURSOR_VSPLIT = 14,
+    CURSOR_HSPLIT = 15,
+    CURSOR_HELP = 16,
+  }
+}

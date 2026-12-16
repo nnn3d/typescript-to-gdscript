@@ -39,3 +39,10 @@ declare class ResourceImporterOggVorbis extends ResourceImporter {
    */
   static load_from_file(path: string | NodePath): AudioStreamOggVorbis | null;
 }
+
+declare interface ResourceImporterOggVorbis extends _GDGetClassStaticProps<typeof ResourceImporterOggVorbis> {}
+
+declare namespace ResourceImporterOggVorbis {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

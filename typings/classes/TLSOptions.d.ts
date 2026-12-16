@@ -36,3 +36,9 @@ declare class TLSOptions extends RefCounted {
    */
   static server(key: CryptoKey, certificate: X509Certificate): TLSOptions;
 }
+
+declare interface TLSOptions extends _GDGetClassStaticProps<typeof TLSOptions> {}
+
+declare namespace TLSOptions {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

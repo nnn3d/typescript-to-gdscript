@@ -5,12 +5,12 @@
 declare interface Plane {
   /**
    * The distance from the origin to the plane, expressed in terms of {@link normal} (according to its direction and magnitude). Actual absolute distance from the origin to the plane can be calculated as `abs(d) / normal.length()` (if {@link normal} has zero length then this {@link Plane} does not represent a valid plane).
-   * In the scalar equation of the plane `ax + by + cz = d`, this is [code skip-lint]d[/code], while the `(a, b, c)` coordinates are represented by the {@link normal} property.
+   * In the scalar equation of the plane `ax + by + cz = d`, this is `d`, while the `(a, b, c)` coordinates are represented by the {@link normal} property.
    */
   d: float;
   /**
    * The normal of the plane, typically a unit vector. Shouldn't be a zero vector as {@link Plane} with such {@link normal} does not represent a valid plane.
-   * In the scalar equation of the plane `ax + by + cz = d`, this is the vector `(a, b, c)`, where [code skip-lint]d[/code] is the {@link d} property.
+   * In the scalar equation of the plane `ax + by + cz = d`, this is the vector `(a, b, c)`, where `d` is the {@link d} property.
    */
   normal: Vector3;
   /** The X component of the plane's {@link normal} vector. */

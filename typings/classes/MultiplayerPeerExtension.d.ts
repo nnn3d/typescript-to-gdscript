@@ -14,13 +14,13 @@ declare class MultiplayerPeerExtension extends MultiplayerPeer {
   /**
    * Called when the connection status is requested on the {@link MultiplayerPeer} (see {@link MultiplayerPeer.get_connection_status}).
    */
-  _get_connection_status(): int;
+  _get_connection_status(): _GDNativeEnums.MultiplayerPeer.ConnectionStatus;
   /** Called when the maximum allowed packet size (in bytes) is requested by the {@link MultiplayerAPI}. */
   _get_max_packet_size(): int;
   /**
    * Called when a packet needs to be received by the {@link MultiplayerAPI}, with `r_buffer_size` being the size of the binary `r_buffer` in bytes.
    */
-  _get_packet(r_buffer: int, r_buffer_size: int): int;
+  _get_packet(r_buffer: int, r_buffer_size: int): Error;
   /**
    * Called to get the channel over which the next available packet was received. See {@link MultiplayerPeer.get_packet_channel}.
    */
@@ -28,7 +28,7 @@ declare class MultiplayerPeerExtension extends MultiplayerPeer {
   /**
    * Called to get the transfer mode the remote peer used to send the next available packet. See {@link MultiplayerPeer.get_packet_mode}.
    */
-  _get_packet_mode(): int;
+  _get_packet_mode(): _GDNativeEnums.MultiplayerPeer.TransferMode;
   /**
    * Called when the ID of the {@link MultiplayerPeer} who sent the most recent packet is requested (see {@link MultiplayerPeer.get_packet_peer}).
    */
@@ -44,7 +44,7 @@ declare class MultiplayerPeerExtension extends MultiplayerPeer {
   /**
    * Called when the transfer mode to use is read on this {@link MultiplayerPeer} (see {@link MultiplayerPeer.transfer_mode}).
    */
-  _get_transfer_mode(): int;
+  _get_transfer_mode(): _GDNativeEnums.MultiplayerPeer.TransferMode;
   /**
    * Called when the unique ID of this {@link MultiplayerPeer} is requested (see {@link MultiplayerPeer.get_unique_id}). The value must be between `1` and `2147483647`.
    */
@@ -66,11 +66,11 @@ declare class MultiplayerPeerExtension extends MultiplayerPeer {
   /**
    * Called when a packet needs to be sent by the {@link MultiplayerAPI}, with `buffer_size` being the size of the binary `buffer` in bytes.
    */
-  _put_packet(buffer: int, buffer_size: int): int;
+  _put_packet(buffer: int, buffer_size: int): Error;
   /**
    * Called when a packet needs to be sent by the {@link MultiplayerAPI}, if {@link _put_packet} isn't implemented. Use this when extending this class via GDScript.
    */
-  _put_packet_script(buffer: PackedByteArray | Array<unknown>): int;
+  _put_packet_script(buffer: PackedByteArray | Array<unknown>): Error;
   /**
    * Called when the "refuse new connections" status is set on this {@link MultiplayerPeer} (see {@link MultiplayerPeer.refuse_new_connections}).
    */
@@ -86,5 +86,11 @@ declare class MultiplayerPeerExtension extends MultiplayerPeer {
   /**
    * Called when the transfer mode is set on this {@link MultiplayerPeer} (see {@link MultiplayerPeer.transfer_mode}).
    */
-  _set_transfer_mode(mode: int): void;
+  _set_transfer_mode(mode: _GDNativeEnums.MultiplayerPeer.TransferMode): void;
+}
+
+declare namespace MultiplayerPeerExtension {
+  export type ConnectionStatus = _GDNativeEnums.MultiplayerPeer.ConnectionStatus;
+  export type TransferMode = _GDNativeEnums.MultiplayerPeer.TransferMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -8,7 +8,7 @@ declare class CameraFeed extends RefCounted {
   /** The transform applied to the camera's image. */
   feed_transform: Transform2D;
   /** Formats supported by the feed. Each entry is a {@link Dictionary} describing format parameters. */
-  formats: Array<unknown>;
+  readonly formats: Array<unknown>;
   set_active(value: boolean): void;
   is_active(): boolean;
   set_transform(value: Transform2D): void;
@@ -24,17 +24,17 @@ declare class CameraFeed extends RefCounted {
   /** Override this method to set the format of the camera feed. */
   _set_format(index: int, parameters: Dictionary): boolean;
   /** Returns feed image data type. */
-  get_datatype(): int;
+  get_datatype(): _GDNativeEnums.CameraFeed.FeedDataType;
   /** Returns the unique ID for this feed. */
   get_id(): int;
   /** Returns the camera's name. */
   get_name(): string;
   /** Returns the position of camera on the device. */
-  get_position(): int;
+  get_position(): _GDNativeEnums.CameraFeed.FeedPosition;
   /**
    * Returns the texture backend ID (usable by some external libraries that need a handle to a texture to write data).
    */
-  get_texture_tex_id(feed_image_type: int): int;
+  get_texture_tex_id(feed_image_type: _GDNativeEnums.CameraServer.FeedImage): int;
   /** Sets the feed as external feed provided by another library. */
   set_external(width: int, height: int): void;
   /**
@@ -47,7 +47,7 @@ declare class CameraFeed extends RefCounted {
   /** Sets the camera's name. */
   set_name(name: string | NodePath): void;
   /** Sets the position of this camera. */
-  set_position(position: int): void;
+  set_position(position: _GDNativeEnums.CameraFeed.FeedPosition): void;
   /** Sets RGB image for this feed. */
   set_rgb_image(rgb_image: Image): void;
   /** Sets YCbCr image for this feed. */
@@ -62,20 +62,46 @@ declare class CameraFeed extends RefCounted {
 
   // enum FeedDataType
   /** No image set for the feed. */
-  static readonly FEED_NOIMAGE: int;
+  static readonly FEED_NOIMAGE: _GDNativeEnums.CameraFeed.FeedDataType;
   /** Feed supplies RGB images. */
-  static readonly FEED_RGB: int;
+  static readonly FEED_RGB: _GDNativeEnums.CameraFeed.FeedDataType;
   /** Feed supplies YCbCr images that need to be converted to RGB. */
-  static readonly FEED_YCBCR: int;
+  static readonly FEED_YCBCR: _GDNativeEnums.CameraFeed.FeedDataType;
   /** Feed supplies separate Y and CbCr images that need to be combined and converted to RGB. */
-  static readonly FEED_YCBCR_SEP: int;
+  static readonly FEED_YCBCR_SEP: _GDNativeEnums.CameraFeed.FeedDataType;
   /** Feed supplies external image. */
-  static readonly FEED_EXTERNAL: int;
+  static readonly FEED_EXTERNAL: _GDNativeEnums.CameraFeed.FeedDataType;
   // enum FeedPosition
   /** Unspecified position. */
-  static readonly FEED_UNSPECIFIED: int;
+  static readonly FEED_UNSPECIFIED: _GDNativeEnums.CameraFeed.FeedPosition;
   /** Camera is mounted at the front of the device. */
-  static readonly FEED_FRONT: int;
+  static readonly FEED_FRONT: _GDNativeEnums.CameraFeed.FeedPosition;
   /** Camera is mounted at the back of the device. */
-  static readonly FEED_BACK: int;
+  static readonly FEED_BACK: _GDNativeEnums.CameraFeed.FeedPosition;
+  static readonly FeedDataType: typeof _GDNativeEnums.CameraFeed.FeedDataType;
+  static readonly FeedPosition: typeof _GDNativeEnums.CameraFeed.FeedPosition;
+  static readonly [__native_enum_qualifiers]: Record<"FeedDataType" | "FeedPosition" | "ConnectFlags", true>;
+}
+
+declare interface CameraFeed extends _GDGetClassStaticProps<typeof CameraFeed> {}
+
+declare namespace CameraFeed {
+  export type FeedDataType = _GDNativeEnums.CameraFeed.FeedDataType;
+  export type FeedPosition = _GDNativeEnums.CameraFeed.FeedPosition;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.CameraFeed {
+  const enum FeedDataType {
+    FEED_NOIMAGE = 0,
+    FEED_RGB = 1,
+    FEED_YCBCR = 2,
+    FEED_YCBCR_SEP = 3,
+    FEED_EXTERNAL = 4,
+  }
+  const enum FeedPosition {
+    FEED_UNSPECIFIED = 0,
+    FEED_FRONT = 1,
+    FEED_BACK = 2,
+  }
 }

@@ -32,3 +32,7 @@ declare class RDAccelerationStructureInstance extends RefCounted {
   set_transform(value: Transform3D | Projection): void;
   get_transform(): Transform3D;
 }
+
+declare namespace RDAccelerationStructureInstance {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

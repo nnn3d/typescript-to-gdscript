@@ -10,3 +10,7 @@ declare class OpenXRSpatialComponentMesh2DList extends OpenXRSpatialComponentDat
   /** Returns the mesh vertices for the entity at this `index`. */
   get_vertices(snapshot: RID, index: int): PackedVector2Array;
 }
+
+declare namespace OpenXRSpatialComponentMesh2DList {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -4,3 +4,9 @@
 /** The animation output node of an {@link AnimationNodeBlendTree}. */
 declare class AnimationNodeOutput extends AnimationNode {
 }
+
+declare namespace AnimationNodeOutput {
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

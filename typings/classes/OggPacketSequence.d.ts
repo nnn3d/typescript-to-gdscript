@@ -21,3 +21,8 @@ declare class OggPacketSequence extends Resource {
   /** The length of this stream, in seconds. */
   get_length(): float;
 }
+
+declare namespace OggPacketSequence {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

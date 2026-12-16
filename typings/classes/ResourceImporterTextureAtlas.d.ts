@@ -25,3 +25,8 @@ declare class ResourceImporterTextureAtlas extends ResourceImporter {
    */
   trim_alpha_border_from_region: boolean;
 }
+
+declare namespace ResourceImporterTextureAtlas {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

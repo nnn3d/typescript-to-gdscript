@@ -21,3 +21,7 @@ declare class StreamPeerBuffer extends StreamPeer {
   /** Moves the cursor to the specified position. `position` must be a valid index of {@link data_array}. */
   seek(position: int): void;
 }
+
+declare namespace StreamPeerBuffer {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -12,3 +12,7 @@ declare class RDPipelineShader extends RefCounted {
   set_specialization_constants(value: Array<RDPipelineSpecializationConstant>): void;
   get_specialization_constants(): Array<RDPipelineSpecializationConstant>;
 }
+
+declare namespace RDPipelineShader {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

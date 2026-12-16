@@ -8,3 +8,9 @@ declare class VisualShaderNodeVec2Constant extends VisualShaderNodeConstant {
   set_constant(value: Vector2 | Vector2i): void;
   get_constant(): Vector2;
 }
+
+declare namespace VisualShaderNodeVec2Constant {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

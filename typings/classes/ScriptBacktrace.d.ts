@@ -61,3 +61,7 @@ declare class ScriptBacktrace extends RefCounted {
   /** Returns `true` if the backtrace has no stack frames. */
   is_empty(): boolean;
 }
+
+declare namespace ScriptBacktrace {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

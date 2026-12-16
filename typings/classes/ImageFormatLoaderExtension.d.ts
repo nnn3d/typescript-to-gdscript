@@ -10,11 +10,16 @@ declare class ImageFormatLoaderExtension extends ImageFormatLoader {
    */
   _get_recognized_extensions(): PackedStringArray;
   /** Loads the content of `fileaccess` into the provided `image`. */
-  _load_image(image: Image, fileaccess: FileAccess, flags: int, scale: float): int;
+  _load_image(image: Image, fileaccess: FileAccess, flags: int, scale: float): Error;
   /**
    * Add this format loader to the engine, allowing it to recognize the file extensions returned by {@link _get_recognized_extensions}.
    */
   add_format_loader(): void;
   /** Remove this format loader from the engine. */
   remove_format_loader(): void;
+}
+
+declare namespace ImageFormatLoaderExtension {
+  export type LoaderFlags = _GDNativeEnums.ImageFormatLoader.LoaderFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -4,3 +4,7 @@
 /** A wrapper class for web native JavaScript objects. */
 declare class JavaScriptObject extends RefCounted {
 }
+
+declare namespace JavaScriptObject {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -18,7 +18,7 @@ declare class SkeletonModification2D extends Resource {
 
   /**
    * Used for drawing **editor-only** modification gizmos. This function will only be called in the Godot editor and can be overridden to draw custom gizmos.
-   * **Note:** You will need to use the Skeleton2D from {@link SkeletonModificationStack2D.get_skeleton} and it's draw functions, as the {@link SkeletonModification2D} resource cannot draw on its own.
+   * **Note:** You will need to use the Skeleton2D from {@link SkeletonModificationStack2D.get_skeleton} and its draw functions, as the {@link SkeletonModification2D} resource cannot draw on its own.
    */
   _draw_editor_gizmo(): void;
   /**
@@ -49,4 +49,9 @@ declare class SkeletonModification2D extends Resource {
    * Manually allows you to set the setup state of the modification. This function should only rarely be used, as the {@link SkeletonModificationStack2D} the modification is bound to should handle setting the modification up.
    */
   set_is_setup(is_setup: boolean): void;
+}
+
+declare namespace SkeletonModification2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

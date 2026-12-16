@@ -56,3 +56,7 @@ declare class PhysicsDirectBodyState3DExtension extends PhysicsDirectBodyState3D
   _set_sleep_state(enabled: boolean): void;
   _set_transform(transform: Transform3D | Projection): void;
 }
+
+declare namespace PhysicsDirectBodyState3DExtension {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

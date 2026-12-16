@@ -8,5 +8,11 @@ declare class CompressedTextureLayered extends TextureLayered {
   get_load_path(): string;
 
   /** Loads the texture at `path`. */
-  load(path: string | NodePath): int;
+  load(path: string | NodePath): Error;
+}
+
+declare namespace CompressedTextureLayered {
+  export type LayeredType = _GDNativeEnums.TextureLayered.LayeredType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

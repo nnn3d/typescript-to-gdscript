@@ -10,3 +10,9 @@ declare class VisualShaderNodeComment extends VisualShaderNodeFrame {
   set_description(value: string | NodePath): void;
   get_description(): string;
 }
+
+declare namespace VisualShaderNodeComment {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -65,7 +65,7 @@ declare class StreamPeer extends RefCounted {
   /**
    * Sends a chunk of data through the connection, blocking if necessary until the data is done sending. This function returns an {@link Error} code.
    */
-  put_data(data: PackedByteArray | Array<unknown>): int;
+  put_data(data: PackedByteArray | Array<unknown>): Error;
   /** Puts a double-precision float into the stream. */
   put_double(value: float): void;
   /** Puts a single-precision float into the stream. */
@@ -99,4 +99,8 @@ declare class StreamPeer extends RefCounted {
    * Internally, this uses the same encoding mechanism as the {@link @GlobalScope.var_to_bytes} method.
    */
   put_var(value: unknown, full_objects?: boolean): void;
+}
+
+declare namespace StreamPeer {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

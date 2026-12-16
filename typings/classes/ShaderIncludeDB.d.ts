@@ -12,3 +12,9 @@ declare class ShaderIncludeDB extends GodotObject {
   /** Returns a list of built-in include files that are currently registered. */
   static list_built_in_include_files(): PackedStringArray;
 }
+
+declare interface ShaderIncludeDB extends _GDGetClassStaticProps<typeof ShaderIncludeDB> {}
+
+declare namespace ShaderIncludeDB {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

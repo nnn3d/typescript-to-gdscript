@@ -22,7 +22,7 @@ declare class XRPose extends RefCounted {
   /**
    * The tracking confidence for this pose, provides insight on how accurate the spatial positioning of this record is.
    */
-  tracking_confidence: int;
+  tracking_confidence: _GDNativeEnums.XRPose.TrackingConfidence;
   /** The transform containing the original and transform as reported by the XR runtime. */
   transform: Transform3D;
   set_angular_velocity(value: Vector3 | Vector3i): void;
@@ -33,8 +33,8 @@ declare class XRPose extends RefCounted {
   get_linear_velocity(): Vector3;
   set_name(value: string): void;
   get_name(): string;
-  set_tracking_confidence(value: int): void;
-  get_tracking_confidence(): int;
+  set_tracking_confidence(value: _GDNativeEnums.XRPose.TrackingConfidence): void;
+  get_tracking_confidence(): _GDNativeEnums.XRPose.TrackingConfidence;
   set_transform(value: Transform3D | Projection): void;
   get_transform(): Transform3D;
 
@@ -45,11 +45,28 @@ declare class XRPose extends RefCounted {
 
   // enum TrackingConfidence
   /** No tracking information is available for this pose. */
-  static readonly XR_TRACKING_CONFIDENCE_NONE: int;
+  static readonly XR_TRACKING_CONFIDENCE_NONE: _GDNativeEnums.XRPose.TrackingConfidence;
   /**
    * Tracking information may be inaccurate or estimated. For example, with inside out tracking this would indicate a controller may be (partially) obscured.
    */
-  static readonly XR_TRACKING_CONFIDENCE_LOW: int;
+  static readonly XR_TRACKING_CONFIDENCE_LOW: _GDNativeEnums.XRPose.TrackingConfidence;
   /** Tracking information is considered accurate and up to date. */
-  static readonly XR_TRACKING_CONFIDENCE_HIGH: int;
+  static readonly XR_TRACKING_CONFIDENCE_HIGH: _GDNativeEnums.XRPose.TrackingConfidence;
+  static readonly TrackingConfidence: typeof _GDNativeEnums.XRPose.TrackingConfidence;
+  static readonly [__native_enum_qualifiers]: Record<"TrackingConfidence" | "ConnectFlags", true>;
+}
+
+declare interface XRPose extends _GDGetClassStaticProps<typeof XRPose> {}
+
+declare namespace XRPose {
+  export type TrackingConfidence = _GDNativeEnums.XRPose.TrackingConfidence;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.XRPose {
+  const enum TrackingConfidence {
+    XR_TRACKING_CONFIDENCE_NONE = 0,
+    XR_TRACKING_CONFIDENCE_LOW = 1,
+    XR_TRACKING_CONFIDENCE_HIGH = 2,
+  }
 }

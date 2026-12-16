@@ -24,7 +24,7 @@ declare interface Vector3 {
   bezier_interpolate(control_1: Vector3 | Vector3i, control_2: Vector3 | Vector3i, end: Vector3 | Vector3i, t: float): Vector3;
   /**
    * Returns the vector "bounced off" from a plane defined by the given normal `n`.
-   * **Note:** {@link bounce} performs the operation that most engines and frameworks call [code skip-lint]reflect()[/code].
+   * **Note:** {@link bounce} performs the operation that most engines and frameworks call `reflect()`.
    */
   bounce(n: Vector3 | Vector3i): Vector3;
   /** Returns a new vector with all components rounded up (towards positive infinity). */
@@ -43,16 +43,17 @@ declare interface Vector3 {
    */
   cross(with_: Vector3 | Vector3i): Vector3;
   /**
-   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of 0.0 to 1.0, representing the amount of interpolation.
+   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of `0.0` to `1.0`, representing the amount of interpolation.
    */
   cubic_interpolate(b: Vector3 | Vector3i, pre_a: Vector3 | Vector3i, post_b: Vector3 | Vector3i, weight: float): Vector3;
   /**
-   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of 0.0 to 1.0, representing the amount of interpolation.
+   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of `0.0` to `1.0`, representing the amount of interpolation.
    * It can perform smoother interpolation than {@link cubic_interpolate} by the time values.
    */
   cubic_interpolate_in_time(b: Vector3 | Vector3i, pre_a: Vector3 | Vector3i, post_b: Vector3 | Vector3i, weight: float, b_t: float, pre_a_t: float, post_b_t: float): Vector3;
   /**
-   * Returns the normalized vector pointing from this vector to `to`. This is equivalent to using `(b - a).normalized()`.
+   * Returns the normalized vector pointing from this vector to `to`.
+   * `a.direction_to(b)` is equivalent to `(b - a).normalized()`. See also {@link normalized}.
    */
   direction_to(to: Vector3 | Vector3i): Vector3;
   /**
@@ -161,7 +162,7 @@ declare interface Vector3 {
   project(b: Vector3 | Vector3i): Vector3;
   /**
    * Returns the result of reflecting the vector through a plane defined by the given normal vector `n`.
-   * **Note:** {@link reflect} differs from what other engines and frameworks call [code skip-lint]reflect()[/code]. In other engines, [code skip-lint]reflect()[/code] returns the result of the vector reflected by the given plane. The reflection thus passes through the given normal. While in Godot the reflection passes through the plane and can be thought of as bouncing off the normal. See also {@link bounce} which does what most engines call [code skip-lint]reflect()[/code].
+   * **Note:** {@link reflect} differs from what other engines and frameworks call `reflect()`. In other engines, `reflect()` returns the result of the vector reflected by the given plane. The reflection thus passes through the given normal. While in Godot the reflection passes through the plane and can be thought of as bouncing off the normal. See also {@link bounce} which does what most engines call `reflect()`.
    */
   reflect(n: Vector3 | Vector3i): Vector3;
   /**
@@ -269,11 +270,12 @@ declare interface Vector3Constructor {
 
   // enum Axis
   /** Enumerated value for the X axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_X: int;
+  readonly AXIS_X: _GDNativeEnums.Vector3.Axis;
   /** Enumerated value for the Y axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Y: int;
+  readonly AXIS_Y: _GDNativeEnums.Vector3.Axis;
   /** Enumerated value for the Z axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Z: int;
+  readonly AXIS_Z: _GDNativeEnums.Vector3.Axis;
+  readonly Axis: typeof _GDNativeEnums.Vector3.Axis;
 
   /** Zero vector, a vector with all components set to `0`. */
   readonly ZERO: Vector3;
@@ -309,3 +311,15 @@ declare interface Vector3Constructor {
   readonly MODEL_REAR: Vector3;
 }
 declare const Vector3: Vector3Constructor;
+
+declare namespace Vector3 {
+  export type Axis = _GDNativeEnums.Vector3.Axis;
+}
+
+declare namespace _GDNativeEnums.Vector3 {
+  const enum Axis {
+    AXIS_X = 0,
+    AXIS_Y = 1,
+    AXIS_Z = 2,
+  }
+}

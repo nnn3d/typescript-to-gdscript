@@ -8,3 +8,8 @@ declare class RichTextEffect extends Resource {
    */
   _process_custom_fx(char_fx: CharFXTransform): boolean;
 }
+
+declare namespace RichTextEffect {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

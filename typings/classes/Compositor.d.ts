@@ -10,3 +10,8 @@ declare class Compositor extends Resource {
   set_compositor_effects(value: Array<CompositorEffect>): void;
   get_compositor_effects(): Array<CompositorEffect>;
 }
+
+declare namespace Compositor {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

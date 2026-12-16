@@ -105,3 +105,9 @@ declare class EditorExportPlatformWeb extends EditorExportPlatform {
   /** If `true` allows textures to be optimized for mobile through the ETC2/ASTC algorithm. */
   'vram_texture_compression/for_mobile': boolean;
 }
+
+declare namespace EditorExportPlatformWeb {
+  export type ExportMessageType = _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  export type DebugFlags = _GDNativeEnums.EditorExportPlatform.DebugFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

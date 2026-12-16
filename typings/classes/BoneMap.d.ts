@@ -37,3 +37,8 @@ declare class BoneMap extends Resource {
    */
   profile_updated: Signal<[]>;
 }
+
+declare namespace BoneMap {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

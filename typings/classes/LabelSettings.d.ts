@@ -116,3 +116,8 @@ declare class LabelSettings extends Resource {
   /** Sets the outline size of the stacked shadow identified by the given `index` to `size`. */
   set_stacked_shadow_outline_size(index: int, size: int): void;
 }
+
+declare namespace LabelSettings {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

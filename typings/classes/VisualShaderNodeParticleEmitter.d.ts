@@ -10,3 +10,9 @@ declare class VisualShaderNodeParticleEmitter extends VisualShaderNode {
   set_mode_2d(value: boolean): void;
   is_mode_2d(): boolean;
 }
+
+declare namespace VisualShaderNodeParticleEmitter {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

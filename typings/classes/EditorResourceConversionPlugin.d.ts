@@ -18,3 +18,7 @@ declare class EditorResourceConversionPlugin extends RefCounted {
    */
   _handles(resource: Resource): boolean;
 }
+
+declare namespace EditorResourceConversionPlugin {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -1,4 +1,4 @@
-import { gdDocToPlain, type GodotClassXml, type GodotMethodXml, type GodotOperatorXml } from './godot-registry.ts';
+import type { GodotClassXml, GodotPropertyXml } from './xml-parser.ts';
 import { godotObjectBrandMember } from './dictionary-guard.ts';
 import {
   godotTypeToTs,
@@ -7,218 +7,49 @@ import {
   sanitizeClassName,
   type TypeContext,
 } from './type-mapping.ts';
+import {
+  emitJsDoc,
+  emitMethodSignature,
+  emitOperatorOverloads,
+  needsQuoting,
+  sanitizeParamName,
+} from './class-member-signatures.ts';
 
-// ─── Name sanitization helpers ───────────────────────────────────
+export { sanitizeFunctionName } from './class-member-signatures.ts';
 
-/** TS reserved words and strict-mode identifiers that cannot be used as-is */
-export const TS_RESERVED = new Set([
-  'break',
-  'case',
-  'catch',
-  'class',
-  'const',
-  'continue',
-  'debugger',
-  'default',
-  'delete',
-  'do',
-  'else',
-  'enum',
-  'export',
-  'extends',
-  'false',
-  'finally',
-  'for',
-  'function',
-  'if',
-  'import',
-  'in',
-  'instanceof',
-  'new',
-  'null',
-  'return',
-  'super',
-  'switch',
-  'this',
-  'throw',
-  'true',
-  'try',
-  'typeof',
-  'var',
-  'void',
-  'while',
-  'with',
-  'yield',
-  // Strict mode / TS contextual
-  'as',
-  'async',
-  'await',
-  'from',
-  'get',
-  'is',
-  'let',
-  'of',
-  'set',
-  'static',
-  'type',
-  // TS declaration keywords
-  'abstract',
-  'implements',
-  'interface',
-  'private',
-  'protected',
-  'public',
-]);
-
-export function sanitizeParamName(name: string): string {
-  if (TS_RESERVED.has(name)) return `${name}_`;
-  return name;
+function emitPropertySignature(prop: GodotPropertyXml, type: string): string {
+  const readonly = prop.setter === '' && prop.getter ? 'readonly ' : '';
+  const name = needsQuoting(prop.name) ? `'${prop.name}'` : prop.name;
+  return `  ${readonly}${name}: ${type};`;
 }
 
-/** Check if a property name needs quoting (contains non-identifier chars or starts with digit) */
-export function needsQuoting(name: string): boolean {
-  return /[^a-zA-Z0-9_$]/.test(name) || /^\d/.test(name);
-}
+function emitEnumMembers(cls: GodotClassXml, ctx: TypeContext, prefix: string): string[] {
+  if (cls.enums.length === 0) return [];
 
-export function sanitizeFunctionName(name: string): string {
-  if (TS_RESERVED.has(name)) return `${name}_`;
-  return name;
-}
-
-// Re-export sanitizeClassName for convenience (defined in type-mapping.ts)
-export { sanitizeClassName } from './type-mapping.ts';
-
-// ─── JSDoc generation ────────────────────────────────────────────
-
-/**
- * Formats a description string as JSDoc comment lines.
- * Returns array of lines like ["  /** Description here *​/"]
- * or multi-line JSDoc for longer descriptions.
- */
-export function emitJsDoc(
-  description: string | undefined,
-  indent: string = '  ',
-): string[] {
-  if (!description) return [];
-  var plain = gdDocToPlain(description);
-  if (!plain) return [];
-
-  // Escape */ inside JSDoc to prevent premature closure
-  plain = plain.replace(/\*\//g, '*\\/');
-
-  // Use brief (first sentence or first line) for short descriptions
-  const lines = plain.split('\n').filter((l) => l.trim());
-  if (lines.length === 1 && lines[0]!.length < 100) {
-    return [`${indent}/** ${lines[0]} */`];
-  }
-
-  // Multi-line JSDoc
-  const result: string[] = [`${indent}/**`];
-  for (const line of lines) {
-    result.push(`${indent} * ${line}`);
-  }
-  result.push(`${indent} */`);
-  return result;
-}
-
-// ─── Method signature generation ─────────────────────────────────
-
-export function emitMethodSignature(
-  method: GodotMethodXml,
-  ctx: TypeContext,
-  nonNullMembers?: Set<string>,
-): string[] {
-  const lines: string[] = [];
-
-  // JSDoc
-  lines.push(...emitJsDoc(method.description));
-
-  // Once we see an optional param, all subsequent must be optional too
-  let seenOptional = false;
-  const params: string[] = method.parameters.map((p) => {
-    const tsType = widenParamType(p.type, ctx);
-    if (p.defaultValue !== undefined) seenOptional = true;
-    const optional = seenOptional ? '?' : '';
-    return `${sanitizeParamName(p.name)}${optional}: ${tsType}`;
-  });
-  if (method.isVararg) {
-    params.push('...args: any[]');
-  }
-
-  const returnType = godotTypeToTs(method.returnType, ctx);
-  const nullable = isNullableGodotType(method.returnType, ctx) && !nonNullMembers?.has(method.name)
-    ? ' | null' : '';
-  const staticPrefix = method.isStatic ? 'static ' : '';
-  const methodName = needsQuoting(method.name)
-    ? `'${method.name}'`
-    : method.name;
-  lines.push(
-    `  ${staticPrefix}${methodName}(${params.join(', ')}): ${returnType}${nullable};`,
-  );
-  return lines;
-}
-
-// ─── Operator Overloads ──────────────────────────────────────────
-
-/** Maps GDScript operator names to unique symbol names */
-export const OPERATOR_SYMBOL_MAP: Record<string, string> = {
-  '+': '__ops_add',
-  '-': '__ops_sub',
-  '*': '__ops_mul',
-  '/': '__ops_div',
-  '==': '__ops_eq',
-  '!=': '__ops_ne',
-  '>': '__ops_gt',
-  '>=': '__ops_gte',
-  '<': '__ops_lt',
-  '<=': '__ops_lte',
-  '%': '__ops_rem',
-  'unary+': '__ops_plus',
-  'unary-': '__ops_minus',
-};
-
-/**
- * Generates operator overload declarations as symbol-keyed union properties.
- * Binary ops: [__add]: { right: T1, ret: R1 } | { right: T2, ret: R2 };
- * Unary ops:  [__minus]: { ret: R };
- *
- * This union-of-entries pattern enables extracting the set of valid right-hand
- * types and per-overload return type inference via distributive conditional types.
- */
-export function emitOperatorOverloads(operators: GodotOperatorXml[], ctx: TypeContext): string[] {
-  const lines: string[] = [];
-
-  // Group operators by symbol name
-  const grouped = new Map<string, GodotOperatorXml[]>();
-  for (const op of operators) {
-    const symbolName = OPERATOR_SYMBOL_MAP[op.operator];
-    if (!symbolName) continue;
-    if (!grouped.has(symbolName)) grouped.set(symbolName, []);
-    grouped.get(symbolName)!.push(op);
-  }
-
-  if (grouped.size === 0) return lines;
-
-  lines.push('');
-  lines.push('  // Operator overloads');
-
-  for (const [symbolName, ops] of grouped) {
-    const isUnary = ops[0]!.operator.startsWith('unary');
-
-    if (isUnary) {
-      const returnType = godotTypeToTs(ops[0]!.returnType, ctx);
-      lines.push(`  [${symbolName}]: { ret: ${returnType} };`);
-    } else {
-      const entries = ops.map((op) => {
-        const rightType = godotTypeToTs(op.rightType ?? 'Variant', ctx);
-        const returnType = godotTypeToTs(op.returnType, ctx);
-        return `{ right: ${rightType}; ret: ${returnType} }`;
-      });
-      lines.push(`  [${symbolName}]: ${entries.join(' | ')};`);
+  const lines = [''];
+  for (const e of cls.enums) {
+    const group = ctx.classEnumTypes.get(`${cls.name}.${e.name}`);
+    const flatType = group && !group.isBitfield ? group.name : 'int';
+    lines.push(`  // enum ${e.name}`);
+    for (const v of e.values) {
+      const constInfo = cls.constants.find((c) => c.name === v.name);
+      lines.push(...emitJsDoc(constInfo?.description));
+      lines.push(`  ${prefix}readonly ${v.name}: ${flatType};`);
     }
   }
-
   return lines;
+}
+
+export function emitEnumQualifiers(cls: GodotClassXml, ctx: TypeContext, prefix = ''): string[] {
+  return cls.enums.map((e) => {
+    const group = ctx.classEnumTypes.get(`${cls.name}.${e.name}`)!;
+    return `  ${prefix}readonly ${e.name}: typeof ${group.name};`;
+  });
+}
+
+export function emitEnumQualifierKeys(names: Iterable<string>, prefix = ''): string {
+  const keys = [...names].map((name) => JSON.stringify(name)).join(' | ');
+  return `  ${prefix}readonly [__native_enum_qualifiers]: Record<${keys}, true>;`;
 }
 
 // ─── Class declaration generators ────────────────────────────────
@@ -229,9 +60,13 @@ export function emitOperatorOverloads(operators: GodotOperatorXml[], ctx: TypeCo
 export function generateClassDeclaration(
   cls: GodotClassXml,
   ctx: TypeContext,
-  /** All explicit method names from ancestor classes (to avoid setter/getter conflicts) */
-  inheritedMethodNames?: Set<string>,
+  options: {
+    inheritedMemberNames: ReadonlySet<string>;
+    enumQualifierNames: Iterable<string>;
+    singleton: boolean;
+  },
 ): string {
+  const { inheritedMemberNames, enumQualifierNames, singleton } = options;
   const lines: string[] = [];
   const className = sanitizeClassName(cls.name);
   const extendsName = cls.inherits ? sanitizeClassName(cls.inherits) : '';
@@ -250,24 +85,23 @@ export function generateClassDeclaration(
   const propNames = new Set(cls.properties.map((p) => p.name));
   for (const prop of cls.properties) {
     lines.push(...emitJsDoc(prop.description));
-    const tsType = godotTypeToTs(prop.type, ctx);
+    const tsType = godotTypeToTs(prop.type, ctx, prop);
     const nullable = isNullableGodotType(prop.type, ctx) && !nonNullMembers.has(prop.name) ? ' | null' : '';
-    const propName = needsQuoting(prop.name) ? `'${prop.name}'` : prop.name;
-    lines.push(`  ${propName}: ${tsType}${nullable};`);
+    lines.push(emitPropertySignature(prop, tsType + nullable));
   }
 
   // Property setter/getter methods (implicit methods from Godot properties).
   // Skip if the name conflicts with an explicit method in this class or ancestors,
   // or with a property name (TS doesn't allow property + method with same name).
   for (const prop of cls.properties) {
-    const tsType = godotTypeToTs(prop.type, ctx);
-    const setterType = widenParamType(prop.type, ctx);
+    const tsType = godotTypeToTs(prop.type, ctx, prop);
+    const setterType = widenParamType(prop.type, ctx, prop);
     const nullable = isNullableGodotType(prop.type, ctx) && !nonNullMembers.has(prop.name) ? ' | null' : '';
     if (
       prop.setter &&
       !methodNames.has(prop.setter) &&
       !propNames.has(prop.setter) &&
-      !inheritedMethodNames?.has(prop.setter)
+      !inheritedMemberNames.has(prop.setter)
     ) {
       lines.push(`  ${prop.setter}(value: ${setterType}${nullable}): void;`);
     }
@@ -275,7 +109,7 @@ export function generateClassDeclaration(
       prop.getter &&
       !methodNames.has(prop.getter) &&
       !propNames.has(prop.getter) &&
-      !inheritedMethodNames?.has(prop.getter)
+      !inheritedMemberNames.has(prop.getter)
     ) {
       lines.push(`  ${prop.getter}(): ${tsType}${nullable};`);
     }
@@ -301,19 +135,10 @@ export function generateClassDeclaration(
     }
   }
 
-  // Enums as nested const enums
-  if (cls.enums.length > 0) {
-    lines.push('');
-    for (const e of cls.enums) {
-      // Emit as static readonly constants grouped by comment
-      lines.push(`  // enum ${e.name}`);
-      for (const v of e.values) {
-        // Find description from constants
-        const constInfo = cls.constants.find((c) => c.name === v.name);
-        lines.push(...emitJsDoc(constInfo?.description));
-        lines.push(`  static readonly ${v.name}: int;`);
-      }
-    }
+  lines.push(...emitEnumMembers(cls, ctx, 'static '));
+  if (!singleton && cls.enums.length > 0) {
+    lines.push(...emitEnumQualifiers(cls, ctx, 'static '));
+    lines.push(emitEnumQualifierKeys(enumQualifierNames, 'static '));
   }
 
   // Non-enum constants
@@ -387,9 +212,8 @@ export function generateValueTypeDeclaration(
   // Properties
   for (const prop of cls.properties) {
     lines.push(...emitJsDoc(prop.description));
-    const tsType = godotTypeToTs(prop.type, ctx);
-    const propName = needsQuoting(prop.name) ? `'${prop.name}'` : prop.name;
-    lines.push(`  ${propName}: ${tsType};`);
+    const tsType = godotTypeToTs(prop.type, ctx, prop);
+    lines.push(emitPropertySignature(prop, tsType));
   }
 
   if (cls.properties.length > 0 && cls.methods.length > 0) {
@@ -470,7 +294,7 @@ export function generateConstructorInterface(
     lines.push(...emitJsDoc(ctor.description));
     let seenOptional = false;
     const params = ctor.parameters.map((p) => {
-      const tsType = godotTypeToTs(p.type, ctx);
+      const tsType = godotTypeToTs(p.type, ctx, p);
       if (p.defaultValue !== undefined) seenOptional = true;
       const optional = seenOptional ? '?' : '';
       return `${sanitizeParamName(p.name)}${optional}: ${tsType}`;
@@ -490,18 +314,8 @@ export function generateConstructorInterface(
     lines.push(...sig.map((l) => l.replace('  static ', '  ')));
   }
 
-  // Enums as static readonly
-  if (cls.enums.length > 0) {
-    lines.push('');
-    for (const e of cls.enums) {
-      lines.push(`  // enum ${e.name}`);
-      for (const v of e.values) {
-        const constInfo = cls.constants.find((c) => c.name === v.name);
-        lines.push(...emitJsDoc(constInfo?.description));
-        lines.push(`  readonly ${v.name}: int;`);
-      }
-    }
-  }
+  lines.push(...emitEnumMembers(cls, ctx, ''));
+  lines.push(...emitEnumQualifiers(cls, ctx));
 
   // Non-enum constants
   const nonEnumConstants = cls.constants.filter((c) => !c.enumName);
@@ -549,14 +363,13 @@ export function generateInterfaceDeclaration(
   const ifMethodNames = new Set(cls.methods.map((m) => m.name));
   for (const prop of cls.properties) {
     lines.push(...emitJsDoc(prop.description));
-    const tsType = godotTypeToTs(prop.type, ctx);
-    const propName = needsQuoting(prop.name) ? `'${prop.name}'` : prop.name;
-    lines.push(`  ${propName}: ${tsType};`);
+    const tsType = godotTypeToTs(prop.type, ctx, prop);
+    lines.push(emitPropertySignature(prop, tsType));
   }
 
   // Property setter/getter methods
   for (const prop of cls.properties) {
-    const tsType = godotTypeToTs(prop.type, ctx);
+    const tsType = godotTypeToTs(prop.type, ctx, prop);
     if (prop.setter && !ifMethodNames.has(prop.setter)) {
       lines.push(`  ${prop.setter}(value: ${tsType}): void;`);
     }
@@ -575,16 +388,16 @@ export function generateInterfaceDeclaration(
     lines.push(...emitJsDoc(method.description));
     let seenOptional = false;
     const params: string[] = method.parameters.map((p) => {
-      const tsType = godotTypeToTs(p.type, ctx);
+      const tsType = godotTypeToTs(p.type, ctx, p);
       if (p.defaultValue !== undefined) seenOptional = true;
       const optional = seenOptional ? '?' : '';
-      const paramName = TS_RESERVED.has(p.name) ? `${p.name}_` : p.name;
+      const paramName = sanitizeParamName(p.name);
       return `${paramName}${optional}: ${tsType}`;
     });
     if (method.isVararg) {
       params.push('...args: any[]');
     }
-    const returnType = godotTypeToTs(method.returnType, ctx);
+    const returnType = godotTypeToTs(method.returnType, ctx, method.returnEnum);
     const methodName = needsQuoting(method.name)
       ? `'${method.name}'`
       : method.name;

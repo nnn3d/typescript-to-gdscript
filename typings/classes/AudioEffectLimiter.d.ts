@@ -24,3 +24,8 @@ declare class AudioEffectLimiter extends AudioEffect {
   set_threshold_db(value: float): void;
   get_threshold_db(): float;
 }
+
+declare namespace AudioEffectLimiter {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

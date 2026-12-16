@@ -95,7 +95,7 @@ declare interface AudioServer extends GodotObject {
    */
   get_output_latency(): float;
   /** Returns the speaker configuration. */
-  get_speaker_mode(): int;
+  get_speaker_mode(): _GDNativeEnums.AudioServer.SpeakerMode;
   /** Returns the relative time since the last mix occurred, in seconds. */
   get_time_since_last_mix(): float;
   /** Returns the relative time until the next mix occurs, in seconds. */
@@ -159,7 +159,7 @@ declare interface AudioServer extends GodotObject {
    * If `active` is `true`, starts the microphone input stream specified by {@link input_device} or returns an error if it failed.
    * If `active` is `false`, stops the input stream if it is running.
    */
-  set_input_device_active(active: boolean): int;
+  set_input_device_active(active: boolean): Error;
   /** Swaps the position of two effects in bus `bus_idx`. */
   swap_bus_effects(bus_idx: int, effect_idx: int, by_effect_idx: int): void;
   /** Unlocks the audio driver's main loop. (After locking it, you should always unlock it.) */
@@ -172,28 +172,52 @@ declare interface AudioServer extends GodotObject {
 
   // enum SpeakerMode
   /** Two or fewer speakers were detected. */
-  readonly SPEAKER_MODE_STEREO: int;
+  readonly SPEAKER_MODE_STEREO: _GDNativeEnums.AudioServer.SpeakerMode;
   /** A 3.1 channel surround setup was detected. */
-  readonly SPEAKER_SURROUND_31: int;
+  readonly SPEAKER_SURROUND_31: _GDNativeEnums.AudioServer.SpeakerMode;
   /** A 5.1 channel surround setup was detected. */
-  readonly SPEAKER_SURROUND_51: int;
+  readonly SPEAKER_SURROUND_51: _GDNativeEnums.AudioServer.SpeakerMode;
   /** A 7.1 channel surround setup was detected. */
-  readonly SPEAKER_SURROUND_71: int;
+  readonly SPEAKER_SURROUND_71: _GDNativeEnums.AudioServer.SpeakerMode;
   // enum PlaybackType
   /**
    * The playback will be considered of the type declared at {@link ProjectSettings.audio/general/default_playback_type}.
    */
-  readonly PLAYBACK_TYPE_DEFAULT: int;
+  readonly PLAYBACK_TYPE_DEFAULT: _GDNativeEnums.AudioServer.PlaybackType;
   /** Force the playback to be considered as a stream. */
-  readonly PLAYBACK_TYPE_STREAM: int;
+  readonly PLAYBACK_TYPE_STREAM: _GDNativeEnums.AudioServer.PlaybackType;
   /**
    * Force the playback to be considered as a sample. This can provide lower latency and more stable playback (with less risk of audio crackling), at the cost of having less flexibility.
    * **Note:** Only currently supported on the web platform.
    * **Note:** {@link AudioEffect}s are not supported when playback is considered as a sample.
    */
-  readonly PLAYBACK_TYPE_SAMPLE: int;
+  readonly PLAYBACK_TYPE_SAMPLE: _GDNativeEnums.AudioServer.PlaybackType;
   /** Represents the size of the {@link PlaybackType} enum. */
-  readonly PLAYBACK_TYPE_MAX: int;
+  readonly PLAYBACK_TYPE_MAX: _GDNativeEnums.AudioServer.PlaybackType;
 }
-declare const AudioServer: AudioServer;
+declare const AudioServer: AudioServer & {
+  readonly SpeakerMode: typeof _GDNativeEnums.AudioServer.SpeakerMode;
+  readonly PlaybackType: typeof _GDNativeEnums.AudioServer.PlaybackType;
+  readonly [__native_enum_qualifiers]: Record<"SpeakerMode" | "PlaybackType" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace AudioServer {
+  export type SpeakerMode = _GDNativeEnums.AudioServer.SpeakerMode;
+  export type PlaybackType = _GDNativeEnums.AudioServer.PlaybackType;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.AudioServer {
+  const enum SpeakerMode {
+    SPEAKER_MODE_STEREO = 0,
+    SPEAKER_SURROUND_31 = 1,
+    SPEAKER_SURROUND_51 = 2,
+    SPEAKER_SURROUND_71 = 3,
+  }
+  const enum PlaybackType {
+    PLAYBACK_TYPE_DEFAULT = 0,
+    PLAYBACK_TYPE_STREAM = 1,
+    PLAYBACK_TYPE_SAMPLE = 2,
+    PLAYBACK_TYPE_MAX = 3,
+  }
+}

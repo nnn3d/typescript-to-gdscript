@@ -18,7 +18,7 @@ declare class MeshConvexDecompositionSettings extends RefCounted {
   /** Controls the adaptive sampling of the generated convex-hulls. Ranges from `0.0` to `0.01`. */
   min_volume_per_convex_hull: float;
   /** Mode for the approximate convex decomposition. */
-  mode: int;
+  mode: _GDNativeEnums.MeshConvexDecompositionSettings.Mode;
   /** If `true`, normalizes the mesh before applying the convex decomposition. */
   normalize_mesh: boolean;
   /** Controls the granularity of the search for the "best" clipping plane. Ranges from `1` to `16`. */
@@ -45,8 +45,8 @@ declare class MeshConvexDecompositionSettings extends RefCounted {
   get_max_num_vertices_per_convex_hull(): int;
   set_min_volume_per_convex_hull(value: float): void;
   get_min_volume_per_convex_hull(): float;
-  set_mode(value: int): void;
-  get_mode(): int;
+  set_mode(value: _GDNativeEnums.MeshConvexDecompositionSettings.Mode): void;
+  get_mode(): _GDNativeEnums.MeshConvexDecompositionSettings.Mode;
   set_normalize_mesh(value: boolean): void;
   get_normalize_mesh(): boolean;
   set_plane_downsampling(value: int): void;
@@ -62,7 +62,23 @@ declare class MeshConvexDecompositionSettings extends RefCounted {
 
   // enum Mode
   /** Constant for voxel-based approximate convex decomposition. */
-  static readonly CONVEX_DECOMPOSITION_MODE_VOXEL: int;
+  static readonly CONVEX_DECOMPOSITION_MODE_VOXEL: _GDNativeEnums.MeshConvexDecompositionSettings.Mode;
   /** Constant for tetrahedron-based approximate convex decomposition. */
-  static readonly CONVEX_DECOMPOSITION_MODE_TETRAHEDRON: int;
+  static readonly CONVEX_DECOMPOSITION_MODE_TETRAHEDRON: _GDNativeEnums.MeshConvexDecompositionSettings.Mode;
+  static readonly Mode: typeof _GDNativeEnums.MeshConvexDecompositionSettings.Mode;
+  static readonly [__native_enum_qualifiers]: Record<"Mode" | "ConnectFlags", true>;
+}
+
+declare interface MeshConvexDecompositionSettings extends _GDGetClassStaticProps<typeof MeshConvexDecompositionSettings> {}
+
+declare namespace MeshConvexDecompositionSettings {
+  export type Mode = _GDNativeEnums.MeshConvexDecompositionSettings.Mode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.MeshConvexDecompositionSettings {
+  const enum Mode {
+    CONVEX_DECOMPOSITION_MODE_VOXEL = 0,
+    CONVEX_DECOMPOSITION_MODE_TETRAHEDRON = 1,
+  }
 }

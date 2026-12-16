@@ -43,3 +43,10 @@ declare class GLTFBufferView extends Resource {
   /** Serializes this GLTFBufferView instance into a {@link Dictionary}. */
   to_dictionary(): Dictionary;
 }
+
+declare interface GLTFBufferView extends _GDGetClassStaticProps<typeof GLTFBufferView> {}
+
+declare namespace GLTFBufferView {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

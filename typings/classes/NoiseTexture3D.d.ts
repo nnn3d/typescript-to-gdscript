@@ -47,3 +47,8 @@ declare class NoiseTexture3D extends Texture3D {
   get_seamless_blend_skirt(): float;
   set_width(value: int): void;
 }
+
+declare namespace NoiseTexture3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

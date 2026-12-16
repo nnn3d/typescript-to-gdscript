@@ -6,7 +6,7 @@ declare class NavigationRegion2D extends Node2D {
   /** Determines if the {@link NavigationRegion2D} is enabled or disabled. */
   enabled: boolean;
   /**
-   * When pathfinding enters this region's navigation mesh from another regions navigation mesh the {@link enter_cost} value is added to the path distance for determining the shortest path.
+   * When pathfinding enters this region's navigation mesh from another region's navigation mesh, this property's value is added to the path distance used to determine the shortest path.
    */
   enter_cost: float;
   /**
@@ -71,4 +71,19 @@ declare class NavigationRegion2D extends Node2D {
    * Emitted when the used navigation polygon is replaced or changes to the internals of the current navigation polygon are committed.
    */
   navigation_polygon_changed: Signal<[]>;
+}
+
+declare namespace NavigationRegion2D {
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

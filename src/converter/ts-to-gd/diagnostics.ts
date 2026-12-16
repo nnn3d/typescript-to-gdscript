@@ -32,7 +32,7 @@ export function isArrayLikeType(
   return !!(checker.isArrayType?.(type) || checker.isTupleType?.(type));
 }
 
-/** GDScript primitive types that don't need type annotation on `= null` optional params. */
+/** GDScript primitives keep their annotation even with a non-null default. */
 const GD_PRIMITIVE_TYPES = new Set(['int', 'float', 'bool', 'String', 'void']);
 
 /**
@@ -58,20 +58,6 @@ export function buildDiagnosticsTypeInfo(
     }
   }
   return { constructors, packedArrayTypes, bannedInTypes };
-}
-
-/**
- * Returns true if a GDScript type is a "class type" -- i.e. not a primitive and
- * not a variant/value type (Vector2, Color, etc.). Only class types need an
- * explicit type annotation when used as optional null-default parameters.
- */
-export function isGdClassType(
-  gdType: string,
-  diagInfo: DiagnosticsTypeInfo,
-): boolean {
-  if (GD_PRIMITIVE_TYPES.has(gdType)) return false;
-  if (diagInfo.constructors.has(gdType)) return false;
-  return true;
 }
 
 /**

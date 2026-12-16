@@ -8,3 +8,7 @@ declare class EditorScenePostImport extends RefCounted {
   /** Returns the source file path which got imported (e.g. `res://scene.dae`). */
   get_source_file(): string;
 }
+
+declare namespace EditorScenePostImport {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -8,3 +8,7 @@ declare class OpenXRSpatialComponentBounded3DList extends OpenXRSpatialComponent
   /** Returns the size of our bounding box for the entity at this `index`. */
   get_size(index: int): Vector3;
 }
+
+declare namespace OpenXRSpatialComponentBounded3DList {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

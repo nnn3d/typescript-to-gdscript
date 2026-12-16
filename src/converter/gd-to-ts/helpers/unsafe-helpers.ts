@@ -9,7 +9,7 @@ import ts from 'typescript';
 import type { SourceFix } from '../ts-helpers.ts';
 import { findNodeAt } from './explicit-convert.ts';
 import { findEnclosingClass } from './ready-field-types.ts';
-import { typeTextForSource } from './type-text.ts';
+import { publicEnumTypeText, typeTextForSource } from './type-text.ts';
 
 // ─── Extends Type Helper ─────────────────────────────────────
 
@@ -146,8 +146,10 @@ export function collectExtendsTypeFixes(
       let typeText: string;
       if (parentParamDecl.type) {
         if (mentionsTypeParameter(parentParamDecl.type, checker)) continue;
-        typeText = parentParamDecl.type.getText(
-          parentParamDecl.getSourceFile(),
+        typeText = publicEnumTypeText(
+          parentParamDecl.type.getText(parentParamDecl.getSourceFile()),
+          checker,
+          parentParamDecl,
         );
       } else {
         const parentType = checker.getTypeOfSymbolAtLocation(

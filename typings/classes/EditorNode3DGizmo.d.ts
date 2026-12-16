@@ -94,6 +94,10 @@ declare class EditorNode3DGizmo extends Node3DGizmo {
    */
   get_subgizmo_selection(): PackedInt32Array;
   /**
+   * Returns `true` if this gizmo is currently selected. Can be used to write custom visualization logic during {@link _redraw}.
+   */
+  is_selected(): boolean;
+  /**
    * Returns `true` if the given subgizmo is currently selected. Can be used to highlight selected elements during {@link _redraw}.
    */
   is_subgizmo_selected(id: int): boolean;
@@ -101,4 +105,8 @@ declare class EditorNode3DGizmo extends Node3DGizmo {
   set_hidden(hidden: boolean): void;
   /** Sets the reference {@link Node3D} node for the gizmo. `node` must inherit from {@link Node3D}. */
   set_node_3d(node: Node): void;
+}
+
+declare namespace EditorNode3DGizmo {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -28,3 +28,17 @@ declare class GridMapEditorPlugin extends EditorPlugin {
   /** Selects the cells inside the given bounds from `begin` to `end`. */
   set_selection(begin: Vector3i | Vector3, end: Vector3i | Vector3): void;
 }
+
+declare namespace GridMapEditorPlugin {
+  export type CustomControlContainer = _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  export type DockSlot = _GDNativeEnums.EditorPlugin.DockSlot;
+  export type AfterGUIInput = _GDNativeEnums.EditorPlugin.AfterGUIInput;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

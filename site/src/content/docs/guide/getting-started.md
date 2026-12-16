@@ -10,7 +10,7 @@ It assumes you know Godot and GDScript. If TypeScript is new to you, skim the [T
 ## Requirements
 
 - **Node.js 22** or newer.
-- **Godot 4.** Put the `godot` executable on your `PATH`, set `GODOT_PATH`, or set `"godotPath"` in `tstogd.json`, so tstogd can check the generated scripts with Godot itself.
+- **Godot 4.** Use Godot 4.8 to match the bundled engine typings. For another version, see [Custom Godot builds](/typescript-to-gdscript/guide/custom-godot-builds/). Put the `godot` executable on your `PATH`, set `GODOT_PATH`, or set `"godotPath"` in `tstogd.json`, so tstogd can check the generated scripts with Godot itself.
 - **TypeScript 5** (5.5 or newer), installed by `tstogd init`. TypeScript 7 doesn't work: it has no JavaScript API for tstogd to use.
 - An editor with TypeScript support: VS Code, WebStorm, Rider, and so on.
 

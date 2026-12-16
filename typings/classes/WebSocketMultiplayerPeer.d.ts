@@ -42,15 +42,21 @@ declare class WebSocketMultiplayerPeer extends MultiplayerPeer {
    * Starts a new multiplayer client connecting to the given `url`. TLS certificates will be verified against the hostname when connecting using the `wss://` protocol. You can pass the optional `tls_client_options` parameter to customize the trusted certification authorities, or disable the common name verification. See {@link TLSOptions.client} and {@link TLSOptions.client_unsafe}.
    * **Note:** It is recommended to specify the scheme part of the URL, i.e. the `url` should start with either `ws://` or `wss://`.
    */
-  create_client(url: string | NodePath, tls_client_options?: TLSOptions): int;
+  create_client(url: string | NodePath, tls_client_options?: TLSOptions): Error;
   /**
    * Starts a new multiplayer server listening on the given `port`. You can optionally specify a `bind_address`, and provide valid `tls_server_options` to use TLS. See {@link TLSOptions.server}.
    */
-  create_server(port: int, bind_address?: string | NodePath, tls_server_options?: TLSOptions): int;
+  create_server(port: int, bind_address?: string | NodePath, tls_server_options?: TLSOptions): Error;
   /** Returns the {@link WebSocketPeer} associated to the given `peer_id`. */
   get_peer(peer_id: int): WebSocketPeer | null;
   /** Returns the IP address of the given peer. */
   get_peer_address(id: int): string;
   /** Returns the remote port of the given peer. */
   get_peer_port(id: int): int;
+}
+
+declare namespace WebSocketMultiplayerPeer {
+  export type ConnectionStatus = _GDNativeEnums.MultiplayerPeer.ConnectionStatus;
+  export type TransferMode = _GDNativeEnums.MultiplayerPeer.TransferMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

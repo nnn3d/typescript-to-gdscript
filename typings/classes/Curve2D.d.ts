@@ -110,3 +110,8 @@ declare class Curve2D extends Resource {
    */
   tessellate_even_length(max_stages?: int, tolerance_length?: float): PackedVector2Array;
 }
+
+declare namespace Curve2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

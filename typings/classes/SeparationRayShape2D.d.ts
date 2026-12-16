@@ -15,3 +15,8 @@ declare class SeparationRayShape2D extends Shape2D {
   set_slide_on_slope(value: boolean): void;
   get_slide_on_slope(): boolean;
 }
+
+declare namespace SeparationRayShape2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -181,7 +181,7 @@ declare interface Engine extends GodotObject {
    * - {@link ERR_UNAVAILABLE} if `ScriptServer` has reached the limit and cannot register any new language;
    * - {@link ERR_ALREADY_EXISTS} if `ScriptServer` already contains a language with similar extension/name/type.
    */
-  register_script_language(language: ScriptLanguage): int;
+  register_script_language(language: ScriptLanguage): Error;
   /**
    * Registers the given {@link Object} `instance` as a singleton, available globally under `name`. Useful for plugins.
    */
@@ -192,11 +192,16 @@ declare interface Engine extends GodotObject {
    * - {@link OK} on success;
    * - {@link ERR_DOES_NOT_EXIST} if the language is not registered in `ScriptServer`.
    */
-  unregister_script_language(language: ScriptLanguage): int;
+  unregister_script_language(language: ScriptLanguage): Error;
   /**
    * Removes the singleton registered under `name`. The singleton object is *not* freed. Only works with user-defined singletons registered with {@link register_singleton}.
    */
   unregister_singleton(name: string): void;
 }
-declare const Engine: Engine;
+declare const Engine: Engine & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace Engine {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

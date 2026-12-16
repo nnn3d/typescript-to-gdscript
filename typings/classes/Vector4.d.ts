@@ -25,16 +25,17 @@ declare interface Vector4 {
    */
   clampf(min: float, max: float): Vector4;
   /**
-   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of 0.0 to 1.0, representing the amount of interpolation.
+   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of `0.0` to `1.0`, representing the amount of interpolation.
    */
   cubic_interpolate(b: Vector4 | Vector4i, pre_a: Vector4 | Vector4i, post_b: Vector4 | Vector4i, weight: float): Vector4;
   /**
-   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of 0.0 to 1.0, representing the amount of interpolation.
+   * Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of `0.0` to `1.0`, representing the amount of interpolation.
    * It can perform smoother interpolation than {@link cubic_interpolate} by the time values.
    */
   cubic_interpolate_in_time(b: Vector4 | Vector4i, pre_a: Vector4 | Vector4i, post_b: Vector4 | Vector4i, weight: float, b_t: float, pre_a_t: float, post_b_t: float): Vector4;
   /**
-   * Returns the normalized vector pointing from this vector to `to`. This is equivalent to using `(b - a).normalized()`.
+   * Returns the normalized vector pointing from this vector to `to`.
+   * `a.direction_to(b)` is equivalent to `(b - a).normalized()`. See also {@link normalized}.
    */
   direction_to(to: Vector4 | Vector4i): Vector4;
   /**
@@ -200,13 +201,14 @@ declare interface Vector4Constructor {
 
   // enum Axis
   /** Enumerated value for the X axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_X: int;
+  readonly AXIS_X: _GDNativeEnums.Vector4.Axis;
   /** Enumerated value for the Y axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Y: int;
+  readonly AXIS_Y: _GDNativeEnums.Vector4.Axis;
   /** Enumerated value for the Z axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Z: int;
+  readonly AXIS_Z: _GDNativeEnums.Vector4.Axis;
   /** Enumerated value for the W axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_W: int;
+  readonly AXIS_W: _GDNativeEnums.Vector4.Axis;
+  readonly Axis: typeof _GDNativeEnums.Vector4.Axis;
 
   /** Zero vector, a vector with all components set to `0`. */
   readonly ZERO: Vector4;
@@ -216,3 +218,16 @@ declare interface Vector4Constructor {
   readonly INF: Vector4;
 }
 declare const Vector4: Vector4Constructor;
+
+declare namespace Vector4 {
+  export type Axis = _GDNativeEnums.Vector4.Axis;
+}
+
+declare namespace _GDNativeEnums.Vector4 {
+  const enum Axis {
+    AXIS_X = 0,
+    AXIS_Y = 1,
+    AXIS_Z = 2,
+    AXIS_W = 3,
+  }
+}

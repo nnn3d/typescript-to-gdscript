@@ -4,3 +4,9 @@
 /** Calculates a dot product of two vectors within the visual shader graph. */
 declare class VisualShaderNodeDotProduct extends VisualShaderNode {
 }
+
+declare namespace VisualShaderNodeDotProduct {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

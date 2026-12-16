@@ -34,10 +34,9 @@ describe('Godot Registry: godotSourceDocDirs', () => {
     expect(platforms).toEqual([...platforms].sort());
     // Godot's own doc/Makefile reads platform/ too: the export platforms.
     expect(platforms).toContain('android');
-    // The modules hold much of the API — the reason they are read at all.
-    for (const mod of ['gdscript', 'regex', 'csg', 'multiplayer', 'noise']) {
-      expect(modules).toContain(mod);
-    }
+    // @GDScript is a separate source of engine docs. Other APIs can move
+    // between modules and core, as RegEx did in Godot 4.8.
+    expect(modules).toContain('gdscript');
   });
 
   it('rejects a directory that is not a Godot source tree', () => {

@@ -12,3 +12,7 @@ declare class EngineProfiler extends RefCounted {
   /** Called when the profiler is enabled/disabled, along with a set of `options`. */
   _toggle(enable: boolean, options: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): void;
 }
+
+declare namespace EngineProfiler {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

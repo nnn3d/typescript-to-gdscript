@@ -17,7 +17,7 @@ declare class Signal<T extends any[] = any[]> {
   */
   connect(callable: (...args: T) => void, flags?: int): int;
   /**
-   * Disconnects this signal from the specified {@link Callable}. If the connection does not exist, generates an error. Use {@link is_connected} to make sure that the connection exists.
+   * Disconnects this signal from the specified {@link Callable}. If the connection does not exist, prints an error. Use {@link is_connected} to make sure that the connection exists.
    */
   disconnect(callable: (...args: T) => void): void;
   /**

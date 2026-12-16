@@ -17,3 +17,8 @@ declare class AudioEffectAmplify extends AudioEffect {
   set_volume_linear(value: float): void;
   get_volume_linear(): float;
 }
+
+declare namespace AudioEffectAmplify {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

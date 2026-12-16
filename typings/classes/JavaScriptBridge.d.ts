@@ -20,7 +20,7 @@ declare interface JavaScriptBridge extends GodotObject {
    */
   download_buffer(buffer: PackedByteArray | Array<unknown>, name: string | NodePath, mime?: string | NodePath): void;
   /**
-   * Execute the string `code` as JavaScript code within the browser window. This is a call to the actual global JavaScript function [code skip-lint]eval()[/code].
+   * Execute the string `code` as JavaScript code within the browser window. This is a call to the actual global JavaScript function `eval()`.
    * If `use_global_execution_context` is `true`, the code will be evaluated in the global execution context. Otherwise, it is evaluated in the execution context of a function within the engine's runtime environment.
    */
   eval(code: string | NodePath, use_global_execution_context?: boolean): unknown;
@@ -51,12 +51,17 @@ declare interface JavaScriptBridge extends GodotObject {
    * **Note:** Your application will be **reloaded in all browser tabs**.
    * **Note:** Only relevant when exported as a Progressive Web App and {@link pwa_needs_update} returns `true`.
    */
-  pwa_update(): int;
+  pwa_update(): Error;
 
   /**
    * Emitted when an update for this progressive web app has been detected but is waiting to be activated because a previous version is active. See {@link pwa_update} to force the update to take place immediately.
    */
   pwa_update_available: Signal<[]>;
 }
-declare const JavaScriptBridge: JavaScriptBridge;
+declare const JavaScriptBridge: JavaScriptBridge & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace JavaScriptBridge {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

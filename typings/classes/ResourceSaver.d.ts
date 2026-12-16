@@ -22,12 +22,12 @@ declare interface ResourceSaver extends GodotObject {
    * Returns {@link OK} on success.
    * **Note:** When the project is running, any generated UID associated with the resource will not be saved as the required code is only executed in editor mode.
    */
-  save(resource: Resource, path?: string | NodePath, flags?: int): int;
+  save(resource: Resource, path?: string | NodePath, flags?: int): Error;
   /**
    * Sets the UID of the given `resource` path to `uid`. You can generate a new UID using {@link ResourceUID.create_id}.
    * Since resources will normally get a UID automatically, this method is only useful in very specific cases.
    */
-  set_uid(resource: string | NodePath, uid: int): int;
+  set_uid(resource: string | NodePath, uid: int): Error;
 
   // enum SaverFlags
   /** No resource saving option. */
@@ -49,5 +49,25 @@ declare interface ResourceSaver extends GodotObject {
   /** Take over the paths of the saved subresources (see {@link Resource.take_over_path}). */
   readonly FLAG_REPLACE_SUBRESOURCE_PATHS: int;
 }
-declare const ResourceSaver: ResourceSaver;
+declare const ResourceSaver: ResourceSaver & {
+  readonly SaverFlags: typeof _GDNativeEnums.ResourceSaver.SaverFlags;
+  readonly [__native_enum_qualifiers]: Record<"SaverFlags" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace ResourceSaver {
+  export type SaverFlags = _GDNativeEnums.ResourceSaver.SaverFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.ResourceSaver {
+  const enum SaverFlags {
+    FLAG_NONE = 0,
+    FLAG_RELATIVE_PATHS = 1,
+    FLAG_BUNDLE_RESOURCES = 2,
+    FLAG_CHANGE_PATH = 4,
+    FLAG_OMIT_EDITOR_PROPERTIES = 8,
+    FLAG_SAVE_BIG_ENDIAN = 16,
+    FLAG_COMPRESS = 32,
+    FLAG_REPLACE_SUBRESOURCE_PATHS = 64,
+  }
+}

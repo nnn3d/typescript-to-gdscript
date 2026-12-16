@@ -30,3 +30,8 @@ declare class SkeletonModification2DPhysicalBones extends SkeletonModification2D
    */
   stop_simulation(bones?: Array<string>): void;
 }
+
+declare namespace SkeletonModification2DPhysicalBones {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -2,7 +2,7 @@
 
 import type { __CLASS__ as ScriptClass } from "../Anonym2";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 type ScriptTree = _GDGetInterfaceTree<__Anonym2Gd__Trees>;
 type ScriptPaths = _GDGetTreePaths<ScriptTree>;

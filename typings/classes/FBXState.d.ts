@@ -9,3 +9,9 @@ declare class FBXState extends GLTFState {
   set_allow_geometry_helper_nodes(value: boolean): void;
   get_allow_geometry_helper_nodes(): boolean;
 }
+
+declare namespace FBXState {
+  export type HandleBinaryImageMode = _GDNativeEnums.GLTFState.HandleBinaryImageMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

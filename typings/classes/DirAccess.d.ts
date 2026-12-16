@@ -23,21 +23,21 @@ declare class DirAccess extends RefCounted {
    * Returns one of the {@link Error} code constants ({@link OK} on success).
    * **Note:** The new directory must be within the same scope, e.g. when you had opened a directory inside `res://`, you can't change it to `user://` directory. If you need to open a directory in another access scope, use {@link open} to create a new instance instead.
    */
-  change_dir(to_dir: string | NodePath): int;
+  change_dir(to_dir: string | NodePath): Error;
   /**
    * Copies the `from` file to the `to` destination. Both arguments should be paths to files, either relative or absolute. If the destination file exists and is not access-protected, it will be overwritten.
    * If `chmod_flags` is different than `-1`, the Unix permissions for the destination path will be set to the provided value, if available on the current operating system.
    * Returns one of the {@link Error} code constants ({@link OK} on success).
    */
-  copy(from_: string | NodePath, to: string | NodePath, chmod_flags?: int): int;
+  copy(from_: string | NodePath, to: string | NodePath, chmod_flags?: int): Error;
   /** Static version of {@link copy}. Supports only absolute paths. */
-  static copy_absolute(from_: string | NodePath, to: string | NodePath, chmod_flags?: int): int;
+  static copy_absolute(from_: string | NodePath, to: string | NodePath, chmod_flags?: int): Error;
   /**
    * Creates symbolic link between files or folders.
    * **Note:** On Windows, this method works only if the application is running with elevated privileges or Developer Mode is enabled.
    * **Note:** This method is implemented on macOS, Linux, and Windows.
    */
-  create_link(source: string | NodePath, target: string | NodePath): int;
+  create_link(source: string | NodePath, target: string | NodePath): Error;
   /**
    * Creates a temporary directory. This directory will be freed when the returned {@link DirAccess} is freed.
    * If `prefix` is not empty, it will be prefixed to the directory name, separated by a `-`.
@@ -128,7 +128,7 @@ declare class DirAccess extends RefCounted {
    */
   get_next(): string;
   /** Returns the result of the last {@link open} call in the current thread. */
-  static get_open_error(): int;
+  static get_open_error(): Error;
   /**
    * Returns the available space on the current directory's disk, in bytes. Returns `0` if the platform-specific method to query the available space fails.
    */
@@ -157,7 +157,7 @@ declare class DirAccess extends RefCounted {
    * Affected by {@link include_hidden} and {@link include_navigational}.
    * **Note:** The order of files and directories returned by this method is not deterministic, and can vary between operating systems. If you want a list of all files or folders sorted alphabetically, use {@link get_files} or {@link get_directories}.
    */
-  list_dir_begin(): int;
+  list_dir_begin(): Error;
   /**
    * Closes the current stream opened with {@link list_dir_begin} (whether it has been fully processed with {@link get_next} does not matter).
    */
@@ -166,16 +166,16 @@ declare class DirAccess extends RefCounted {
    * Creates a directory. The argument can be relative to the current directory, or an absolute path. The target directory should be placed in an already existing directory (to create the full path recursively, see {@link make_dir_recursive}).
    * Returns one of the {@link Error} code constants ({@link OK} on success).
    */
-  make_dir(path: string | NodePath): int;
+  make_dir(path: string | NodePath): Error;
   /** Static version of {@link make_dir}. Supports only absolute paths. */
-  static make_dir_absolute(path: string | NodePath): int;
+  static make_dir_absolute(path: string | NodePath): Error;
   /**
    * Creates a target directory and all necessary intermediate directories in its path, by calling {@link make_dir} recursively. The argument can be relative to the current directory, or an absolute path.
    * Returns one of the {@link Error} code constants ({@link OK} on success).
    */
-  make_dir_recursive(path: string | NodePath): int;
+  make_dir_recursive(path: string | NodePath): Error;
   /** Static version of {@link make_dir_recursive}. Supports only absolute paths. */
-  static make_dir_recursive_absolute(path: string | NodePath): int;
+  static make_dir_recursive_absolute(path: string | NodePath): Error;
   /**
    * Creates a new {@link DirAccess} object and opens an existing directory of the filesystem. The `path` argument can be within the project tree (`res://folder`), the user directory (`user://folder`) or an absolute path of the user filesystem (e.g. `/tmp/folder` or `C:\tmp\folder`).
    * Returns `null` if opening the directory failed. You can use {@link get_open_error} to check the error that occurred.
@@ -191,14 +191,20 @@ declare class DirAccess extends RefCounted {
    * If you don't want to delete the file/directory permanently, use {@link OS.move_to_trash} instead.
    * Returns one of the {@link Error} code constants ({@link OK} on success).
    */
-  remove(path: string | NodePath): int;
+  remove(path: string | NodePath): Error;
   /** Static version of {@link remove}. Supports only absolute paths. */
-  static remove_absolute(path: string | NodePath): int;
+  static remove_absolute(path: string | NodePath): Error;
   /**
    * Renames (move) the `from` file or directory to the `to` destination. Both arguments should be paths to files or directories, either relative or absolute. If the destination file or directory exists and is not access-protected, it will be overwritten.
    * Returns one of the {@link Error} code constants ({@link OK} on success).
    */
-  rename(from_: string | NodePath, to: string | NodePath): int;
+  rename(from_: string | NodePath, to: string | NodePath): Error;
   /** Static version of {@link rename}. Supports only absolute paths. */
-  static rename_absolute(from_: string | NodePath, to: string | NodePath): int;
+  static rename_absolute(from_: string | NodePath, to: string | NodePath): Error;
+}
+
+declare interface DirAccess extends _GDGetClassStaticProps<typeof DirAccess> {}
+
+declare namespace DirAccess {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

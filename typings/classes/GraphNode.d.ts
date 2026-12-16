@@ -3,25 +3,25 @@
 
 /** A container with connection ports, representing a node in a {@link GraphEdit}. */
 declare class GraphNode extends GraphElement {
-  focus_mode: int;
+  focus_mode: _GDNativeEnums.Control.FocusMode;
   /**
    * If `true`, you can connect ports with different types, even if the connection was not explicitly allowed in the parent {@link GraphEdit}.
    */
   ignore_invalid_connection_type: boolean;
-  mouse_filter: int;
+  mouse_filter: _GDNativeEnums.Control.MouseFilter;
   /**
    * Determines how connection slots can be focused.
    * - If set to {@link Control.FOCUS_CLICK}, connections can only be made with the mouse.
    * - If set to {@link Control.FOCUS_ALL}, slots can also be focused using the {@link ProjectSettings.input/ui_up} and {@link ProjectSettings.input/ui_down} and connected using {@link ProjectSettings.input/ui_left} and {@link ProjectSettings.input/ui_right} input actions.
    * - If set to {@link Control.FOCUS_ACCESSIBILITY}, slot input actions are only enabled when the screen reader is active.
    */
-  slots_focus_mode: int;
+  slots_focus_mode: _GDNativeEnums.Control.FocusMode;
   /** The text displayed in the GraphNode's title bar. */
   title: string;
   set_ignore_invalid_connection_type(value: boolean): void;
   is_ignoring_valid_connection_type(): boolean;
-  set_slots_focus_mode(value: int): void;
-  get_slots_focus_mode(): int;
+  set_slots_focus_mode(value: _GDNativeEnums.Control.FocusMode): void;
+  get_slots_focus_mode(): _GDNativeEnums.Control.FocusMode;
   set_title(value: string | NodePath): void;
   get_title(): string;
 
@@ -133,4 +133,31 @@ declare class GraphNode extends GraphElement {
   slot_sizes_changed: Signal<[]>;
   /** Emitted when any GraphNode's slot is updated. */
   slot_updated: Signal<[int]>;
+}
+
+declare namespace GraphNode {
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

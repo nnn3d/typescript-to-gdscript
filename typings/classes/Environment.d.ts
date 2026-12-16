@@ -40,7 +40,7 @@ declare class Environment extends Resource {
    */
   ambient_light_sky_contribution: float;
   /** The ambient light source to use for rendering materials and global illumination. */
-  ambient_light_source: int;
+  ambient_light_source: _GDNativeEnums.Environment.AmbientSource;
   /** The ID of the camera feed to show in the background. */
   background_camera_feed_id: int;
   /** The maximum layer ID to display. Only effective when using the {@link BG_CANVAS} background mode. */
@@ -58,7 +58,7 @@ declare class Environment extends Resource {
    */
   background_intensity: float;
   /** The background mode. */
-  background_mode: int;
+  background_mode: _GDNativeEnums.Environment.BGMode;
   /**
    * If set above `0.0` (exclusive), blends between the fog's color and the color of the background {@link Sky}, as read from the radiance cubemap. This has a small performance cost when set above `0.0`. Must have {@link background_mode} set to {@link BG_SKY}.
    * This is useful to simulate aerial perspective (https://en.wikipedia.org/wiki/Aerial_perspective) in large scenes with low density fog. However, it is not very useful for high-density fog, as the sky will shine through. When set to `1.0`, the fog color comes completely from the {@link Sky}. If set to `0.0`, aerial perspective is disabled.
@@ -96,7 +96,7 @@ declare class Environment extends Resource {
   /** The fog's brightness. Higher values result in brighter fog. */
   fog_light_energy: float;
   /** The fog mode. */
-  fog_mode: int;
+  fog_mode: _GDNativeEnums.Environment.FogMode;
   /**
    * The factor to use when affecting the sky with non-volumetric fog. `1.0` means that fog can fully obscure the sky. Lower values reduce the impact of fog on sky rendering, with `0.0` not affecting sky rendering at all.
    * **Note:** {@link fog_sky_affect} has no visual effect if {@link fog_aerial_perspective} is `1.0`.
@@ -110,7 +110,7 @@ declare class Environment extends Resource {
    * The glow blending mode.
    * **Note:** The Compatibility renderer always uses {@link GLOW_BLEND_MODE_SCREEN} and {@link glow_blend_mode} will have no effect.
    */
-  glow_blend_mode: int;
+  glow_blend_mode: _GDNativeEnums.Environment.GlowBlendMode;
   /**
    * The bloom's intensity. If set to a value higher than `0`, this will make glow visible in areas darker than the {@link glow_hdr_threshold}.
    */
@@ -200,7 +200,7 @@ declare class Environment extends Resource {
    */
   glow_strength: float;
   /** The reflected (specular) light source. */
-  reflected_light_source: int;
+  reflected_light_source: _GDNativeEnums.Environment.ReflectionSource;
   /**
    * The energy multiplier applied to light every time it bounces from a surface when using SDFGI. Values greater than `0.0` will simulate multiple bounces, resulting in a more realistic appearance. Increasing {@link sdfgi_bounce_feedback} generally has no performance impact. See also {@link sdfgi_energy}.
    * **Note:** Values greater than `0.5` can cause infinite feedback loops and should be avoided in scenes with bright materials.
@@ -255,7 +255,7 @@ declare class Environment extends Resource {
   /**
    * The Y scale to use for SDFGI cells. Lower values will result in SDFGI cells being packed together more closely on the Y axis. This is used to balance between quality and covering a lot of vertical ground. {@link sdfgi_y_scale} should be set depending on how vertical your scene is (and how fast your camera may move on the Y axis).
    */
-  sdfgi_y_scale: int;
+  sdfgi_y_scale: _GDNativeEnums.Environment.SDFGIYScale;
   /** The {@link Sky} resource used for this {@link Environment}. */
   sky: Sky | null;
   /**
@@ -357,7 +357,7 @@ declare class Environment extends Resource {
   /**
    * The tonemapping mode to use. Tonemapping is the process that "converts" HDR values to be suitable for rendering on an LDR display. (Godot doesn't support rendering on HDR displays yet.)
    */
-  tonemap_mode: int;
+  tonemap_mode: _GDNativeEnums.Environment.ToneMapper;
   /**
    * The white reference value for tonemapping, which indicates where bright white is located in the scale of values provided to the tonemapper. For photorealistic lighting, it is recommended to set {@link tonemap_white} to at least `6.0`. Higher values result in less blown out highlights, but may make the scene appear lower contrast. {@link tonemap_agx_white} will be used instead when using the {@link TONE_MAPPER_AGX} tonemapper. See also {@link tonemap_exposure}.
    * **Note:** {@link tonemap_white} must be set to `2.0` or lower on the Mobile renderer to produce bright images.
@@ -437,8 +437,8 @@ declare class Environment extends Resource {
   get_ambient_light_energy(): float;
   set_ambient_light_sky_contribution(value: float): void;
   get_ambient_light_sky_contribution(): float;
-  set_ambient_source(value: int): void;
-  get_ambient_source(): int;
+  set_ambient_source(value: _GDNativeEnums.Environment.AmbientSource): void;
+  get_ambient_source(): _GDNativeEnums.Environment.AmbientSource;
   set_camera_feed_id(value: int): void;
   get_camera_feed_id(): int;
   set_canvas_max_layer(value: int): void;
@@ -449,8 +449,8 @@ declare class Environment extends Resource {
   get_bg_energy_multiplier(): float;
   set_bg_intensity(value: float): void;
   get_bg_intensity(): float;
-  set_background(value: int): void;
-  get_background(): int;
+  set_background(value: _GDNativeEnums.Environment.BGMode): void;
+  get_background(): _GDNativeEnums.Environment.BGMode;
   set_fog_aerial_perspective(value: float): void;
   get_fog_aerial_perspective(): float;
   set_fog_density(value: float): void;
@@ -471,14 +471,14 @@ declare class Environment extends Resource {
   get_fog_light_color(): Color;
   set_fog_light_energy(value: float): void;
   get_fog_light_energy(): float;
-  set_fog_mode(value: int): void;
-  get_fog_mode(): int;
+  set_fog_mode(value: _GDNativeEnums.Environment.FogMode): void;
+  get_fog_mode(): _GDNativeEnums.Environment.FogMode;
   set_fog_sky_affect(value: float): void;
   get_fog_sky_affect(): float;
   set_fog_sun_scatter(value: float): void;
   get_fog_sun_scatter(): float;
-  set_glow_blend_mode(value: int): void;
-  get_glow_blend_mode(): int;
+  set_glow_blend_mode(value: _GDNativeEnums.Environment.GlowBlendMode): void;
+  get_glow_blend_mode(): _GDNativeEnums.Environment.GlowBlendMode;
   set_glow_bloom(value: float): void;
   get_glow_bloom(): float;
   set_glow_enabled(value: boolean): void;
@@ -501,8 +501,8 @@ declare class Environment extends Resource {
   is_glow_normalized(): boolean;
   set_glow_strength(value: float): void;
   get_glow_strength(): float;
-  set_reflection_source(value: int): void;
-  get_reflection_source(): int;
+  set_reflection_source(value: _GDNativeEnums.Environment.ReflectionSource): void;
+  get_reflection_source(): _GDNativeEnums.Environment.ReflectionSource;
   set_sdfgi_bounce_feedback(value: float): void;
   get_sdfgi_bounce_feedback(): float;
   set_sdfgi_cascade0_distance(value: float): void;
@@ -525,8 +525,8 @@ declare class Environment extends Resource {
   is_sdfgi_reading_sky_light(): boolean;
   set_sdfgi_use_occlusion(value: boolean): void;
   is_sdfgi_using_occlusion(): boolean;
-  set_sdfgi_y_scale(value: int): void;
-  get_sdfgi_y_scale(): int;
+  set_sdfgi_y_scale(value: _GDNativeEnums.Environment.SDFGIYScale): void;
+  get_sdfgi_y_scale(): _GDNativeEnums.Environment.SDFGIYScale;
   set_sky(value: Sky | null): void;
   get_sky(): Sky | null;
   set_sky_custom_fov(value: float): void;
@@ -577,8 +577,8 @@ declare class Environment extends Resource {
   get_tonemap_agx_white(): float;
   set_tonemap_exposure(value: float): void;
   get_tonemap_exposure(): float;
-  set_tonemapper(value: int): void;
-  get_tonemapper(): int;
+  set_tonemapper(value: _GDNativeEnums.Environment.ToneMapper): void;
+  get_tonemapper(): _GDNativeEnums.Environment.ToneMapper;
   set_tonemap_white(value: float): void;
   get_tonemap_white(): float;
   set_volumetric_fog_albedo(value: Color): void;
@@ -619,102 +619,170 @@ declare class Environment extends Resource {
   /**
    * Clears the background using the clear color defined in {@link ProjectSettings.rendering/environment/defaults/default_clear_color}.
    */
-  static readonly BG_CLEAR_COLOR: int;
+  static readonly BG_CLEAR_COLOR: _GDNativeEnums.Environment.BGMode;
   /** Clears the background using a custom clear color. */
-  static readonly BG_COLOR: int;
+  static readonly BG_COLOR: _GDNativeEnums.Environment.BGMode;
   /** Displays a user-defined sky in the background. */
-  static readonly BG_SKY: int;
+  static readonly BG_SKY: _GDNativeEnums.Environment.BGMode;
   /** Displays a {@link CanvasLayer} in the background. */
-  static readonly BG_CANVAS: int;
+  static readonly BG_CANVAS: _GDNativeEnums.Environment.BGMode;
   /**
    * Keeps on screen every pixel drawn in the background. This is the fastest background mode, but it can only be safely used in fully-interior scenes (no visible sky or sky reflections). If enabled in a scene where the background is visible, "ghost trail" artifacts will be visible when moving the camera.
    */
-  static readonly BG_KEEP: int;
+  static readonly BG_KEEP: _GDNativeEnums.Environment.BGMode;
   /** Displays a camera feed in the background. */
-  static readonly BG_CAMERA_FEED: int;
+  static readonly BG_CAMERA_FEED: _GDNativeEnums.Environment.BGMode;
   /** Represents the size of the {@link BGMode} enum. */
-  static readonly BG_MAX: int;
+  static readonly BG_MAX: _GDNativeEnums.Environment.BGMode;
   // enum AmbientSource
   /** Gather ambient light from whichever source is specified as the background. */
-  static readonly AMBIENT_SOURCE_BG: int;
+  static readonly AMBIENT_SOURCE_BG: _GDNativeEnums.Environment.AmbientSource;
   /** Disable ambient light. This provides a slight performance boost over {@link AMBIENT_SOURCE_SKY}. */
-  static readonly AMBIENT_SOURCE_DISABLED: int;
+  static readonly AMBIENT_SOURCE_DISABLED: _GDNativeEnums.Environment.AmbientSource;
   /**
    * Specify a specific {@link Color} for ambient light. This provides a slight performance boost over {@link AMBIENT_SOURCE_SKY}.
    */
-  static readonly AMBIENT_SOURCE_COLOR: int;
+  static readonly AMBIENT_SOURCE_COLOR: _GDNativeEnums.Environment.AmbientSource;
   /** Gather ambient light from the {@link Sky} regardless of what the background is. */
-  static readonly AMBIENT_SOURCE_SKY: int;
+  static readonly AMBIENT_SOURCE_SKY: _GDNativeEnums.Environment.AmbientSource;
   // enum ReflectionSource
   /** Use the background for reflections. */
-  static readonly REFLECTION_SOURCE_BG: int;
+  static readonly REFLECTION_SOURCE_BG: _GDNativeEnums.Environment.ReflectionSource;
   /** Disable reflections. This provides a slight performance boost over other options. */
-  static readonly REFLECTION_SOURCE_DISABLED: int;
+  static readonly REFLECTION_SOURCE_DISABLED: _GDNativeEnums.Environment.ReflectionSource;
   /** Use the {@link Sky} for reflections regardless of what the background is. */
-  static readonly REFLECTION_SOURCE_SKY: int;
+  static readonly REFLECTION_SOURCE_SKY: _GDNativeEnums.Environment.ReflectionSource;
   // enum ToneMapper
   /**
    * Does not modify color data, resulting in a linear tonemapping curve which unnaturally clips bright values, causing bright lighting to look blown out. The simplest and fastest tonemapper.
    */
-  static readonly TONE_MAPPER_LINEAR: int;
+  static readonly TONE_MAPPER_LINEAR: _GDNativeEnums.Environment.ToneMapper;
   /**
    * A simple tonemapping curve that rolls off bright values to prevent clipping. This results in an image that can appear dull and low contrast. Slower than {@link TONE_MAPPER_LINEAR}.
    * **Note:** When {@link tonemap_white} is left at the default value of `1.0`, {@link TONE_MAPPER_REINHARDT} produces an identical image to {@link TONE_MAPPER_LINEAR}.
    */
-  static readonly TONE_MAPPER_REINHARDT: int;
+  static readonly TONE_MAPPER_REINHARDT: _GDNativeEnums.Environment.ToneMapper;
   /**
    * Uses a film-like tonemapping curve to prevent clipping of bright values and provide better contrast than {@link TONE_MAPPER_REINHARDT}. Slightly slower than {@link TONE_MAPPER_REINHARDT}.
    * **Note:** This tonemapper does not support HDR output because it produces output in the SDR range. It is recommended to use a different tonemapper when rendering to an HDR screen.
    */
-  static readonly TONE_MAPPER_FILMIC: int;
+  static readonly TONE_MAPPER_FILMIC: _GDNativeEnums.Environment.ToneMapper;
   /**
    * Uses a high-contrast film-like tonemapping curve and desaturates bright values for a more realistic appearance. Slightly slower than {@link TONE_MAPPER_FILMIC}.
    * **Note:** This tonemapping operator is called "ACES Fitted" in Godot 3.x.
    * **Note:** This tonemapper does not support HDR output because it produces output in the SDR range. It is recommended to use a different tonemapper when rendering to an HDR screen.
    */
-  static readonly TONE_MAPPER_ACES: int;
+  static readonly TONE_MAPPER_ACES: _GDNativeEnums.Environment.ToneMapper;
   /**
    * Uses an adjustable film-like tonemapping curve and desaturates bright values for a more realistic appearance. Better than other tonemappers at maintaining the hue of colors as they become brighter. The slowest tonemapping option.
    */
-  static readonly TONE_MAPPER_AGX: int;
+  static readonly TONE_MAPPER_AGX: _GDNativeEnums.Environment.ToneMapper;
   // enum GlowBlendMode
   /** Adds the glow effect to the scene. */
-  static readonly GLOW_BLEND_MODE_ADDITIVE: int;
+  static readonly GLOW_BLEND_MODE_ADDITIVE: _GDNativeEnums.Environment.GlowBlendMode;
   /**
    * Adds the glow effect to the scene after modifying the glow influence based on the scene value; dark values will be highly influenced by glow and bright values will not be influenced by glow. This approach avoids bright values becoming overly bright from the glow effect. {@link tonemap_white} is used to determine the maximum scene value where the glow should have no influence. When {@link tonemap_mode} is set to {@link TONE_MAPPER_LINEAR} and {@link Viewport.use_hdr_2d} is `true`, the parent window's {@link Window.get_output_max_linear_value} will be used as the maximum scene value.
    */
-  static readonly GLOW_BLEND_MODE_SCREEN: int;
+  static readonly GLOW_BLEND_MODE_SCREEN: _GDNativeEnums.Environment.GlowBlendMode;
   /**
    * Adds the glow effect to the tonemapped image after modifying the glow influence based on the image value; dark values and bright values will not be influenced by glow and mid-range values will be highly influenced by glow. This approach avoids bright values becoming overly bright from the glow effect. The glow will have the largest influence on image values of `0.25` and will have no influence when applied to image values greater than `1.0`.
    * **Note:** This blend mode does not support HDR output because expects a maximum output value of `1.0`. It is recommended to use a different blend mode when rendering to an HDR screen.
    */
-  static readonly GLOW_BLEND_MODE_SOFTLIGHT: int;
+  static readonly GLOW_BLEND_MODE_SOFTLIGHT: _GDNativeEnums.Environment.GlowBlendMode;
   /**
    * Replaces all pixels' color by the glow effect. This can be used to simulate a full-screen blur effect by tweaking the glow parameters to match the original image's brightness or to preview glow configuration in the editor.
    */
-  static readonly GLOW_BLEND_MODE_REPLACE: int;
+  static readonly GLOW_BLEND_MODE_REPLACE: _GDNativeEnums.Environment.GlowBlendMode;
   /**
    * Mixes the glow image with the scene image. Best used with {@link glow_bloom} to avoid darkening the scene.
    */
-  static readonly GLOW_BLEND_MODE_MIX: int;
+  static readonly GLOW_BLEND_MODE_MIX: _GDNativeEnums.Environment.GlowBlendMode;
   // enum FogMode
   /** Use a physically-based fog model defined primarily by fog density. */
-  static readonly FOG_MODE_EXPONENTIAL: int;
+  static readonly FOG_MODE_EXPONENTIAL: _GDNativeEnums.Environment.FogMode;
   /**
    * Use a simple fog model defined by start and end positions and a custom curve. While not physically accurate, this model can be useful when you need more artistic control.
    */
-  static readonly FOG_MODE_DEPTH: int;
+  static readonly FOG_MODE_DEPTH: _GDNativeEnums.Environment.FogMode;
   // enum SDFGIYScale
   /**
    * Use 50% scale for SDFGI on the Y (vertical) axis. SDFGI cells will be twice as short as they are wide. This allows providing increased GI detail and reduced light leaking with thin floors and ceilings. This is usually the best choice for scenes that don't feature much verticality.
    */
-  static readonly SDFGI_Y_SCALE_50_PERCENT: int;
+  static readonly SDFGI_Y_SCALE_50_PERCENT: _GDNativeEnums.Environment.SDFGIYScale;
   /**
    * Use 75% scale for SDFGI on the Y (vertical) axis. This is a balance between the 50% and 100% SDFGI Y scales.
    */
-  static readonly SDFGI_Y_SCALE_75_PERCENT: int;
+  static readonly SDFGI_Y_SCALE_75_PERCENT: _GDNativeEnums.Environment.SDFGIYScale;
   /**
    * Use 100% scale for SDFGI on the Y (vertical) axis. SDFGI cells will be as tall as they are wide. This is usually the best choice for highly vertical scenes. The downside is that light leaking may become more noticeable with thin floors and ceilings.
    */
-  static readonly SDFGI_Y_SCALE_100_PERCENT: int;
+  static readonly SDFGI_Y_SCALE_100_PERCENT: _GDNativeEnums.Environment.SDFGIYScale;
+  static readonly BGMode: typeof _GDNativeEnums.Environment.BGMode;
+  static readonly AmbientSource: typeof _GDNativeEnums.Environment.AmbientSource;
+  static readonly ReflectionSource: typeof _GDNativeEnums.Environment.ReflectionSource;
+  static readonly ToneMapper: typeof _GDNativeEnums.Environment.ToneMapper;
+  static readonly GlowBlendMode: typeof _GDNativeEnums.Environment.GlowBlendMode;
+  static readonly FogMode: typeof _GDNativeEnums.Environment.FogMode;
+  static readonly SDFGIYScale: typeof _GDNativeEnums.Environment.SDFGIYScale;
+  static readonly [__native_enum_qualifiers]: Record<"BGMode" | "AmbientSource" | "ReflectionSource" | "ToneMapper" | "GlowBlendMode" | "FogMode" | "SDFGIYScale" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface Environment extends _GDGetClassStaticProps<typeof Environment> {}
+
+declare namespace Environment {
+  export type BGMode = _GDNativeEnums.Environment.BGMode;
+  export type AmbientSource = _GDNativeEnums.Environment.AmbientSource;
+  export type ReflectionSource = _GDNativeEnums.Environment.ReflectionSource;
+  export type ToneMapper = _GDNativeEnums.Environment.ToneMapper;
+  export type GlowBlendMode = _GDNativeEnums.Environment.GlowBlendMode;
+  export type FogMode = _GDNativeEnums.Environment.FogMode;
+  export type SDFGIYScale = _GDNativeEnums.Environment.SDFGIYScale;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Environment {
+  const enum BGMode {
+    BG_CLEAR_COLOR = 0,
+    BG_COLOR = 1,
+    BG_SKY = 2,
+    BG_CANVAS = 3,
+    BG_KEEP = 4,
+    BG_CAMERA_FEED = 5,
+    BG_MAX = 6,
+  }
+  const enum AmbientSource {
+    AMBIENT_SOURCE_BG = 0,
+    AMBIENT_SOURCE_DISABLED = 1,
+    AMBIENT_SOURCE_COLOR = 2,
+    AMBIENT_SOURCE_SKY = 3,
+  }
+  const enum ReflectionSource {
+    REFLECTION_SOURCE_BG = 0,
+    REFLECTION_SOURCE_DISABLED = 1,
+    REFLECTION_SOURCE_SKY = 2,
+  }
+  const enum ToneMapper {
+    TONE_MAPPER_LINEAR = 0,
+    TONE_MAPPER_REINHARDT = 1,
+    TONE_MAPPER_FILMIC = 2,
+    TONE_MAPPER_ACES = 3,
+    TONE_MAPPER_AGX = 4,
+  }
+  const enum GlowBlendMode {
+    GLOW_BLEND_MODE_ADDITIVE = 0,
+    GLOW_BLEND_MODE_SCREEN = 1,
+    GLOW_BLEND_MODE_SOFTLIGHT = 2,
+    GLOW_BLEND_MODE_REPLACE = 3,
+    GLOW_BLEND_MODE_MIX = 4,
+  }
+  const enum FogMode {
+    FOG_MODE_EXPONENTIAL = 0,
+    FOG_MODE_DEPTH = 1,
+  }
+  const enum SDFGIYScale {
+    SDFGI_Y_SCALE_50_PERCENT = 0,
+    SDFGI_Y_SCALE_75_PERCENT = 1,
+    SDFGI_Y_SCALE_100_PERCENT = 2,
+  }
 }

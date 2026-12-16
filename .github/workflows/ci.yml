@@ -16,9 +16,8 @@ permissions:
 env:
   # Godot release tag, as published at
   # https://github.com/godotengine/godot-builds/releases
-  # Must match vendor/godot (the submodule the bundled typings were generated
-  # from — currently 4.7). The validation tests shell out to this binary.
-  GODOT_VERSION: '4.7-stable'
+  # Must match vendor/godot, the source of the bundled typings.
+  GODOT_VERSION: '4.8-stable'
   # Don't install git hooks (husky) in CI.
   HUSKY: 0
 

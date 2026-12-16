@@ -10,7 +10,7 @@ declare class RegEx extends RefCounted {
   /**
    * Compiles and assign the search pattern to use. Returns {@link OK} if the compilation is successful. If compilation fails, returns {@link FAILED} and when `show_error` is `true`, details are printed to standard output.
    */
-  compile(pattern: string | NodePath, show_error?: boolean): int;
+  compile(pattern: string | NodePath, show_error?: boolean): Error;
   /** Creates and compiles a new {@link RegEx} object. See also {@link compile}. */
   static create_from_string(pattern: string | NodePath, show_error?: boolean): RegEx | null;
   /** Returns the number of capturing groups in compiled pattern. */
@@ -38,4 +38,10 @@ declare class RegEx extends RefCounted {
    * The region to search within can be specified with `offset` and `end`. This is useful when searching for another match in the same `subject` by calling this method again after a previous success. Note that setting these parameters differs from passing over a shortened string. For example, the start anchor `^` is not affected by `offset`, and the character before `offset` will be checked for the word boundary `\b`.
    */
   sub(subject: string | NodePath, replacement: string | NodePath, all?: boolean, offset?: int, end?: int): string;
+}
+
+declare interface RegEx extends _GDGetClassStaticProps<typeof RegEx> {}
+
+declare namespace RegEx {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

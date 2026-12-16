@@ -11,7 +11,11 @@ declare class GDScriptWorkspace extends RefCounted {
   get_file_path(uri: string | NodePath): string;
   /** Converts a file path to a URI. */
   get_file_uri(path: string | NodePath): string;
-  parse_local_script(path: string | NodePath): int;
-  parse_script(path: string | NodePath, content: string | NodePath): int;
+  parse_local_script(path: string | NodePath): Error;
+  parse_script(path: string | NodePath, content: string | NodePath): Error;
   publish_diagnostics(path: string | NodePath): void;
+}
+
+declare namespace GDScriptWorkspace {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

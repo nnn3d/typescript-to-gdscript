@@ -8,3 +8,8 @@ declare class PlaceholderTexture3D extends Texture3D {
   set_size(value: Vector3i | Vector3): void;
   get_size(): Vector3i;
 }
+
+declare namespace PlaceholderTexture3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

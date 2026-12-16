@@ -11,11 +11,11 @@ declare class TileMap extends Node2D {
   /**
    * Show or hide the TileMap's collision shapes. If set to {@link VISIBILITY_MODE_DEFAULT}, this depends on the show collision debug settings.
    */
-  collision_visibility_mode: int;
+  collision_visibility_mode: _GDNativeEnums.TileMap.VisibilityMode;
   /**
    * Show or hide the TileMap's navigation meshes. If set to {@link VISIBILITY_MODE_DEFAULT}, this depends on the show navigation debug settings.
    */
-  navigation_visibility_mode: int;
+  navigation_visibility_mode: _GDNativeEnums.TileMap.VisibilityMode;
   /**
    * The TileMap's quadrant size. A quadrant is a group of tiles to be drawn together on a single canvas item, for optimization purposes. {@link rendering_quadrant_size} defines the length of a square's side, in the map's coordinate system, that forms the quadrant. Thus, the default quadrant size groups together `16 * 16 = 256` tiles.
    * The quadrant size does not apply on Y-sorted layers, as tiles are grouped by Y position instead in that case.
@@ -28,10 +28,10 @@ declare class TileMap extends Node2D {
   tile_set: TileSet | null;
   set_collision_animatable(value: boolean): void;
   is_collision_animatable(): boolean;
-  set_collision_visibility_mode(value: int): void;
-  get_collision_visibility_mode(): int;
-  set_navigation_visibility_mode(value: int): void;
-  get_navigation_visibility_mode(): int;
+  set_collision_visibility_mode(value: _GDNativeEnums.TileMap.VisibilityMode): void;
+  get_collision_visibility_mode(): _GDNativeEnums.TileMap.VisibilityMode;
+  set_navigation_visibility_mode(value: _GDNativeEnums.TileMap.VisibilityMode): void;
+  get_navigation_visibility_mode(): _GDNativeEnums.TileMap.VisibilityMode;
   set_rendering_quadrant_size(value: int): void;
   get_rendering_quadrant_size(): int;
   set_tileset(value: TileSet | null): void;
@@ -138,7 +138,7 @@ declare class TileMap extends Node2D {
   /**
    * Returns the neighboring cell to the one at coordinates `coords`, identified by the `neighbor` direction. This method takes into account the different layouts a TileMap can take.
    */
-  get_neighbor_cell(coords: Vector2i | Vector2, neighbor: int): Vector2i;
+  get_neighbor_cell(coords: Vector2i | Vector2, neighbor: _GDNativeEnums.TileSet.CellNeighbor): Vector2i;
   /**
    * Creates a new {@link TileMapPattern} from the given layer and set of cells.
    * If `layer` is negative, the layers are accessed from the last one.
@@ -295,9 +295,37 @@ declare class TileMap extends Node2D {
 
   // enum VisibilityMode
   /** Use the debug settings to determine visibility. */
-  static readonly VISIBILITY_MODE_DEFAULT: int;
+  static readonly VISIBILITY_MODE_DEFAULT: _GDNativeEnums.TileMap.VisibilityMode;
   /** Always hide. */
-  static readonly VISIBILITY_MODE_FORCE_HIDE: int;
+  static readonly VISIBILITY_MODE_FORCE_HIDE: _GDNativeEnums.TileMap.VisibilityMode;
   /** Always show. */
-  static readonly VISIBILITY_MODE_FORCE_SHOW: int;
+  static readonly VISIBILITY_MODE_FORCE_SHOW: _GDNativeEnums.TileMap.VisibilityMode;
+  static readonly VisibilityMode: typeof _GDNativeEnums.TileMap.VisibilityMode;
+  static readonly [__native_enum_qualifiers]: Record<"VisibilityMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface TileMap extends _GDGetClassStaticProps<typeof TileMap> {}
+
+declare namespace TileMap {
+  export type VisibilityMode = _GDNativeEnums.TileMap.VisibilityMode;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.TileMap {
+  const enum VisibilityMode {
+    VISIBILITY_MODE_DEFAULT = 0,
+    VISIBILITY_MODE_FORCE_HIDE = 2,
+    VISIBILITY_MODE_FORCE_SHOW = 1,
+  }
 }

@@ -24,3 +24,8 @@ declare class OpenXRAnalogThresholdModifier extends OpenXRActionBindingModifier 
   set_on_threshold(value: float): void;
   get_on_threshold(): float;
 }
+
+declare namespace OpenXRAnalogThresholdModifier {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -10,9 +10,13 @@ declare class MethodTweener extends Tweener {
   /**
    * Sets the type of used easing from {@link Tween.EaseType}. If not set, the default easing is used from the {@link Tween} that contains this Tweener.
    */
-  set_ease(ease: int): MethodTweener;
+  set_ease(ease: _GDNativeEnums.Tween.EaseType): MethodTweener;
   /**
    * Sets the type of used transition from {@link Tween.TransitionType}. If not set, the default transition is used from the {@link Tween} that contains this Tweener.
    */
-  set_trans(trans: int): MethodTweener;
+  set_trans(trans: _GDNativeEnums.Tween.TransitionType): MethodTweener;
+}
+
+declare namespace MethodTweener {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

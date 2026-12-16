@@ -18,3 +18,9 @@ declare class VisualShaderNodeParticleMeshEmitter extends VisualShaderNodePartic
   set_use_all_surfaces(value: boolean): void;
   is_use_all_surfaces(): boolean;
 }
+
+declare namespace VisualShaderNodeParticleMeshEmitter {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

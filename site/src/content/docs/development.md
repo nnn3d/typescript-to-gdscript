@@ -66,4 +66,4 @@ Pushes to `master` deploy the site to GitHub Pages.
 
 - Node.js >= 22 (see Prerequisites above for the reason)
 - TypeScript >= 5.9
-- Godot >= 4.7 (for typings generation)
+- Godot 4.8-stable (engine used in CI). Bundled engine typings are generated from the matching `vendor/godot` source checkout.

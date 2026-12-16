@@ -23,7 +23,7 @@ declare interface EditorInterface extends GodotObject {
   /**
    * Closes the currently active scene, discarding any pending changes in the process. Returns {@link OK} on success or {@link ERR_DOES_NOT_EXIST} if there is no scene to close.
    */
-  close_scene(): int;
+  close_scene(): Error;
   /** Edits the given {@link Node}. The node will be also selected if it's inside the scene tree. */
   edit_node(node: Node): void;
   /**
@@ -56,15 +56,15 @@ declare interface EditorInterface extends GodotObject {
   get_current_feature_profile(): string;
   /** Returns the current path being viewed in the {@link FileSystemDock}. */
   get_current_path(): string;
+  /**
+   * Returns an {@link EditorDock} with the specified `name`. `name` must match the original (untranslated) title of the tab in question exactly (e.g., `2D`, `Scene`, `Audio`). Returns `null` if the dock was not found.
+   */
+  get_dock_by_name(name: string | NodePath): EditorDock | null;
   /** Returns the edited (current) scene's root {@link Node}. */
   get_edited_scene_root(): Node | null;
   /** Returns the language currently used for the editor interface. */
   get_editor_language(): string;
-  /**
-   * Returns the editor control responsible for main screen plugins and tools. Use it with plugins that implement {@link EditorPlugin._has_main_screen}.
-   * **Note:** This node is a {@link VBoxContainer}, which means that if you add a {@link Control} child to it, you need to set the child's {@link Control.size_flags_vertical} to {@link Control.SIZE_EXPAND_FILL} to make it use the full available space.
-   * **Warning:** Removing and freeing this node will render a part of the editor useless and may cause a crash.
-   */
+  /** Returns the editor control responsible for legacy main screen plugins and tools. */
   get_editor_main_screen(): VBoxContainer;
   /** Returns the {@link EditorPaths} singleton. */
   get_editor_paths(): EditorPaths;
@@ -121,6 +121,11 @@ declare interface EditorInterface extends GodotObject {
   /** Returns the editor's {@link EditorResourcePreview} instance. */
   get_resource_previewer(): EditorResourcePreview;
   /**
+   * Returns the editor's {@link ScenePaint2DEditor} instance.
+   * **Warning:** Removing and freeing this node will render a part of the editor useless and may cause a crash.
+   */
+  get_scene_paint_2d(): ScenePaint2DEditor | null;
+  /**
    * Returns the editor's {@link ScriptEditor} instance.
    * **Warning:** Removing and freeing this node will render a part of the editor useless and may cause a crash.
    */
@@ -137,6 +142,8 @@ declare interface EditorInterface extends GodotObject {
    * Shows the given property on the given `object` in the editor's Inspector dock. If `inspector_only` is `true`, plugins will not attempt to edit `object`.
    */
   inspect_object(object: GodotObject, for_property?: string | NodePath, inspector_only?: boolean): void;
+  /** Returns `true` if the editor is currently exiting. */
+  is_exiting(): boolean;
   /**
    * Returns `true` if multiple window support is enabled in the editor. Multiple window support is enabled if *all* of these statements are true:
    * - {@link EditorSettings.interface/multi_window/enable} is `true`.
@@ -224,7 +231,7 @@ declare interface EditorInterface extends GodotObject {
   /** Saves all opened scenes in the editor. */
   save_all_scenes(): void;
   /** Saves the currently active scene. Returns either {@link OK} or {@link ERR_CANT_CREATE}. */
-  save_scene(): int;
+  save_scene(): Error;
   /** Saves the currently active scene as a file at `path`. */
   save_scene_as(path: string | NodePath, with_preview?: boolean): void;
   /** Selects the file, with the path provided by `file`, in the FileSystem dock. */
@@ -236,7 +243,7 @@ declare interface EditorInterface extends GodotObject {
    */
   set_current_feature_profile(profile_name: string | NodePath): void;
   /**
-   * Sets the editor's current main screen to the one specified in `name`. `name` must match the title of the tab in question exactly (e.g. `2D`, `3D`, [code skip-lint]Script[/code], `Game`, or `Asset Store` for default tabs).
+   * Sets the editor's current main screen to the one specified in `name`. `name` must match the title of the tab in question exactly (e.g. `2D`, `3D`, `Script`, `Game`, or `Asset Store` for default tabs).
    */
   set_main_screen_editor(name: string | NodePath): void;
   /**
@@ -250,5 +257,10 @@ declare interface EditorInterface extends GodotObject {
   /** Stops the scene that is currently playing. */
   stop_playing_scene(): void;
 }
-declare const EditorInterface: EditorInterface;
+declare const EditorInterface: EditorInterface & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace EditorInterface {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

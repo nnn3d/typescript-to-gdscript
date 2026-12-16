@@ -9,7 +9,7 @@ declare class TwoBoneIK3D extends IKModifier3D {
   /** Returns the end bone index. */
   get_end_bone(index: int): int;
   /** Returns the end bone's tail direction when {@link is_end_bone_extended} is `true`. */
-  get_end_bone_direction(index: int): int;
+  get_end_bone_direction(index: int): _GDNativeEnums.SkeletonModifier3D.BoneDirection;
   /** Returns the end bone tail length of the bone chain when {@link is_end_bone_extended} is `true`. */
   get_end_bone_length(index: int): float;
   /** Returns the end bone name. */
@@ -19,7 +19,7 @@ declare class TwoBoneIK3D extends IKModifier3D {
   /** Returns the middle bone name. */
   get_middle_bone_name(index: int): string;
   /** Returns the pole direction. */
-  get_pole_direction(index: int): int;
+  get_pole_direction(index: int): _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
   /**
    * Returns the pole direction vector.
    * If {@link get_pole_direction} is {@link SkeletonModifier3D.SECONDARY_DIRECTION_NONE}, this method returns `Vector3(0, 0, 0)`.
@@ -42,7 +42,7 @@ declare class TwoBoneIK3D extends IKModifier3D {
   /** Sets the end bone index. */
   set_end_bone(index: int, bone: int): void;
   /** Sets the end bone tail direction when {@link is_end_bone_extended} is `true`. */
-  set_end_bone_direction(index: int, bone_direction: int): void;
+  set_end_bone_direction(index: int, bone_direction: _GDNativeEnums.SkeletonModifier3D.BoneDirection): void;
   /** Sets the end bone tail length when {@link is_end_bone_extended} is `true`. */
   set_end_bone_length(index: int, length: float): void;
   /**
@@ -65,7 +65,7 @@ declare class TwoBoneIK3D extends IKModifier3D {
    * The rotation axis is a vector that is orthogonal to this and the forward vector.
    * **Note:** The pole direction and the forward vector shouldn't be colinear to avoid unintended rotation.
    */
-  set_pole_direction(index: int, direction: int): void;
+  set_pole_direction(index: int, direction: _GDNativeEnums.SkeletonModifier3D.SecondaryDirection): void;
   /**
    * Sets the pole direction vector.
    * This vector is normalized by an internal process.
@@ -84,4 +84,20 @@ declare class TwoBoneIK3D extends IKModifier3D {
   set_target_node(index: int, target_node: NodePath | string): void;
   /** If `enabled` is `true`, the end bone is extended from the middle bone as a virtual bone. */
   set_use_virtual_end(index: int, enabled: boolean): void;
+}
+
+declare namespace TwoBoneIK3D {
+  export type BoneAxis = _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  export type BoneDirection = _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  export type SecondaryDirection = _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  export type RotationAxis = _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

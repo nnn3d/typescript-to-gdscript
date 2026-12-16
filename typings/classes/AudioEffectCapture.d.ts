@@ -33,3 +33,8 @@ declare class AudioEffectCapture extends AudioEffect {
   /** Returns the number of samples inserted from the audio bus. */
   get_pushed_frames(): int;
 }
+
+declare namespace AudioEffectCapture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -28,3 +28,8 @@ declare class StyleBoxLine extends StyleBox {
   set_vertical(value: boolean): void;
   is_vertical(): boolean;
 }
+
+declare namespace StyleBoxLine {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -12,5 +12,10 @@ declare interface NavigationServer3DManager extends GodotObject {
    */
   set_default_server(name: string | NodePath, priority: int): void;
 }
-declare const NavigationServer3DManager: NavigationServer3DManager;
+declare const NavigationServer3DManager: NavigationServer3DManager & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace NavigationServer3DManager {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -18,3 +18,7 @@ declare class RenderData extends GodotObject {
   /** Returns the {@link RenderSceneData} object managing this frames scene data. */
   get_render_scene_data(): RenderSceneData | null;
 }
+
+declare namespace RenderData {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

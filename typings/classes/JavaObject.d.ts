@@ -8,3 +8,7 @@ declare class JavaObject extends RefCounted {
   /** Returns `true` if the given `method` name exists in the object's Java methods. */
   has_java_method(method: string): boolean;
 }
+
+declare namespace JavaObject {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

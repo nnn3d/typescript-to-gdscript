@@ -17,3 +17,8 @@ declare class ShaderMaterial extends Material {
    */
   set_shader_parameter(param: string, value: unknown): void;
 }
+
+declare namespace ShaderMaterial {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

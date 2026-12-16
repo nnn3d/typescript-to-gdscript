@@ -43,6 +43,18 @@ type Pick<T, K extends keyof T> = { [P in K]: T[P] };
 type Exclude<T, U> = T extends U ? never : T;
 type Extract<T, U> = T extends U ? T : never;
 type Omit<T, K extends PropertyKey> = Pick<T, Exclude<keyof T, K>>;
+/** Names that qualify a native enum on the class side only. */
+declare const __native_enum_qualifiers: unique symbol;
+/** Projects the statics available on an engine object instance. */
+type _GDGetClassStaticProps<Statics> = Omit<
+  Statics,
+  | 'prototype'
+  | keyof Function
+  | typeof __native_enum_qualifiers
+  | keyof (Statics & {
+      readonly [__native_enum_qualifiers]: Record<never, true>;
+    })[typeof __native_enum_qualifiers]
+>;
 type NonNullable<T> = T & {};
 type ReturnType<T extends (...args: any) => any> = T extends (
   ...args: any

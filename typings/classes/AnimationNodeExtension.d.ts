@@ -16,3 +16,11 @@ declare class AnimationNodeExtension extends AnimationNode {
   /** Returns `true` if the animation for the given `node_info` is looping. */
   static is_looping(node_info: PackedFloat32Array | Array<unknown>): boolean;
 }
+
+declare interface AnimationNodeExtension extends _GDGetClassStaticProps<typeof AnimationNodeExtension> {}
+
+declare namespace AnimationNodeExtension {
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

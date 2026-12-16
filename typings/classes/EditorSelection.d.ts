@@ -27,3 +27,7 @@ declare class EditorSelection extends GodotObject {
   /** Emitted when the selection changes. */
   selection_changed: Signal<[]>;
 }
+
+declare namespace EditorSelection {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

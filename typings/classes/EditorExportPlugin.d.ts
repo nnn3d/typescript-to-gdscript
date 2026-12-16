@@ -158,6 +158,11 @@ declare class EditorExportPlugin extends RefCounted {
   /** Adds a static library from the given `path` to the Apple embedded platform project. */
   add_apple_embedded_platform_project_static_lib(path: string | NodePath): void;
   /**
+   * Adds a Swift Package Manager package to the Apple embedded platform's Xcode project. The `url` is the URL of the package, `version` is the version requirement (e.g. "1.0.0"), and `products` is an array of product names to include from the package.
+   * **Note:** Only supported on iOS and visionOS.
+   */
+  add_apple_embedded_platform_spm_package(url: string | NodePath, version: string | NodePath, products: PackedStringArray | Array<unknown>): void;
+  /**
    * Adds a custom file to be exported. `path` is the virtual path that can be used to load the file, `file` is the binary data of the file.
    * When called inside {@link _export_file} and `remap` is `true`, the current file will not be exported, but instead remapped to this custom file. `remap` is ignored when called in other places.
    * `file` will not be imported, so consider using {@link _customize_resource} to remap imported resources.
@@ -206,4 +211,8 @@ declare class EditorExportPlugin extends RefCounted {
    * To be called inside {@link _export_file}. Skips the current file, so it's not included in the export.
    */
   skip(): void;
+}
+
+declare namespace EditorExportPlugin {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

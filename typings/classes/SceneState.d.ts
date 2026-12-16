@@ -74,20 +74,38 @@ declare class SceneState extends RefCounted {
 
   // enum GenEditState
   /** If passed to {@link PackedScene.instantiate}, blocks edits to the scene state. */
-  static readonly GEN_EDIT_STATE_DISABLED: int;
+  static readonly GEN_EDIT_STATE_DISABLED: _GDNativeEnums.SceneState.GenEditState;
   /**
    * If passed to {@link PackedScene.instantiate}, provides inherited scene resources to the local scene.
    * **Note:** Only available in editor builds.
    */
-  static readonly GEN_EDIT_STATE_INSTANCE: int;
+  static readonly GEN_EDIT_STATE_INSTANCE: _GDNativeEnums.SceneState.GenEditState;
   /**
    * If passed to {@link PackedScene.instantiate}, provides local scene resources to the local scene. Only the main scene should receive the main edit state.
    * **Note:** Only available in editor builds.
    */
-  static readonly GEN_EDIT_STATE_MAIN: int;
+  static readonly GEN_EDIT_STATE_MAIN: _GDNativeEnums.SceneState.GenEditState;
   /**
    * If passed to {@link PackedScene.instantiate}, it's similar to {@link GEN_EDIT_STATE_MAIN}, but for the case where the scene is being instantiated to be the base of another one.
    * **Note:** Only available in editor builds.
    */
-  static readonly GEN_EDIT_STATE_MAIN_INHERITED: int;
+  static readonly GEN_EDIT_STATE_MAIN_INHERITED: _GDNativeEnums.SceneState.GenEditState;
+  static readonly GenEditState: typeof _GDNativeEnums.SceneState.GenEditState;
+  static readonly [__native_enum_qualifiers]: Record<"GenEditState" | "ConnectFlags", true>;
+}
+
+declare interface SceneState extends _GDGetClassStaticProps<typeof SceneState> {}
+
+declare namespace SceneState {
+  export type GenEditState = _GDNativeEnums.SceneState.GenEditState;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.SceneState {
+  const enum GenEditState {
+    GEN_EDIT_STATE_DISABLED = 0,
+    GEN_EDIT_STATE_INSTANCE = 1,
+    GEN_EDIT_STATE_MAIN = 2,
+    GEN_EDIT_STATE_MAIN_INHERITED = 3,
+  }
 }

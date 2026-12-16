@@ -10,13 +10,13 @@ declare class AudioStreamWAV extends AudioStream {
    */
   data: PackedByteArray;
   /** Audio format. */
-  format: int;
+  format: _GDNativeEnums.AudioStreamWAV.Format;
   /** The loop start point (in number of samples, relative to the beginning of the stream). */
   loop_begin: int;
   /** The loop end point (in number of samples, relative to the beginning of the stream). */
   loop_end: int;
   /** The loop mode. */
-  loop_mode: int;
+  loop_mode: _GDNativeEnums.AudioStreamWAV.LoopMode;
   /**
    * The sample rate for mixing this audio. Higher values require more storage space, but result in better quality.
    * In games, common sample rates in use are `11025`, `16000`, `22050`, `32000`, `44100`, and `48000`.
@@ -34,14 +34,14 @@ declare class AudioStreamWAV extends AudioStream {
   tags: Dictionary;
   set_data(value: PackedByteArray | Array<unknown>): void;
   get_data(): PackedByteArray;
-  set_format(value: int): void;
-  get_format(): int;
+  set_format(value: _GDNativeEnums.AudioStreamWAV.Format): void;
+  get_format(): _GDNativeEnums.AudioStreamWAV.Format;
   set_loop_begin(value: int): void;
   get_loop_begin(): int;
   set_loop_end(value: int): void;
   get_loop_end(): int;
-  set_loop_mode(value: int): void;
-  get_loop_mode(): int;
+  set_loop_mode(value: _GDNativeEnums.AudioStreamWAV.LoopMode): void;
+  get_loop_mode(): _GDNativeEnums.AudioStreamWAV.LoopMode;
   set_mix_rate(value: int): void;
   get_mix_rate(): int;
   set_stereo(value: boolean): void;
@@ -64,24 +64,51 @@ declare class AudioStreamWAV extends AudioStream {
    * Saves the AudioStreamWAV as a WAV file to `path`. Samples with IMA ADPCM or Quite OK Audio formats can't be saved.
    * **Note:** A `.wav` extension is automatically appended to `path` if it is missing.
    */
-  save_to_wav(path: string | NodePath): int;
+  save_to_wav(path: string | NodePath): Error;
 
   // enum Format
   /** 8-bit PCM audio codec. */
-  static readonly FORMAT_8_BITS: int;
+  static readonly FORMAT_8_BITS: _GDNativeEnums.AudioStreamWAV.Format;
   /** 16-bit PCM audio codec. */
-  static readonly FORMAT_16_BITS: int;
+  static readonly FORMAT_16_BITS: _GDNativeEnums.AudioStreamWAV.Format;
   /** Audio is lossily compressed as IMA ADPCM. */
-  static readonly FORMAT_IMA_ADPCM: int;
+  static readonly FORMAT_IMA_ADPCM: _GDNativeEnums.AudioStreamWAV.Format;
   /** Audio is lossily compressed as Quite OK Audio (https://qoaformat.org/). */
-  static readonly FORMAT_QOA: int;
+  static readonly FORMAT_QOA: _GDNativeEnums.AudioStreamWAV.Format;
   // enum LoopMode
   /** Audio does not loop. */
-  static readonly LOOP_DISABLED: int;
+  static readonly LOOP_DISABLED: _GDNativeEnums.AudioStreamWAV.LoopMode;
   /** Audio loops the data between {@link loop_begin} and {@link loop_end}, playing forward only. */
-  static readonly LOOP_FORWARD: int;
+  static readonly LOOP_FORWARD: _GDNativeEnums.AudioStreamWAV.LoopMode;
   /** Audio loops the data between {@link loop_begin} and {@link loop_end}, playing back and forth. */
-  static readonly LOOP_PINGPONG: int;
+  static readonly LOOP_PINGPONG: _GDNativeEnums.AudioStreamWAV.LoopMode;
   /** Audio loops the data between {@link loop_begin} and {@link loop_end}, playing backward only. */
-  static readonly LOOP_BACKWARD: int;
+  static readonly LOOP_BACKWARD: _GDNativeEnums.AudioStreamWAV.LoopMode;
+  static readonly Format: typeof _GDNativeEnums.AudioStreamWAV.Format;
+  static readonly LoopMode: typeof _GDNativeEnums.AudioStreamWAV.LoopMode;
+  static readonly [__native_enum_qualifiers]: Record<"Format" | "LoopMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface AudioStreamWAV extends _GDGetClassStaticProps<typeof AudioStreamWAV> {}
+
+declare namespace AudioStreamWAV {
+  export type Format = _GDNativeEnums.AudioStreamWAV.Format;
+  export type LoopMode = _GDNativeEnums.AudioStreamWAV.LoopMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.AudioStreamWAV {
+  const enum Format {
+    FORMAT_8_BITS = 0,
+    FORMAT_16_BITS = 1,
+    FORMAT_IMA_ADPCM = 2,
+    FORMAT_QOA = 3,
+  }
+  const enum LoopMode {
+    LOOP_DISABLED = 0,
+    LOOP_FORWARD = 1,
+    LOOP_PINGPONG = 2,
+    LOOP_BACKWARD = 3,
+  }
 }

@@ -27,6 +27,15 @@ declare class ResourceImporterLayeredTexture extends ResourceImporter {
    */
   'compress/high_quality': boolean;
   /**
+   * Controls the priorities of the VRAM compression when {@link compress/high_quality} is enabled.
+   * **Automatic:** Automatically adjusts the quality level based on the number of unique color channels present in the image. For ASTC, this corresponds to picking 8×8 when only one channel is detected (R, L), 6×6 when two channels are detected (RG, LA), and 4×4 in all other cases.
+   * **Max Quality:** Prioritizes highest quality over compression. For ASTC, this corresponds to using a 4×4 block size.
+   * **Compressed:** Prioritizes some compression over quality. For ASTC, this corresponds to using a 6×6 block size.
+   * **Max Compression:** Prioritizes highest compression over quality. For ASTC, this corresponds to using an 8×8 block size.
+   * **Note:** Currently, only the ASTC compressor uses this setting. Other compressors will ignore it.
+   */
+  'compress/high_quality_mode': int;
+  /**
    * The quality to use when using the **Lossy** compression mode. Higher values result in better quality, at the cost of larger file sizes. Lossy quality does not affect memory usage of the imported texture, only its file size on disk.
    */
   'compress/lossy_quality': float;
@@ -62,4 +71,9 @@ declare class ResourceImporterLayeredTexture extends ResourceImporter {
    * Controls how the cubemap's texture is internally laid out. When using high-resolution cubemaps, **2×3** and **3×2** are less prone to exceeding hardware texture size limits compared to **1×6** and **6×1**.
    */
   'slices/arrangement': int;
+}
+
+declare namespace ResourceImporterLayeredTexture {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

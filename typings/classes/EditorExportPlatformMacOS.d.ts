@@ -5,10 +5,6 @@
 declare class EditorExportPlatformMacOS extends EditorExportPlatform {
   /**
    * Additional data added to the root `<dict>` section of the Info.plist (https://developer.apple.com/documentation/bundleresources/information_property_list) file. The value should be an XML section with pairs of key-value elements, e.g.:
-   * [codeblock lang=text]
-   * <key>key_name</key>
-   * <string>value</string>
-   * [/codeblock]
    */
   'application/additional_plist_content': string;
   /** Application category for the App Store. */
@@ -26,7 +22,7 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
    */
   'application/export_angle': int;
   /**
-   * Application icon file. If left empty, it will fallback to {@link ProjectSettings.application/config/macos_native_icon}, and then to {@link ProjectSettings.application/config/icon}.
+   * Application icon file. If left empty, it will fall back to {@link ProjectSettings.application/config/macos_native_icon}, and then to {@link ProjectSettings.application/config/icon}.
    */
   'application/icon': string;
   /** Interpolation method used to resize application icon. */
@@ -64,7 +60,7 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
    */
   'binary_format/architecture': string;
   /**
-   * Apple Team ID, unique 10-character string. To locate your Team ID check "Membership details" section in your Apple developer account dashboard, or "Organizational Unit" of your code signing certificate. See Locate your Team ID (https://developer.apple.com/help/account/manage-your-team/locate-your-team-id).
+   * Apple Team ID, unique 10-character string. To locate your Team ID check the "Membership details" section in your Apple developer account dashboard, or "Organizational Unit" of your code signing certificate. See Locate your Team ID (https://developer.apple.com/help/account/manage-your-team/locate-your-team-id).
    */
   'codesign/apple_team_id': string;
   /**
@@ -83,14 +79,10 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
   'codesign/custom_options': PackedStringArray;
   /**
    * Additional data added to the root `<dict>` section of the .entitlements (https://developer.apple.com/documentation/bundleresources/entitlements) file. The value should be an XML section with pairs of key-value elements, for example:
-   * [codeblock lang=text]
-   * <key>key_name</key>
-   * <string>value</string>
-   * [/codeblock]
    */
   'codesign/entitlements/additional': string;
   /**
-   * Enable to allow access to contacts in the user's address book, if it's enabled you should also provide usage message in the {@link privacy/address_book_usage_description} option. See com.apple.security.personal-information.addressbook (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_addressbook).
+   * Enable to allow access to contacts in the user's address book, if it's enabled you should also provide a usage message in the {@link privacy/address_book_usage_description} option. See com.apple.security.personal-information.addressbook (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_addressbook).
    */
   'codesign/entitlements/address_book': boolean;
   /**
@@ -139,7 +131,7 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
    */
   'codesign/entitlements/app_sandbox/files_user_selected': int;
   /**
-   * List of helper executables to embedded to the app bundle. Sandboxed app are limited to execute only these executable. See Embedding a command-line tool in a sandboxed app (https://developer.apple.com/documentation/xcode/embedding-a-helper-tool-in-a-sandboxed-app).
+   * List of helper executables to be embedded in the app bundle. Sandboxed apps are limited to execute only these executables. See Embedding a command-line tool in a sandboxed app (https://developer.apple.com/documentation/xcode/embedding-a-helper-tool-in-a-sandboxed-app).
    */
   'codesign/entitlements/app_sandbox/helper_executables': Array<unknown>;
   /**
@@ -155,19 +147,19 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
    */
   'codesign/entitlements/apple_events': boolean;
   /**
-   * Enable if you need to use the microphone or other audio input sources, if it's enabled you should also provide usage message in the {@link privacy/microphone_usage_description} option. See com.apple.security.device.audio-input (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_device_audio-input).
+   * Enable if you need to use the microphone or other audio input sources, if it's enabled you should also provide a usage message in the {@link privacy/microphone_usage_description} option. See com.apple.security.device.audio-input (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_device_audio-input).
    */
   'codesign/entitlements/audio_input': boolean;
   /**
-   * Enable to allow access to the user's calendar, if it's enabled you should also provide usage message in the {@link privacy/calendar_usage_description} option. See com.apple.security.personal-information.calendars (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_calendars).
+   * Enable to allow access to the user's calendar, if it's enabled you should also provide a usage message in the {@link privacy/calendar_usage_description} option. See com.apple.security.personal-information.calendars (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_calendars).
    */
   'codesign/entitlements/calendars': boolean;
   /**
-   * Enable if you need to use the camera, if it's enabled you should also provide usage message in the {@link privacy/camera_usage_description} option. See com.apple.security.device.camera (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_device_camera).
+   * Enable if you need to use the camera, if it's enabled you should also provide a usage message in the {@link privacy/camera_usage_description} option. See com.apple.security.device.camera (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_device_camera).
    */
   'codesign/entitlements/camera': boolean;
   /**
-   * Custom entitlements `.plist` file, if specified the rest of entitlements in the export config are ignored.
+   * Custom entitlements `.plist` file, if specified the rest of the entitlements in the export config are ignored.
    */
   'codesign/entitlements/custom_file': string;
   /**
@@ -179,17 +171,17 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
    */
   'codesign/entitlements/disable_library_validation': boolean;
   /**
-   * Enable if you need to use location information from Location Services, if it's enabled you should also provide usage message in the {@link privacy/location_usage_description} option. See com.apple.security.personal-information.location (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_location).
+   * Enable if you need to use location information from Location Services, if it's enabled you should also provide a usage message in the {@link privacy/location_usage_description} option. See com.apple.security.personal-information.location (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_location).
    */
   'codesign/entitlements/location': boolean;
   /**
-   * Enable to allow access to the user's Photos library, if it's enabled you should also provide usage message in the {@link privacy/photos_library_usage_description} option. See com.apple.security.personal-information.photos-library (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_photos-library).
+   * Enable to allow access to the user's Photos library, if it's enabled you should also provide a usage message in the {@link privacy/photos_library_usage_description} option. See com.apple.security.personal-information.photos-library (https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_photos-library).
    */
   'codesign/entitlements/photos_library': boolean;
-  /** The "Full Name", "Common Name" or SHA-1 hash of the signing identity used to sign `.app` bundle. */
+  /** The "Full Name", "Common Name", or SHA-1 hash of the signing identity used to sign `.app` bundle. */
   'codesign/identity': string;
   /**
-   * The "Full Name", "Common Name" or SHA-1 hash of the signing identity used to sign `.pkg` installer package for App Store distribution, use `3rd Party Mac Developer Installer: Name.` identity.
+   * The "Full Name", "Common Name", or SHA-1 hash of the signing identity used to sign `.pkg` installer package for App Store distribution, use `3rd Party Mac Developer Installer: Name.` identity.
    */
   'codesign/installer_identity': string;
   /**
@@ -205,6 +197,12 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
    * If enabled, a wrapper that can be used to run the application with console output is created alongside the exported application.
    */
   'debug/export_console_wrapper': int;
+  /**
+   * If `true`, a debug symbol bundle (`.dSYM`) is exported alongside the main executable.
+   * **Note:** This requires a separate debug symbols bundle. This bundle must have the same name as the export template archive and an additional `.dSYM` extension, and must be present in the same directory as the export template binary, or in a ZIP archive with a `.dSYM.zip` extension.
+   * **Note:** If debug symbols are embedded in the export template binary, they will remain embedded in the exported project binary regardless of this option, so it should be disabled in that case.
+   */
+  'debug/export_debug_symbols': int;
   /**
    * If `true`, the application is rendered at native display resolution, otherwise it is always rendered at loDPI resolution and upscaled by OS when required.
    */
@@ -340,15 +338,15 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
   'privacy/collected_data/device_id/linked_to_user': boolean;
   /** Indicates whether your app uses device IDs for tracking. */
   'privacy/collected_data/device_id/used_for_tracking': boolean;
-  /** Indicates whether your app collects email address. */
+  /** Indicates whether your app collects email addresses. */
   'privacy/collected_data/email_address/collected': boolean;
   /**
-   * The reasons your app collects email address. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+   * The reasons your app collects email addresses. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
    */
   'privacy/collected_data/email_address/collection_purposes': int;
-  /** Indicates whether your app links email address to the user's identity. */
+  /** Indicates whether your app links email addresses to the user's identity. */
   'privacy/collected_data/email_address/linked_to_user': boolean;
-  /** Indicates whether your app uses email address for tracking. */
+  /** Indicates whether your app uses email addresses for tracking. */
   'privacy/collected_data/email_address/used_for_tracking': boolean;
   /** Indicates whether your app collects emails or text messages. */
   'privacy/collected_data/emails_or_text_messages/collected': boolean;
@@ -510,15 +508,15 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
   'privacy/collected_data/performance_data/linked_to_user': boolean;
   /** Indicates whether your app uses performance data for tracking. */
   'privacy/collected_data/performance_data/used_for_tracking': boolean;
-  /** Indicates whether your app collects phone number. */
+  /** Indicates whether your app collects phone numbers. */
   'privacy/collected_data/phone_number/collected': boolean;
   /**
-   * The reasons your app collects phone number. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+   * The reasons your app collects phone numbers. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
    */
   'privacy/collected_data/phone_number/collection_purposes': int;
-  /** Indicates whether your app links phone number to the user's identity. */
+  /** Indicates whether your app links phone numbers to the user's identity. */
   'privacy/collected_data/phone_number/linked_to_user': boolean;
-  /** Indicates whether your app uses phone number for tracking. */
+  /** Indicates whether your app uses phone numbers for tracking. */
   'privacy/collected_data/phone_number/used_for_tracking': boolean;
   /** Indicates whether your app collects photos or videos. */
   'privacy/collected_data/photos_or_videos/collected': boolean;
@@ -533,12 +531,12 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
   /** Indicates whether your app collects physical address. */
   'privacy/collected_data/physical_address/collected': boolean;
   /**
-   * The reasons your app collects physical address. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+   * The reasons your app collects physical addresses. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
    */
   'privacy/collected_data/physical_address/collection_purposes': int;
-  /** Indicates whether your app links physical address to the user's identity. */
+  /** Indicates whether your app links physical addresses to the user's identity. */
   'privacy/collected_data/physical_address/linked_to_user': boolean;
-  /** Indicates whether your app uses physical address for tracking. */
+  /** Indicates whether your app uses physical addresses for tracking. */
   'privacy/collected_data/physical_address/used_for_tracking': boolean;
   /** Indicates whether your app collects precise location data. */
   'privacy/collected_data/precise_location/collected': boolean;
@@ -685,4 +683,10 @@ declare class EditorExportPlatformMacOS extends EditorExportPlatform {
   'xcode/xcode_build': string;
   /** Xcode version used to build application executable. */
   'xcode/xcode_version': string;
+}
+
+declare namespace EditorExportPlatformMacOS {
+  export type ExportMessageType = _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  export type DebugFlags = _GDNativeEnums.EditorExportPlatform.DebugFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

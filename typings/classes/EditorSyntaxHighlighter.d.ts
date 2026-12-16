@@ -10,3 +10,8 @@ declare class EditorSyntaxHighlighter extends SyntaxHighlighter {
   /** Virtual method which can be overridden to return the supported language names. */
   _get_supported_languages(): PackedStringArray;
 }
+
+declare namespace EditorSyntaxHighlighter {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

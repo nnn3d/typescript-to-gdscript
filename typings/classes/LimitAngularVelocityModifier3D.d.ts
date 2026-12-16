@@ -11,7 +11,7 @@ declare class LimitAngularVelocityModifier3D extends SkeletonModifier3D {
    */
   exclude: boolean;
   /** The number of joints in the list which created by chains dynamically. */
-  joint_count: int;
+  readonly joint_count: int;
   /** The maximum angular velocity per second. */
   max_angular_velocity: float;
   set_chain_count(value: int): void;
@@ -47,4 +47,20 @@ declare class LimitAngularVelocityModifier3D extends SkeletonModifier3D {
   set_root_bone(index: int, bone: int): void;
   /** Sets the root bone name of the bone chain. */
   set_root_bone_name(index: int, bone_name: string | NodePath): void;
+}
+
+declare namespace LimitAngularVelocityModifier3D {
+  export type BoneAxis = _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  export type BoneDirection = _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  export type SecondaryDirection = _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  export type RotationAxis = _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

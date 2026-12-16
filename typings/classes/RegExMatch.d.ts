@@ -6,11 +6,11 @@ declare class RegExMatch extends RefCounted {
   /**
    * A dictionary of named groups and its corresponding group number. Only groups that were matched are included. If multiple groups have the same name, that name would refer to the first matching one.
    */
-  names: Dictionary;
+  readonly names: Dictionary;
   /** An {@link Array} of the match and its capturing groups. */
-  strings: PackedStringArray;
+  readonly strings: PackedStringArray;
   /** The source string used with the search pattern to find this matching result. */
-  subject: string;
+  readonly subject: string;
   get_names(): Dictionary;
   get_strings(): PackedStringArray;
   get_subject(): string;
@@ -32,4 +32,8 @@ declare class RegExMatch extends RefCounted {
    * Returns an empty string if the group did not match or doesn't exist.
    */
   get_string(name?: unknown): string;
+}
+
+declare namespace RegExMatch {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -35,3 +35,8 @@ declare class TileSetScenesCollectionSource extends TileSetSource {
    */
   set_scene_tile_scene(id: int, packed_scene: PackedScene): void;
 }
+
+declare namespace TileSetScenesCollectionSource {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

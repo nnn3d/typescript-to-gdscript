@@ -4,3 +4,7 @@
 /** Allows implementing OpenXR extensions with GDExtension. */
 declare class OpenXRExtensionWrapperExtension extends OpenXRExtensionWrapper {
 }
+
+declare namespace OpenXRExtensionWrapperExtension {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

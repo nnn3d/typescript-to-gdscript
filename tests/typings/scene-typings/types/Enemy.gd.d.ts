@@ -2,7 +2,7 @@
 
 import type { __CLASS__ as ScriptClass } from "../Enemy";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 type ScriptTree = _GDGetInterfaceTree<__EnemyGd__Trees>;
 type ScriptPaths = _GDGetTreePaths<ScriptTree>;

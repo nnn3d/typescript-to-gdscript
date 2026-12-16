@@ -84,14 +84,14 @@ declare interface Geometry2D extends GodotObject {
    * The operation may result in an outer polygon (boundary) and inner polygon (hole) produced which could be distinguished by calling {@link is_polygon_clockwise}.
    * **Note:** To translate the polygon's vertices specifically, multiply them to a {@link Transform2D}:
    */
-  offset_polygon(polygon: PackedVector2Array | Array<unknown>, delta: float, join_type: int): Array<PackedVector2Array>;
+  offset_polygon(polygon: PackedVector2Array | Array<unknown>, delta: float, join_type?: _GDNativeEnums.Geometry2D.PolyJoinType): Array<PackedVector2Array>;
   /**
    * Inflates or deflates `polyline` by `delta` units (pixels), producing polygons. If `delta` is positive, makes the polyline grow outward. Returns an array of polygons because inflating/deflating may result in multiple discrete polygons. If `delta` is negative, returns an empty array.
    * Each polygon's vertices will be rounded as determined by `join_type`.
    * Each polygon's endpoints will be rounded as determined by `end_type`.
    * The operation may result in an outer polygon (boundary) and inner polygon (hole) produced which could be distinguished by calling {@link is_polygon_clockwise}.
    */
-  offset_polyline(polyline: PackedVector2Array | Array<unknown>, delta: float, join_type: int, end_type: int): Array<PackedVector2Array>;
+  offset_polyline(polyline: PackedVector2Array | Array<unknown>, delta: float, join_type?: _GDNativeEnums.Geometry2D.PolyJoinType, end_type?: _GDNativeEnums.Geometry2D.PolyEndType): Array<PackedVector2Array>;
   /** Returns if `point` is inside the triangle specified by `a`, `b` and `c`. */
   point_is_inside_triangle(point: Vector2 | Vector2i, a: Vector2 | Vector2i, b: Vector2 | Vector2i, c: Vector2 | Vector2i): boolean;
   /**
@@ -113,35 +113,67 @@ declare interface Geometry2D extends GodotObject {
 
   // enum PolyBooleanOperation
   /** Create regions where either subject or clip polygons (or both) are filled. */
-  readonly OPERATION_UNION: int;
+  readonly OPERATION_UNION: _GDNativeEnums.Geometry2D.PolyBooleanOperation;
   /** Create regions where subject polygons are filled except where clip polygons are filled. */
-  readonly OPERATION_DIFFERENCE: int;
+  readonly OPERATION_DIFFERENCE: _GDNativeEnums.Geometry2D.PolyBooleanOperation;
   /** Create regions where both subject and clip polygons are filled. */
-  readonly OPERATION_INTERSECTION: int;
+  readonly OPERATION_INTERSECTION: _GDNativeEnums.Geometry2D.PolyBooleanOperation;
   /** Create regions where either subject or clip polygons are filled but not where both are filled. */
-  readonly OPERATION_XOR: int;
+  readonly OPERATION_XOR: _GDNativeEnums.Geometry2D.PolyBooleanOperation;
   // enum PolyJoinType
   /** Squaring is applied uniformally at all convex edge joins at `1 * delta`. */
-  readonly JOIN_SQUARE: int;
+  readonly JOIN_SQUARE: _GDNativeEnums.Geometry2D.PolyJoinType;
   /**
    * While flattened paths can never perfectly trace an arc, they are approximated by a series of arc chords.
    */
-  readonly JOIN_ROUND: int;
+  readonly JOIN_ROUND: _GDNativeEnums.Geometry2D.PolyJoinType;
   /**
    * There's a necessary limit to mitered joins since offsetting edges that join at very acute angles will produce excessively long and narrow "spikes". For any given edge join, when miter offsetting would exceed that maximum distance, "square" joining is applied.
    */
-  readonly JOIN_MITER: int;
+  readonly JOIN_MITER: _GDNativeEnums.Geometry2D.PolyJoinType;
   // enum PolyEndType
   /** Endpoints are joined using the {@link PolyJoinType} value and the path filled as a polygon. */
-  readonly END_POLYGON: int;
+  readonly END_POLYGON: _GDNativeEnums.Geometry2D.PolyEndType;
   /** Endpoints are joined using the {@link PolyJoinType} value and the path filled as a polyline. */
-  readonly END_JOINED: int;
+  readonly END_JOINED: _GDNativeEnums.Geometry2D.PolyEndType;
   /** Endpoints are squared off with no extension. */
-  readonly END_BUTT: int;
+  readonly END_BUTT: _GDNativeEnums.Geometry2D.PolyEndType;
   /** Endpoints are squared off and extended by `delta` units. */
-  readonly END_SQUARE: int;
+  readonly END_SQUARE: _GDNativeEnums.Geometry2D.PolyEndType;
   /** Endpoints are rounded off and extended by `delta` units. */
-  readonly END_ROUND: int;
+  readonly END_ROUND: _GDNativeEnums.Geometry2D.PolyEndType;
 }
-declare const Geometry2D: Geometry2D;
+declare const Geometry2D: Geometry2D & {
+  readonly PolyBooleanOperation: typeof _GDNativeEnums.Geometry2D.PolyBooleanOperation;
+  readonly PolyJoinType: typeof _GDNativeEnums.Geometry2D.PolyJoinType;
+  readonly PolyEndType: typeof _GDNativeEnums.Geometry2D.PolyEndType;
+  readonly [__native_enum_qualifiers]: Record<"PolyBooleanOperation" | "PolyJoinType" | "PolyEndType" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace Geometry2D {
+  export type PolyBooleanOperation = _GDNativeEnums.Geometry2D.PolyBooleanOperation;
+  export type PolyJoinType = _GDNativeEnums.Geometry2D.PolyJoinType;
+  export type PolyEndType = _GDNativeEnums.Geometry2D.PolyEndType;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Geometry2D {
+  const enum PolyBooleanOperation {
+    OPERATION_UNION = 0,
+    OPERATION_DIFFERENCE = 1,
+    OPERATION_INTERSECTION = 2,
+    OPERATION_XOR = 3,
+  }
+  const enum PolyJoinType {
+    JOIN_SQUARE = 0,
+    JOIN_ROUND = 1,
+    JOIN_MITER = 2,
+  }
+  const enum PolyEndType {
+    END_POLYGON = 0,
+    END_JOINED = 1,
+    END_BUTT = 2,
+    END_SQUARE = 3,
+    END_ROUND = 4,
+  }
+}

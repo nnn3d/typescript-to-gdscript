@@ -24,6 +24,15 @@ declare class ResourceImporterTexture extends ResourceImporter {
    */
   'compress/high_quality': boolean;
   /**
+   * Controls the priorities of the VRAM compression when {@link compress/high_quality} is enabled.
+   * **Automatic:** Automatically adjusts the quality level based on the number of unique color channels present in the image. For ASTC, this corresponds to picking 8×8 when only one channel is detected (R, L), 6×6 when two channels are detected (RG, LA), and 4×4 in all other cases.
+   * **Max Quality:** Prioritizes highest quality over compression. For ASTC, this corresponds to using a 4×4 block size.
+   * **Compressed:** Prioritizes some compression over quality. For ASTC, this corresponds to using a 6×6 block size.
+   * **Max Compression:** Prioritizes highest compression over quality. For ASTC, this corresponds to using an 8×8 block size.
+   * **Note:** Currently, only the ASTC compressor uses this setting. Other compressors will ignore it.
+   */
+  'compress/high_quality_mode': int;
+  /**
    * The quality to use when using the **Lossy** compression mode. Higher values result in better quality, at the cost of larger file sizes. Lossy quality does not affect memory usage of the imported texture, only its file size on disk.
    */
   'compress/lossy_quality': float;
@@ -66,6 +75,10 @@ declare class ResourceImporterTexture extends ResourceImporter {
    */
   'editor/scale_with_editor_scale': boolean;
   /**
+   * The alpha threshold used when preserving alpha test coverage across mipmap levels. The coverage is measured at mipmap 0 using the setting and the lower mipmaps are adjusted to match that coverage. Higher values preserve more detail, lower values create softer edges. Note that this threshold is independent from the `Alpha Scissor Threshold` set on the material and they both may need to be tuned for optimal results.
+   */
+  'mipmaps/alpha_test_threshold': float;
+  /**
    * If `true`, smaller versions of the texture are generated on import. For example, a 64×64 texture will generate 6 mipmaps (32×32, 16×16, 8×8, 4×4, 2×2, 1×1). This has several benefits:
    * - Textures will not become grainy in the distance (in 3D), or if scaled down due to {@link Camera2D} zoom or {@link CanvasItem} scale (in 2D).
    * - Performance will improve if the texture is displayed in the distance, since sampling smaller versions of the original texture is faster and requires less memory bandwidth.
@@ -75,6 +88,10 @@ declare class ResourceImporterTexture extends ResourceImporter {
   'mipmaps/generate': boolean;
   /** Unimplemented. This currently has no effect when changed. */
   'mipmaps/limit': int;
+  /**
+   * If `true`, automatically adjusts alpha values to maintain consistent coverage when alpha testing is used. This is especially useful for hair, foliage, or other alpha-tested materials, as it prevents fading or popping artifacts across mipmap levels (LODs). This option is intended for color textures and clamps the alpha channel in the 0.0 - 1.0 range.
+   */
+  'mipmaps/preserve_alpha_test_coverage': boolean;
   /**
    * Specifies the data source of the output image's alpha channel.
    * **Red:** Use the values from the source image's red channel.
@@ -185,4 +202,9 @@ declare class ResourceImporterTexture extends ResourceImporter {
    * **Note:** Only available for SVG images.
    */
   'svg/scale': float;
+}
+
+declare namespace ResourceImporterTexture {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

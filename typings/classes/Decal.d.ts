@@ -98,23 +98,50 @@ declare class Decal extends VisualInstance3D {
    * For example, instead of `albedo_tex = $Decal.get_texture(Decal.TEXTURE_ALBEDO)`, use `albedo_tex = $Decal.texture_albedo`.
    * One case where this is better than accessing the texture directly is when you want to copy one Decal's textures to another. For example:
    */
-  get_texture(type_: int): Texture2D | null;
+  get_texture(type_: _GDNativeEnums.Decal.DecalTexture): Texture2D | null;
   /**
    * Sets the {@link Texture2D} associated with the specified {@link DecalTexture}. This is a convenience method, in most cases you should access the texture directly.
    * For example, instead of `$Decal.set_texture(Decal.TEXTURE_ALBEDO, albedo_tex)`, use `$Decal.texture_albedo = albedo_tex`.
    * One case where this is better than accessing the texture directly is when you want to copy one Decal's textures to another. For example:
    */
-  set_texture(type_: int, texture: Texture2D): void;
+  set_texture(type_: _GDNativeEnums.Decal.DecalTexture, texture: Texture2D): void;
 
   // enum DecalTexture
   /** {@link Texture2D} corresponding to {@link texture_albedo}. */
-  static readonly TEXTURE_ALBEDO: int;
+  static readonly TEXTURE_ALBEDO: _GDNativeEnums.Decal.DecalTexture;
   /** {@link Texture2D} corresponding to {@link texture_normal}. */
-  static readonly TEXTURE_NORMAL: int;
+  static readonly TEXTURE_NORMAL: _GDNativeEnums.Decal.DecalTexture;
   /** {@link Texture2D} corresponding to {@link texture_orm}. */
-  static readonly TEXTURE_ORM: int;
+  static readonly TEXTURE_ORM: _GDNativeEnums.Decal.DecalTexture;
   /** {@link Texture2D} corresponding to {@link texture_emission}. */
-  static readonly TEXTURE_EMISSION: int;
+  static readonly TEXTURE_EMISSION: _GDNativeEnums.Decal.DecalTexture;
   /** Max size of {@link DecalTexture} enum. */
-  static readonly TEXTURE_MAX: int;
+  static readonly TEXTURE_MAX: _GDNativeEnums.Decal.DecalTexture;
+  static readonly DecalTexture: typeof _GDNativeEnums.Decal.DecalTexture;
+  static readonly [__native_enum_qualifiers]: Record<"DecalTexture" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface Decal extends _GDGetClassStaticProps<typeof Decal> {}
+
+declare namespace Decal {
+  export type DecalTexture = _GDNativeEnums.Decal.DecalTexture;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Decal {
+  const enum DecalTexture {
+    TEXTURE_ALBEDO = 0,
+    TEXTURE_NORMAL = 1,
+    TEXTURE_ORM = 2,
+    TEXTURE_EMISSION = 3,
+    TEXTURE_MAX = 4,
+  }
 }

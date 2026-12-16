@@ -422,7 +422,11 @@ export function nullableGdType(
     registry,
   );
   if (!gdType || !registry) return null;
-  const type = checker.getTypeFromTypeNode(typeNode);
+  // A parameter may already spell `T | null` when its default is null.
+  // Inspect T itself so a qualified inner class keeps its class symbol.
+  const type = checker.getNonNullableType(
+    checker.getTypeFromTypeNode(typeNode),
+  );
   if (type.flags & ts.TypeFlags.EnumLike) return null;
   // A dotted name is an inner class or an enum, which only the checker tells.
   const isReference = gdType.includes('.')

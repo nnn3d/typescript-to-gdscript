@@ -22,3 +22,8 @@ declare class TileSetSource extends Resource {
   /** Returns if this atlas has a tile with coordinates ID `atlas_coords`. */
   has_tile(atlas_coords: Vector2i | Vector2): boolean;
 }
+
+declare namespace TileSetSource {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

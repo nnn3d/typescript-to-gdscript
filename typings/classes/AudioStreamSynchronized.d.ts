@@ -20,3 +20,10 @@ declare class AudioStreamSynchronized extends AudioStream {
   /** Maximum amount of streams that can be synchronized. */
   static readonly MAX_STREAMS: int;
 }
+
+declare interface AudioStreamSynchronized extends _GDGetClassStaticProps<typeof AudioStreamSynchronized> {}
+
+declare namespace AudioStreamSynchronized {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

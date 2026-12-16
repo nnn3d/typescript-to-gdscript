@@ -24,7 +24,7 @@ declare class InputEventMIDI extends InputEvent {
    * Represents the type of MIDI message (see the {@link MIDIMessage} enum).
    * For more information, see the MIDI message status byte list chart (https://www.midi.org/specifications-old/item/table-2-expanded-messages-list-status-bytes).
    */
-  message: int;
+  message: MIDIMessage;
   /**
    * The pitch index number of this MIDI message. This value ranges from `0` to `127`.
    * On a piano, the **middle C** is `60`, followed by a **C-sharp** (`61`), then a **D** (`62`), and so on. Each octave is split in offsets of 12. See the "MIDI note number" column of the piano key frequency chart (https://en.wikipedia.org/wiki/Piano_key_frequencies) a full list.
@@ -48,12 +48,17 @@ declare class InputEventMIDI extends InputEvent {
   get_controller_value(): int;
   set_instrument(value: int): void;
   get_instrument(): int;
-  set_message(value: int): void;
-  get_message(): int;
+  set_message(value: MIDIMessage): void;
+  get_message(): MIDIMessage;
   set_pitch(value: int): void;
   get_pitch(): int;
   set_pressure(value: int): void;
   get_pressure(): int;
   set_velocity(value: int): void;
   get_velocity(): int;
+}
+
+declare namespace InputEventMIDI {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

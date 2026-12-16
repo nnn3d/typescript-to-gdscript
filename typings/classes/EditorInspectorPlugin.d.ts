@@ -18,7 +18,7 @@ declare class EditorInspectorPlugin extends RefCounted {
   /**
    * Called to allow adding property-specific editors to the property list for `object`. The added editor control must extend {@link EditorProperty}. Returning `true` removes the built-in editor for this property, otherwise allows to insert a custom editor before the built-in one.
    */
-  _parse_property(object: GodotObject, type_: int, name: string | NodePath, hint_type: int, hint_string: string | NodePath, usage_flags: int, wide: boolean): boolean;
+  _parse_property(object: GodotObject, type_: Variant.Type, name: string | NodePath, hint_type: PropertyHint, hint_string: string | NodePath, usage_flags: int, wide: boolean): boolean;
   /** Adds a custom control, which is not necessarily a property editor. */
   add_custom_control(control: Control): void;
   /**
@@ -31,4 +31,8 @@ declare class EditorInspectorPlugin extends RefCounted {
    * Adds an editor that allows modifying multiple properties. The `editor` control must extend {@link EditorProperty}.
    */
   add_property_editor_for_multiple_properties(label: string | NodePath, properties: PackedStringArray | Array<unknown>, editor: Control): void;
+}
+
+declare namespace EditorInspectorPlugin {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

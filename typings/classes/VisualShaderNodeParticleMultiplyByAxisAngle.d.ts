@@ -8,3 +8,9 @@ declare class VisualShaderNodeParticleMultiplyByAxisAngle extends VisualShaderNo
   set_degrees_mode(value: boolean): void;
   is_degrees_mode(): boolean;
 }
+
+declare namespace VisualShaderNodeParticleMultiplyByAxisAngle {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

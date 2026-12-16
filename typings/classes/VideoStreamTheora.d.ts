@@ -4,3 +4,8 @@
 /** {@link VideoStream} resource for Ogg Theora videos. */
 declare class VideoStreamTheora extends VideoStream {
 }
+
+declare namespace VideoStreamTheora {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

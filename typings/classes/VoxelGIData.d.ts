@@ -68,3 +68,8 @@ declare class VoxelGIData extends Resource {
   /** Returns the baked cell transform for this {@link VoxelGIData}. */
   get_to_cell_xform(): Transform3D;
 }
+
+declare namespace VoxelGIData {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

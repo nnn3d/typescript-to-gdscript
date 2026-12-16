@@ -16,9 +16,9 @@ declare class GraphEdit extends Control {
    * Connections with `keep_alive` set to `false` may be deleted automatically if invalid during a redraw.
    */
   connections: Array<Dictionary>;
-  focus_mode: int;
+  focus_mode: _GDNativeEnums.Control.FocusMode;
   /** The pattern used for drawing the grid. */
-  grid_pattern: int;
+  grid_pattern: _GDNativeEnums.GraphEdit.GridPattern;
   /** If `true`, the minimap is visible. */
   minimap_enabled: boolean;
   /** The opacity of the minimap rectangle. */
@@ -28,7 +28,7 @@ declare class GraphEdit extends Control {
    */
   minimap_size: Vector2;
   /** Defines the control scheme for panning with mouse wheel. */
-  panning_scheme: int;
+  panning_scheme: _GDNativeEnums.GraphEdit.PanningScheme;
   /**
    * If `true`, enables disconnection of existing connections in the GraphEdit by dragging the right end.
    */
@@ -73,16 +73,16 @@ declare class GraphEdit extends Control {
   get_connection_lines_thickness(): float;
   set_connections(value: Array<Dictionary>): void;
   get_connection_list(): Array<Dictionary>;
-  set_grid_pattern(value: int): void;
-  get_grid_pattern(): int;
+  set_grid_pattern(value: _GDNativeEnums.GraphEdit.GridPattern): void;
+  get_grid_pattern(): _GDNativeEnums.GraphEdit.GridPattern;
   set_minimap_enabled(value: boolean): void;
   is_minimap_enabled(): boolean;
   set_minimap_opacity(value: float): void;
   get_minimap_opacity(): float;
   set_minimap_size(value: Vector2 | Vector2i): void;
   get_minimap_size(): Vector2;
-  set_panning_scheme(value: int): void;
-  get_panning_scheme(): int;
+  set_panning_scheme(value: _GDNativeEnums.GraphEdit.PanningScheme): void;
+  get_panning_scheme(): _GDNativeEnums.GraphEdit.PanningScheme;
   set_right_disconnects(value: boolean): void;
   is_right_disconnects_enabled(): boolean;
   set_scroll_offset(value: Vector2 | Vector2i): void;
@@ -160,7 +160,7 @@ declare class GraphEdit extends Control {
    * Create a connection between the `from_port` of the `from_node` {@link GraphNode} and the `to_port` of the `to_node` {@link GraphNode}. If the connection already exists, no connection is created.
    * Connections with `keep_alive` set to `false` may be deleted automatically if invalid during a redraw.
    */
-  connect_node(from_node: string, from_port: int, to_node: string, to_port: int, keep_alive?: boolean): int;
+  connect_node(from_node: string, from_port: int, to_node: string, to_port: int, keep_alive?: boolean): Error;
   /**
    * Detaches the `element` {@link GraphElement} from the {@link GraphFrame} it is currently attached to.
    */
@@ -257,7 +257,7 @@ declare class GraphEdit extends Control {
    */
   cut_nodes_request: Signal<[]>;
   /**
-   * Emitted when this {@link GraphEdit} captures a `ui_graph_delete` action (`Delete` by default).
+   * Emitted when this {@link GraphEdit} captures a `ui_graph_delete` action (`Delete` by default, or `Backspace`/`Delete` on macOS).
    * `nodes` is an array of node names that should be removed. These usually include all selected nodes.
    */
   delete_nodes_request: Signal<[Array<string>]>;
@@ -295,12 +295,57 @@ declare class GraphEdit extends Control {
 
   // enum PanningScheme
   /** `Mouse Wheel` will zoom, `Ctrl + Mouse Wheel` will move the view. */
-  static readonly SCROLL_ZOOMS: int;
+  static readonly SCROLL_ZOOMS: _GDNativeEnums.GraphEdit.PanningScheme;
   /** `Mouse Wheel` will move the view, `Ctrl + Mouse Wheel` will zoom. */
-  static readonly SCROLL_PANS: int;
+  static readonly SCROLL_PANS: _GDNativeEnums.GraphEdit.PanningScheme;
   // enum GridPattern
   /** Draw the grid using solid lines. */
-  static readonly GRID_PATTERN_LINES: int;
+  static readonly GRID_PATTERN_LINES: _GDNativeEnums.GraphEdit.GridPattern;
   /** Draw the grid using dots. */
-  static readonly GRID_PATTERN_DOTS: int;
+  static readonly GRID_PATTERN_DOTS: _GDNativeEnums.GraphEdit.GridPattern;
+  static readonly PanningScheme: typeof _GDNativeEnums.GraphEdit.PanningScheme;
+  static readonly GridPattern: typeof _GDNativeEnums.GraphEdit.GridPattern;
+  static readonly [__native_enum_qualifiers]: Record<"PanningScheme" | "GridPattern" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface GraphEdit extends _GDGetClassStaticProps<typeof GraphEdit> {}
+
+declare namespace GraphEdit {
+  export type PanningScheme = _GDNativeEnums.GraphEdit.PanningScheme;
+  export type GridPattern = _GDNativeEnums.GraphEdit.GridPattern;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.GraphEdit {
+  const enum PanningScheme {
+    SCROLL_ZOOMS = 0,
+    SCROLL_PANS = 1,
+  }
+  const enum GridPattern {
+    GRID_PATTERN_LINES = 0,
+    GRID_PATTERN_DOTS = 1,
+  }
 }

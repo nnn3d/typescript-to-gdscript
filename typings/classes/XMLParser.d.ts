@@ -36,21 +36,21 @@ declare class XMLParser extends RefCounted {
    */
   get_node_offset(): int;
   /** Returns the type of the current node. Compare with {@link NodeType} constants. */
-  get_node_type(): int;
+  get_node_type(): _GDNativeEnums.XMLParser.NodeType;
   /** Returns `true` if the currently parsed element has an attribute with the `name`. */
   has_attribute(name: string | NodePath): boolean;
   /** Returns `true` if the currently parsed element is empty, e.g. `<element />`. */
   is_empty(): boolean;
   /** Opens an XML `file` for parsing. This method returns an error code. */
-  open(file: string | NodePath): int;
+  open(file: string | NodePath): Error;
   /** Opens an XML raw `buffer` for parsing. This method returns an error code. */
-  open_buffer(buffer: PackedByteArray | Array<unknown>): int;
+  open_buffer(buffer: PackedByteArray | Array<unknown>): Error;
   /** Parses the next node in the file. This method returns an error code. */
-  read(): int;
+  read(): Error;
   /**
    * Moves the buffer cursor to a certain offset (since the beginning) and reads the next node there. This method returns an error code.
    */
-  seek(position: int): int;
+  seek(position: int): Error;
   /**
    * Skips the current section. If the currently parsed node contains more inner nodes, they will be ignored and the cursor will go to the closing of the current element.
    */
@@ -58,17 +58,38 @@ declare class XMLParser extends RefCounted {
 
   // enum NodeType
   /** There's no node (no file or buffer opened). */
-  static readonly NODE_NONE: int;
+  static readonly NODE_NONE: _GDNativeEnums.XMLParser.NodeType;
   /** An element node type, also known as a tag, e.g. `<title>`. */
-  static readonly NODE_ELEMENT: int;
+  static readonly NODE_ELEMENT: _GDNativeEnums.XMLParser.NodeType;
   /** An end of element node type, e.g. `</title>`. */
-  static readonly NODE_ELEMENT_END: int;
+  static readonly NODE_ELEMENT_END: _GDNativeEnums.XMLParser.NodeType;
   /** A text node type, i.e. text that is not inside an element. This includes whitespace. */
-  static readonly NODE_TEXT: int;
+  static readonly NODE_TEXT: _GDNativeEnums.XMLParser.NodeType;
   /** A comment node type, e.g. `<!--A comment-->`. */
-  static readonly NODE_COMMENT: int;
+  static readonly NODE_COMMENT: _GDNativeEnums.XMLParser.NodeType;
   /** A node type for CDATA (Character Data) sections, e.g. `<![CDATA[CDATA section]]>`. */
-  static readonly NODE_CDATA: int;
+  static readonly NODE_CDATA: _GDNativeEnums.XMLParser.NodeType;
   /** An unknown node type. */
-  static readonly NODE_UNKNOWN: int;
+  static readonly NODE_UNKNOWN: _GDNativeEnums.XMLParser.NodeType;
+  static readonly NodeType: typeof _GDNativeEnums.XMLParser.NodeType;
+  static readonly [__native_enum_qualifiers]: Record<"NodeType" | "ConnectFlags", true>;
+}
+
+declare interface XMLParser extends _GDGetClassStaticProps<typeof XMLParser> {}
+
+declare namespace XMLParser {
+  export type NodeType = _GDNativeEnums.XMLParser.NodeType;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.XMLParser {
+  const enum NodeType {
+    NODE_NONE = 0,
+    NODE_ELEMENT = 1,
+    NODE_ELEMENT_END = 2,
+    NODE_TEXT = 3,
+    NODE_COMMENT = 4,
+    NODE_CDATA = 5,
+    NODE_UNKNOWN = 6,
+  }
 }

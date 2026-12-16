@@ -8,6 +8,11 @@ declare class EditorSettings extends Resource {
    */
   'asset_store/available_urls': Dictionary;
   /**
+   * If `true`, the Asset Store will show asset releases that are not compatible with the current engine version.
+   * **Warning:** Using such assets may result in errors and crashes.
+   */
+  'asset_store/show_incompatible_assets': boolean;
+  /**
    * If `true`, the Asset Store uses multiple threads for its HTTP requests. This prevents the Asset Store from blocking the main thread for every loaded asset.
    */
   'asset_store/use_threads': boolean;
@@ -97,6 +102,10 @@ declare class EditorSettings extends Resource {
    * If `true`, new node created when reparenting node(s) will be positioned at the average position of the selected node(s).
    */
   'docks/scene_tree/center_node_on_reparent': boolean;
+  /**
+   * If `true`, when extending a script, the global class name of the script is inserted in the script creation dialog, if it exists. If `false`, the script's file path is always inserted.
+   */
+  'docks/scene_tree/derive_script_globals_by_name': boolean;
   /**
    * If `true`, the scene tree dock will only show nodes that match the filter, without showing parents that don't. This settings can also be changed in the Scene dock's top menu.
    */
@@ -657,24 +666,8 @@ declare class EditorSettings extends Resource {
    * To enable this feature for your specific project, use {@link ProjectSettings.filesystem/import/blender/enabled}.
    * If this setting is empty, Blender's default paths will be detected and used automatically if present in this order:
    * **Windows:**
-   * [codeblock lang=text]
-   * - C:\Program Files\Blender Foundation\blender.exe
-   * - C:\Program Files (x86)\Blender Foundation\blender.exe
-   * [/codeblock]
    * **macOS:**
-   * [codeblock lang=text]
-   * - /opt/homebrew/bin/blender
-   * - /opt/local/bin/blender
-   * - /usr/local/bin/blender
-   * - /usr/local/opt/blender
-   * - /Applications/Blender.app/Contents/MacOS/Blender
-   * [/codeblock]
    * **Linux/*BSD:**
-   * [codeblock lang=text]
-   * - /usr/bin/blender
-   * - /usr/local/bin/blender
-   * - /opt/blender/bin/blender
-   * [/codeblock]
    */
   'filesystem/import/blender/blender_path': string;
   /**
@@ -791,6 +784,10 @@ declare class EditorSettings extends Resource {
    * Specific to the macOS platform.
    */
   'interface/editor/appearance/expand_to_title': boolean;
+  /**
+   * The maximum number of tree items allowed to stick to the top while its children are in view. A value of `0` disables sticking.
+   */
+  'interface/editor/appearance/max_sticky_tree_items': int;
   /** The preferred monitor to display the project manager. */
   'interface/editor/appearance/project_manager_screen': int;
   /**
@@ -863,6 +860,8 @@ declare class EditorSettings extends Resource {
   'interface/editor/docks/bottom_dock_tab_style': int;
   /** Tab style of editor docks, except bottom docks. */
   'interface/editor/docks/dock_tab_style': int;
+  /** Tab style of editor docks located at the editor's main screen. */
+  'interface/editor/docks/main_screen_dock_tab_style': int;
   /**
    * The font to use for the script editor. Must be a resource of a {@link Font} type such as a `.ttf` or `.otf` font file.
    */
@@ -936,7 +935,7 @@ declare class EditorSettings extends Resource {
   'interface/editor/input/tablet_driver': int;
   /**
    * The language to use for the editor interface. If set to **Auto**, the language is automatically determined based on the system locale. See also {@link EditorInterface.get_editor_language}.
-   * Translations are provided by the community. If you spot a mistake, contribute to editor translations on Weblate! (https://contributing.godotengine.org/en/latest/documentation/translation/index.html)
+   * Translations are provided by the community. If you spot a mistake, contribute to editor translations on Weblate! (https://contributing.godotengine.org/en/latest/development/translations.html)
    */
   'interface/editor/localization/editor_language': string;
   /**
@@ -960,10 +959,6 @@ declare class EditorSettings extends Resource {
    * **Note:** This setting is ignored if {@link interface/editor/display/update_continuously} is `true`, as enabling that setting disables low-processor mode.
    */
   'interface/editor/timers/unfocused_low_processor_mode_sleep_usec': int;
-  /**
-   * If `true`, when extending a script, the global class name of the script is inserted in the script creation dialog, if it exists. If `false`, the script's file path is always inserted.
-   */
-  'interface/editors/derive_script_globals_by_name': boolean;
   /**
    * If `true`, automatically unfolds Inspector property groups containing modified values when opening a scene for the first time. Only affects scenes without saved folding preferences and only unfolds groups with properties that have been changed from their default values.
    * **Note:** This setting only works in specific scenarios: when opening a scene brought in from another project, or when opening a new scene that already has modified properties (e.g., from version control). Duplicated scenes are not considered foreign, so this setting will not affect them.
@@ -1378,6 +1373,8 @@ declare class EditorSettings extends Resource {
    * The space to add between lines (in pixels). Greater line spacing can help improve readability at the cost of displaying fewer lines on screen. Negative values allow for even more compact text, but may look broken with certain fonts.
    */
   'text_editor/appearance/whitespace/line_spacing': int;
+  /** If `true`, warning and error messages will appear in tooltips when hovering over code. */
+  'text_editor/behavior/diagnostics/enable_tooltips': boolean;
   /** If `true`, documentation tooltips will appear when hovering over a symbol. */
   'text_editor/behavior/documentation/enable_tooltips': boolean;
   /** If `true`, tool scripts will be automatically soft-reloaded after they are saved. */
@@ -1421,6 +1418,10 @@ declare class EditorSettings extends Resource {
    * If `true`, copying or cutting without a selection is performed on all lines with a caret. Otherwise, copy and cut require a selection.
    */
   'text_editor/behavior/general/empty_selection_clipboard': boolean;
+  /**
+   * Text-based file extensions to include in the editor's "Find in Files" feature. You can add e.g. `tscn` if you wish to also parse your scene files, especially if you use built-in scripts which are serialized in the scene files.
+   */
+  'text_editor/behavior/general/find_in_file_extensions': PackedStringArray;
   /**
    * If `true`, automatically indents code when pressing the `Enter` key based on blocks above the new line.
    */
@@ -1468,7 +1469,7 @@ declare class EditorSettings extends Resource {
    */
   'text_editor/behavior/navigation/use_custom_word_separators': boolean;
   /**
-   * If `true`, uses the characters in ``!"#$%&'()*+,-./:;<=>?@[\]^`{|}~`, the Unicode General Punctuation table, and the Unicode CJK Punctuation table as word separators for word navigation and operations. If `false`, a subset of these characters are used and does not include the characters `<>$~^=+|`. This is in addition to custom characters if {@link text_editor/behavior/navigation/use_custom_word_separators} is also enabled. These characters are used to determine where a word stops. Word navigation and operations include double-clicking on a word or holding `Ctrl` (`Cmd` on macOS) while pressing `left`, `right`, `backspace`, or `delete`.
+   * If `true`, uses the characters in ``!"#$%&'()*+,-./:;<=>?@[\]^`{|}~``, the Unicode General Punctuation table, and the Unicode CJK Punctuation table as word separators for word navigation and operations. If `false`, a subset of these characters are used and does not include the characters `<>$~^=+|`. This is in addition to custom characters if {@link text_editor/behavior/navigation/use_custom_word_separators} is also enabled. These characters are used to determine where a word stops. Word navigation and operations include double-clicking on a word or holding `Ctrl` (`Cmd` on macOS) while pressing `left`, `right`, `backspace`, or `delete`.
    */
   'text_editor/behavior/navigation/use_default_word_separators': boolean;
   /**
@@ -1538,6 +1539,7 @@ declare class EditorSettings extends Resource {
   'text_editor/external/exec_path': string;
   /**
    * If `true`, uses an external editor instead of the built-in Script Editor. See also {@link text_editor/external/exec_path} and {@link text_editor/external/exec_flags}.
+   * [note]Even with this option disabled, it is possible to open specific files with the external editor configured in the above settings by right-clicking a file in the FileSystem dock and selecting **Open in External Program**.[/note]
    */
   'text_editor/external/use_external_editor': boolean;
   /**
@@ -1554,6 +1556,8 @@ declare class EditorSettings extends Resource {
    * If `true`, displays a table of contents at the left of the editor help (at the location where the members overview would appear when editing a script).
    */
   'text_editor/help/show_help_index': boolean;
+  /** If `true`, shows property setters and getters from the editor help. */
+  'text_editor/help/show_property_setters_and_getters': boolean;
   /** If `true`, the script's method list in the Script Editor is sorted alphabetically. */
   'text_editor/help/sort_functions_alphabetically': boolean;
   /**
@@ -1676,6 +1680,8 @@ declare class EditorSettings extends Resource {
   'text_editor/theme/highlighting/doc_comment_color': Color;
   /** The script editor's engine type color ({@link Object}, {@link Mesh}, {@link Node}, ...). */
   'text_editor/theme/highlighting/engine_type_color': Color;
+  /** The script editor's color for the squiggly lines shown under code producing errors. */
+  'text_editor/theme/highlighting/error_underline_color': Color;
   /** The script editor's color for the debugger's executing line icon (displayed in the gutter). */
   'text_editor/theme/highlighting/executing_line_color': Color;
   /** The script editor's background line highlighting color for folded code region. */
@@ -1760,6 +1766,8 @@ declare class EditorSettings extends Resource {
    * The script editor's background color for lines with warnings. This should be set to a translucent color so that it can display on top of other line color modifiers such as {@link text_editor/theme/highlighting/current_line_color}.
    */
   'text_editor/theme/highlighting/warning_color': Color;
+  /** The script editor's color for the squiggly lines shown under code producing warnings. */
+  'text_editor/theme/highlighting/warning_underline_color': Color;
   /**
    * The script editor's color for words highlighted by selecting them. Only visible if {@link text_editor/appearance/caret/highlight_all_occurrences} is `true`.
    */
@@ -1855,4 +1863,11 @@ declare class EditorSettings extends Resource {
    * Emitted after any editor setting has changed. It's used by various editor plugins to update their visuals on theme changes or logic on configuration changes.
    */
   static readonly NOTIFICATION_EDITOR_SETTINGS_CHANGED: int;
+}
+
+declare interface EditorSettings extends _GDGetClassStaticProps<typeof EditorSettings> {}
+
+declare namespace EditorSettings {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

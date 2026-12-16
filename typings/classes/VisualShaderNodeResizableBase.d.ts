@@ -8,3 +8,9 @@ declare class VisualShaderNodeResizableBase extends VisualShaderNode {
   set_size(value: Vector2 | Vector2i): void;
   get_size(): Vector2;
 }
+
+declare namespace VisualShaderNodeResizableBase {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

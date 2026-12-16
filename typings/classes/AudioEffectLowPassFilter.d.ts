@@ -4,3 +4,9 @@
 /** Adds a low-pass filter to an audio bus. */
 declare class AudioEffectLowPassFilter extends AudioEffectFilter {
 }
+
+declare namespace AudioEffectLowPassFilter {
+  export type FilterDB = _GDNativeEnums.AudioEffectFilter.FilterDB;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

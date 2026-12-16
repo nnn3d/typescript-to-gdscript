@@ -38,3 +38,8 @@ declare class SkeletonModification2DFABRIK extends SkeletonModification2D {
    */
   set_fabrik_joint_use_target_rotation(joint_idx: int, use_target_rotation: boolean): void;
 }
+
+declare namespace SkeletonModification2DFABRIK {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

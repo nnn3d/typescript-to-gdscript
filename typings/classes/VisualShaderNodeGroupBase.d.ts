@@ -58,3 +58,9 @@ declare class VisualShaderNodeGroupBase extends VisualShaderNodeResizableBase {
    */
   set_outputs(outputs: string | NodePath): void;
 }
+
+declare namespace VisualShaderNodeGroupBase {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

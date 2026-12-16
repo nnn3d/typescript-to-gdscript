@@ -1,12 +1,11 @@
 import type { GodotClassXml, GodotEnumInfo } from './godot-registry.ts';
-import { godotTypeToTs, INTERFACE_CLASSES, type TypeContext } from './type-mapping.ts';
+import { godotTypeToTs, INTERFACE_CLASSES, sanitizeClassName, type TypeContext } from './type-mapping.ts';
 import {
   emitJsDoc,
   sanitizeParamName,
   sanitizeFunctionName,
-  sanitizeClassName,
-  OPERATOR_SYMBOL_MAP,
-} from './class-generator.ts';
+} from './class-member-signatures.ts';
+import { gdOperatorSymbol } from '../converter/common/gd-ops.ts';
 
 // ─── Constants ───────────────────────────────────────────────────
 
@@ -52,7 +51,7 @@ export function generateGlobalScopeDeclaration(cls: GodotClassXml, ctx: TypeCont
     lines.push(...emitJsDoc(method.description, ''));
     let seenOptional = false;
     const params = method.parameters.map((p) => {
-      const tsType = godotTypeToTs(p.type, ctx);
+      const tsType = godotTypeToTs(p.type, ctx, p);
       if (p.defaultValue !== undefined) seenOptional = true;
       const optional = seenOptional ? '?' : '';
       return `${sanitizeParamName(p.name)}${optional}: ${tsType}`;
@@ -60,7 +59,7 @@ export function generateGlobalScopeDeclaration(cls: GodotClassXml, ctx: TypeCont
     if (method.isVararg) {
       params.push('...args: any[]');
     }
-    const returnType = godotTypeToTs(method.returnType, ctx);
+    const returnType = godotTypeToTs(method.returnType, ctx, method.returnEnum);
     lines.push(
       `declare function ${sanitizeFunctionName(method.name)}(${params.join(', ')}): ${returnType};`,
     );
@@ -154,7 +153,7 @@ export function generateGDScriptDeclaration(cls: GodotClassXml, ctx: TypeContext
       if (method.isVararg) {
         params.push('...args: any[]');
       }
-      const returnType = godotTypeToTs(method.returnType, ctx);
+      const returnType = godotTypeToTs(method.returnType, ctx, method.returnEnum);
       lines.push(
         `declare function ${sanitizeFunctionName(method.name)}(${params.join(', ')}): ${returnType};`,
       );
@@ -219,7 +218,7 @@ export function generateNumberOperatorOverloads(
   for (const cls of [intCls, floatCls]) {
     if (!cls) continue;
     for (const op of cls.operators) {
-      const symbolName = OPERATOR_SYMBOL_MAP[op.operator];
+      const symbolName = gdOperatorSymbol(op.operator);
       if (!symbolName) continue;
 
       if (!grouped.has(symbolName)) {

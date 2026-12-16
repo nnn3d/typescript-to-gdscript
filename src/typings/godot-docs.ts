@@ -25,6 +25,8 @@ import {
   type TypeContext,
 } from './type-mapping.ts';
 import {
+  emitEnumQualifierKeys,
+  emitEnumQualifiers,
   generateClassDeclaration,
   generateValueTypeDeclaration,
   generateInterfaceDeclaration,
@@ -42,6 +44,12 @@ import {
   notGodotObjectDeclarations,
 } from './dictionary-guard.ts';
 import { dictionaryTypeDeclarations } from './dictionary-typings.ts';
+import {
+  collectClassEnumTypes,
+  emitClassEnumDeclaration,
+  emitClassEnumTypeAliases,
+} from './class-enums.ts';
+import { addStaticPropsToClass } from './static-props.ts';
 import {
   loadOverrides,
   loadGlobalOverrides,
@@ -126,8 +134,8 @@ export function generateGodotDocsTypings(
   };
   const overrideDirs = options.overrideDirs ?? [];
   const typeCtx: TypeContext = {
-    knownClasses,
-    globalEnumNames,
+    ...bootstrapCtx,
+    classEnumTypes: collectClassEnumTypes(classes.values()),
     valueTypes: deriveValueTypes(classes, bootstrapCtx),
     variantParamConverts: deriveVariantParamConverts(classes),
     nonNullableMembers: loadNonNullableOverrides(overrideDirs),
@@ -180,6 +188,24 @@ export function generateGodotDocsTypings(
   // Track generated files for the index
   const generatedFiles: string[] = [];
 
+  function writeClassDeclaration(
+    cls: GodotClassXml,
+    declaration: string,
+    enumOwners: Iterable<readonly [name: string, owner: string]> =
+      cls.enums.map((e) => [e.name, cls.name] as const),
+  ): void {
+    const enums = emitClassEnumDeclaration(cls);
+    const aliases = declaration
+      ? emitClassEnumTypeAliases(sanitizeClassName(cls.name), enumOwners)
+      : '';
+    const content = enums || aliases
+      ? [declaration.trimEnd(), aliases, enums].filter(Boolean).join('\n\n')
+      : declaration;
+    const fileName = `${cls.name}.d.ts`;
+    writeFileSync(join(classesDir, fileName), header + '\n' + content + '\n');
+    generatedFiles.push(fileName);
+  }
+
   // Build set of singleton class names (from @GlobalScope properties)
   const globalScope = classes.get('@GlobalScope');
   const singletonClassNames = new Set<string>(
@@ -219,15 +245,16 @@ export function generateGodotDocsTypings(
     // Skip other @-prefixed special docs
     if (name.startsWith('@')) continue;
 
-    // Skip primitive types handled by gd-helpers.d.ts or TS builtins
-    if (SKIP_CLASSES.has(name)) continue;
+    // Primitive types are handled by gd-helpers.d.ts or TS builtins. A custom
+    // XML source can still define enums that other declarations reference.
+    if (SKIP_CLASSES.has(name)) {
+      if (cls.enums.length > 0) writeClassDeclaration(cls, '');
+      continue;
+    }
 
     // StringName has identical API to String — emit as a type alias
     if (name === 'StringName') {
-      const content = header + '\ntype StringName = String;\n';
-      const fileName = 'StringName.d.ts';
-      writeFileSync(join(classesDir, fileName), content);
-      generatedFiles.push(fileName);
+      writeClassDeclaration(cls, 'type StringName = String;');
       continue;
     }
 
@@ -315,12 +342,7 @@ export function generateGodotDocsTypings(
         fileLines.push('declare var Array: ArrayConstructor;');
       }
 
-      const fileName = `${name}.d.ts`;
-      writeFileSync(
-        join(classesDir, fileName),
-        header + '\n' + fileLines.join('\n') + '\n',
-      );
-      generatedFiles.push(fileName);
+      writeClassDeclaration(cls, fileLines.join('\n'));
       continue;
     }
 
@@ -335,12 +357,7 @@ export function generateGodotDocsTypings(
         valueDecl = applyOverride(valueDecl, classOverride);
       }
 
-      const fileName = `${name}.d.ts`;
-      writeFileSync(
-        join(classesDir, fileName),
-        header + '\n' + valueDecl + '\n',
-      );
-      generatedFiles.push(fileName);
+      writeClassDeclaration(cls, valueDecl);
       continue;
     }
 
@@ -349,10 +366,14 @@ export function generateGodotDocsTypings(
     // (which may have different signatures) or inherited properties (TS can't have
     // a method override a property).
     const inheritedMemberNames = new Set<string>();
+    const enumOwners = new Map(cls.enums.map((e) => [e.name, name]));
     let ancestor = cls.inherits;
     while (ancestor) {
       const ancestorCls = classes.get(ancestor);
       if (!ancestorCls) break;
+      for (const e of ancestorCls.enums) {
+        if (!enumOwners.has(e.name)) enumOwners.set(e.name, ancestor);
+      }
       for (const m of ancestorCls.methods) inheritedMemberNames.add(m.name);
       for (const p of ancestorCls.properties) {
         inheritedMemberNames.add(p.name);
@@ -361,7 +382,12 @@ export function generateGodotDocsTypings(
       }
       ancestor = ancestorCls.inherits;
     }
-    var classDecl = generateClassDeclaration(cls, typeCtx, inheritedMemberNames);
+    const singleton = singletonClassNames.has(name);
+    var classDecl = generateClassDeclaration(cls, typeCtx, {
+      inheritedMemberNames,
+      enumQualifierNames: enumOwners.keys(),
+      singleton,
+    });
 
     // Apply overrides if available (by TS class name)
     const className = sanitizeClassName(name);
@@ -372,7 +398,7 @@ export function generateGodotDocsTypings(
 
     // Singleton classes: convert to interface + global instance value.
     // Interfaces can't have `static` members, so strip the `static` keyword.
-    if (singletonClassNames.has(name)) {
+    if (singleton) {
       // Replace `declare class` with `declare interface`
       classDecl = classDecl.replace(
         /^declare class /m,
@@ -383,19 +409,35 @@ export function generateGodotDocsTypings(
       classDecl = classDecl.replace(/^(\s+)static readonly /gm, '$1readonly ');
       classDecl = classDecl.replace(/^(\s+)static /gm, '$1');
 
-      if (extendedSingletons.has(name)) {
-        // Singletons extended by other classes: use `declare var` with `new()`
-        // so TS treats the name as a constructor type for `extends` clauses.
-        classDecl += `\ndeclare var ${className}: ${className} & {\n  new(): ${className};\n  readonly prototype: ${className};\n};\n`;
-      } else {
-        // Singletons NOT extended: use `declare const` (can't construct).
-        classDecl += `\ndeclare const ${className}: ${className};\n`;
+      const qualifiers = emitEnumQualifiers(cls, typeCtx);
+      if (enumOwners.size > 0) {
+        qualifiers.push(emitEnumQualifierKeys(enumOwners.keys()));
       }
+
+      // Pick inherited groups from their owners so the TS checker retains
+      // the original property declaration used by the enum access diagnostic.
+      const inheritedQualifiers: string[] = [];
+      for (const [enumName, owner] of enumOwners) {
+        if (owner !== name) {
+          inheritedQualifiers.push(
+            ` & Pick<typeof ${sanitizeClassName(owner)}, ${JSON.stringify(enumName)}>`,
+          );
+        }
+      }
+
+      // Extended singletons need a constructor type for TS extends clauses.
+      const extended = extendedSingletons.has(name);
+      if (extended) {
+        qualifiers.push(`  new(): ${className};`, `  readonly prototype: ${className};`);
+      }
+      const binding = extended ? 'var' : 'const';
+      const extra = qualifiers.length ? ` & {\n${qualifiers.join('\n')}\n}` : '';
+      classDecl += `\ndeclare ${binding} ${className}: ${className}${extra}${inheritedQualifiers.join('')};\n`;
+    } else {
+      classDecl = addStaticPropsToClass(classDecl);
     }
 
-    const fileName = `${name}.d.ts`;
-    writeFileSync(join(classesDir, fileName), header + '\n' + classDecl + '\n');
-    generatedFiles.push(fileName);
+    writeClassDeclaration(cls, classDecl, enumOwners);
   }
 
   // Generate Number interface extension with int/float operator overloads

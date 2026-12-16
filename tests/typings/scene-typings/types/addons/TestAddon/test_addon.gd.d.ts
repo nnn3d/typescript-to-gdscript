@@ -2,7 +2,7 @@
 
 import type { TestAddon as ScriptClass } from "./test_addon";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 type ScriptTree = _GDGetInterfaceTree<__addons_TestAddon_test_addonGd__Trees>;
 type ScriptPaths = _GDGetTreePaths<ScriptTree>;

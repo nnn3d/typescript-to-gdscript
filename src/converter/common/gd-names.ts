@@ -1,5 +1,6 @@
 import ts from 'typescript';
 import type { GodotClassRegistry } from '../../typings/godot-registry.ts';
+import { classifyNativeEnumType } from './native-enum-types.ts';
 import {
   CLASS_NAME_CONFLICTS,
   godotClassName,
@@ -130,9 +131,9 @@ export function engineTypeName(
  *     name-based check is what keeps Godot types working in test/program
  *     setups that don't load the Godot `.d.ts` typings.
  *
- * Everything else — type aliases, plain interfaces, `object`-like types,
- * dotted refs that don't resolve to a class/enum (`Node.ProcessMode`,
- * `Outer.SomeIface`) and unknown / unresolved names — is omitted (the bare
+ * Generated aliases for native enums resolve to their declaring Godot type.
+ * Other type aliases, plain interfaces, `object`-like types, dotted refs that
+ * don't resolve to a class/enum, and unknown names are omitted (the bare
  * `var x` / `func f(x)` form is the idiomatic "untyped" GD). GD type hints are
  * optional, so dropping an unverifiable type is always safe; emitting a bogus
  * one would break the `.gd`.
@@ -160,6 +161,11 @@ export function classifyTypeReferenceName(
   const engine = engineTypeName(name, declarations, registry);
   if (engine !== undefined) return engine;
 
+  for (const declaration of declarations) {
+    const nativeEnum = classifyNativeEnumType(declaration, checker, registry);
+    if (nativeEnum !== undefined) return nativeEnum;
+  }
+
   // Type aliases have no GDScript equivalent → omit.
   if (declarations.some(ts.isTypeAliasDeclaration)) return null;
 
@@ -173,7 +179,7 @@ export function classifyTypeReferenceName(
   }
 
   // Whatever is left is a non-class type (interface, `object`-like, namespace),
-  // a dotted ref we can't verify (`Node.ProcessMode`, `Outer.SomeIface`), or an
+  // a dotted ref we can't verify (`Outer.SomeIface`), or an
   // unknown / unresolved name — none provably a GD type. Omit the annotation:
   // GD type hints are optional, so dropping a type is always safe, whereas
   // emitting a bogus one breaks the generated GDScript.

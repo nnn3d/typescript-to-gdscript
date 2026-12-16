@@ -10,3 +10,8 @@ declare class ColorPalette extends Resource {
   set_colors(value: PackedColorArray | Array<unknown>): void;
   get_colors(): PackedColorArray;
 }
+
+declare namespace ColorPalette {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -4,3 +4,7 @@
 /** Playback class used for {@link AudioStreamOggVorbis}. */
 declare class AudioStreamPlaybackOggVorbis extends AudioStreamPlaybackResampled {
 }
+
+declare namespace AudioStreamPlaybackOggVorbis {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

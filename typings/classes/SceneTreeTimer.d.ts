@@ -11,3 +11,7 @@ declare class SceneTreeTimer extends RefCounted {
   /** Emitted when the timer reaches 0. */
   timeout: Signal<[]>;
 }
+
+declare namespace SceneTreeTimer {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

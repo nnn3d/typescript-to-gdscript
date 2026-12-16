@@ -22,7 +22,7 @@ declare class RDPipelineMultisampleState extends RefCounted {
   /**
    * The number of MSAA samples (or SSAA samples if {@link enable_sample_shading} is `true`) to perform. Higher values result in better antialiasing, at the cost of performance.
    */
-  sample_count: int;
+  sample_count: _GDNativeEnums.RenderingDevice.TextureSamples;
   /**
    * The sample mask array. See the sample mask Vulkan documentation (https://registry.khronos.org/vulkan/specs/1.3-extensions/html/vkspec.html#fragops-samplemask) for more details.
    */
@@ -35,8 +35,12 @@ declare class RDPipelineMultisampleState extends RefCounted {
   get_enable_sample_shading(): boolean;
   set_min_sample_shading(value: float): void;
   get_min_sample_shading(): float;
-  set_sample_count(value: int): void;
-  get_sample_count(): int;
+  set_sample_count(value: _GDNativeEnums.RenderingDevice.TextureSamples): void;
+  get_sample_count(): _GDNativeEnums.RenderingDevice.TextureSamples;
   set_sample_masks(value: Array<int>): void;
   get_sample_masks(): Array<int>;
+}
+
+declare namespace RDPipelineMultisampleState {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

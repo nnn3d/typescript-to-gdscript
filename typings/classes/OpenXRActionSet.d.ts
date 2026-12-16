@@ -23,3 +23,8 @@ declare class OpenXRActionSet extends Resource {
   /** Remove an action from this action set. */
   remove_action(action: OpenXRAction): void;
 }
+
+declare namespace OpenXRActionSet {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

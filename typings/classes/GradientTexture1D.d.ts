@@ -18,3 +18,8 @@ declare class GradientTexture1D extends Texture2D {
   is_using_hdr(): boolean;
   set_width(value: int): void;
 }
+
+declare namespace GradientTexture1D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

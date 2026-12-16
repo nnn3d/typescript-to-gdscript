@@ -8,7 +8,7 @@ declare class SystemFont extends Font {
   /** If set to `true`, system fonts can be automatically used as fallbacks. */
   allow_system_fallback: boolean;
   /** Font anti-aliasing mode. */
-  antialiasing: int;
+  antialiasing: _GDNativeEnums.TextServer.FontAntialiasing;
   /**
    * If set to `true`, embedded font bitmap loading is disabled (bitmap-only and color fonts ignore this property).
    */
@@ -30,7 +30,7 @@ declare class SystemFont extends Font {
   /** If set to `true`, generate mipmaps for the font textures. */
   generate_mipmaps: boolean;
   /** Font hinting mode. */
-  hinting: int;
+  hinting: _GDNativeEnums.TextServer.Hinting;
   /**
    * If set to `true`, when aligning glyphs to the pixel boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no effect if subpixel positioning is enabled.
    */
@@ -52,17 +52,17 @@ declare class SystemFont extends Font {
    */
   multichannel_signed_distance_field: boolean;
   /**
-   * If set to a positive value, overrides the oversampling factor of the viewport this font is used in. See {@link Viewport.oversampling}. This value doesn't override the [code skip-lint]oversampling[/code] parameter of [code skip-lint]draw_*[/code] methods.
+   * If set to a positive value, overrides the oversampling factor of the viewport this font is used in. See {@link Viewport.oversampling}. This value doesn't override the `oversampling` parameter of `draw_*` methods.
    */
   oversampling: float;
   /**
    * Font glyph subpixel positioning mode. Subpixel positioning provides shaper text and better kerning for smaller font sizes, at the cost of memory usage and font rasterization speed. Use {@link TextServer.SUBPIXEL_POSITIONING_AUTO} to automatically enable it based on the font size.
    */
-  subpixel_positioning: int;
+  subpixel_positioning: _GDNativeEnums.TextServer.SubpixelPositioning;
   set_allow_system_fallback(value: boolean): void;
   is_allow_system_fallback(): boolean;
-  set_antialiasing(value: int): void;
-  get_antialiasing(): int;
+  set_antialiasing(value: _GDNativeEnums.TextServer.FontAntialiasing): void;
+  get_antialiasing(): _GDNativeEnums.TextServer.FontAntialiasing;
   set_disable_embedded_bitmaps(value: boolean): void;
   get_disable_embedded_bitmaps(): boolean;
   set_font_italic(value: boolean): void;
@@ -75,8 +75,8 @@ declare class SystemFont extends Font {
   is_force_autohinter(): boolean;
   set_generate_mipmaps(value: boolean): void;
   get_generate_mipmaps(): boolean;
-  set_hinting(value: int): void;
-  get_hinting(): int;
+  set_hinting(value: _GDNativeEnums.TextServer.Hinting): void;
+  get_hinting(): _GDNativeEnums.TextServer.Hinting;
   set_keep_rounding_remainders(value: boolean): void;
   get_keep_rounding_remainders(): boolean;
   set_modulate_color_glyphs(value: boolean): void;
@@ -89,6 +89,11 @@ declare class SystemFont extends Font {
   is_multichannel_signed_distance_field(): boolean;
   set_oversampling(value: float): void;
   get_oversampling(): float;
-  set_subpixel_positioning(value: int): void;
-  get_subpixel_positioning(): int;
+  set_subpixel_positioning(value: _GDNativeEnums.TextServer.SubpixelPositioning): void;
+  get_subpixel_positioning(): _GDNativeEnums.TextServer.SubpixelPositioning;
+}
+
+declare namespace SystemFont {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -19,3 +19,8 @@ declare class ButtonGroup extends Resource {
   /** Emitted when one of the buttons of the group is pressed. */
   pressed: Signal<[BaseButton]>;
 }
+
+declare namespace ButtonGroup {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

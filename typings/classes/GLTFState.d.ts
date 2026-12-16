@@ -25,7 +25,7 @@ declare class GLTFState extends Resource {
    * When importing a glTF file with unimported raw binary images embedded inside of binary blob buffers, in data URIs, or separate files not imported by Godot, this controls how the images are handled. Images can be discarded, saved as separate files, or embedded in the scene lossily or losslessly. See {@link HandleBinaryImageMode} for options.
    * This property does nothing for image files in the `res://` folder imported by Godot, as those are handled by Godot's image importer directly, and then the Godot scene generated from the glTF file will use the images as Godot imported them.
    */
-  handle_binary_image_mode: int;
+  handle_binary_image_mode: _GDNativeEnums.GLTFState.HandleBinaryImageMode;
   /**
    * If `true`, forces all GLTFNodes in the document to be bones of a single {@link Skeleton3D} Godot node.
    */
@@ -57,8 +57,8 @@ declare class GLTFState extends Resource {
   get_filename(): string;
   set_glb_data(value: PackedByteArray | Array<unknown>): void;
   get_glb_data(): PackedByteArray;
-  set_handle_binary_image_mode(value: int): void;
-  get_handle_binary_image_mode(): int;
+  set_handle_binary_image_mode(value: _GDNativeEnums.GLTFState.HandleBinaryImageMode): void;
+  get_handle_binary_image_mode(): _GDNativeEnums.GLTFState.HandleBinaryImageMode;
   set_import_as_skeleton_bones(value: boolean): void;
   get_import_as_skeleton_bones(): boolean;
   set_json(value: Dictionary): void;
@@ -215,21 +215,23 @@ declare class GLTFState extends Resource {
   /**
    * When importing a glTF file with embedded binary images, discards all images and uses untextured materials in their place. Images stored as separate files in the `res://` folder are not affected by this; those will be used as Godot imported them.
    */
-  static readonly HANDLE_BINARY_IMAGE_MODE_DISCARD_TEXTURES: int;
+  static readonly HANDLE_BINARY_IMAGE_MODE_DISCARD_TEXTURES: _GDNativeEnums.GLTFState.HandleBinaryImageMode;
   /**
    * When importing a glTF file with embedded binary images, extracts them and saves them to their own files. This allows the image to be imported by Godot's image importer, which can then have their import options customized by the user, including optionally compressing the image to VRAM texture formats.
-   * This will save the images's bytes exactly as-is, without recompression. For image formats supplied by glTF extensions, the file will have a filename ending with the file extension supplied by {@link GLTFDocumentExtension._get_image_file_extension} of the extension class.
+   * This will save the images' bytes exactly as-is, without recompression. For image formats supplied by glTF extensions, the file will have a filename ending with the file extension supplied by {@link GLTFDocumentExtension._get_image_file_extension} of the extension class.
    * **Note:** This option is editor-only. At runtime, this acts the same as {@link HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED}.
    */
-  static readonly HANDLE_BINARY_IMAGE_MODE_EXTRACT_TEXTURES: int;
+  static readonly HANDLE_BINARY_IMAGE_MODE_EXTRACT_TEXTURES: _GDNativeEnums.GLTFState.HandleBinaryImageMode;
   /**
    * When importing a glTF file with embedded binary images, embeds textures VRAM compressed with Basis Universal into the generated scene. Images stored as separate files in the `res://` folder are not affected by this; those will be used as Godot imported them.
    */
-  static readonly HANDLE_BINARY_IMAGE_MODE_EMBED_AS_BASISU: int;
+  static readonly HANDLE_BINARY_IMAGE_MODE_EMBED_AS_BASISU: _GDNativeEnums.GLTFState.HandleBinaryImageMode;
   /**
    * When importing a glTF file with embedded binary images, embeds textures compressed losslessly into the generated scene. Images stored as separate files in the `res://` folder are not affected by this; those will be used as Godot imported them.
    */
-  static readonly HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED: int;
+  static readonly HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED: _GDNativeEnums.GLTFState.HandleBinaryImageMode;
+  static readonly HandleBinaryImageMode: typeof _GDNativeEnums.GLTFState.HandleBinaryImageMode;
+  static readonly [__native_enum_qualifiers]: Record<"HandleBinaryImageMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 
   /** Discards all embedded textures and uses untextured materials. */
   static readonly HANDLE_BINARY_DISCARD_TEXTURES: int;
@@ -241,4 +243,21 @@ declare class GLTFState extends Resource {
   static readonly HANDLE_BINARY_EMBED_AS_BASISU: int;
   /** Embeds textures compressed losslessly into the generated scene, matching old behavior. */
   static readonly HANDLE_BINARY_EMBED_AS_UNCOMPRESSED: int;
+}
+
+declare interface GLTFState extends _GDGetClassStaticProps<typeof GLTFState> {}
+
+declare namespace GLTFState {
+  export type HandleBinaryImageMode = _GDNativeEnums.GLTFState.HandleBinaryImageMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.GLTFState {
+  const enum HandleBinaryImageMode {
+    HANDLE_BINARY_IMAGE_MODE_DISCARD_TEXTURES = 0,
+    HANDLE_BINARY_IMAGE_MODE_EXTRACT_TEXTURES = 1,
+    HANDLE_BINARY_IMAGE_MODE_EMBED_AS_BASISU = 2,
+    HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED = 3,
+  }
 }

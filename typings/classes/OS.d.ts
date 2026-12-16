@@ -43,9 +43,9 @@ declare interface OS extends GodotObject {
   crash(message: string | NodePath): void;
   /**
    * Creates a new instance of Godot that runs independently. The `arguments` are used in the given order and separated by a space.
-   * If the process is successfully created, this method returns the new process' ID, which you can use to monitor the process (and potentially terminate it with {@link kill}). If the process cannot be created, this method returns `-1`.
+   * If the process is successfully created, this method returns the new process's ID, which you can use to monitor the process (and potentially terminate it with {@link kill}). If the process cannot be created, this method returns `-1`.
    * See {@link create_process} if you wish to run a different process.
-   * **Note:** This method is implemented on Android, Linux, macOS and Windows.
+   * **Note:** This method is implemented on Android, Linux, macOS, and Windows.
    */
   create_instance(arguments: PackedStringArray | Array<unknown>): int;
   /**
@@ -104,7 +104,7 @@ declare interface OS extends GodotObject {
    * Finds the keycode for the given string. The returned values are equivalent to the {@link Key} constants.
    * See also {@link get_keycode_string}.
    */
-  find_keycode_from_string(string: string | NodePath): int;
+  find_keycode_from_string(string: string | NodePath): Key;
   /**
    * Returns the *global* cache data directory according to the operating system's standards.
    * On the Linux/BSD platform, this path can be overridden by setting the `XDG_CACHE_HOME` environment variable before starting the project. See File paths in Godot projects ($DOCS_URL/tutorials/io/data_paths.html) in the documentation for more information. See also {@link get_config_dir} and {@link get_data_dir}.
@@ -177,14 +177,14 @@ declare interface OS extends GodotObject {
    * Returns the given keycode as a {@link String}.
    * See also {@link find_keycode_from_string}, {@link InputEventKey.keycode}, and {@link InputEventKey.get_keycode_with_modifiers}.
    */
-  get_keycode_string(code: int): string;
+  get_keycode_string(code: Key): string;
   /**
    * Returns the host OS locale as a {@link String} of the form `language_Script_COUNTRY_VARIANT@extra`. Every substring after `language` is optional and may not exist.
    * - `language` - 2 or 3-letter language code (https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), in lower case.
-   * - [code skip-lint]Script[/code] - 4-letter script code (https://en.wikipedia.org/wiki/ISO_15924), in title case.
+   * - `Script` - 4-letter script code (https://en.wikipedia.org/wiki/ISO_15924), in title case.
    * - `COUNTRY` - 2 or 3-letter country code (https://en.wikipedia.org/wiki/ISO_3166-1), in upper case.
-   * - `VARIANT` - language variant, region and sort order. The variant can have any number of underscored keywords.
-   * - `extra` - semicolon separated list of additional key words. This may include currency, calendar, sort order and numbering system information.
+   * - `VARIANT` - language variant, region, and sort order. The variant can have any number of underscored keywords.
+   * - `extra` - semicolon separated list of additional key words. This may include currency, calendar, sort order, and numbering system information.
    * If you want only the language code and not the fully specified locale from the OS, you can use {@link get_locale_language}.
    */
   get_locale(): string;
@@ -226,6 +226,16 @@ declare interface OS extends GodotObject {
    */
   get_name(): string;
   /**
+   * Returns an array of locales preferred by the user, in order of preference. Each locale is as a {@link String} on the form `language_Script_COUNTRY_VARIANT@extra`. Every substring after `language` is optional and may not exist.
+   * - `language` - 2 or 3-letter language code (https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), in lower case.
+   * - `Script` - 4-letter script code (https://en.wikipedia.org/wiki/ISO_15924), in title case.
+   * - `COUNTRY` - 2 or 3-letter country code (https://en.wikipedia.org/wiki/ISO_3166-1), in upper case.
+   * - `VARIANT` - language variant, region, and sort order. The variant can have any number of underscored keywords.
+   * - `extra` - semicolon separated list of additional key words. This may include currency, calendar, sort order, and numbering system information.
+   * **Note:** This method is implemented on macOS, iOS, and Windows.
+   */
+  get_preferred_locales(): PackedStringArray;
+  /**
    * Returns the exit code of a spawned process once it has finished running (see {@link is_process_running}).
    * Returns `-1` if the `pid` is not a PID of a spawned child process, the process is still running, or the method is not implemented for the current platform.
    * **Note:** Returns `-1` if the `pid` is a macOS bundled app process.
@@ -243,7 +253,7 @@ declare interface OS extends GodotObject {
   get_processor_count(): int;
   /**
    * Returns the full name of the CPU model on the host machine (e.g. `"Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz"`).
-   * **Note:** This method is only implemented on Windows, macOS, Linux and iOS. On Android and Web, {@link get_processor_name} returns an empty string.
+   * **Note:** This method is only implemented on Windows, macOS, Linux, Android (API level 31+), and iOS. On Web, {@link get_processor_name} returns an empty string.
    */
   get_processor_name(): string;
   /**
@@ -258,18 +268,18 @@ declare interface OS extends GodotObject {
    * Returns the type of the standard error device.
    * **Note:** This method is implemented on Linux, macOS, and Windows.
    */
-  get_stderr_type(): int;
+  get_stderr_type(): _GDNativeEnums.OS.StdHandleType;
   /**
    * Returns the type of the standard input device.
    * **Note:** This method is implemented on Linux, macOS, and Windows.
    * **Note:** On exported Windows builds, run the console wrapper executable to access the standard input. If you need a single executable with full console support, use a custom build compiled with the `windows_subsystem=console` flag.
    */
-  get_stdin_type(): int;
+  get_stdin_type(): _GDNativeEnums.OS.StdHandleType;
   /**
    * Returns the type of the standard output device.
    * **Note:** This method is implemented on Linux, macOS, and Windows.
    */
-  get_stdout_type(): int;
+  get_stdout_type(): _GDNativeEnums.OS.StdHandleType;
   /**
    * Returns the list of certification authorities trusted by the operating system as a string of concatenated certificates in PEM format.
    */
@@ -279,7 +289,7 @@ declare interface OS extends GodotObject {
    * **Note:** This method is implemented on Android, Linux, macOS and Windows.
    * **Note:** Shared storage is implemented on Android and allows to differentiate between app specific and shared directories, if `shared_storage` is `true`. Shared directories have additional restrictions on Android.
    */
-  get_system_dir(dir: int, shared_storage?: boolean): string;
+  get_system_dir(dir: _GDNativeEnums.OS.SystemDir, shared_storage?: boolean): string;
   /**
    * Returns the path to the system font file with `font_name` and style. Returns an empty string if no matching fonts found.
    * The following aliases can be used to request default fonts: "sans-serif", "serif", "monospace", "cursive", and "fantasy".
@@ -395,7 +405,7 @@ declare interface OS extends GodotObject {
    * **Note:** This method can also be used to kill processes that were not spawned by the engine.
    * **Note:** This method is implemented on Android, iOS, Linux, macOS and Windows.
    */
-  kill(pid: int): int;
+  kill(pid: int): Error;
   /**
    * Moves the file or directory at the given `path` to the system's recycle bin. See also {@link DirAccess.remove}.
    * The method takes only global paths, so you may need to use {@link ProjectSettings.globalize_path}. Do not use it for files in `res://` as it will not work in exported projects.
@@ -403,7 +413,7 @@ declare interface OS extends GodotObject {
    * **Note:** This method is implemented on Android, Linux, macOS and Windows.
    * **Note:** If the user has disabled the recycle bin on their system, the file will be permanently deleted instead.
    */
-  move_to_trash(path: string | NodePath): int;
+  move_to_trash(path: string | NodePath): Error;
   /**
    * Initializes the singleton for the system MIDI driver, allowing Godot to receive {@link InputEventMIDI}. See also {@link get_connected_midi_inputs} and {@link close_midi_inputs}.
    * **Note:** This method is implemented on Linux, macOS, Windows, and Web.
@@ -416,7 +426,7 @@ declare interface OS extends GodotObject {
    * **Note:** This method is mostly only relevant for macOS, where opening files using {@link create_process} might fail. On other platforms, this falls back to using {@link create_process}.
    * **Note:** On macOS, `program_path` should ideally be the path to a `.app` bundle.
    */
-  open_with_program(program_path: string | NodePath, paths: PackedStringArray | Array<unknown>): int;
+  open_with_program(program_path: string | NodePath, paths: PackedStringArray | Array<unknown>): Error;
   /**
    * Reads a user input as raw data from the standard input. This operation can be *blocking*, which causes the window to freeze if {@link read_buffer_from_stdin} is called on the main thread.
    * - If standard input is console, this method will block until the program receives a line break in standard input (usually by the user pressing `Enter`).
@@ -474,7 +484,7 @@ declare interface OS extends GodotObject {
   /**
    * Assigns the given name to the current thread. Returns {@link ERR_UNAVAILABLE} if unavailable on the current platform.
    */
-  set_thread_name(name: string | NodePath): int;
+  set_thread_name(name: string | NodePath): Error;
   /**
    * If `enabled` is `true`, when opening a file for writing, a temporary file is used in its place. When closed, it is automatically applied to the target file.
    * This can useful when files may be opened by other applications, such as antiviruses, text editors, or even the Godot editor itself.
@@ -490,14 +500,14 @@ declare interface OS extends GodotObject {
    * **Note:** Use {@link String.uri_encode} to encode characters within URLs in a URL-safe, portable way. This is especially required for line breaks. Otherwise, {@link shell_open} may not work correctly in a project exported to the Web platform.
    * **Note:** This method is implemented on Android, iOS, Web, Linux, macOS and Windows.
    */
-  shell_open(uri: string | NodePath): int;
+  shell_open(uri: string | NodePath): Error;
   /**
    * Requests the OS to open the file manager, navigate to the given `file_or_dir_path` and select the target file or folder.
    * If `open_folder` is `true` and `file_or_dir_path` is a valid directory path, the OS will open the file manager and navigate to the target folder without selecting anything.
    * Use {@link ProjectSettings.globalize_path} to convert a `res://` or `user://` project path into a system path to use with this method.
    * **Note:** This method is currently only implemented on Windows and macOS. On other platforms, it will fallback to {@link shell_open} with a directory path of `file_or_dir_path` prefixed with `file://`.
    */
-  shell_show_in_file_manager(file_or_dir_path: string | NodePath, open_folder?: boolean): int;
+  shell_show_in_file_manager(file_or_dir_path: string | NodePath, open_folder?: boolean): Error;
   /**
    * Removes the given environment variable from the current environment, if it exists. The `variable` name cannot be empty or include the `=` character. The environment variable will be removed for the Godot process and any process executed with {@link execute} after running {@link unset_environment}. The removal of the environment variable will *not* persist to processes run after the Godot process was terminated.
    * **Note:** Environment variable names are case-sensitive on all platforms except Windows.
@@ -508,49 +518,86 @@ declare interface OS extends GodotObject {
   /**
    * The Vulkan rendering driver. It requires Vulkan 1.0 support and automatically uses features from Vulkan 1.1, 1.2, and 1.3 if available.
    */
-  readonly RENDERING_DRIVER_VULKAN: int;
+  readonly RENDERING_DRIVER_VULKAN: _GDNativeEnums.OS.RenderingDriver;
   /**
    * The OpenGL 3 rendering driver. It uses OpenGL 3.3 Core Profile on desktop platforms, OpenGL ES 3.0 on mobile devices, and WebGL 2.0 on Web.
    */
-  readonly RENDERING_DRIVER_OPENGL3: int;
+  readonly RENDERING_DRIVER_OPENGL3: _GDNativeEnums.OS.RenderingDriver;
   /** The Direct3D 12 rendering driver. It requires the 12_0 feature level and Shader Model 6.0 support. */
-  readonly RENDERING_DRIVER_D3D12: int;
+  readonly RENDERING_DRIVER_D3D12: _GDNativeEnums.OS.RenderingDriver;
   /** The Metal rendering driver. */
-  readonly RENDERING_DRIVER_METAL: int;
+  readonly RENDERING_DRIVER_METAL: _GDNativeEnums.OS.RenderingDriver;
   // enum SystemDir
   /** Refers to the Desktop directory path. */
-  readonly SYSTEM_DIR_DESKTOP: int;
+  readonly SYSTEM_DIR_DESKTOP: _GDNativeEnums.OS.SystemDir;
   /** Refers to the DCIM (Digital Camera Images) directory path. */
-  readonly SYSTEM_DIR_DCIM: int;
+  readonly SYSTEM_DIR_DCIM: _GDNativeEnums.OS.SystemDir;
   /** Refers to the Documents directory path. */
-  readonly SYSTEM_DIR_DOCUMENTS: int;
+  readonly SYSTEM_DIR_DOCUMENTS: _GDNativeEnums.OS.SystemDir;
   /** Refers to the Downloads directory path. */
-  readonly SYSTEM_DIR_DOWNLOADS: int;
+  readonly SYSTEM_DIR_DOWNLOADS: _GDNativeEnums.OS.SystemDir;
   /** Refers to the Movies (or Videos) directory path. */
-  readonly SYSTEM_DIR_MOVIES: int;
+  readonly SYSTEM_DIR_MOVIES: _GDNativeEnums.OS.SystemDir;
   /** Refers to the Music directory path. */
-  readonly SYSTEM_DIR_MUSIC: int;
+  readonly SYSTEM_DIR_MUSIC: _GDNativeEnums.OS.SystemDir;
   /** Refers to the Pictures directory path. */
-  readonly SYSTEM_DIR_PICTURES: int;
+  readonly SYSTEM_DIR_PICTURES: _GDNativeEnums.OS.SystemDir;
   /** Refers to the Ringtones directory path. */
-  readonly SYSTEM_DIR_RINGTONES: int;
+  readonly SYSTEM_DIR_RINGTONES: _GDNativeEnums.OS.SystemDir;
   // enum StdHandleType
   /** Standard I/O device is invalid. No data can be received from or sent to these standard I/O devices. */
-  readonly STD_HANDLE_INVALID: int;
+  readonly STD_HANDLE_INVALID: _GDNativeEnums.OS.StdHandleType;
   /**
    * Standard I/O device is a console. This typically occurs when Godot is run from a terminal with no redirection. This is also used for all standard I/O devices when running Godot from the editor, at least on desktop platforms.
    */
-  readonly STD_HANDLE_CONSOLE: int;
+  readonly STD_HANDLE_CONSOLE: _GDNativeEnums.OS.StdHandleType;
   /**
    * Standard I/O device is a regular file. This typically occurs with redirection from a terminal, e.g. `godot > stdout.txt`, `godot < stdin.txt` or `godot > stdout_stderr.txt 2>&1`.
    */
-  readonly STD_HANDLE_FILE: int;
+  readonly STD_HANDLE_FILE: _GDNativeEnums.OS.StdHandleType;
   /**
    * Standard I/O device is a FIFO/pipe. This typically occurs with pipe usage from a terminal, e.g. `echo "Hello" | godot`.
    */
-  readonly STD_HANDLE_PIPE: int;
+  readonly STD_HANDLE_PIPE: _GDNativeEnums.OS.StdHandleType;
   /** Standard I/O device type is unknown. */
-  readonly STD_HANDLE_UNKNOWN: int;
+  readonly STD_HANDLE_UNKNOWN: _GDNativeEnums.OS.StdHandleType;
 }
-declare const OS: OS;
+declare const OS: OS & {
+  readonly RenderingDriver: typeof _GDNativeEnums.OS.RenderingDriver;
+  readonly SystemDir: typeof _GDNativeEnums.OS.SystemDir;
+  readonly StdHandleType: typeof _GDNativeEnums.OS.StdHandleType;
+  readonly [__native_enum_qualifiers]: Record<"RenderingDriver" | "SystemDir" | "StdHandleType" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace OS {
+  export type RenderingDriver = _GDNativeEnums.OS.RenderingDriver;
+  export type SystemDir = _GDNativeEnums.OS.SystemDir;
+  export type StdHandleType = _GDNativeEnums.OS.StdHandleType;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.OS {
+  const enum RenderingDriver {
+    RENDERING_DRIVER_VULKAN = 0,
+    RENDERING_DRIVER_OPENGL3 = 1,
+    RENDERING_DRIVER_D3D12 = 2,
+    RENDERING_DRIVER_METAL = 3,
+  }
+  const enum SystemDir {
+    SYSTEM_DIR_DESKTOP = 0,
+    SYSTEM_DIR_DCIM = 1,
+    SYSTEM_DIR_DOCUMENTS = 2,
+    SYSTEM_DIR_DOWNLOADS = 3,
+    SYSTEM_DIR_MOVIES = 4,
+    SYSTEM_DIR_MUSIC = 5,
+    SYSTEM_DIR_PICTURES = 6,
+    SYSTEM_DIR_RINGTONES = 7,
+  }
+  const enum StdHandleType {
+    STD_HANDLE_INVALID = 0,
+    STD_HANDLE_CONSOLE = 1,
+    STD_HANDLE_FILE = 2,
+    STD_HANDLE_PIPE = 3,
+    STD_HANDLE_UNKNOWN = 4,
+  }
+}

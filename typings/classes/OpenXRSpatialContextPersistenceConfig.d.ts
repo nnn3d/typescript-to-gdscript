@@ -12,3 +12,7 @@ declare class OpenXRSpatialContextPersistenceConfig extends OpenXRStructureBase 
   /** Removes a persistence context. */
   remove_persistence_context(persistence_context: RID): void;
 }
+
+declare namespace OpenXRSpatialContextPersistenceConfig {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

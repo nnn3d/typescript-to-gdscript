@@ -19,3 +19,8 @@ declare class ExternalTexture extends Texture2D {
    */
   set_external_buffer_id(external_buffer_id: int): void;
 }
+
+declare namespace ExternalTexture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

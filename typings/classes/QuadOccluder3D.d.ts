@@ -8,3 +8,8 @@ declare class QuadOccluder3D extends Occluder3D {
   set_size(value: Vector2 | Vector2i): void;
   get_size(): Vector2;
 }
+
+declare namespace QuadOccluder3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

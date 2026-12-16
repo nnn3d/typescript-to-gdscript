@@ -16,3 +16,8 @@ declare class PolygonPathFinder extends Resource {
    */
   setup(points: PackedVector2Array | Array<unknown>, connections: PackedInt32Array | Array<unknown>): void;
 }
+
+declare namespace PolygonPathFinder {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -130,3 +130,7 @@ declare class PhysicsDirectBodyState2DExtension extends PhysicsDirectBodyState2D
    */
   _set_transform(transform: Transform2D): void;
 }
+
+declare namespace PhysicsDirectBodyState2DExtension {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

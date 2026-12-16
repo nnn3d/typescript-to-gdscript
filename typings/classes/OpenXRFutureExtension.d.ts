@@ -18,3 +18,7 @@ declare class OpenXRFutureExtension extends OpenXRExtensionWrapper {
    */
   register_future(future: int, on_success?: Callable): OpenXRFutureResult | null;
 }
+
+declare namespace OpenXRFutureExtension {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

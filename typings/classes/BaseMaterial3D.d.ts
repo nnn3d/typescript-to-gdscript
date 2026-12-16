@@ -25,7 +25,7 @@ declare class BaseMaterial3D extends Material {
   /** Threshold at which antialiasing will be applied on the alpha channel. */
   alpha_antialiasing_edge: float;
   /** The type of alpha antialiasing to apply. */
-  alpha_antialiasing_mode: int;
+  alpha_antialiasing_mode: _GDNativeEnums.BaseMaterial3D.AlphaAntiAliasing;
   /** The hashing scale for Alpha Hash. Recommended values between `0` and `2`. */
   alpha_hash_scale: float;
   /**
@@ -62,7 +62,7 @@ declare class BaseMaterial3D extends Material {
   /**
    * Specifies the channel of the {@link ao_texture} in which the ambient occlusion information is stored. This is useful when you store the information for multiple effects in a single texture. For example if you stored metallic in the red channel, roughness in the blue, and ambient occlusion in the green you could reduce the number of textures you use.
    */
-  ao_texture_channel: int;
+  ao_texture_channel: _GDNativeEnums.BaseMaterial3D.TextureChannel;
   /** The color used by the backlight effect. Represents the light passing through an object. */
   backlight: Color;
   /** If `true`, the backlight effect is enabled. See also {@link subsurf_scatter_transmittance_enabled}. */
@@ -88,12 +88,12 @@ declare class BaseMaterial3D extends Material {
    * Controls how the object faces the camera.
    * **Note:** Billboard mode is not suitable for VR because the left-right vector of the camera is not horizontal when the screen is attached to your head instead of on the table. See GitHub issue #41567 (https://github.com/godotengine/godot/issues/41567) for details.
    */
-  billboard_mode: int;
+  billboard_mode: _GDNativeEnums.BaseMaterial3D.BillboardMode;
   /**
    * The material's blend mode.
    * **Note:** Values other than `Mix` force the object into the transparent pipeline.
    */
-  blend_mode: int;
+  blend_mode: _GDNativeEnums.BaseMaterial3D.BlendMode;
   /**
    * Sets the strength of the clearcoat effect. Setting to `0` looks the same as disabling the clearcoat effect.
    */
@@ -114,21 +114,21 @@ declare class BaseMaterial3D extends Material {
   /**
    * Determines which side of the triangle to cull depending on whether the triangle faces towards or away from the camera.
    */
-  cull_mode: int;
+  cull_mode: _GDNativeEnums.BaseMaterial3D.CullMode;
   /** Determines when depth rendering takes place. See also {@link transparency}. */
-  depth_draw_mode: int;
+  depth_draw_mode: _GDNativeEnums.BaseMaterial3D.DepthDrawMode;
   /**
    * Determines which comparison operator is used when testing depth.
    * **Note:** Changing {@link depth_test} to a non-default value only has a visible effect when used on a transparent material, or a material that has {@link depth_draw_mode} set to {@link DEPTH_DRAW_DISABLED}.
    */
-  depth_test: int;
+  depth_test: _GDNativeEnums.BaseMaterial3D.DepthTest;
   /**
    * Texture that specifies the color of the detail overlay. {@link detail_albedo}'s alpha channel is used as a mask, even when the material is opaque. To use a dedicated texture as a mask, see {@link detail_mask}.
    * **Note:** {@link detail_albedo} is *not* modulated by {@link albedo_color}.
    */
   detail_albedo: Texture2D | null;
   /** Specifies how the {@link detail_albedo} should blend with the current `ALBEDO`. */
-  detail_blend_mode: int;
+  detail_blend_mode: _GDNativeEnums.BaseMaterial3D.BlendMode;
   /**
    * If `true`, enables the detail overlay. Detail is a second texture that gets mixed over the surface of the object based on {@link detail_mask} and {@link detail_albedo}'s alpha channel. This can be used to add variation to objects, or to blend between two different albedo/normal textures.
    */
@@ -143,9 +143,9 @@ declare class BaseMaterial3D extends Material {
    */
   detail_normal: Texture2D | null;
   /** Specifies whether to use `UV` or `UV2` for the detail layer. */
-  detail_uv_layer: int;
+  detail_uv_layer: _GDNativeEnums.BaseMaterial3D.DetailUV;
   /** The algorithm used for diffuse light scattering. */
-  diffuse_mode: int;
+  diffuse_mode: _GDNativeEnums.BaseMaterial3D.DiffuseMode;
   /** If `true`, the object receives no ambient light. */
   disable_ambient_light: boolean;
   /**
@@ -169,7 +169,7 @@ declare class BaseMaterial3D extends Material {
    */
   distance_fade_min_distance: float;
   /** Specifies which type of fade to use. Can be any of the {@link DistanceFadeMode}s. */
-  distance_fade_mode: int;
+  distance_fade_mode: _GDNativeEnums.BaseMaterial3D.DistanceFadeMode;
   /** The emitted light's color. See {@link emission_enabled}. */
   emission: Color;
   /**
@@ -185,7 +185,7 @@ declare class BaseMaterial3D extends Material {
   /** Use `UV2` to read from the {@link emission_texture}. */
   emission_on_uv2: boolean;
   /** Sets how {@link emission} interacts with {@link emission_texture}. Can either add or multiply. */
-  emission_operator: int;
+  emission_operator: _GDNativeEnums.BaseMaterial3D.EmissionOperator;
   /** Texture that specifies how much surface emits light at a given point. */
   emission_texture: Texture2D | null;
   /**
@@ -261,7 +261,7 @@ declare class BaseMaterial3D extends Material {
   /**
    * Specifies the channel of the {@link metallic_texture} in which the metallic information is stored. This is useful when you store the information for multiple effects in a single texture. For example if you stored metallic in the red channel, roughness in the blue, and ambient occlusion in the green you could reduce the number of textures you use.
    */
-  metallic_texture_channel: int;
+  metallic_texture_channel: _GDNativeEnums.BaseMaterial3D.TextureChannel;
   /** The width of the shape outline. */
   msdf_outline_size: float;
   /**
@@ -288,15 +288,23 @@ declare class BaseMaterial3D extends Material {
    */
   orm_texture: Texture2D | null;
   /**
-   * The number of horizontal frames in the particle sprite sheet. Only enabled when using {@link BILLBOARD_PARTICLES}. See {@link billboard_mode}.
+   * If `true`, enables `particles_anim_*` properties. The {@link ParticleProcessMaterial.anim_speed_min} or {@link CPUParticles3D.anim_speed_min} should also be set to a value bigger than zero for the animation to play.
+   * **Note:** For compatibility reasons, this property is ignored and always enabled when {@link billboard_mode} is set to {@link BILLBOARD_PARTICLES}.
+   */
+  particles_anim_enabled: boolean;
+  /**
+   * The number of horizontal frames in the particle sprite sheet.
+   * Only enabled when {@link particles_anim_enabled} is `true` or {@link billboard_mode} is set to {@link BILLBOARD_PARTICLES}.
    */
   particles_anim_h_frames: int;
   /**
-   * If `true`, particle animations are looped. Only enabled when using {@link BILLBOARD_PARTICLES}. See {@link billboard_mode}.
+   * If `true`, particle animations are looped.
+   * Only enabled when {@link particles_anim_enabled} is `true` or {@link billboard_mode} is set to {@link BILLBOARD_PARTICLES}.
    */
   particles_anim_loop: boolean;
   /**
-   * The number of vertical frames in the particle sprite sheet. Only enabled when using {@link BILLBOARD_PARTICLES}. See {@link billboard_mode}.
+   * The number of vertical frames in the particle sprite sheet.
+   * Only enabled when {@link particles_anim_enabled} is `true` or {@link billboard_mode} is set to {@link BILLBOARD_PARTICLES}.
    */
   particles_anim_v_frames: int;
   /** The point size in pixels. See {@link use_point_size}. */
@@ -323,7 +331,7 @@ declare class BaseMaterial3D extends Material {
   /**
    * Specifies the channel of the {@link refraction_texture} in which the refraction information is stored. This is useful when you store the information for multiple effects in a single texture. For example if you stored refraction in the red channel, roughness in the blue, and ambient occlusion in the green you could reduce the number of textures you use.
    */
-  refraction_texture_channel: int;
+  refraction_texture_channel: _GDNativeEnums.BaseMaterial3D.TextureChannel;
   /** Sets the strength of the rim lighting effect. */
   rim: float;
   /**
@@ -346,11 +354,11 @@ declare class BaseMaterial3D extends Material {
   /**
    * Specifies the channel of the {@link roughness_texture} in which the roughness information is stored. This is useful when you store the information for multiple effects in a single texture. For example if you stored metallic in the red channel, roughness in the blue, and ambient occlusion in the green you could reduce the number of textures you use.
    */
-  roughness_texture_channel: int;
+  roughness_texture_channel: _GDNativeEnums.BaseMaterial3D.TextureChannel;
   /**
    * Sets whether the shading takes place, per-pixel, per-vertex or unshaded. Per-vertex lighting is faster, making it the best choice for mobile applications, however it looks considerably worse than per-pixel. Unshaded rendering is the fastest, but disables all interactions with lights.
    */
-  shading_mode: int;
+  shading_mode: _GDNativeEnums.BaseMaterial3D.ShadingMode;
   /**
    * If `true`, enables the "shadow to opacity" render mode where lighting modifies the alpha so shadowed areas are opaque and non-shadowed areas are transparent. Useful for overlaying shadows onto a camera feed in AR.
    */
@@ -359,15 +367,15 @@ declare class BaseMaterial3D extends Material {
    * The method for rendering the specular blob.
    * **Note:** {@link specular_mode} only applies to the specular blob. It does not affect specular reflections from the sky, screen-space reflections, {@link VoxelGI}, SDFGI or {@link ReflectionProbe}s. To disable reflections from these sources as well, set {@link metallic_specular} to `0.0` instead.
    */
-  specular_mode: int;
+  specular_mode: _GDNativeEnums.BaseMaterial3D.SpecularMode;
   /** The primary color of the stencil effect. */
   stencil_color: Color;
   /** The comparison operator to use for stencil masking operations. */
-  stencil_compare: int;
+  stencil_compare: _GDNativeEnums.BaseMaterial3D.StencilCompare;
   /** The flags dictating how the stencil operation behaves. */
   stencil_flags: int;
   /** The stencil effect mode. */
-  stencil_mode: int;
+  stencil_mode: _GDNativeEnums.BaseMaterial3D.StencilMode;
   /** The outline thickness for {@link STENCIL_MODE_OUTLINE}. */
   stencil_outline_thickness: float;
   /** The stencil reference value (0-255). Typically a power of 2. */
@@ -409,7 +417,7 @@ declare class BaseMaterial3D extends Material {
    * Filter flags for the texture.
    * **Note:** {@link heightmap_texture} is always sampled with linear filtering, even if nearest-neighbor filtering is selected here. This is to ensure the heightmap effect looks as intended. If you need sharper height transitions between pixels, resize the heightmap texture in an image editor with nearest-neighbor filtering.
    */
-  texture_filter: int;
+  texture_filter: _GDNativeEnums.BaseMaterial3D.TextureFilter;
   /**
    * If `true`, the texture repeats when exceeding the texture's size. See {@link FLAG_USE_TEXTURE_REPEAT}.
    */
@@ -417,7 +425,7 @@ declare class BaseMaterial3D extends Material {
   /**
    * The material's transparency mode. Some transparency modes will disable shadow casting. Any transparency mode other than {@link TRANSPARENCY_DISABLED} has a greater performance impact compared to opaque rendering. See also {@link blend_mode}.
    */
-  transparency: int;
+  transparency: _GDNativeEnums.BaseMaterial3D.Transparency;
   /** If `true` use {@link fov_override} to override the {@link Camera3D}'s field of view angle. */
   use_fov_override: boolean;
   /**
@@ -490,8 +498,8 @@ declare class BaseMaterial3D extends Material {
   get_albedo(): Color;
   set_alpha_antialiasing_edge(value: float): void;
   get_alpha_antialiasing_edge(): float;
-  set_alpha_antialiasing(value: int): void;
-  get_alpha_antialiasing(): int;
+  set_alpha_antialiasing(value: _GDNativeEnums.BaseMaterial3D.AlphaAntiAliasing): void;
+  get_alpha_antialiasing(): _GDNativeEnums.BaseMaterial3D.AlphaAntiAliasing;
   set_alpha_hash_scale(value: float): void;
   get_alpha_hash_scale(): float;
   set_alpha_scissor_threshold(value: float): void;
@@ -500,44 +508,44 @@ declare class BaseMaterial3D extends Material {
   get_anisotropy(): float;
   set_ao_light_affect(value: float): void;
   get_ao_light_affect(): float;
-  set_ao_texture_channel(value: int): void;
-  get_ao_texture_channel(): int;
+  set_ao_texture_channel(value: _GDNativeEnums.BaseMaterial3D.TextureChannel): void;
+  get_ao_texture_channel(): _GDNativeEnums.BaseMaterial3D.TextureChannel;
   set_backlight(value: Color): void;
   get_backlight(): Color;
-  set_billboard_mode(value: int): void;
-  get_billboard_mode(): int;
-  set_blend_mode(value: int): void;
-  get_blend_mode(): int;
+  set_billboard_mode(value: _GDNativeEnums.BaseMaterial3D.BillboardMode): void;
+  get_billboard_mode(): _GDNativeEnums.BaseMaterial3D.BillboardMode;
+  set_blend_mode(value: _GDNativeEnums.BaseMaterial3D.BlendMode): void;
+  get_blend_mode(): _GDNativeEnums.BaseMaterial3D.BlendMode;
   set_clearcoat(value: float): void;
   get_clearcoat(): float;
   set_clearcoat_roughness(value: float): void;
   get_clearcoat_roughness(): float;
-  set_cull_mode(value: int): void;
-  get_cull_mode(): int;
-  set_depth_draw_mode(value: int): void;
-  get_depth_draw_mode(): int;
-  set_depth_test(value: int): void;
-  get_depth_test(): int;
-  set_detail_blend_mode(value: int): void;
-  get_detail_blend_mode(): int;
-  set_detail_uv(value: int): void;
-  get_detail_uv(): int;
-  set_diffuse_mode(value: int): void;
-  get_diffuse_mode(): int;
+  set_cull_mode(value: _GDNativeEnums.BaseMaterial3D.CullMode): void;
+  get_cull_mode(): _GDNativeEnums.BaseMaterial3D.CullMode;
+  set_depth_draw_mode(value: _GDNativeEnums.BaseMaterial3D.DepthDrawMode): void;
+  get_depth_draw_mode(): _GDNativeEnums.BaseMaterial3D.DepthDrawMode;
+  set_depth_test(value: _GDNativeEnums.BaseMaterial3D.DepthTest): void;
+  get_depth_test(): _GDNativeEnums.BaseMaterial3D.DepthTest;
+  set_detail_blend_mode(value: _GDNativeEnums.BaseMaterial3D.BlendMode): void;
+  get_detail_blend_mode(): _GDNativeEnums.BaseMaterial3D.BlendMode;
+  set_detail_uv(value: _GDNativeEnums.BaseMaterial3D.DetailUV): void;
+  get_detail_uv(): _GDNativeEnums.BaseMaterial3D.DetailUV;
+  set_diffuse_mode(value: _GDNativeEnums.BaseMaterial3D.DiffuseMode): void;
+  get_diffuse_mode(): _GDNativeEnums.BaseMaterial3D.DiffuseMode;
   set_distance_fade_max_distance(value: float): void;
   get_distance_fade_max_distance(): float;
   set_distance_fade_min_distance(value: float): void;
   get_distance_fade_min_distance(): float;
-  set_distance_fade(value: int): void;
-  get_distance_fade(): int;
+  set_distance_fade(value: _GDNativeEnums.BaseMaterial3D.DistanceFadeMode): void;
+  get_distance_fade(): _GDNativeEnums.BaseMaterial3D.DistanceFadeMode;
   set_emission(value: Color): void;
   get_emission(): Color;
   set_emission_energy_multiplier(value: float): void;
   get_emission_energy_multiplier(): float;
   set_emission_intensity(value: float): void;
   get_emission_intensity(): float;
-  set_emission_operator(value: int): void;
-  get_emission_operator(): int;
+  set_emission_operator(value: _GDNativeEnums.BaseMaterial3D.EmissionOperator): void;
+  get_emission_operator(): _GDNativeEnums.BaseMaterial3D.EmissionOperator;
   set_fov_override(value: float): void;
   get_fov_override(): float;
   set_grow_enabled(value: boolean): void;
@@ -560,8 +568,8 @@ declare class BaseMaterial3D extends Material {
   get_metallic(): float;
   set_specular(value: float): void;
   get_specular(): float;
-  set_metallic_texture_channel(value: int): void;
-  get_metallic_texture_channel(): int;
+  set_metallic_texture_channel(value: _GDNativeEnums.BaseMaterial3D.TextureChannel): void;
+  get_metallic_texture_channel(): _GDNativeEnums.BaseMaterial3D.TextureChannel;
   set_msdf_outline_size(value: float): void;
   get_msdf_outline_size(): float;
   set_msdf_pixel_range(value: float): void;
@@ -582,28 +590,28 @@ declare class BaseMaterial3D extends Material {
   is_proximity_fade_enabled(): boolean;
   set_refraction(value: float): void;
   get_refraction(): float;
-  set_refraction_texture_channel(value: int): void;
-  get_refraction_texture_channel(): int;
+  set_refraction_texture_channel(value: _GDNativeEnums.BaseMaterial3D.TextureChannel): void;
+  get_refraction_texture_channel(): _GDNativeEnums.BaseMaterial3D.TextureChannel;
   set_rim(value: float): void;
   get_rim(): float;
   set_rim_tint(value: float): void;
   get_rim_tint(): float;
   set_roughness(value: float): void;
   get_roughness(): float;
-  set_roughness_texture_channel(value: int): void;
-  get_roughness_texture_channel(): int;
-  set_shading_mode(value: int): void;
-  get_shading_mode(): int;
-  set_specular_mode(value: int): void;
-  get_specular_mode(): int;
+  set_roughness_texture_channel(value: _GDNativeEnums.BaseMaterial3D.TextureChannel): void;
+  get_roughness_texture_channel(): _GDNativeEnums.BaseMaterial3D.TextureChannel;
+  set_shading_mode(value: _GDNativeEnums.BaseMaterial3D.ShadingMode): void;
+  get_shading_mode(): _GDNativeEnums.BaseMaterial3D.ShadingMode;
+  set_specular_mode(value: _GDNativeEnums.BaseMaterial3D.SpecularMode): void;
+  get_specular_mode(): _GDNativeEnums.BaseMaterial3D.SpecularMode;
   set_stencil_effect_color(value: Color): void;
   get_stencil_effect_color(): Color;
-  set_stencil_compare(value: int): void;
-  get_stencil_compare(): int;
+  set_stencil_compare(value: _GDNativeEnums.BaseMaterial3D.StencilCompare): void;
+  get_stencil_compare(): _GDNativeEnums.BaseMaterial3D.StencilCompare;
   set_stencil_flags(value: int): void;
   get_stencil_flags(): int;
-  set_stencil_mode(value: int): void;
-  get_stencil_mode(): int;
+  set_stencil_mode(value: _GDNativeEnums.BaseMaterial3D.StencilMode): void;
+  get_stencil_mode(): _GDNativeEnums.BaseMaterial3D.StencilMode;
   set_stencil_effect_outline_thickness(value: float): void;
   get_stencil_effect_outline_thickness(): float;
   set_stencil_reference(value: int): void;
@@ -616,10 +624,10 @@ declare class BaseMaterial3D extends Material {
   get_transmittance_color(): Color;
   set_transmittance_depth(value: float): void;
   get_transmittance_depth(): float;
-  set_texture_filter(value: int): void;
-  get_texture_filter(): int;
-  set_transparency(value: int): void;
-  get_transparency(): int;
+  set_texture_filter(value: _GDNativeEnums.BaseMaterial3D.TextureFilter): void;
+  get_texture_filter(): _GDNativeEnums.BaseMaterial3D.TextureFilter;
+  set_transparency(value: _GDNativeEnums.BaseMaterial3D.Transparency): void;
+  get_transparency(): _GDNativeEnums.BaseMaterial3D.Transparency;
   set_uv1_offset(value: Vector3 | Vector3i): void;
   get_uv1_offset(): Vector3;
   set_uv1_scale(value: Vector3 | Vector3i): void;
@@ -636,386 +644,616 @@ declare class BaseMaterial3D extends Material {
   get_z_clip_scale(): float;
 
   /** Returns `true` if the specified `feature` is enabled. */
-  get_feature(feature: int): boolean;
+  get_feature(feature: _GDNativeEnums.BaseMaterial3D.Feature): boolean;
   /** Returns `true` if the specified `flag` is enabled. */
-  get_flag(flag: int): boolean;
+  get_flag(flag: _GDNativeEnums.BaseMaterial3D.Flags): boolean;
   /** Returns the {@link Texture2D} associated with the specified texture `param`. */
-  get_texture(param: int): Texture2D | null;
+  get_texture(param: _GDNativeEnums.BaseMaterial3D.TextureParam): Texture2D | null;
   /**
    * If `enable` is `true`, enables the specified `feature`. Many features that are available in {@link BaseMaterial3D} need to be enabled before use. This way, the cost for using the feature is only incurred when specified. Features can also be enabled by setting their corresponding property to `true`.
    */
-  set_feature(feature: int, enable: boolean): void;
+  set_feature(feature: _GDNativeEnums.BaseMaterial3D.Feature, enable: boolean): void;
   /**
    * If `enable` is `true`, enables the specified `flag`. Flags are optional behavior that can be turned on and off. Only one flag can be enabled at a time with this function, the flag enumerators cannot be bit-masked together to enable or disable multiple flags at once. Flags can also be enabled by setting their corresponding property to `true`.
    */
-  set_flag(flag: int, enable: boolean): void;
+  set_flag(flag: _GDNativeEnums.BaseMaterial3D.Flags, enable: boolean): void;
   /** Sets the texture for the slot specified by `param`. */
-  set_texture(param: int, texture: Texture2D): void;
+  set_texture(param: _GDNativeEnums.BaseMaterial3D.TextureParam, texture: Texture2D): void;
 
   // enum TextureParam
   /** Texture specifying per-pixel color. */
-  static readonly TEXTURE_ALBEDO: int;
+  static readonly TEXTURE_ALBEDO: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel metallic value. */
-  static readonly TEXTURE_METALLIC: int;
+  static readonly TEXTURE_METALLIC: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel roughness value. */
-  static readonly TEXTURE_ROUGHNESS: int;
+  static readonly TEXTURE_ROUGHNESS: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel emission color. */
-  static readonly TEXTURE_EMISSION: int;
+  static readonly TEXTURE_EMISSION: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel normal vector. */
-  static readonly TEXTURE_NORMAL: int;
+  static readonly TEXTURE_NORMAL: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel bent normal vector. */
-  static readonly TEXTURE_BENT_NORMAL: int;
+  static readonly TEXTURE_BENT_NORMAL: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel rim value. */
-  static readonly TEXTURE_RIM: int;
+  static readonly TEXTURE_RIM: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel clearcoat value. */
-  static readonly TEXTURE_CLEARCOAT: int;
+  static readonly TEXTURE_CLEARCOAT: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel flowmap direction for use with {@link anisotropy}. */
-  static readonly TEXTURE_FLOWMAP: int;
+  static readonly TEXTURE_FLOWMAP: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel ambient occlusion value. */
-  static readonly TEXTURE_AMBIENT_OCCLUSION: int;
+  static readonly TEXTURE_AMBIENT_OCCLUSION: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel height. */
-  static readonly TEXTURE_HEIGHTMAP: int;
+  static readonly TEXTURE_HEIGHTMAP: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel subsurface scattering. */
-  static readonly TEXTURE_SUBSURFACE_SCATTERING: int;
+  static readonly TEXTURE_SUBSURFACE_SCATTERING: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel transmittance for subsurface scattering. */
-  static readonly TEXTURE_SUBSURFACE_TRANSMITTANCE: int;
+  static readonly TEXTURE_SUBSURFACE_TRANSMITTANCE: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel backlight color. */
-  static readonly TEXTURE_BACKLIGHT: int;
+  static readonly TEXTURE_BACKLIGHT: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel refraction strength. */
-  static readonly TEXTURE_REFRACTION: int;
+  static readonly TEXTURE_REFRACTION: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel detail mask blending value. */
-  static readonly TEXTURE_DETAIL_MASK: int;
+  static readonly TEXTURE_DETAIL_MASK: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel detail color. */
-  static readonly TEXTURE_DETAIL_ALBEDO: int;
+  static readonly TEXTURE_DETAIL_ALBEDO: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture specifying per-pixel detail normal. */
-  static readonly TEXTURE_DETAIL_NORMAL: int;
+  static readonly TEXTURE_DETAIL_NORMAL: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Texture holding ambient occlusion, roughness, and metallic. */
-  static readonly TEXTURE_ORM: int;
+  static readonly TEXTURE_ORM: _GDNativeEnums.BaseMaterial3D.TextureParam;
   /** Represents the size of the {@link TextureParam} enum. */
-  static readonly TEXTURE_MAX: int;
+  static readonly TEXTURE_MAX: _GDNativeEnums.BaseMaterial3D.TextureParam;
   // enum TextureFilter
   /**
    * The texture filter reads from the nearest pixel only. This makes the texture look pixelated from up close, and grainy from a distance (due to mipmaps not being sampled).
    */
-  static readonly TEXTURE_FILTER_NEAREST: int;
+  static readonly TEXTURE_FILTER_NEAREST: _GDNativeEnums.BaseMaterial3D.TextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels. This makes the texture look smooth from up close, and grainy from a distance (due to mipmaps not being sampled).
    */
-  static readonly TEXTURE_FILTER_LINEAR: int;
+  static readonly TEXTURE_FILTER_LINEAR: _GDNativeEnums.BaseMaterial3D.TextureFilter;
   /**
    * The texture filter reads from the nearest pixel and blends between the nearest 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`). This makes the texture look pixelated from up close, and smooth from a distance.
    */
-  static readonly TEXTURE_FILTER_NEAREST_WITH_MIPMAPS: int;
+  static readonly TEXTURE_FILTER_NEAREST_WITH_MIPMAPS: _GDNativeEnums.BaseMaterial3D.TextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels and between the nearest 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`). This makes the texture look smooth from up close, and smooth from a distance.
    */
-  static readonly TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: int;
+  static readonly TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: _GDNativeEnums.BaseMaterial3D.TextureFilter;
   /**
    * The texture filter reads from the nearest pixel and blends between 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`) based on the angle between the surface and the camera view. This makes the texture look pixelated from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting {@link ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level}.
    */
-  static readonly TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC: int;
+  static readonly TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC: _GDNativeEnums.BaseMaterial3D.TextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels and blends between 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`) based on the angle between the surface and the camera view. This makes the texture look smooth from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting {@link ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level}.
    */
-  static readonly TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC: int;
+  static readonly TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC: _GDNativeEnums.BaseMaterial3D.TextureFilter;
   /** Represents the size of the {@link TextureFilter} enum. */
-  static readonly TEXTURE_FILTER_MAX: int;
+  static readonly TEXTURE_FILTER_MAX: _GDNativeEnums.BaseMaterial3D.TextureFilter;
   // enum DetailUV
   /** Use `UV` with the detail texture. */
-  static readonly DETAIL_UV_1: int;
+  static readonly DETAIL_UV_1: _GDNativeEnums.BaseMaterial3D.DetailUV;
   /** Use `UV2` with the detail texture. */
-  static readonly DETAIL_UV_2: int;
+  static readonly DETAIL_UV_2: _GDNativeEnums.BaseMaterial3D.DetailUV;
   // enum Transparency
   /** The material will not use transparency. This is the fastest to render. */
-  static readonly TRANSPARENCY_DISABLED: int;
+  static readonly TRANSPARENCY_DISABLED: _GDNativeEnums.BaseMaterial3D.Transparency;
   /**
    * The material will use the texture's alpha values for transparency. This is the slowest to render, and disables shadow casting.
    */
-  static readonly TRANSPARENCY_ALPHA: int;
+  static readonly TRANSPARENCY_ALPHA: _GDNativeEnums.BaseMaterial3D.Transparency;
   /**
-   * The material will cut off all values below a threshold, the rest will remain opaque. The opaque portions will be rendered in the depth prepass. This is faster to render than alpha blending, but slower than opaque rendering. This also supports casting shadows.
+   * The material will cut off all values below a threshold, the rest will remain opaque. The opaque portions will be rendered in the depth prepass. This is faster to render than alpha blending, but slower than opaque rendering. This also supports casting shadows. For textures using this mode see the `Preserve Alpha Test Coverage` option in the texture import settings to improve distant rendering and popping.
    */
-  static readonly TRANSPARENCY_ALPHA_SCISSOR: int;
+  static readonly TRANSPARENCY_ALPHA_SCISSOR: _GDNativeEnums.BaseMaterial3D.Transparency;
   /**
    * The material will cut off all values below a spatially-deterministic threshold, the rest will remain opaque. This is faster to render than alpha blending, but slower than opaque rendering. This also supports casting shadows. Alpha hashing is suited for hair rendering.
    */
-  static readonly TRANSPARENCY_ALPHA_HASH: int;
+  static readonly TRANSPARENCY_ALPHA_HASH: _GDNativeEnums.BaseMaterial3D.Transparency;
   /**
    * The material will use the texture's alpha value for transparency, but will discard fragments with an alpha of less than 0.99 during the depth prepass and fragments with an alpha less than 0.1 during the shadow pass. This also supports casting shadows.
    */
-  static readonly TRANSPARENCY_ALPHA_DEPTH_PRE_PASS: int;
+  static readonly TRANSPARENCY_ALPHA_DEPTH_PRE_PASS: _GDNativeEnums.BaseMaterial3D.Transparency;
   /** Represents the size of the {@link Transparency} enum. */
-  static readonly TRANSPARENCY_MAX: int;
+  static readonly TRANSPARENCY_MAX: _GDNativeEnums.BaseMaterial3D.Transparency;
   // enum ShadingMode
   /**
    * The object will not receive shadows. This is the fastest to render, but it disables all interactions with lights.
    */
-  static readonly SHADING_MODE_UNSHADED: int;
+  static readonly SHADING_MODE_UNSHADED: _GDNativeEnums.BaseMaterial3D.ShadingMode;
   /** The object will be shaded per pixel. Useful for realistic shading effects. */
-  static readonly SHADING_MODE_PER_PIXEL: int;
+  static readonly SHADING_MODE_PER_PIXEL: _GDNativeEnums.BaseMaterial3D.ShadingMode;
   /**
    * The object will be shaded per vertex. Useful when you want cheaper shaders and do not care about visual quality.
    */
-  static readonly SHADING_MODE_PER_VERTEX: int;
+  static readonly SHADING_MODE_PER_VERTEX: _GDNativeEnums.BaseMaterial3D.ShadingMode;
   /** Represents the size of the {@link ShadingMode} enum. */
-  static readonly SHADING_MODE_MAX: int;
+  static readonly SHADING_MODE_MAX: _GDNativeEnums.BaseMaterial3D.ShadingMode;
   // enum Feature
   /** Constant for setting {@link emission_enabled}. */
-  static readonly FEATURE_EMISSION: int;
+  static readonly FEATURE_EMISSION: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link normal_enabled}. */
-  static readonly FEATURE_NORMAL_MAPPING: int;
+  static readonly FEATURE_NORMAL_MAPPING: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link rim_enabled}. */
-  static readonly FEATURE_RIM: int;
+  static readonly FEATURE_RIM: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link clearcoat_enabled}. */
-  static readonly FEATURE_CLEARCOAT: int;
+  static readonly FEATURE_CLEARCOAT: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link anisotropy_enabled}. */
-  static readonly FEATURE_ANISOTROPY: int;
+  static readonly FEATURE_ANISOTROPY: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link ao_enabled}. */
-  static readonly FEATURE_AMBIENT_OCCLUSION: int;
+  static readonly FEATURE_AMBIENT_OCCLUSION: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link heightmap_enabled}. */
-  static readonly FEATURE_HEIGHT_MAPPING: int;
+  static readonly FEATURE_HEIGHT_MAPPING: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link subsurf_scatter_enabled}. */
-  static readonly FEATURE_SUBSURFACE_SCATTERING: int;
+  static readonly FEATURE_SUBSURFACE_SCATTERING: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link subsurf_scatter_transmittance_enabled}. */
-  static readonly FEATURE_SUBSURFACE_TRANSMITTANCE: int;
+  static readonly FEATURE_SUBSURFACE_TRANSMITTANCE: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link backlight_enabled}. */
-  static readonly FEATURE_BACKLIGHT: int;
+  static readonly FEATURE_BACKLIGHT: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link refraction_enabled}. */
-  static readonly FEATURE_REFRACTION: int;
+  static readonly FEATURE_REFRACTION: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link detail_enabled}. */
-  static readonly FEATURE_DETAIL: int;
+  static readonly FEATURE_DETAIL: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Constant for setting {@link bent_normal_enabled}. */
-  static readonly FEATURE_BENT_NORMAL_MAPPING: int;
+  static readonly FEATURE_BENT_NORMAL_MAPPING: _GDNativeEnums.BaseMaterial3D.Feature;
+  /** Constant for setting {@link particles_anim_enabled}. */
+  static readonly FEATURE_PARTICLES_ANIMATION: _GDNativeEnums.BaseMaterial3D.Feature;
   /** Represents the size of the {@link Feature} enum. */
-  static readonly FEATURE_MAX: int;
+  static readonly FEATURE_MAX: _GDNativeEnums.BaseMaterial3D.Feature;
   // enum BlendMode
   /**
    * Default blend mode. The color of the object is blended over the background based on the object's alpha value.
    */
-  static readonly BLEND_MODE_MIX: int;
+  static readonly BLEND_MODE_MIX: _GDNativeEnums.BaseMaterial3D.BlendMode;
   /** The color of the object is added to the background. */
-  static readonly BLEND_MODE_ADD: int;
+  static readonly BLEND_MODE_ADD: _GDNativeEnums.BaseMaterial3D.BlendMode;
   /** The color of the object is subtracted from the background. */
-  static readonly BLEND_MODE_SUB: int;
+  static readonly BLEND_MODE_SUB: _GDNativeEnums.BaseMaterial3D.BlendMode;
   /** The color of the object is multiplied by the background. */
-  static readonly BLEND_MODE_MUL: int;
+  static readonly BLEND_MODE_MUL: _GDNativeEnums.BaseMaterial3D.BlendMode;
   /**
    * The color of the object is added to the background and the alpha channel is used to mask out the background. This is effectively a hybrid of the blend mix and add modes, useful for effects like fire where you want the flame to add but the smoke to mix. By default, this works with unshaded materials using premultiplied textures. For shaded materials, use the `PREMUL_ALPHA_FACTOR` built-in so that lighting can be modulated as well.
    */
-  static readonly BLEND_MODE_PREMULT_ALPHA: int;
+  static readonly BLEND_MODE_PREMULT_ALPHA: _GDNativeEnums.BaseMaterial3D.BlendMode;
   // enum AlphaAntiAliasing
   /** Disables Alpha AntiAliasing for the material. */
-  static readonly ALPHA_ANTIALIASING_OFF: int;
+  static readonly ALPHA_ANTIALIASING_OFF: _GDNativeEnums.BaseMaterial3D.AlphaAntiAliasing;
   /** Enables AlphaToCoverage. Alpha values in the material are passed to the AntiAliasing sample mask. */
-  static readonly ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE: int;
+  static readonly ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE: _GDNativeEnums.BaseMaterial3D.AlphaAntiAliasing;
   /**
    * Enables AlphaToCoverage and forces all non-zero alpha values to `1`. Alpha values in the material are passed to the AntiAliasing sample mask.
    */
-  static readonly ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE_AND_TO_ONE: int;
+  static readonly ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE_AND_TO_ONE: _GDNativeEnums.BaseMaterial3D.AlphaAntiAliasing;
   // enum DepthDrawMode
   /**
    * Default depth draw mode. Depth is drawn only for opaque objects during the opaque prepass (if any) and during the opaque pass.
    */
-  static readonly DEPTH_DRAW_OPAQUE_ONLY: int;
+  static readonly DEPTH_DRAW_OPAQUE_ONLY: _GDNativeEnums.BaseMaterial3D.DepthDrawMode;
   /**
    * Objects will write to depth during the opaque and the transparent passes. Transparent objects that are close to the camera may obscure other transparent objects behind them.
    * **Note:** This does not influence whether transparent objects are included in the depth prepass or not. For that, see {@link Transparency}.
    */
-  static readonly DEPTH_DRAW_ALWAYS: int;
+  static readonly DEPTH_DRAW_ALWAYS: _GDNativeEnums.BaseMaterial3D.DepthDrawMode;
   /** Objects will not write their depth to the depth buffer, even during the depth prepass (if enabled). */
-  static readonly DEPTH_DRAW_DISABLED: int;
+  static readonly DEPTH_DRAW_DISABLED: _GDNativeEnums.BaseMaterial3D.DepthDrawMode;
   // enum DepthTest
   /** Depth test will discard the pixel if it is behind other pixels. */
-  static readonly DEPTH_TEST_DEFAULT: int;
+  static readonly DEPTH_TEST_DEFAULT: _GDNativeEnums.BaseMaterial3D.DepthTest;
   /** Depth test will discard the pixel if it is in front of other pixels. Useful for stencil effects. */
-  static readonly DEPTH_TEST_INVERTED: int;
+  static readonly DEPTH_TEST_INVERTED: _GDNativeEnums.BaseMaterial3D.DepthTest;
   // enum CullMode
   /**
    * Default cull mode. The back of the object is culled when not visible. Back face triangles will be culled when facing the camera. This results in only the front side of triangles being drawn. For closed-surface meshes, this means that only the exterior of the mesh will be visible.
    */
-  static readonly CULL_BACK: int;
+  static readonly CULL_BACK: _GDNativeEnums.BaseMaterial3D.CullMode;
   /**
    * Front face triangles will be culled when facing the camera. This results in only the back side of triangles being drawn. For closed-surface meshes, this means that the interior of the mesh will be drawn instead of the exterior.
    */
-  static readonly CULL_FRONT: int;
+  static readonly CULL_FRONT: _GDNativeEnums.BaseMaterial3D.CullMode;
   /** No face culling is performed; both the front face and back face will be visible. */
-  static readonly CULL_DISABLED: int;
+  static readonly CULL_DISABLED: _GDNativeEnums.BaseMaterial3D.CullMode;
   // enum Flags
   /**
    * Disables the depth test, so this object is drawn on top of all others drawn before it. This puts the object in the transparent draw pass where it is sorted based on distance to camera. Objects drawn after it in the draw order may cover it. This also disables writing to depth.
    */
-  static readonly FLAG_DISABLE_DEPTH_TEST: int;
+  static readonly FLAG_DISABLE_DEPTH_TEST: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Set `ALBEDO` to the per-vertex color specified in the mesh. */
-  static readonly FLAG_ALBEDO_FROM_VERTEX_COLOR: int;
+  static readonly FLAG_ALBEDO_FROM_VERTEX_COLOR: _GDNativeEnums.BaseMaterial3D.Flags;
   /**
    * Vertex colors are considered to be stored in nonlinear sRGB encoding and are converted to linear encoding during rendering. See also {@link vertex_color_is_srgb}.
    * **Note:** Only effective when using the Forward+ and Mobile rendering methods.
    */
-  static readonly FLAG_SRGB_VERTEX_COLOR: int;
+  static readonly FLAG_SRGB_VERTEX_COLOR: _GDNativeEnums.BaseMaterial3D.Flags;
   /**
    * Uses point size to alter the size of primitive points. Also changes the albedo texture lookup to use `POINT_COORD` instead of `UV`.
    */
-  static readonly FLAG_USE_POINT_SIZE: int;
+  static readonly FLAG_USE_POINT_SIZE: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Object is scaled by depth so that it always appears the same size on screen. */
-  static readonly FLAG_FIXED_SIZE: int;
+  static readonly FLAG_FIXED_SIZE: _GDNativeEnums.BaseMaterial3D.Flags;
   /**
    * Shader will keep the scale set for the mesh. Otherwise the scale is lost when billboarding. Only applies when {@link billboard_mode} is {@link BILLBOARD_ENABLED}.
    */
-  static readonly FLAG_BILLBOARD_KEEP_SCALE: int;
+  static readonly FLAG_BILLBOARD_KEEP_SCALE: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Use triplanar texture lookup for all texture lookups that would normally use `UV`. */
-  static readonly FLAG_UV1_USE_TRIPLANAR: int;
+  static readonly FLAG_UV1_USE_TRIPLANAR: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Use triplanar texture lookup for all texture lookups that would normally use `UV2`. */
-  static readonly FLAG_UV2_USE_TRIPLANAR: int;
+  static readonly FLAG_UV2_USE_TRIPLANAR: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Use triplanar texture lookup for all texture lookups that would normally use `UV`. */
-  static readonly FLAG_UV1_USE_WORLD_TRIPLANAR: int;
+  static readonly FLAG_UV1_USE_WORLD_TRIPLANAR: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Use triplanar texture lookup for all texture lookups that would normally use `UV2`. */
-  static readonly FLAG_UV2_USE_WORLD_TRIPLANAR: int;
+  static readonly FLAG_UV2_USE_WORLD_TRIPLANAR: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Use `UV2` coordinates to look up from the {@link ao_texture}. */
-  static readonly FLAG_AO_ON_UV2: int;
+  static readonly FLAG_AO_ON_UV2: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Use `UV2` coordinates to look up from the {@link emission_texture}. */
-  static readonly FLAG_EMISSION_ON_UV2: int;
+  static readonly FLAG_EMISSION_ON_UV2: _GDNativeEnums.BaseMaterial3D.Flags;
   /**
    * Forces the shader to convert albedo from nonlinear sRGB encoding to linear encoding. See also {@link albedo_texture_force_srgb}.
    */
-  static readonly FLAG_ALBEDO_TEXTURE_FORCE_SRGB: int;
+  static readonly FLAG_ALBEDO_TEXTURE_FORCE_SRGB: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Disables receiving shadows from other objects. */
-  static readonly FLAG_DONT_RECEIVE_SHADOWS: int;
+  static readonly FLAG_DONT_RECEIVE_SHADOWS: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Disables receiving ambient light. */
-  static readonly FLAG_DISABLE_AMBIENT_LIGHT: int;
+  static readonly FLAG_DISABLE_AMBIENT_LIGHT: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Enables the shadow to opacity feature. */
-  static readonly FLAG_USE_SHADOW_TO_OPACITY: int;
+  static readonly FLAG_USE_SHADOW_TO_OPACITY: _GDNativeEnums.BaseMaterial3D.Flags;
   /**
    * Enables the texture to repeat when UV coordinates are outside the 0-1 range. If using one of the linear filtering modes, this can result in artifacts at the edges of a texture when the sampler filters across the edges of the texture.
    */
-  static readonly FLAG_USE_TEXTURE_REPEAT: int;
+  static readonly FLAG_USE_TEXTURE_REPEAT: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Invert values read from a depth texture to convert them to height values (heightmap). */
-  static readonly FLAG_INVERT_HEIGHTMAP: int;
+  static readonly FLAG_INVERT_HEIGHTMAP: _GDNativeEnums.BaseMaterial3D.Flags;
   /**
    * Enables the skin mode for subsurface scattering which is used to improve the look of subsurface scattering when used for human skin.
    */
-  static readonly FLAG_SUBSURFACE_MODE_SKIN: int;
+  static readonly FLAG_SUBSURFACE_MODE_SKIN: _GDNativeEnums.BaseMaterial3D.Flags;
   /**
    * Enables parts of the shader required for {@link GPUParticles3D} trails to function. This also requires using a mesh with appropriate skinning, such as {@link RibbonTrailMesh} or {@link TubeTrailMesh}. Enabling this feature outside of materials used in {@link GPUParticles3D} meshes will break material rendering.
    */
-  static readonly FLAG_PARTICLE_TRAILS_MODE: int;
+  static readonly FLAG_PARTICLE_TRAILS_MODE: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Enables multichannel signed distance field rendering shader. */
-  static readonly FLAG_ALBEDO_TEXTURE_MSDF: int;
+  static readonly FLAG_ALBEDO_TEXTURE_MSDF: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Disables receiving depth-based or volumetric fog. */
-  static readonly FLAG_DISABLE_FOG: int;
+  static readonly FLAG_DISABLE_FOG: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Disables specular occlusion. */
-  static readonly FLAG_DISABLE_SPECULAR_OCCLUSION: int;
+  static readonly FLAG_DISABLE_SPECULAR_OCCLUSION: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Enables using {@link z_clip_scale}. */
-  static readonly FLAG_USE_Z_CLIP_SCALE: int;
+  static readonly FLAG_USE_Z_CLIP_SCALE: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Enables using {@link fov_override}. */
-  static readonly FLAG_USE_FOV_OVERRIDE: int;
+  static readonly FLAG_USE_FOV_OVERRIDE: _GDNativeEnums.BaseMaterial3D.Flags;
   /** Represents the size of the {@link Flags} enum. */
-  static readonly FLAG_MAX: int;
+  static readonly FLAG_MAX: _GDNativeEnums.BaseMaterial3D.Flags;
   // enum DiffuseMode
   /** Default diffuse scattering algorithm. */
-  static readonly DIFFUSE_BURLEY: int;
+  static readonly DIFFUSE_BURLEY: _GDNativeEnums.BaseMaterial3D.DiffuseMode;
   /** Diffuse scattering ignores roughness. */
-  static readonly DIFFUSE_LAMBERT: int;
+  static readonly DIFFUSE_LAMBERT: _GDNativeEnums.BaseMaterial3D.DiffuseMode;
   /** Extends Lambert to cover more than 90 degrees when roughness increases. */
-  static readonly DIFFUSE_LAMBERT_WRAP: int;
+  static readonly DIFFUSE_LAMBERT_WRAP: _GDNativeEnums.BaseMaterial3D.DiffuseMode;
   /** Uses a hard cut for lighting, with smoothing affected by roughness. */
-  static readonly DIFFUSE_TOON: int;
+  static readonly DIFFUSE_TOON: _GDNativeEnums.BaseMaterial3D.DiffuseMode;
   // enum SpecularMode
   /**
    * Default specular blob.
    * **Note:** Forward+ uses multiscattering for more accurate reflections, although the impact of multiscattering is more noticeable on rough metallic surfaces than on smooth, non-metallic surfaces.
    * **Note:** Mobile and Compatibility don't perform multiscattering for performance reasons. Instead, they perform single scattering, which means rough metallic surfaces may look slightly darker than intended.
    */
-  static readonly SPECULAR_SCHLICK_GGX: int;
+  static readonly SPECULAR_SCHLICK_GGX: _GDNativeEnums.BaseMaterial3D.SpecularMode;
   /** Toon blob which changes size based on roughness. */
-  static readonly SPECULAR_TOON: int;
+  static readonly SPECULAR_TOON: _GDNativeEnums.BaseMaterial3D.SpecularMode;
   /** No specular blob. This is slightly faster to render than other specular modes. */
-  static readonly SPECULAR_DISABLED: int;
+  static readonly SPECULAR_DISABLED: _GDNativeEnums.BaseMaterial3D.SpecularMode;
   // enum BillboardMode
   /** Billboard mode is disabled. */
-  static readonly BILLBOARD_DISABLED: int;
+  static readonly BILLBOARD_DISABLED: _GDNativeEnums.BaseMaterial3D.BillboardMode;
   /** The object's Z axis will always face the camera. */
-  static readonly BILLBOARD_ENABLED: int;
+  static readonly BILLBOARD_ENABLED: _GDNativeEnums.BaseMaterial3D.BillboardMode;
   /** The object's X axis will always face the camera. */
-  static readonly BILLBOARD_FIXED_Y: int;
+  static readonly BILLBOARD_FIXED_Y: _GDNativeEnums.BaseMaterial3D.BillboardMode;
   /**
    * Used for particle systems when assigned to {@link GPUParticles3D} and {@link CPUParticles3D} nodes (flipbook animation). Enables `particles_anim_*` properties.
    * The {@link ParticleProcessMaterial.anim_speed_min} or {@link CPUParticles3D.anim_speed_min} should also be set to a value bigger than zero for the animation to play.
+   * For animations without bilboarding, see {@link particles_anim_enabled}.
    */
-  static readonly BILLBOARD_PARTICLES: int;
+  static readonly BILLBOARD_PARTICLES: _GDNativeEnums.BaseMaterial3D.BillboardMode;
   // enum TextureChannel
   /** Used to read from the red channel of a texture. */
-  static readonly TEXTURE_CHANNEL_RED: int;
+  static readonly TEXTURE_CHANNEL_RED: _GDNativeEnums.BaseMaterial3D.TextureChannel;
   /** Used to read from the green channel of a texture. */
-  static readonly TEXTURE_CHANNEL_GREEN: int;
+  static readonly TEXTURE_CHANNEL_GREEN: _GDNativeEnums.BaseMaterial3D.TextureChannel;
   /** Used to read from the blue channel of a texture. */
-  static readonly TEXTURE_CHANNEL_BLUE: int;
+  static readonly TEXTURE_CHANNEL_BLUE: _GDNativeEnums.BaseMaterial3D.TextureChannel;
   /** Used to read from the alpha channel of a texture. */
-  static readonly TEXTURE_CHANNEL_ALPHA: int;
+  static readonly TEXTURE_CHANNEL_ALPHA: _GDNativeEnums.BaseMaterial3D.TextureChannel;
   /**
    * Used to read from the linear (non-perceptual) average of the red, green and blue channels of a texture.
    */
-  static readonly TEXTURE_CHANNEL_GRAYSCALE: int;
+  static readonly TEXTURE_CHANNEL_GRAYSCALE: _GDNativeEnums.BaseMaterial3D.TextureChannel;
   // enum EmissionOperator
   /** Adds the emission color to the color from the emission texture. */
-  static readonly EMISSION_OP_ADD: int;
+  static readonly EMISSION_OP_ADD: _GDNativeEnums.BaseMaterial3D.EmissionOperator;
   /** Multiplies the emission color by the color from the emission texture. */
-  static readonly EMISSION_OP_MULTIPLY: int;
+  static readonly EMISSION_OP_MULTIPLY: _GDNativeEnums.BaseMaterial3D.EmissionOperator;
   // enum DistanceFadeMode
   /** Do not use distance fade. */
-  static readonly DISTANCE_FADE_DISABLED: int;
+  static readonly DISTANCE_FADE_DISABLED: _GDNativeEnums.BaseMaterial3D.DistanceFadeMode;
   /**
    * Smoothly fades the object out based on each pixel's distance from the camera using the alpha channel.
    */
-  static readonly DISTANCE_FADE_PIXEL_ALPHA: int;
+  static readonly DISTANCE_FADE_PIXEL_ALPHA: _GDNativeEnums.BaseMaterial3D.DistanceFadeMode;
   /**
    * Smoothly fades the object out based on each pixel's distance from the camera using a dithering approach. Dithering discards pixels based on a set pattern to smoothly fade without enabling transparency. On certain hardware, this can be faster than {@link DISTANCE_FADE_PIXEL_ALPHA}.
    */
-  static readonly DISTANCE_FADE_PIXEL_DITHER: int;
+  static readonly DISTANCE_FADE_PIXEL_DITHER: _GDNativeEnums.BaseMaterial3D.DistanceFadeMode;
   /**
    * Smoothly fades the object out based on the object's distance from the camera using a dithering approach. Dithering discards pixels based on a set pattern to smoothly fade without enabling transparency. On certain hardware, this can be faster than {@link DISTANCE_FADE_PIXEL_ALPHA} and {@link DISTANCE_FADE_PIXEL_DITHER}.
    */
-  static readonly DISTANCE_FADE_OBJECT_DITHER: int;
+  static readonly DISTANCE_FADE_OBJECT_DITHER: _GDNativeEnums.BaseMaterial3D.DistanceFadeMode;
   // enum StencilMode
   /** Disables stencil operations. */
-  static readonly STENCIL_MODE_DISABLED: int;
+  static readonly STENCIL_MODE_DISABLED: _GDNativeEnums.BaseMaterial3D.StencilMode;
   /**
    * Stencil preset which applies an outline to the object.
    * **Note:** Requires a {@link Material.next_pass} material which will be automatically applied. Any manual changes made to {@link Material.next_pass} will be lost when the stencil properties are modified or the scene is reloaded. To safely apply a {@link Material.next_pass} material on a material that uses stencil presets, use {@link GeometryInstance3D.material_overlay} instead.
    */
-  static readonly STENCIL_MODE_OUTLINE: int;
+  static readonly STENCIL_MODE_OUTLINE: _GDNativeEnums.BaseMaterial3D.StencilMode;
   /**
    * Stencil preset which shows a silhouette of the object behind walls.
    * **Note:** Requires a {@link Material.next_pass} material which will be automatically applied. Any manual changes made to {@link Material.next_pass} will be lost when the stencil properties are modified or the scene is reloaded. To safely apply a {@link Material.next_pass} material on a material that uses stencil presets, use {@link GeometryInstance3D.material_overlay} instead.
    */
-  static readonly STENCIL_MODE_XRAY: int;
+  static readonly STENCIL_MODE_XRAY: _GDNativeEnums.BaseMaterial3D.StencilMode;
   /** Enables stencil operations without a preset. */
-  static readonly STENCIL_MODE_CUSTOM: int;
+  static readonly STENCIL_MODE_CUSTOM: _GDNativeEnums.BaseMaterial3D.StencilMode;
   // enum StencilFlags
   /**
    * The material will only be rendered where it passes a stencil comparison with existing stencil buffer values.
    */
-  static readonly STENCIL_FLAG_READ: int;
+  static readonly STENCIL_FLAG_READ: _GDNativeEnums.BaseMaterial3D.StencilFlags;
   /** The material will write the reference value to the stencil buffer where it passes the depth test. */
-  static readonly STENCIL_FLAG_WRITE: int;
+  static readonly STENCIL_FLAG_WRITE: _GDNativeEnums.BaseMaterial3D.StencilFlags;
   /** The material will write the reference value to the stencil buffer where it fails the depth test. */
-  static readonly STENCIL_FLAG_WRITE_DEPTH_FAIL: int;
+  static readonly STENCIL_FLAG_WRITE_DEPTH_FAIL: _GDNativeEnums.BaseMaterial3D.StencilFlags;
   // enum StencilCompare
   /** Always passes the stencil test. */
-  static readonly STENCIL_COMPARE_ALWAYS: int;
+  static readonly STENCIL_COMPARE_ALWAYS: _GDNativeEnums.BaseMaterial3D.StencilCompare;
   /** Passes the stencil test when the reference value is less than the existing stencil value. */
-  static readonly STENCIL_COMPARE_LESS: int;
+  static readonly STENCIL_COMPARE_LESS: _GDNativeEnums.BaseMaterial3D.StencilCompare;
   /** Passes the stencil test when the reference value is equal to the existing stencil value. */
-  static readonly STENCIL_COMPARE_EQUAL: int;
+  static readonly STENCIL_COMPARE_EQUAL: _GDNativeEnums.BaseMaterial3D.StencilCompare;
   /**
    * Passes the stencil test when the reference value is less than or equal to the existing stencil value.
    */
-  static readonly STENCIL_COMPARE_LESS_OR_EQUAL: int;
+  static readonly STENCIL_COMPARE_LESS_OR_EQUAL: _GDNativeEnums.BaseMaterial3D.StencilCompare;
   /** Passes the stencil test when the reference value is greater than the existing stencil value. */
-  static readonly STENCIL_COMPARE_GREATER: int;
+  static readonly STENCIL_COMPARE_GREATER: _GDNativeEnums.BaseMaterial3D.StencilCompare;
   /** Passes the stencil test when the reference value is not equal to the existing stencil value. */
-  static readonly STENCIL_COMPARE_NOT_EQUAL: int;
+  static readonly STENCIL_COMPARE_NOT_EQUAL: _GDNativeEnums.BaseMaterial3D.StencilCompare;
   /**
    * Passes the stencil test when the reference value is greater than or equal to the existing stencil value.
    */
-  static readonly STENCIL_COMPARE_GREATER_OR_EQUAL: int;
+  static readonly STENCIL_COMPARE_GREATER_OR_EQUAL: _GDNativeEnums.BaseMaterial3D.StencilCompare;
+  static readonly TextureParam: typeof _GDNativeEnums.BaseMaterial3D.TextureParam;
+  static readonly TextureFilter: typeof _GDNativeEnums.BaseMaterial3D.TextureFilter;
+  static readonly DetailUV: typeof _GDNativeEnums.BaseMaterial3D.DetailUV;
+  static readonly Transparency: typeof _GDNativeEnums.BaseMaterial3D.Transparency;
+  static readonly ShadingMode: typeof _GDNativeEnums.BaseMaterial3D.ShadingMode;
+  static readonly Feature: typeof _GDNativeEnums.BaseMaterial3D.Feature;
+  static readonly BlendMode: typeof _GDNativeEnums.BaseMaterial3D.BlendMode;
+  static readonly AlphaAntiAliasing: typeof _GDNativeEnums.BaseMaterial3D.AlphaAntiAliasing;
+  static readonly DepthDrawMode: typeof _GDNativeEnums.BaseMaterial3D.DepthDrawMode;
+  static readonly DepthTest: typeof _GDNativeEnums.BaseMaterial3D.DepthTest;
+  static readonly CullMode: typeof _GDNativeEnums.BaseMaterial3D.CullMode;
+  static readonly Flags: typeof _GDNativeEnums.BaseMaterial3D.Flags;
+  static readonly DiffuseMode: typeof _GDNativeEnums.BaseMaterial3D.DiffuseMode;
+  static readonly SpecularMode: typeof _GDNativeEnums.BaseMaterial3D.SpecularMode;
+  static readonly BillboardMode: typeof _GDNativeEnums.BaseMaterial3D.BillboardMode;
+  static readonly TextureChannel: typeof _GDNativeEnums.BaseMaterial3D.TextureChannel;
+  static readonly EmissionOperator: typeof _GDNativeEnums.BaseMaterial3D.EmissionOperator;
+  static readonly DistanceFadeMode: typeof _GDNativeEnums.BaseMaterial3D.DistanceFadeMode;
+  static readonly StencilMode: typeof _GDNativeEnums.BaseMaterial3D.StencilMode;
+  static readonly StencilFlags: typeof _GDNativeEnums.BaseMaterial3D.StencilFlags;
+  static readonly StencilCompare: typeof _GDNativeEnums.BaseMaterial3D.StencilCompare;
+  static readonly [__native_enum_qualifiers]: Record<"TextureParam" | "TextureFilter" | "DetailUV" | "Transparency" | "ShadingMode" | "Feature" | "BlendMode" | "AlphaAntiAliasing" | "DepthDrawMode" | "DepthTest" | "CullMode" | "Flags" | "DiffuseMode" | "SpecularMode" | "BillboardMode" | "TextureChannel" | "EmissionOperator" | "DistanceFadeMode" | "StencilMode" | "StencilFlags" | "StencilCompare" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface BaseMaterial3D extends _GDGetClassStaticProps<typeof BaseMaterial3D> {}
+
+declare namespace BaseMaterial3D {
+  export type TextureParam = _GDNativeEnums.BaseMaterial3D.TextureParam;
+  export type TextureFilter = _GDNativeEnums.BaseMaterial3D.TextureFilter;
+  export type DetailUV = _GDNativeEnums.BaseMaterial3D.DetailUV;
+  export type Transparency = _GDNativeEnums.BaseMaterial3D.Transparency;
+  export type ShadingMode = _GDNativeEnums.BaseMaterial3D.ShadingMode;
+  export type Feature = _GDNativeEnums.BaseMaterial3D.Feature;
+  export type BlendMode = _GDNativeEnums.BaseMaterial3D.BlendMode;
+  export type AlphaAntiAliasing = _GDNativeEnums.BaseMaterial3D.AlphaAntiAliasing;
+  export type DepthDrawMode = _GDNativeEnums.BaseMaterial3D.DepthDrawMode;
+  export type DepthTest = _GDNativeEnums.BaseMaterial3D.DepthTest;
+  export type CullMode = _GDNativeEnums.BaseMaterial3D.CullMode;
+  export type Flags = _GDNativeEnums.BaseMaterial3D.Flags;
+  export type DiffuseMode = _GDNativeEnums.BaseMaterial3D.DiffuseMode;
+  export type SpecularMode = _GDNativeEnums.BaseMaterial3D.SpecularMode;
+  export type BillboardMode = _GDNativeEnums.BaseMaterial3D.BillboardMode;
+  export type TextureChannel = _GDNativeEnums.BaseMaterial3D.TextureChannel;
+  export type EmissionOperator = _GDNativeEnums.BaseMaterial3D.EmissionOperator;
+  export type DistanceFadeMode = _GDNativeEnums.BaseMaterial3D.DistanceFadeMode;
+  export type StencilMode = _GDNativeEnums.BaseMaterial3D.StencilMode;
+  export type StencilFlags = _GDNativeEnums.BaseMaterial3D.StencilFlags;
+  export type StencilCompare = _GDNativeEnums.BaseMaterial3D.StencilCompare;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.BaseMaterial3D {
+  const enum TextureParam {
+    TEXTURE_ALBEDO = 0,
+    TEXTURE_METALLIC = 1,
+    TEXTURE_ROUGHNESS = 2,
+    TEXTURE_EMISSION = 3,
+    TEXTURE_NORMAL = 4,
+    TEXTURE_BENT_NORMAL = 18,
+    TEXTURE_RIM = 5,
+    TEXTURE_CLEARCOAT = 6,
+    TEXTURE_FLOWMAP = 7,
+    TEXTURE_AMBIENT_OCCLUSION = 8,
+    TEXTURE_HEIGHTMAP = 9,
+    TEXTURE_SUBSURFACE_SCATTERING = 10,
+    TEXTURE_SUBSURFACE_TRANSMITTANCE = 11,
+    TEXTURE_BACKLIGHT = 12,
+    TEXTURE_REFRACTION = 13,
+    TEXTURE_DETAIL_MASK = 14,
+    TEXTURE_DETAIL_ALBEDO = 15,
+    TEXTURE_DETAIL_NORMAL = 16,
+    TEXTURE_ORM = 17,
+    TEXTURE_MAX = 19,
+  }
+  const enum TextureFilter {
+    TEXTURE_FILTER_NEAREST = 0,
+    TEXTURE_FILTER_LINEAR = 1,
+    TEXTURE_FILTER_NEAREST_WITH_MIPMAPS = 2,
+    TEXTURE_FILTER_LINEAR_WITH_MIPMAPS = 3,
+    TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC = 4,
+    TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC = 5,
+    TEXTURE_FILTER_MAX = 6,
+  }
+  const enum DetailUV {
+    DETAIL_UV_1 = 0,
+    DETAIL_UV_2 = 1,
+  }
+  const enum Transparency {
+    TRANSPARENCY_DISABLED = 0,
+    TRANSPARENCY_ALPHA = 1,
+    TRANSPARENCY_ALPHA_SCISSOR = 2,
+    TRANSPARENCY_ALPHA_HASH = 3,
+    TRANSPARENCY_ALPHA_DEPTH_PRE_PASS = 4,
+    TRANSPARENCY_MAX = 5,
+  }
+  const enum ShadingMode {
+    SHADING_MODE_UNSHADED = 0,
+    SHADING_MODE_PER_PIXEL = 1,
+    SHADING_MODE_PER_VERTEX = 2,
+    SHADING_MODE_MAX = 3,
+  }
+  const enum Feature {
+    FEATURE_EMISSION = 0,
+    FEATURE_NORMAL_MAPPING = 1,
+    FEATURE_RIM = 2,
+    FEATURE_CLEARCOAT = 3,
+    FEATURE_ANISOTROPY = 4,
+    FEATURE_AMBIENT_OCCLUSION = 5,
+    FEATURE_HEIGHT_MAPPING = 6,
+    FEATURE_SUBSURFACE_SCATTERING = 7,
+    FEATURE_SUBSURFACE_TRANSMITTANCE = 8,
+    FEATURE_BACKLIGHT = 9,
+    FEATURE_REFRACTION = 10,
+    FEATURE_DETAIL = 11,
+    FEATURE_BENT_NORMAL_MAPPING = 12,
+    FEATURE_PARTICLES_ANIMATION = 13,
+    FEATURE_MAX = 14,
+  }
+  const enum BlendMode {
+    BLEND_MODE_MIX = 0,
+    BLEND_MODE_ADD = 1,
+    BLEND_MODE_SUB = 2,
+    BLEND_MODE_MUL = 3,
+    BLEND_MODE_PREMULT_ALPHA = 4,
+  }
+  const enum AlphaAntiAliasing {
+    ALPHA_ANTIALIASING_OFF = 0,
+    ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE = 1,
+    ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE_AND_TO_ONE = 2,
+  }
+  const enum DepthDrawMode {
+    DEPTH_DRAW_OPAQUE_ONLY = 0,
+    DEPTH_DRAW_ALWAYS = 1,
+    DEPTH_DRAW_DISABLED = 2,
+  }
+  const enum DepthTest {
+    DEPTH_TEST_DEFAULT = 0,
+    DEPTH_TEST_INVERTED = 1,
+  }
+  const enum CullMode {
+    CULL_BACK = 0,
+    CULL_FRONT = 1,
+    CULL_DISABLED = 2,
+  }
+  const enum Flags {
+    FLAG_DISABLE_DEPTH_TEST = 0,
+    FLAG_ALBEDO_FROM_VERTEX_COLOR = 1,
+    FLAG_SRGB_VERTEX_COLOR = 2,
+    FLAG_USE_POINT_SIZE = 3,
+    FLAG_FIXED_SIZE = 4,
+    FLAG_BILLBOARD_KEEP_SCALE = 5,
+    FLAG_UV1_USE_TRIPLANAR = 6,
+    FLAG_UV2_USE_TRIPLANAR = 7,
+    FLAG_UV1_USE_WORLD_TRIPLANAR = 8,
+    FLAG_UV2_USE_WORLD_TRIPLANAR = 9,
+    FLAG_AO_ON_UV2 = 10,
+    FLAG_EMISSION_ON_UV2 = 11,
+    FLAG_ALBEDO_TEXTURE_FORCE_SRGB = 12,
+    FLAG_DONT_RECEIVE_SHADOWS = 13,
+    FLAG_DISABLE_AMBIENT_LIGHT = 14,
+    FLAG_USE_SHADOW_TO_OPACITY = 15,
+    FLAG_USE_TEXTURE_REPEAT = 16,
+    FLAG_INVERT_HEIGHTMAP = 17,
+    FLAG_SUBSURFACE_MODE_SKIN = 18,
+    FLAG_PARTICLE_TRAILS_MODE = 19,
+    FLAG_ALBEDO_TEXTURE_MSDF = 20,
+    FLAG_DISABLE_FOG = 21,
+    FLAG_DISABLE_SPECULAR_OCCLUSION = 22,
+    FLAG_USE_Z_CLIP_SCALE = 23,
+    FLAG_USE_FOV_OVERRIDE = 24,
+    FLAG_MAX = 25,
+  }
+  const enum DiffuseMode {
+    DIFFUSE_BURLEY = 0,
+    DIFFUSE_LAMBERT = 1,
+    DIFFUSE_LAMBERT_WRAP = 2,
+    DIFFUSE_TOON = 3,
+  }
+  const enum SpecularMode {
+    SPECULAR_SCHLICK_GGX = 0,
+    SPECULAR_TOON = 1,
+    SPECULAR_DISABLED = 2,
+  }
+  const enum BillboardMode {
+    BILLBOARD_DISABLED = 0,
+    BILLBOARD_ENABLED = 1,
+    BILLBOARD_FIXED_Y = 2,
+    BILLBOARD_PARTICLES = 3,
+  }
+  const enum TextureChannel {
+    TEXTURE_CHANNEL_RED = 0,
+    TEXTURE_CHANNEL_GREEN = 1,
+    TEXTURE_CHANNEL_BLUE = 2,
+    TEXTURE_CHANNEL_ALPHA = 3,
+    TEXTURE_CHANNEL_GRAYSCALE = 4,
+  }
+  const enum EmissionOperator {
+    EMISSION_OP_ADD = 0,
+    EMISSION_OP_MULTIPLY = 1,
+  }
+  const enum DistanceFadeMode {
+    DISTANCE_FADE_DISABLED = 0,
+    DISTANCE_FADE_PIXEL_ALPHA = 1,
+    DISTANCE_FADE_PIXEL_DITHER = 2,
+    DISTANCE_FADE_OBJECT_DITHER = 3,
+  }
+  const enum StencilMode {
+    STENCIL_MODE_DISABLED = 0,
+    STENCIL_MODE_OUTLINE = 1,
+    STENCIL_MODE_XRAY = 2,
+    STENCIL_MODE_CUSTOM = 3,
+  }
+  const enum StencilFlags {
+    STENCIL_FLAG_READ = 1,
+    STENCIL_FLAG_WRITE = 2,
+    STENCIL_FLAG_WRITE_DEPTH_FAIL = 4,
+  }
+  const enum StencilCompare {
+    STENCIL_COMPARE_ALWAYS = 0,
+    STENCIL_COMPARE_LESS = 1,
+    STENCIL_COMPARE_EQUAL = 2,
+    STENCIL_COMPARE_LESS_OR_EQUAL = 3,
+    STENCIL_COMPARE_GREATER = 4,
+    STENCIL_COMPARE_NOT_EQUAL = 5,
+    STENCIL_COMPARE_GREATER_OR_EQUAL = 6,
+  }
 }

@@ -41,7 +41,13 @@ declare class GridMap extends Node3D {
   /**
    * Show or hide the {@link GridMap}'s collision shapes. If set to {@link DEBUG_VISIBILITY_MODE_DEFAULT}, this depends on the show collision debug settings.
    */
-  collision_visibility_mode: int;
+  collision_visibility_mode: _GDNativeEnums.GridMap.DebugVisibilityMode;
+  /**
+   * The {@link Color} used for rendering octant debug visuals when {@link debug_show_octants} is enabled.
+   */
+  debug_octant_color: Color;
+  /** If `true`, shows debug visuals for octants. */
+  debug_show_octants: boolean;
   /** The assigned {@link MeshLibrary}. */
   mesh_library: MeshLibrary | null;
   /** Overrides the default friction and bounce physics properties for the whole {@link GridMap}. */
@@ -66,8 +72,12 @@ declare class GridMap extends Node3D {
   get_collision_mask(): int;
   set_collision_priority(value: float): void;
   get_collision_priority(): float;
-  set_collision_visibility_mode(value: int): void;
-  get_collision_visibility_mode(): int;
+  set_collision_visibility_mode(value: _GDNativeEnums.GridMap.DebugVisibilityMode): void;
+  get_collision_visibility_mode(): _GDNativeEnums.GridMap.DebugVisibilityMode;
+  set_debug_octant_color(value: Color): void;
+  get_debug_octant_color(): Color;
+  set_debug_show_octants(value: boolean): void;
+  get_debug_show_octants(): boolean;
   set_mesh_library(value: MeshLibrary | null): void;
   get_mesh_library(): MeshLibrary | null;
   set_physics_material(value: PhysicsMaterial | null): void;
@@ -159,7 +169,7 @@ declare class GridMap extends Node3D {
    */
   make_baked_meshes(gen_lightmap_uv?: boolean, lightmap_uv_texel_size?: float): void;
   /**
-   * Returns the position of a grid cell in the GridMap's local coordinate space. To convert the returned value into global coordinates, use {@link Node3D.to_global}. See also {@link local_to_map}.
+   * Returns the position of a grid cell in the GridMap's local coordinate space. The returned position is centered according to the values of {@link cell_center_x}, {@link cell_center_y}, and {@link cell_center_z}. To convert the returned value into global coordinates, use {@link Node3D.to_global}. See also {@link local_to_map}.
    */
   map_to_local(map_position: Vector3i | Vector3): Vector3;
   /** This method does nothing. */
@@ -192,14 +202,39 @@ declare class GridMap extends Node3D {
   /**
    * Hide the collisions debug shapes in the editor, and use the debug settings to determine their visibility in game (i.e. {@link SceneTree.debug_collisions_hint} or {@link SceneTree.debug_navigation_hint}).
    */
-  static readonly DEBUG_VISIBILITY_MODE_DEFAULT: int;
+  static readonly DEBUG_VISIBILITY_MODE_DEFAULT: _GDNativeEnums.GridMap.DebugVisibilityMode;
   /** Always show the collisions debug shapes. */
-  static readonly DEBUG_VISIBILITY_MODE_FORCE_SHOW: int;
+  static readonly DEBUG_VISIBILITY_MODE_FORCE_SHOW: _GDNativeEnums.GridMap.DebugVisibilityMode;
   /** Always hide the collisions debug shapes. */
-  static readonly DEBUG_VISIBILITY_MODE_FORCE_HIDE: int;
+  static readonly DEBUG_VISIBILITY_MODE_FORCE_HIDE: _GDNativeEnums.GridMap.DebugVisibilityMode;
+  static readonly DebugVisibilityMode: typeof _GDNativeEnums.GridMap.DebugVisibilityMode;
+  static readonly [__native_enum_qualifiers]: Record<"DebugVisibilityMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 
   /**
    * Invalid cell item that can be used in {@link set_cell_item} to clear cells (or represent an empty cell in {@link get_cell_item}).
    */
   static readonly INVALID_CELL_ITEM: int;
+}
+
+declare interface GridMap extends _GDGetClassStaticProps<typeof GridMap> {}
+
+declare namespace GridMap {
+  export type DebugVisibilityMode = _GDNativeEnums.GridMap.DebugVisibilityMode;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.GridMap {
+  const enum DebugVisibilityMode {
+    DEBUG_VISIBILITY_MODE_DEFAULT = 0,
+    DEBUG_VISIBILITY_MODE_FORCE_SHOW = 1,
+    DEBUG_VISIBILITY_MODE_FORCE_HIDE = 2,
+  }
 }

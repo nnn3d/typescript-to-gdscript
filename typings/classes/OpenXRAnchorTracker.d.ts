@@ -14,3 +14,9 @@ declare class OpenXRAnchorTracker extends OpenXRSpatialEntityTracker {
   /** Emitted when the UUID for this anchor was changed. */
   uuid_changed: Signal<[]>;
 }
+
+declare namespace OpenXRAnchorTracker {
+  export type EntityTrackingState = _GDNativeEnums.OpenXRSpatialEntityTracker.EntityTrackingState;
+  export type TrackerHand = _GDNativeEnums.XRPositionalTracker.TrackerHand;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -68,7 +68,7 @@ declare interface Function {
    * Returns `true` if this {@link Callable} is a custom callable. Custom callables are used:
    * - for binding/unbinding arguments (see {@link bind} and {@link unbind});
    * - for representing methods of built-in {@link Variant} types (see {@link create});
-   * - for representing global, lambda, and RPC functions in GDScript;
+   * - for representing global and lambda functions in GDScript;
    * - for other purposes in the core, GDExtension, and C#.
    */
   is_custom(): boolean;

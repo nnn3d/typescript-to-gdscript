@@ -9,7 +9,7 @@ declare class RigidBody3D extends PhysicsBody3D {
    */
   angular_damp: float;
   /** Defines how {@link angular_damp} is applied. */
-  angular_damp_mode: int;
+  angular_damp_mode: _GDNativeEnums.RigidBody3D.DampMode;
   /** The RigidBody3D's rotational velocity in *radians* per second. */
   angular_velocity: Vector3;
   /** If `true`, the body can enter sleep mode when there is no movement. See {@link sleeping}. */
@@ -20,7 +20,7 @@ declare class RigidBody3D extends PhysicsBody3D {
    */
   center_of_mass: Vector3;
   /** Defines the way the body's center of mass is set. */
-  center_of_mass_mode: int;
+  center_of_mass_mode: _GDNativeEnums.RigidBody3D.CenterOfMassMode;
   /**
    * The body's total constant positional forces applied during each physics update.
    * See {@link add_constant_force} and {@link add_constant_central_force}.
@@ -56,7 +56,7 @@ declare class RigidBody3D extends PhysicsBody3D {
    * The body's freeze mode. Determines the body's behavior when {@link freeze} is `true`.
    * **Note:** For a body that is always frozen, use {@link StaticBody3D} or {@link AnimatableBody3D} instead.
    */
-  freeze_mode: int;
+  freeze_mode: _GDNativeEnums.RigidBody3D.FreezeMode;
   /**
    * This is multiplied by {@link ProjectSettings.physics/3d/default_gravity} to produce this body's gravity. For example, a value of `1.0` will apply normal gravity, `2.0` will apply double the gravity, and `0.5` will apply half the gravity to this body.
    */
@@ -73,7 +73,7 @@ declare class RigidBody3D extends PhysicsBody3D {
    */
   linear_damp: float;
   /** Defines how {@link linear_damp} is applied. */
-  linear_damp_mode: int;
+  linear_damp_mode: _GDNativeEnums.RigidBody3D.DampMode;
   /**
    * The body's linear velocity in units per second. Can be used sporadically, but **don't set this every frame**, because physics may run in another thread and runs at a different granularity. Use {@link _integrate_forces} as your process loop for precise control of the body state.
    */
@@ -98,16 +98,16 @@ declare class RigidBody3D extends PhysicsBody3D {
   sleeping: boolean;
   set_angular_damp(value: float): void;
   get_angular_damp(): float;
-  set_angular_damp_mode(value: int): void;
-  get_angular_damp_mode(): int;
+  set_angular_damp_mode(value: _GDNativeEnums.RigidBody3D.DampMode): void;
+  get_angular_damp_mode(): _GDNativeEnums.RigidBody3D.DampMode;
   set_angular_velocity(value: Vector3 | Vector3i): void;
   get_angular_velocity(): Vector3;
   set_can_sleep(value: boolean): void;
   is_able_to_sleep(): boolean;
   set_center_of_mass(value: Vector3 | Vector3i): void;
   get_center_of_mass(): Vector3;
-  set_center_of_mass_mode(value: int): void;
-  get_center_of_mass_mode(): int;
+  set_center_of_mass_mode(value: _GDNativeEnums.RigidBody3D.CenterOfMassMode): void;
+  get_center_of_mass_mode(): _GDNativeEnums.RigidBody3D.CenterOfMassMode;
   set_constant_force(value: Vector3 | Vector3i): void;
   get_constant_force(): Vector3;
   set_constant_torque(value: Vector3 | Vector3i): void;
@@ -120,16 +120,16 @@ declare class RigidBody3D extends PhysicsBody3D {
   is_using_custom_integrator(): boolean;
   set_freeze_enabled(value: boolean): void;
   is_freeze_enabled(): boolean;
-  set_freeze_mode(value: int): void;
-  get_freeze_mode(): int;
+  set_freeze_mode(value: _GDNativeEnums.RigidBody3D.FreezeMode): void;
+  get_freeze_mode(): _GDNativeEnums.RigidBody3D.FreezeMode;
   set_gravity_scale(value: float): void;
   get_gravity_scale(): float;
   set_inertia(value: Vector3 | Vector3i): void;
   get_inertia(): Vector3;
   set_linear_damp(value: float): void;
   get_linear_damp(): float;
-  set_linear_damp_mode(value: int): void;
-  get_linear_damp_mode(): int;
+  set_linear_damp_mode(value: _GDNativeEnums.RigidBody3D.DampMode): void;
+  get_linear_damp_mode(): _GDNativeEnums.RigidBody3D.DampMode;
   set_linear_velocity(value: Vector3 | Vector3i): void;
   get_linear_velocity(): Vector3;
   set_lock_rotation_enabled(value: boolean): void;
@@ -209,6 +209,18 @@ declare class RigidBody3D extends PhysicsBody3D {
    */
   get_inverse_inertia_tensor(): Basis;
   /**
+   * Returns the body's velocity at the given relative position.
+   * `local_position` is the offset from the body origin in global coordinates.
+   * See also {@link get_velocity_at_position}.
+   */
+  get_velocity_at_local_position(local_position: Vector3 | Vector3i): Vector3;
+  /**
+   * Returns the body's velocity at the given global position.
+   * This is equivalent to `get_velocity_at_local_position(global_point - global_position)`.
+   * See also {@link get_velocity_at_local_position}.
+   */
+  get_velocity_at_position(global_point: Vector3 | Vector3i): Vector3;
+  /**
    * Sets an axis velocity. The velocity in the given vector axis will be set as the given vector length. This is useful for jumping behavior.
    */
   set_axis_velocity(axis_velocity: Vector3 | Vector3i): void;
@@ -249,23 +261,60 @@ declare class RigidBody3D extends PhysicsBody3D {
   /**
    * Static body freeze mode (default). The body is not affected by gravity and forces. It can be only moved by user code and doesn't collide with other bodies along its path.
    */
-  static readonly FREEZE_MODE_STATIC: int;
+  static readonly FREEZE_MODE_STATIC: _GDNativeEnums.RigidBody3D.FreezeMode;
   /**
    * Kinematic body freeze mode. Similar to {@link FREEZE_MODE_STATIC}, but collides with other bodies along its path when moved. Useful for a frozen body that needs to be animated.
    */
-  static readonly FREEZE_MODE_KINEMATIC: int;
+  static readonly FREEZE_MODE_KINEMATIC: _GDNativeEnums.RigidBody3D.FreezeMode;
   // enum CenterOfMassMode
   /**
    * In this mode, the body's center of mass is calculated automatically based on its shapes. This assumes that the shapes' origins are also their center of mass.
    */
-  static readonly CENTER_OF_MASS_MODE_AUTO: int;
+  static readonly CENTER_OF_MASS_MODE_AUTO: _GDNativeEnums.RigidBody3D.CenterOfMassMode;
   /**
    * In this mode, the body's center of mass is set through {@link center_of_mass}. Defaults to the body's origin position.
    */
-  static readonly CENTER_OF_MASS_MODE_CUSTOM: int;
+  static readonly CENTER_OF_MASS_MODE_CUSTOM: _GDNativeEnums.RigidBody3D.CenterOfMassMode;
   // enum DampMode
   /** In this mode, the body's damping value is added to any value set in areas or the default value. */
-  static readonly DAMP_MODE_COMBINE: int;
+  static readonly DAMP_MODE_COMBINE: _GDNativeEnums.RigidBody3D.DampMode;
   /** In this mode, the body's damping value replaces any value set in areas or the default value. */
-  static readonly DAMP_MODE_REPLACE: int;
+  static readonly DAMP_MODE_REPLACE: _GDNativeEnums.RigidBody3D.DampMode;
+  static readonly FreezeMode: typeof _GDNativeEnums.RigidBody3D.FreezeMode;
+  static readonly CenterOfMassMode: typeof _GDNativeEnums.RigidBody3D.CenterOfMassMode;
+  static readonly DampMode: typeof _GDNativeEnums.RigidBody3D.DampMode;
+  static readonly [__native_enum_qualifiers]: Record<"FreezeMode" | "CenterOfMassMode" | "DampMode" | "DisableMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface RigidBody3D extends _GDGetClassStaticProps<typeof RigidBody3D> {}
+
+declare namespace RigidBody3D {
+  export type FreezeMode = _GDNativeEnums.RigidBody3D.FreezeMode;
+  export type CenterOfMassMode = _GDNativeEnums.RigidBody3D.CenterOfMassMode;
+  export type DampMode = _GDNativeEnums.RigidBody3D.DampMode;
+  export type DisableMode = _GDNativeEnums.CollisionObject3D.DisableMode;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.RigidBody3D {
+  const enum FreezeMode {
+    FREEZE_MODE_STATIC = 0,
+    FREEZE_MODE_KINEMATIC = 1,
+  }
+  const enum CenterOfMassMode {
+    CENTER_OF_MASS_MODE_AUTO = 0,
+    CENTER_OF_MASS_MODE_CUSTOM = 1,
+  }
+  const enum DampMode {
+    DAMP_MODE_COMBINE = 0,
+    DAMP_MODE_REPLACE = 1,
+  }
 }

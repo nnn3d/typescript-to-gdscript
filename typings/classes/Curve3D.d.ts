@@ -147,3 +147,8 @@ declare class Curve3D extends Resource {
    */
   tessellate_even_length(max_stages?: int, tolerance_length?: float): PackedVector3Array;
 }
+
+declare namespace Curve3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

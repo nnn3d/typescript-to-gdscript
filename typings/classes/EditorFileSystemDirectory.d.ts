@@ -40,3 +40,7 @@ declare class EditorFileSystemDirectory extends GodotObject {
   /** Returns the number of subdirectories in this directory. */
   get_subdir_count(): int;
 }
+
+declare namespace EditorFileSystemDirectory {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

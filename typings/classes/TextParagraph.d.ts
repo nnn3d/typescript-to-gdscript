@@ -4,7 +4,7 @@
 /** Holds a paragraph of text. */
 declare class TextParagraph extends RefCounted {
   /** Paragraph horizontal alignment. */
-  alignment: int;
+  alignment: HorizontalAlignment;
   /** Line breaking rules. For more info see {@link TextServer}. */
   break_flags: int;
   /**
@@ -12,7 +12,7 @@ declare class TextParagraph extends RefCounted {
    */
   custom_punctuation: string;
   /** Text writing direction. */
-  direction: int;
+  direction: _GDNativeEnums.TextServer.Direction;
   /** Ellipsis character used for text clipping. */
   ellipsis_char: string;
   /** Line fill alignment rules. */
@@ -24,23 +24,23 @@ declare class TextParagraph extends RefCounted {
   /** Limits the lines of text shown. */
   max_lines_visible: int;
   /** Text orientation. */
-  orientation: int;
+  orientation: _GDNativeEnums.TextServer.Orientation;
   /** If set to `true` text will display control characters. */
   preserve_control: boolean;
   /** If set to `true` text will display invalid characters. */
   preserve_invalid: boolean;
   /** The clipping behavior when the text exceeds the paragraph's set width. */
-  text_overrun_behavior: int;
+  text_overrun_behavior: _GDNativeEnums.TextServer.OverrunBehavior;
   /** Paragraph width. */
   width: float;
-  set_alignment(value: int): void;
-  get_alignment(): int;
+  set_alignment(value: HorizontalAlignment): void;
+  get_alignment(): HorizontalAlignment;
   set_break_flags(value: int): void;
   get_break_flags(): int;
   set_custom_punctuation(value: string | NodePath): void;
   get_custom_punctuation(): string;
-  set_direction(value: int): void;
-  get_direction(): int;
+  set_direction(value: _GDNativeEnums.TextServer.Direction): void;
+  get_direction(): _GDNativeEnums.TextServer.Direction;
   set_ellipsis_char(value: string | NodePath): void;
   get_ellipsis_char(): string;
   set_justification_flags(value: int): void;
@@ -49,21 +49,21 @@ declare class TextParagraph extends RefCounted {
   get_line_spacing(): float;
   set_max_lines_visible(value: int): void;
   get_max_lines_visible(): int;
-  set_orientation(value: int): void;
-  get_orientation(): int;
+  set_orientation(value: _GDNativeEnums.TextServer.Orientation): void;
+  get_orientation(): _GDNativeEnums.TextServer.Orientation;
   set_preserve_control(value: boolean): void;
   get_preserve_control(): boolean;
   set_preserve_invalid(value: boolean): void;
   get_preserve_invalid(): boolean;
-  set_text_overrun_behavior(value: int): void;
-  get_text_overrun_behavior(): int;
+  set_text_overrun_behavior(value: _GDNativeEnums.TextServer.OverrunBehavior): void;
+  get_text_overrun_behavior(): _GDNativeEnums.TextServer.OverrunBehavior;
   set_width(value: float): void;
   get_width(): float;
 
   /**
    * Adds inline object to the text buffer, `key` must be unique. In the text, object is represented as `length` object replacement characters.
    */
-  add_object(key: unknown, size: Vector2 | Vector2i, inline_align: int, length?: int, baseline?: float): boolean;
+  add_object(key: unknown, size: Vector2 | Vector2i, inline_align?: InlineAlignment, length?: int, baseline?: float): boolean;
   /** Adds text span and font to draw it. */
   add_string(text: string | NodePath, font: Font, font_size: int, language?: string | NodePath, meta?: unknown): boolean;
   /** Clears text paragraph (removes text and inline objects). */
@@ -103,7 +103,7 @@ declare class TextParagraph extends RefCounted {
   /** Returns drop cap bounding box size. */
   get_dropcap_size(): Vector2;
   /** Returns the text writing direction inferred by the BiDi algorithm. */
-  get_inferred_direction(): int;
+  get_inferred_direction(): _GDNativeEnums.TextServer.Direction;
   /**
    * Returns the text line ascent (number of pixels above the baseline for horizontal layout or to the left of baseline for vertical).
    */
@@ -145,7 +145,7 @@ declare class TextParagraph extends RefCounted {
    */
   hit_test(coords: Vector2 | Vector2i): int;
   /** Sets new size and alignment of embedded object. */
-  resize_object(key: unknown, size: Vector2 | Vector2i, inline_align: int, baseline?: float): boolean;
+  resize_object(key: unknown, size: Vector2 | Vector2i, inline_align?: InlineAlignment, baseline?: float): boolean;
   /**
    * Overrides BiDi for the structured text.
    * Override ranges should cover full source text without overlaps. BiDi algorithm will be used on each range separately.
@@ -157,4 +157,8 @@ declare class TextParagraph extends RefCounted {
   set_dropcap(text: string | NodePath, font: Font, font_size: int, dropcap_margins?: Rect2 | Rect2i, language?: string | NodePath): boolean;
   /** Aligns paragraph to the given tab-stops. */
   tab_align(tab_stops: PackedFloat32Array | Array<unknown>): void;
+}
+
+declare namespace TextParagraph {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

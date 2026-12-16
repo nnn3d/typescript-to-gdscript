@@ -62,7 +62,7 @@ declare class ParticleProcessMaterial extends Material {
    * **Note:** 3D Particles can only collide with {@link GPUParticlesCollision3D} nodes, not {@link PhysicsBody3D} nodes. To make particles collide with various objects, you can add {@link GPUParticlesCollision3D} nodes as children of {@link PhysicsBody3D} nodes. In 3D, collisions only occur within the area defined by the {@link GPUParticles3D} node's {@link GPUParticles3D.visibility_aabb}.
    * **Note:** 2D Particles can only collide with {@link LightOccluder2D} nodes, not {@link PhysicsBody2D} nodes.
    */
-  collision_mode: int;
+  collision_mode: _GDNativeEnums.ParticleProcessMaterial.CollisionMode;
   /**
    * If `true`, {@link GPUParticles3D.collision_base_size} is multiplied by the particle's effective scale (see {@link scale_min}, {@link scale_max}, {@link scale_curve}, and {@link scale_over_velocity_curve}).
    */
@@ -148,7 +148,7 @@ declare class ParticleProcessMaterial extends Material {
   /** The radius of the ring when using the emitter {@link EMISSION_SHAPE_RING}. */
   emission_ring_radius: float;
   /** Particles will be emitted inside this region. */
-  emission_shape: int;
+  emission_shape: _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
   /** The offset for the {@link emission_shape}, in local space. */
   emission_shape_offset: Vector3;
   /** The scale of the {@link emission_shape}, in local space. */
@@ -214,6 +214,10 @@ declare class ParticleProcessMaterial extends Material {
    * **Note:** This has no effect when {@link GPUParticles3D.local_coords} is `true`, since particles in local space are already affected by the emitter's scale.
    */
   particle_flag_inherit_emitter_scale: boolean;
+  /**
+   * If `true`, preserves the color given by manual emission. To use when using {@link GPUParticles3D.emit_particle} or when working with subemitters.
+   */
+  particle_flag_preserve_color: boolean;
   /** If `true`, particles rotate around Y axis by {@link angle_min}. */
   particle_flag_rotate_y: boolean;
   /** Each particle's radial acceleration will vary along this {@link CurveTexture}. */
@@ -314,7 +318,7 @@ declare class ParticleProcessMaterial extends Material {
   /**
    * The particle subemitter mode (see {@link GPUParticles2D.sub_emitter} and {@link GPUParticles3D.sub_emitter}).
    */
-  sub_emitter_mode: int;
+  sub_emitter_mode: _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode;
   /** Each particle's tangential acceleration will vary along this {@link CurveTexture}. */
   tangential_accel_curve: Texture2D | null;
   /**
@@ -389,8 +393,8 @@ declare class ParticleProcessMaterial extends Material {
   get_collision_bounce(): float;
   set_collision_friction(value: float): void;
   get_collision_friction(): float;
-  set_collision_mode(value: int): void;
-  get_collision_mode(): int;
+  set_collision_mode(value: _GDNativeEnums.ParticleProcessMaterial.CollisionMode): void;
+  get_collision_mode(): _GDNativeEnums.ParticleProcessMaterial.CollisionMode;
   set_collision_use_scale(value: boolean): void;
   is_collision_using_scale(): boolean;
   set_color(value: Color): void;
@@ -423,8 +427,8 @@ declare class ParticleProcessMaterial extends Material {
   get_emission_ring_inner_radius(): float;
   set_emission_ring_radius(value: float): void;
   get_emission_ring_radius(): float;
-  set_emission_shape(value: int): void;
-  get_emission_shape(): int;
+  set_emission_shape(value: _GDNativeEnums.ParticleProcessMaterial.EmissionShape): void;
+  get_emission_shape(): _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
   set_emission_shape_offset(value: Vector3 | Vector3i): void;
   get_emission_shape_offset(): Vector3;
   set_emission_shape_scale(value: Vector3 | Vector3i): void;
@@ -465,8 +469,8 @@ declare class ParticleProcessMaterial extends Material {
   get_sub_emitter_frequency(): float;
   set_sub_emitter_keep_velocity(value: boolean): void;
   get_sub_emitter_keep_velocity(): boolean;
-  set_sub_emitter_mode(value: int): void;
-  get_sub_emitter_mode(): int;
+  set_sub_emitter_mode(value: _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode): void;
+  get_sub_emitter_mode(): _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode;
   set_turbulence_enabled(value: boolean): void;
   get_turbulence_enabled(): boolean;
   set_turbulence_noise_scale(value: float): void;
@@ -492,28 +496,28 @@ declare class ParticleProcessMaterial extends Material {
    * Returns the minimum and maximum values of the given `param` as a vector.
    * The `x` component of the returned vector corresponds to minimum and the `y` component corresponds to maximum.
    */
-  get_param(param: int): Vector2;
+  get_param(param: _GDNativeEnums.ParticleProcessMaterial.Parameter): Vector2;
   /** Returns the maximum value range for the given parameter. */
-  get_param_max(param: int): float;
+  get_param_max(param: _GDNativeEnums.ParticleProcessMaterial.Parameter): float;
   /** Returns the minimum value range for the given parameter. */
-  get_param_min(param: int): float;
+  get_param_min(param: _GDNativeEnums.ParticleProcessMaterial.Parameter): float;
   /** Returns the {@link Texture2D} used by the specified parameter. */
-  get_param_texture(param: int): Texture2D | null;
+  get_param_texture(param: _GDNativeEnums.ParticleProcessMaterial.Parameter): Texture2D | null;
   /** Returns `true` if the specified particle flag is enabled. */
-  get_particle_flag(particle_flag: int): boolean;
+  get_particle_flag(particle_flag: _GDNativeEnums.ParticleProcessMaterial.ParticleFlags): boolean;
   /**
    * Sets the minimum and maximum values of the given `param`.
    * The `x` component of the argument vector corresponds to minimum and the `y` component corresponds to maximum.
    */
-  set_param(param: int, value: Vector2 | Vector2i): void;
+  set_param(param: _GDNativeEnums.ParticleProcessMaterial.Parameter, value: Vector2 | Vector2i): void;
   /** Sets the maximum value range for the given parameter. */
-  set_param_max(param: int, value: float): void;
+  set_param_max(param: _GDNativeEnums.ParticleProcessMaterial.Parameter, value: float): void;
   /** Sets the minimum value range for the given parameter. */
-  set_param_min(param: int, value: float): void;
+  set_param_min(param: _GDNativeEnums.ParticleProcessMaterial.Parameter, value: float): void;
   /** Sets the {@link Texture2D} for the specified {@link Parameter}. */
-  set_param_texture(param: int, texture: Texture2D): void;
+  set_param_texture(param: _GDNativeEnums.ParticleProcessMaterial.Parameter, texture: Texture2D): void;
   /** Sets the `particle_flag` to `enable`. */
-  set_particle_flag(particle_flag: int, enable: boolean): void;
+  set_particle_flag(particle_flag: _GDNativeEnums.ParticleProcessMaterial.ParticleFlags, enable: boolean): void;
 
   /**
    * Emitted when this material's emission shape is changed in any way. This includes changes to {@link emission_shape}, {@link emission_shape_scale}, or {@link emission_sphere_radius}, and any other property that affects the emission shape's offset, size, scale, or orientation.
@@ -525,129 +529,208 @@ declare class ParticleProcessMaterial extends Material {
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set initial velocity properties.
    */
-  static readonly PARAM_INITIAL_LINEAR_VELOCITY: int;
+  static readonly PARAM_INITIAL_LINEAR_VELOCITY: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set angular velocity properties.
    */
-  static readonly PARAM_ANGULAR_VELOCITY: int;
+  static readonly PARAM_ANGULAR_VELOCITY: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set orbital velocity properties.
    */
-  static readonly PARAM_ORBIT_VELOCITY: int;
+  static readonly PARAM_ORBIT_VELOCITY: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set linear acceleration properties.
    */
-  static readonly PARAM_LINEAR_ACCEL: int;
+  static readonly PARAM_LINEAR_ACCEL: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set radial acceleration properties.
    */
-  static readonly PARAM_RADIAL_ACCEL: int;
+  static readonly PARAM_RADIAL_ACCEL: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set tangential acceleration properties.
    */
-  static readonly PARAM_TANGENTIAL_ACCEL: int;
+  static readonly PARAM_TANGENTIAL_ACCEL: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set damping properties.
    */
-  static readonly PARAM_DAMPING: int;
+  static readonly PARAM_DAMPING: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set angle properties.
    */
-  static readonly PARAM_ANGLE: int;
+  static readonly PARAM_ANGLE: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set scale properties.
    */
-  static readonly PARAM_SCALE: int;
+  static readonly PARAM_SCALE: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set hue variation properties.
    */
-  static readonly PARAM_HUE_VARIATION: int;
+  static readonly PARAM_HUE_VARIATION: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set animation speed properties.
    */
-  static readonly PARAM_ANIM_SPEED: int;
+  static readonly PARAM_ANIM_SPEED: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set animation offset properties.
    */
-  static readonly PARAM_ANIM_OFFSET: int;
+  static readonly PARAM_ANIM_OFFSET: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set radial velocity properties.
    */
-  static readonly PARAM_RADIAL_VELOCITY: int;
+  static readonly PARAM_RADIAL_VELOCITY: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set directional velocity properties.
    */
-  static readonly PARAM_DIRECTIONAL_VELOCITY: int;
+  static readonly PARAM_DIRECTIONAL_VELOCITY: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_texture} to set scale over velocity properties.
    */
-  static readonly PARAM_SCALE_OVER_VELOCITY: int;
+  static readonly PARAM_SCALE_OVER_VELOCITY: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /** Represents the size of the {@link Parameter} enum. */
-  static readonly PARAM_MAX: int;
+  static readonly PARAM_MAX: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min} and {@link set_param_max} to set the turbulence minimum und maximum influence on each particles velocity.
    */
-  static readonly PARAM_TURB_VEL_INFLUENCE: int;
+  static readonly PARAM_TURB_VEL_INFLUENCE: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /**
    * Use with {@link set_param_min} and {@link set_param_max} to set the turbulence minimum and maximum displacement of the particles spawn position.
    */
-  static readonly PARAM_TURB_INIT_DISPLACEMENT: int;
+  static readonly PARAM_TURB_INIT_DISPLACEMENT: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   /** Use with {@link set_param_texture} to set the turbulence influence over the particles life time. */
-  static readonly PARAM_TURB_INFLUENCE_OVER_LIFE: int;
+  static readonly PARAM_TURB_INFLUENCE_OVER_LIFE: _GDNativeEnums.ParticleProcessMaterial.Parameter;
   // enum ParticleFlags
   /** Use with {@link set_particle_flag} to set {@link particle_flag_align_y}. */
-  static readonly PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY: int;
+  static readonly PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY: _GDNativeEnums.ParticleProcessMaterial.ParticleFlags;
   /** Use with {@link set_particle_flag} to set {@link particle_flag_rotate_y}. */
-  static readonly PARTICLE_FLAG_ROTATE_Y: int;
+  static readonly PARTICLE_FLAG_ROTATE_Y: _GDNativeEnums.ParticleProcessMaterial.ParticleFlags;
   /** Use with {@link set_particle_flag} to set {@link particle_flag_disable_z}. */
-  static readonly PARTICLE_FLAG_DISABLE_Z: int;
-  static readonly PARTICLE_FLAG_DAMPING_AS_FRICTION: int;
-  static readonly PARTICLE_FLAG_INHERIT_EMITTER_SCALE: int;
+  static readonly PARTICLE_FLAG_DISABLE_Z: _GDNativeEnums.ParticleProcessMaterial.ParticleFlags;
+  /** Use with {@link set_particle_flag} to set {@link particle_flag_damping_as_friction}. */
+  static readonly PARTICLE_FLAG_DAMPING_AS_FRICTION: _GDNativeEnums.ParticleProcessMaterial.ParticleFlags;
+  /** Use with {@link set_particle_flag} to set {@link particle_flag_inherit_emitter_scale}. */
+  static readonly PARTICLE_FLAG_INHERIT_EMITTER_SCALE: _GDNativeEnums.ParticleProcessMaterial.ParticleFlags;
+  /** Use with {@link set_particle_flag} to set {@link particle_flag_preserve_color}. */
+  static readonly PARTICLE_FLAG_PRESERVE_COLOR: _GDNativeEnums.ParticleProcessMaterial.ParticleFlags;
   /** Represents the size of the {@link ParticleFlags} enum. */
-  static readonly PARTICLE_FLAG_MAX: int;
+  static readonly PARTICLE_FLAG_MAX: _GDNativeEnums.ParticleProcessMaterial.ParticleFlags;
   // enum EmissionShape
   /** All particles will be emitted from a single point. */
-  static readonly EMISSION_SHAPE_POINT: int;
+  static readonly EMISSION_SHAPE_POINT: _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
   /** Particles will be emitted in the volume of a sphere. */
-  static readonly EMISSION_SHAPE_SPHERE: int;
+  static readonly EMISSION_SHAPE_SPHERE: _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
   /** Particles will be emitted on the surface of a sphere. */
-  static readonly EMISSION_SHAPE_SPHERE_SURFACE: int;
+  static readonly EMISSION_SHAPE_SPHERE_SURFACE: _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
   /** Particles will be emitted in the volume of a box. */
-  static readonly EMISSION_SHAPE_BOX: int;
+  static readonly EMISSION_SHAPE_BOX: _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
   /**
    * Particles will be emitted at a position determined by sampling a random point on the {@link emission_point_texture}. Particle color will be modulated by {@link emission_color_texture}.
    */
-  static readonly EMISSION_SHAPE_POINTS: int;
+  static readonly EMISSION_SHAPE_POINTS: _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
   /**
    * Particles will be emitted at a position determined by sampling a random point on the {@link emission_point_texture}. Particle velocity and rotation will be set based on {@link emission_normal_texture}. Particle color will be modulated by {@link emission_color_texture}.
    */
-  static readonly EMISSION_SHAPE_DIRECTED_POINTS: int;
+  static readonly EMISSION_SHAPE_DIRECTED_POINTS: _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
   /** Particles will be emitted in a ring or cylinder. */
-  static readonly EMISSION_SHAPE_RING: int;
+  static readonly EMISSION_SHAPE_RING: _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
   /** Represents the size of the {@link EmissionShape} enum. */
-  static readonly EMISSION_SHAPE_MAX: int;
+  static readonly EMISSION_SHAPE_MAX: _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
   // enum SubEmitterMode
   /** The subemitter is disabled. */
-  static readonly SUB_EMITTER_DISABLED: int;
+  static readonly SUB_EMITTER_DISABLED: _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode;
   /** The submitter is emitted on the constant interval defined by {@link sub_emitter_frequency}. */
-  static readonly SUB_EMITTER_CONSTANT: int;
+  static readonly SUB_EMITTER_CONSTANT: _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode;
   /** The subemitter is emitted at the end of the particle's lifetime. */
-  static readonly SUB_EMITTER_AT_END: int;
+  static readonly SUB_EMITTER_AT_END: _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode;
   /** The subemitter is emitted when the particle collides. */
-  static readonly SUB_EMITTER_AT_COLLISION: int;
+  static readonly SUB_EMITTER_AT_COLLISION: _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode;
   /** The subemitter is emitted when the particle spawns. */
-  static readonly SUB_EMITTER_AT_START: int;
+  static readonly SUB_EMITTER_AT_START: _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode;
   /** Represents the size of the {@link SubEmitterMode} enum. */
-  static readonly SUB_EMITTER_MAX: int;
+  static readonly SUB_EMITTER_MAX: _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode;
   // enum CollisionMode
   /** No collision for particles. Particles will go through {@link GPUParticlesCollision3D} nodes. */
-  static readonly COLLISION_DISABLED: int;
+  static readonly COLLISION_DISABLED: _GDNativeEnums.ParticleProcessMaterial.CollisionMode;
   /** {@link RigidBody3D}-style collision for particles using {@link GPUParticlesCollision3D} nodes. */
-  static readonly COLLISION_RIGID: int;
+  static readonly COLLISION_RIGID: _GDNativeEnums.ParticleProcessMaterial.CollisionMode;
   /**
    * Hide particles instantly when colliding with a {@link GPUParticlesCollision3D} node. This can be combined with a subemitter that uses the {@link COLLISION_RIGID} collision mode to "replace" the parent particle with the subemitter on impact.
    */
-  static readonly COLLISION_HIDE_ON_CONTACT: int;
+  static readonly COLLISION_HIDE_ON_CONTACT: _GDNativeEnums.ParticleProcessMaterial.CollisionMode;
   /** Represents the size of the {@link CollisionMode} enum. */
-  static readonly COLLISION_MAX: int;
+  static readonly COLLISION_MAX: _GDNativeEnums.ParticleProcessMaterial.CollisionMode;
+  static readonly Parameter: typeof _GDNativeEnums.ParticleProcessMaterial.Parameter;
+  static readonly ParticleFlags: typeof _GDNativeEnums.ParticleProcessMaterial.ParticleFlags;
+  static readonly EmissionShape: typeof _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
+  static readonly SubEmitterMode: typeof _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode;
+  static readonly CollisionMode: typeof _GDNativeEnums.ParticleProcessMaterial.CollisionMode;
+  static readonly [__native_enum_qualifiers]: Record<"Parameter" | "ParticleFlags" | "EmissionShape" | "SubEmitterMode" | "CollisionMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface ParticleProcessMaterial extends _GDGetClassStaticProps<typeof ParticleProcessMaterial> {}
+
+declare namespace ParticleProcessMaterial {
+  export type Parameter = _GDNativeEnums.ParticleProcessMaterial.Parameter;
+  export type ParticleFlags = _GDNativeEnums.ParticleProcessMaterial.ParticleFlags;
+  export type EmissionShape = _GDNativeEnums.ParticleProcessMaterial.EmissionShape;
+  export type SubEmitterMode = _GDNativeEnums.ParticleProcessMaterial.SubEmitterMode;
+  export type CollisionMode = _GDNativeEnums.ParticleProcessMaterial.CollisionMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.ParticleProcessMaterial {
+  const enum Parameter {
+    PARAM_INITIAL_LINEAR_VELOCITY = 0,
+    PARAM_ANGULAR_VELOCITY = 1,
+    PARAM_ORBIT_VELOCITY = 2,
+    PARAM_LINEAR_ACCEL = 3,
+    PARAM_RADIAL_ACCEL = 4,
+    PARAM_TANGENTIAL_ACCEL = 5,
+    PARAM_DAMPING = 6,
+    PARAM_ANGLE = 7,
+    PARAM_SCALE = 8,
+    PARAM_HUE_VARIATION = 9,
+    PARAM_ANIM_SPEED = 10,
+    PARAM_ANIM_OFFSET = 11,
+    PARAM_RADIAL_VELOCITY = 15,
+    PARAM_DIRECTIONAL_VELOCITY = 16,
+    PARAM_SCALE_OVER_VELOCITY = 17,
+    PARAM_MAX = 18,
+    PARAM_TURB_VEL_INFLUENCE = 13,
+    PARAM_TURB_INIT_DISPLACEMENT = 14,
+    PARAM_TURB_INFLUENCE_OVER_LIFE = 12,
+  }
+  const enum ParticleFlags {
+    PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY = 0,
+    PARTICLE_FLAG_ROTATE_Y = 1,
+    PARTICLE_FLAG_DISABLE_Z = 2,
+    PARTICLE_FLAG_DAMPING_AS_FRICTION = 3,
+    PARTICLE_FLAG_INHERIT_EMITTER_SCALE = 4,
+    PARTICLE_FLAG_PRESERVE_COLOR = 5,
+    PARTICLE_FLAG_MAX = 6,
+  }
+  const enum EmissionShape {
+    EMISSION_SHAPE_POINT = 0,
+    EMISSION_SHAPE_SPHERE = 1,
+    EMISSION_SHAPE_SPHERE_SURFACE = 2,
+    EMISSION_SHAPE_BOX = 3,
+    EMISSION_SHAPE_POINTS = 4,
+    EMISSION_SHAPE_DIRECTED_POINTS = 5,
+    EMISSION_SHAPE_RING = 6,
+    EMISSION_SHAPE_MAX = 7,
+  }
+  const enum SubEmitterMode {
+    SUB_EMITTER_DISABLED = 0,
+    SUB_EMITTER_CONSTANT = 1,
+    SUB_EMITTER_AT_END = 2,
+    SUB_EMITTER_AT_COLLISION = 3,
+    SUB_EMITTER_AT_START = 4,
+    SUB_EMITTER_MAX = 5,
+  }
+  const enum CollisionMode {
+    COLLISION_DISABLED = 0,
+    COLLISION_RIGID = 1,
+    COLLISION_HIDE_ON_CONTACT = 2,
+    COLLISION_MAX = 3,
+  }
 }

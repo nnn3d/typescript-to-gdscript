@@ -22,3 +22,8 @@ declare class Shape3D extends Resource {
   /** Returns the {@link ArrayMesh} used to draw the debug collision for this {@link Shape3D}. */
   get_debug_mesh(): ArrayMesh;
 }
+
+declare namespace Shape3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

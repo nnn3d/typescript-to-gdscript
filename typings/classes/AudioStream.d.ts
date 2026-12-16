@@ -23,7 +23,7 @@ declare class AudioStream extends Resource {
    * Return the controllable parameters of this stream. This array contains dictionaries with a property info description format (see {@link Object.get_property_list}). Additionally, the default value for this parameter must be added tho each dictionary in "default_value" field.
    */
   _get_parameter_list(): Array<Dictionary>;
-  /** Override this method to customize the name assigned to this audio stream. Unused by the engine. */
+  /** Override this method to customize the name assigned to this audio stream. */
   _get_stream_name(): string;
   /**
    * Override this method to customize the tags for this audio stream. Should return a {@link Dictionary} of strings with the tag as the key and its content as the value.
@@ -63,4 +63,9 @@ declare class AudioStream extends Resource {
 
   /** Signal to be emitted to notify when the parameter list changed. */
   parameter_list_changed: Signal<[]>;
+}
+
+declare namespace AudioStream {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

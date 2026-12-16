@@ -140,11 +140,12 @@ declare interface Vector3iConstructor {
 
   // enum Axis
   /** Enumerated value for the X axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_X: int;
+  readonly AXIS_X: _GDNativeEnums.Vector3i.Axis;
   /** Enumerated value for the Y axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Y: int;
+  readonly AXIS_Y: _GDNativeEnums.Vector3i.Axis;
   /** Enumerated value for the Z axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Z: int;
+  readonly AXIS_Z: _GDNativeEnums.Vector3i.Axis;
+  readonly Axis: typeof _GDNativeEnums.Vector3i.Axis;
 
   /** Zero vector, a vector with all components set to `0`. */
   readonly ZERO: Vector3i;
@@ -172,3 +173,15 @@ declare interface Vector3iConstructor {
   readonly BACK: Vector3i;
 }
 declare const Vector3i: Vector3iConstructor;
+
+declare namespace Vector3i {
+  export type Axis = _GDNativeEnums.Vector3i.Axis;
+}
+
+declare namespace _GDNativeEnums.Vector3i {
+  const enum Axis {
+    AXIS_X = 0,
+    AXIS_Y = 1,
+    AXIS_Z = 2,
+  }
+}

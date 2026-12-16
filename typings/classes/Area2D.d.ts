@@ -9,7 +9,7 @@ declare class Area2D extends CollisionObject2D {
    */
   angular_damp: float;
   /** Override mode for angular damping calculations within this area. */
-  angular_damp_space_override: int;
+  angular_damp_space_override: _GDNativeEnums.Area2D.SpaceOverride;
   /** The name of the area's audio bus. */
   audio_bus_name: string;
   /** If `true`, the area's audio bus overrides the default audio bus. */
@@ -27,19 +27,19 @@ declare class Area2D extends CollisionObject2D {
   /** If gravity is a point (see {@link gravity_point}), this will be the point of attraction. */
   gravity_point_center: Vector2;
   /**
-   * The distance at which the gravity strength is equal to {@link gravity}. For example, on a planet 100 pixels in radius with a surface gravity of 4.0 px/s², set the {@link gravity} to 4.0 and the unit distance to 100.0. The gravity will have falloff according to the inverse square law, so in the example, at 200 pixels from the center the gravity will be 1.0 px/s² (twice the distance, 1/4th the gravity), at 50 pixels it will be 16.0 px/s² (half the distance, 4x the gravity), and so on.
+   * The distance at which the gravity strength is equal to {@link gravity}. For example, on a planet 100 pixels in radius with a surface gravity of 4.0 px/s², set the {@link gravity} to 4.0 and the unit distance to 100.0. The gravity will have falloff according to the inverse square law, so in the example, at 200 pixels from the center the gravity will be 1.0 px/s² (twice the distance, 1/4th the gravity), at 50 pixels it will be 16.0 px/s² (half the distance, 4× the gravity), and so on.
    * The above is true only when the unit distance is a positive number. When this is set to 0.0, the gravity will be constant regardless of distance.
    */
   gravity_point_unit_distance: float;
   /** Override mode for gravity calculations within this area. */
-  gravity_space_override: int;
+  gravity_space_override: _GDNativeEnums.Area2D.SpaceOverride;
   /**
    * The rate at which objects stop moving in this area. Represents the linear velocity lost per second.
    * See {@link ProjectSettings.physics/2d/default_linear_damp} for more details about damping.
    */
   linear_damp: float;
   /** Override mode for linear damping calculations within this area. */
-  linear_damp_space_override: int;
+  linear_damp_space_override: _GDNativeEnums.Area2D.SpaceOverride;
   /** If `true`, other monitoring areas can detect this area. */
   monitorable: boolean;
   /** If `true`, the area detects bodies or areas entering and exiting it. */
@@ -50,8 +50,8 @@ declare class Area2D extends CollisionObject2D {
   priority: int;
   set_angular_damp(value: float): void;
   get_angular_damp(): float;
-  set_angular_damp_space_override_mode(value: int): void;
-  get_angular_damp_space_override_mode(): int;
+  set_angular_damp_space_override_mode(value: _GDNativeEnums.Area2D.SpaceOverride): void;
+  get_angular_damp_space_override_mode(): _GDNativeEnums.Area2D.SpaceOverride;
   set_audio_bus_name(value: string): void;
   get_audio_bus_name(): string;
   set_audio_bus_override(value: boolean): void;
@@ -66,12 +66,12 @@ declare class Area2D extends CollisionObject2D {
   get_gravity_point_center(): Vector2;
   set_gravity_point_unit_distance(value: float): void;
   get_gravity_point_unit_distance(): float;
-  set_gravity_space_override_mode(value: int): void;
-  get_gravity_space_override_mode(): int;
+  set_gravity_space_override_mode(value: _GDNativeEnums.Area2D.SpaceOverride): void;
+  get_gravity_space_override_mode(): _GDNativeEnums.Area2D.SpaceOverride;
   set_linear_damp(value: float): void;
   get_linear_damp(): float;
-  set_linear_damp_space_override_mode(value: int): void;
-  get_linear_damp_space_override_mode(): int;
+  set_linear_damp_space_override_mode(value: _GDNativeEnums.Area2D.SpaceOverride): void;
+  get_linear_damp_space_override_mode(): _GDNativeEnums.Area2D.SpaceOverride;
   set_monitorable(value: boolean): void;
   is_monitorable(): boolean;
   set_monitoring(value: boolean): void;
@@ -148,19 +148,50 @@ declare class Area2D extends CollisionObject2D {
 
   // enum SpaceOverride
   /** This area does not affect gravity/damping. */
-  static readonly SPACE_OVERRIDE_DISABLED: int;
+  static readonly SPACE_OVERRIDE_DISABLED: _GDNativeEnums.Area2D.SpaceOverride;
   /**
    * This area adds its gravity/damping values to whatever has been calculated so far (in {@link priority} order).
    */
-  static readonly SPACE_OVERRIDE_COMBINE: int;
+  static readonly SPACE_OVERRIDE_COMBINE: _GDNativeEnums.Area2D.SpaceOverride;
   /**
    * This area adds its gravity/damping values to whatever has been calculated so far (in {@link priority} order), ignoring any lower priority areas.
    */
-  static readonly SPACE_OVERRIDE_COMBINE_REPLACE: int;
+  static readonly SPACE_OVERRIDE_COMBINE_REPLACE: _GDNativeEnums.Area2D.SpaceOverride;
   /** This area replaces any gravity/damping, even the defaults, ignoring any lower priority areas. */
-  static readonly SPACE_OVERRIDE_REPLACE: int;
+  static readonly SPACE_OVERRIDE_REPLACE: _GDNativeEnums.Area2D.SpaceOverride;
   /**
    * This area replaces any gravity/damping calculated so far (in {@link priority} order), but keeps calculating the rest of the areas.
    */
-  static readonly SPACE_OVERRIDE_REPLACE_COMBINE: int;
+  static readonly SPACE_OVERRIDE_REPLACE_COMBINE: _GDNativeEnums.Area2D.SpaceOverride;
+  static readonly SpaceOverride: typeof _GDNativeEnums.Area2D.SpaceOverride;
+  static readonly [__native_enum_qualifiers]: Record<"SpaceOverride" | "DisableMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface Area2D extends _GDGetClassStaticProps<typeof Area2D> {}
+
+declare namespace Area2D {
+  export type SpaceOverride = _GDNativeEnums.Area2D.SpaceOverride;
+  export type DisableMode = _GDNativeEnums.CollisionObject2D.DisableMode;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Area2D {
+  const enum SpaceOverride {
+    SPACE_OVERRIDE_DISABLED = 0,
+    SPACE_OVERRIDE_COMBINE = 1,
+    SPACE_OVERRIDE_COMBINE_REPLACE = 2,
+    SPACE_OVERRIDE_REPLACE = 3,
+    SPACE_OVERRIDE_REPLACE_COMBINE = 4,
+  }
 }

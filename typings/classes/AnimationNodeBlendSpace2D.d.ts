@@ -10,7 +10,7 @@ declare class AnimationNodeBlendSpace2D extends AnimationRootNode {
    */
   auto_triangles: boolean;
   /** Controls the interpolation between animations. */
-  blend_mode: int;
+  blend_mode: _GDNativeEnums.AnimationNodeBlendSpace2D.BlendMode;
   /**
    * The cycle length in seconds used by {@link SYNC_MODE_CYCLIC_CONSTANT}. All animations are time-scaled so they complete one full cycle in this duration. Must be greater than `0` for cyclic sync to take effect.
    */
@@ -26,15 +26,15 @@ declare class AnimationNodeBlendSpace2D extends AnimationRootNode {
    */
   sync: boolean;
   /** Controls how animations are synced when blended. See {@link SyncMode} for available options. */
-  sync_mode: int;
+  sync_mode: _GDNativeEnums.AnimationNodeBlendSpace2D.SyncMode;
   /** Name of the blend space's X axis. */
   x_label: string;
   /** Name of the blend space's Y axis. */
   y_label: string;
   set_auto_triangles(value: boolean): void;
   get_auto_triangles(): boolean;
-  set_blend_mode(value: int): void;
-  get_blend_mode(): int;
+  set_blend_mode(value: _GDNativeEnums.AnimationNodeBlendSpace2D.BlendMode): void;
+  get_blend_mode(): _GDNativeEnums.AnimationNodeBlendSpace2D.BlendMode;
   set_cyclic_length(value: float): void;
   get_cyclic_length(): float;
   set_max_space(value: Vector2 | Vector2i): void;
@@ -45,8 +45,8 @@ declare class AnimationNodeBlendSpace2D extends AnimationRootNode {
   get_snap(): Vector2;
   set_use_sync(value: boolean): void;
   is_using_sync(): boolean;
-  set_sync_mode(value: int): void;
-  get_sync_mode(): int;
+  set_sync_mode(value: _GDNativeEnums.AnimationNodeBlendSpace2D.SyncMode): void;
+  get_sync_mode(): _GDNativeEnums.AnimationNodeBlendSpace2D.SyncMode;
   set_x_label(value: string | NodePath): void;
   get_x_label(): string;
   set_y_label(value: string | NodePath): void;
@@ -101,30 +101,57 @@ declare class AnimationNodeBlendSpace2D extends AnimationRootNode {
 
   // enum BlendMode
   /** The interpolation between animations is linear. */
-  static readonly BLEND_MODE_INTERPOLATED: int;
+  static readonly BLEND_MODE_INTERPOLATED: _GDNativeEnums.AnimationNodeBlendSpace2D.BlendMode;
   /**
    * The blend space plays the animation of the animation node which blending position is closest to. Useful for frame-by-frame 2D animations.
    */
-  static readonly BLEND_MODE_DISCRETE: int;
+  static readonly BLEND_MODE_DISCRETE: _GDNativeEnums.AnimationNodeBlendSpace2D.BlendMode;
   /**
    * Similar to {@link BLEND_MODE_DISCRETE}, but starts the new animation at the last animation's playback position.
    */
-  static readonly BLEND_MODE_DISCRETE_CARRY: int;
+  static readonly BLEND_MODE_DISCRETE_CARRY: _GDNativeEnums.AnimationNodeBlendSpace2D.BlendMode;
   // enum SyncMode
   /** Inactive animations are frozen and do not advance. */
-  static readonly SYNC_MODE_NONE: int;
+  static readonly SYNC_MODE_NONE: _GDNativeEnums.AnimationNodeBlendSpace2D.SyncMode;
   /**
    * Inactive animations advance with a weight of `0`. This is equivalent to the previous `sync = true` behavior.
    */
-  static readonly SYNC_MODE_INDEPENDENT: int;
+  static readonly SYNC_MODE_INDEPENDENT: _GDNativeEnums.AnimationNodeBlendSpace2D.SyncMode;
   /**
    * All animations are time-scaled so they stay in sync, with the cycle length dynamically computed from active blend weights. This is self-normalizing: a solo animation plays at normal speed.
    * **Note:** If you apply {@link AnimationNodeTimeSeek} to the result when handling animations of different lengths, synchronization will be broken. In such cases, it is recommended to use {@link AnimationNodeAnimation.use_custom_timeline} to align the animation lengths.
    */
-  static readonly SYNC_MODE_CYCLIC_MUTABLE: int;
+  static readonly SYNC_MODE_CYCLIC_MUTABLE: _GDNativeEnums.AnimationNodeBlendSpace2D.SyncMode;
   /**
    * All animations are time-scaled so they complete one cycle in {@link cyclic_length} seconds, keeping them in sync regardless of their individual lengths.
    * **Note:** If you apply {@link AnimationNodeTimeSeek} to the result when handling animations of different lengths, synchronization will be broken. In such cases, it is recommended to use {@link AnimationNodeAnimation.use_custom_timeline} to align the animation lengths.
    */
-  static readonly SYNC_MODE_CYCLIC_CONSTANT: int;
+  static readonly SYNC_MODE_CYCLIC_CONSTANT: _GDNativeEnums.AnimationNodeBlendSpace2D.SyncMode;
+  static readonly BlendMode: typeof _GDNativeEnums.AnimationNodeBlendSpace2D.BlendMode;
+  static readonly SyncMode: typeof _GDNativeEnums.AnimationNodeBlendSpace2D.SyncMode;
+  static readonly [__native_enum_qualifiers]: Record<"BlendMode" | "SyncMode" | "FilterAction" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface AnimationNodeBlendSpace2D extends _GDGetClassStaticProps<typeof AnimationNodeBlendSpace2D> {}
+
+declare namespace AnimationNodeBlendSpace2D {
+  export type BlendMode = _GDNativeEnums.AnimationNodeBlendSpace2D.BlendMode;
+  export type SyncMode = _GDNativeEnums.AnimationNodeBlendSpace2D.SyncMode;
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.AnimationNodeBlendSpace2D {
+  const enum BlendMode {
+    BLEND_MODE_INTERPOLATED = 0,
+    BLEND_MODE_DISCRETE = 1,
+    BLEND_MODE_DISCRETE_CARRY = 2,
+  }
+  const enum SyncMode {
+    SYNC_MODE_NONE = 0,
+    SYNC_MODE_INDEPENDENT = 1,
+    SYNC_MODE_CYCLIC_MUTABLE = 2,
+    SYNC_MODE_CYCLIC_CONSTANT = 3,
+  }
 }

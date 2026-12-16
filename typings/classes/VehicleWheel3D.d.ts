@@ -21,7 +21,7 @@ declare class VehicleWheel3D extends Node3D {
    * A negative value will result in the wheel reversing.
    */
   engine_force: float;
-  physics_interpolation_mode: int;
+  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
   /**
    * The steering angle for the wheel, in radians. Setting this to a non-zero value will result in the vehicle turning when it's moving.
    */
@@ -111,4 +111,16 @@ declare class VehicleWheel3D extends Node3D {
   get_skidinfo(): float;
   /** Returns `true` if this wheel is in contact with a surface. */
   is_in_contact(): boolean;
+}
+
+declare namespace VehicleWheel3D {
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

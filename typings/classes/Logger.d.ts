@@ -21,11 +21,29 @@ declare class Logger extends RefCounted {
 
   // enum ErrorType
   /** The message received is an error. */
-  static readonly ERROR_TYPE_ERROR: int;
+  static readonly ERROR_TYPE_ERROR: _GDNativeEnums.Logger.ErrorType;
   /** The message received is a warning. */
-  static readonly ERROR_TYPE_WARNING: int;
+  static readonly ERROR_TYPE_WARNING: _GDNativeEnums.Logger.ErrorType;
   /** The message received is a script error. */
-  static readonly ERROR_TYPE_SCRIPT: int;
+  static readonly ERROR_TYPE_SCRIPT: _GDNativeEnums.Logger.ErrorType;
   /** The message received is a shader error. */
-  static readonly ERROR_TYPE_SHADER: int;
+  static readonly ERROR_TYPE_SHADER: _GDNativeEnums.Logger.ErrorType;
+  static readonly ErrorType: typeof _GDNativeEnums.Logger.ErrorType;
+  static readonly [__native_enum_qualifiers]: Record<"ErrorType" | "ConnectFlags", true>;
+}
+
+declare interface Logger extends _GDGetClassStaticProps<typeof Logger> {}
+
+declare namespace Logger {
+  export type ErrorType = _GDNativeEnums.Logger.ErrorType;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Logger {
+  const enum ErrorType {
+    ERROR_TYPE_ERROR = 0,
+    ERROR_TYPE_WARNING = 1,
+    ERROR_TYPE_SCRIPT = 2,
+    ERROR_TYPE_SHADER = 3,
+  }
 }

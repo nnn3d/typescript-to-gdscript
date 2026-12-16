@@ -4,11 +4,15 @@
 /** Plugin for adding custom context menus in the editor. */
 declare class EditorContextMenuPlugin extends RefCounted {
   /**
-   * Called when creating a context menu, custom options can be added by using the {@link add_context_menu_item} or {@link add_context_menu_item_from_shortcut} functions. `paths` contains currently selected paths (depending on menu), which can be used to conditionally add options.
+   * Called when creating a context menu, custom options can be added by using the {@link add_context_menu_item} or {@link add_context_menu_item_from_shortcut} functions. `data` contains the context data, which differs depending on the context menu slot. See the descriptions of {@link ContextMenuSlot} for more information.
+   */
+  _get_menu_options(data: Dictionary): void;
+  /**
+   * **Note:** Implementing this method makes the shortcut callbacks receive legacy data (for compatibility reasons).
    */
   _popup_menu(paths: PackedStringArray | Array<unknown>): void;
   /**
-   * Add custom option to the context menu of the plugin's specified slot. When the option is activated, `callback` will be called. Callback should take single {@link Array} argument; array contents depend on context menu slot.
+   * Add custom option to the context menu of the plugin's specified slot. `callback` should be a method that takes a single argument of type {@link Dictionary}. It will be called when the option is activated and the data received in the callback is the same as in {@link _get_menu_options}.
    * If you want to assign shortcut to the menu item, use {@link add_context_menu_item_from_shortcut} instead.
    */
   add_context_menu_item(name: string | NodePath, callback: Callable, icon?: Texture2D): void;
@@ -21,43 +25,77 @@ declare class EditorContextMenuPlugin extends RefCounted {
    */
   add_context_submenu_item(name: string | NodePath, menu: PopupMenu, icon?: Texture2D): void;
   /**
-   * Registers a shortcut associated with the plugin's context menu. This method should be called once (e.g. in plugin's {@link Object._init}). `callback` will be called when user presses the specified `shortcut` while the menu's context is in effect (e.g. FileSystem dock is focused). Callback should take single {@link Array} argument; array contents depend on context menu slot.
+   * Registers a shortcut associated with the plugin's context menu. This method should be called once (e.g. in the plugin's {@link Object._init}). `callback` will be called when user presses the specified `shortcut` while the menu's context is in effect (e.g. FileSystem dock is focused). Callback should take single data {@link Dictionary}, same as in {@link add_context_menu_item}.
    */
   add_menu_shortcut(shortcut: Shortcut, callback: Callable): void;
 
   // enum ContextMenuSlot
   /**
-   * Context menu of Scene dock. {@link _popup_menu} will be called with a list of paths to currently selected nodes, while option callback will receive the list of currently selected nodes.
+   * Context menu of Scene dock. The data {@link Dictionary} contains:
+   * `&"selected_nodes": Array[Node]` - The list of currently selected nodes (same as {@link EditorSelection.get_top_selected_nodes}).
    */
-  static readonly CONTEXT_SLOT_SCENE_TREE: int;
+  static readonly CONTEXT_SLOT_SCENE_TREE: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
   /**
-   * Context menu of FileSystem dock. {@link _popup_menu} and option callback will be called with list of paths of the currently selected files.
+   * Context menu of FileSystem dock. The data {@link Dictionary} contains:
+   * `&"selected_files": PackedStringArray` - The list of selected files.
    */
-  static readonly CONTEXT_SLOT_FILESYSTEM: int;
+  static readonly CONTEXT_SLOT_FILESYSTEM: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
   /**
-   * Context menu of Script editor's script tabs. {@link _popup_menu} will be called with the path to the currently edited script, while option callback will receive reference to that script.
+   * Context menu of Script editor's script tabs and Shader editor's shader tabs. The data {@link Dictionary} contains:
+   * `&"selected_resource": Resource` - The currently selected resource. Can be a {@link Script}, a {@link Shader}, a text file, or `null` in case of help pages.
+   * `&"path": String` - The path of the selected file. If a help page is selected, the path will be the name of the opened class, prefixed with `help:`.
    */
-  static readonly CONTEXT_SLOT_SCRIPT_EDITOR: int;
+  static readonly CONTEXT_SLOT_SCRIPT_EDITOR: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
   /**
-   * The "Create..." submenu of FileSystem dock's context menu, or the "New" section of the main context menu when empty space is clicked. {@link _popup_menu} and option callback will be called with the path of the currently selected folder. When clicking the empty space, the list of paths for popup method will be empty.
+   * The "Create..." submenu of FileSystem dock's context menu, or the "New" section of the main context menu when empty space is clicked. The data {@link Dictionary} contains:
+   * `&"base_directory": String` - Path to the base directory where a file should be created.
+   * `&"needs_prefix": bool` - Whether the option needs a "New" prefix (for consistency with native options).
    */
-  static readonly CONTEXT_SLOT_FILESYSTEM_CREATE: int;
+  static readonly CONTEXT_SLOT_FILESYSTEM_CREATE: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
   /**
-   * Context menu of Script editor's code editor. {@link _popup_menu} will be called with the path to the {@link CodeEdit} node. You can fetch it using this code:
-   * The option callback will receive reference to that node. You can use {@link CodeEdit} methods to perform symbol lookups etc.
+   * Context menu of Script editor's code editor. The data {@link Dictionary} contains:
+   * `&"code_edit": CodeEdit` - The code editor instance.
+   * `&"file_path": String` - Path to the currently edited file.
    */
-  static readonly CONTEXT_SLOT_SCRIPT_EDITOR_CODE: int;
+  static readonly CONTEXT_SLOT_SCRIPT_EDITOR_CODE: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
   /**
-   * Context menu of scene tabs. {@link _popup_menu} will be called with the path of the clicked scene, or empty {@link PackedStringArray} if the menu was opened on empty space. The option callback will receive the path of the clicked scene, or empty {@link String} if none was clicked.
+   * Context menu of scene tabs. The data {@link Dictionary} contains:
+   * `&"selected_scene": String` - Scene path of the selected/clicked scene tab. Empty if empty space was clicked.
    */
-  static readonly CONTEXT_SLOT_SCENE_TABS: int;
+  static readonly CONTEXT_SLOT_SCENE_TABS: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
   /**
-   * Context menu of 2D editor's basic right-click menu. {@link _popup_menu} will be called with paths to all {@link CanvasItem} nodes under the cursor. You can fetch them using this code:
-   * The paths array is empty if there weren't any nodes under cursor. The option callback will receive a typed array of {@link CanvasItem} nodes.
+   * Context menu of the 2D editor's viewport. The data {@link Dictionary} contains:
+   * `&"hovered_nodes": Array[CanvasItem]` - The {@link CanvasItem} nodes under the cursor.
+   * `&"mouse_position": Vector2` - The local mouse position in the 2D scene.
    */
-  static readonly CONTEXT_SLOT_2D_EDITOR: int;
+  static readonly CONTEXT_SLOT_2D_EDITOR: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
   /**
-   * Context menu of the inspectors right-click menu. {@link _popup_menu} will be called with an array of two items: The first will be the object's ID, the second will be the property name. An object can be retrieved from it's ID via {@link @GlobalScope.instance_from_id} after converting it to an int. The option callback will receive the EditorProperty directly.
+   * Context menu of an editor property in the inspector. The data {@link Dictionary} contains:
+   * `&"property": EditorProperty` - The clicked {@link EditorProperty} object.
+   * `&"object": Object` - The object edited by the inspector.
+   * `&"property_name": StringName` - The name of the object's property that was clicked.
    */
-  static readonly CONTEXT_SLOT_INSPECTOR_PROPERTY: int;
+  static readonly CONTEXT_SLOT_INSPECTOR_PROPERTY: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  static readonly ContextMenuSlot: typeof _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  static readonly [__native_enum_qualifiers]: Record<"ContextMenuSlot" | "ConnectFlags", true>;
+}
+
+declare interface EditorContextMenuPlugin extends _GDGetClassStaticProps<typeof EditorContextMenuPlugin> {}
+
+declare namespace EditorContextMenuPlugin {
+  export type ContextMenuSlot = _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.EditorContextMenuPlugin {
+  const enum ContextMenuSlot {
+    CONTEXT_SLOT_SCENE_TREE = 0,
+    CONTEXT_SLOT_FILESYSTEM = 1,
+    CONTEXT_SLOT_SCRIPT_EDITOR = 2,
+    CONTEXT_SLOT_FILESYSTEM_CREATE = 3,
+    CONTEXT_SLOT_SCRIPT_EDITOR_CODE = 4,
+    CONTEXT_SLOT_SCENE_TABS = 5,
+    CONTEXT_SLOT_2D_EDITOR = 6,
+    CONTEXT_SLOT_INSPECTOR_PROPERTY = 7,
+  }
 }

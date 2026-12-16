@@ -4,7 +4,7 @@
 /** Holds data that can be used to animate anything in the engine. */
 declare class Animation extends Resource {
   /** Returns `true` if the capture track is included. This is a cached readonly value for performance. */
-  capture_included: boolean;
+  readonly capture_included: boolean;
   /**
    * The total length of the animation (in seconds).
    * **Note:** Length is not delimited by the last key, as this one may be before or after the end to ensure correct interpolation and looping.
@@ -13,21 +13,21 @@ declare class Animation extends Resource {
   /**
    * Determines the behavior of both ends of the animation timeline during animation playback. This indicates whether and how the animation should be restarted, and is also used to correctly interpolate animation cycles.
    */
-  loop_mode: int;
+  loop_mode: _GDNativeEnums.Animation.LoopMode;
   /** The animation step value. */
   step: float;
   is_capture_included(): boolean;
   set_length(value: float): void;
   get_length(): float;
-  set_loop_mode(value: int): void;
-  get_loop_mode(): int;
+  set_loop_mode(value: _GDNativeEnums.Animation.LoopMode): void;
+  get_loop_mode(): _GDNativeEnums.Animation.LoopMode;
   set_step(value: float): void;
   get_step(): float;
 
   /** Adds a marker to this Animation. */
   add_marker(name: string, time: float): void;
   /** Adds a track to the Animation. */
-  add_track(type_: int, at_position?: int): int;
+  add_track(type_: _GDNativeEnums.Animation.TrackType, at_position?: int): int;
   /**
    * Returns the animation name at the key identified by `key_idx`. The `track_idx` must be the index of an Animation Track.
    */
@@ -114,6 +114,7 @@ declare class Animation extends Resource {
   blend_shape_track_insert_key(track_idx: int, time: float, amount: float): int;
   /**
    * Returns the interpolated blend shape value at the given time (in seconds). The `track_idx` must be the index of a blend shape track.
+   * **Note:** If `backward` is `true`, the keys are retrieved on the reversed timeline. See also {@link value_track_interpolate}.
    */
   blend_shape_track_interpolate(track_idx: int, time_sec: float, backward?: boolean): float;
   /** Clear the animation (clear all tracks and reset all). */
@@ -126,7 +127,7 @@ declare class Animation extends Resource {
   /** Adds a new track to `to_animation` that is a copy of the given track from this animation. */
   copy_track(track_idx: int, to_animation: Animation): void;
   /** Returns the index of the specified track. If the track is not found, return -1. */
-  find_track(path: NodePath | string, type_: int): int;
+  find_track(path: NodePath | string, type_: _GDNativeEnums.Animation.TrackType): int;
   /** Returns the name of the marker located at the given time. */
   get_marker_at_time(time: float): string;
   /** Returns the given marker's color. */
@@ -159,6 +160,7 @@ declare class Animation extends Resource {
   position_track_insert_key(track_idx: int, time: float, position: Vector3 | Vector3i): int;
   /**
    * Returns the interpolated position value at the given time (in seconds). The `track_idx` must be the index of a 3D position track.
+   * **Note:** If `backward` is `true`, the keys are retrieved on the reversed timeline. See also {@link value_track_interpolate}.
    */
   position_track_interpolate(track_idx: int, time_sec: float, backward?: boolean): Vector3;
   /** Removes the marker with the given name from this Animation. */
@@ -169,12 +171,14 @@ declare class Animation extends Resource {
   rotation_track_insert_key(track_idx: int, time: float, rotation: Quaternion | Basis): int;
   /**
    * Returns the interpolated rotation value at the given time (in seconds). The `track_idx` must be the index of a 3D rotation track.
+   * **Note:** If `backward` is `true`, the keys are retrieved on the reversed timeline. See also {@link value_track_interpolate}.
    */
   rotation_track_interpolate(track_idx: int, time_sec: float, backward?: boolean): Quaternion;
   /** Inserts a key in a given 3D scale track. Returns the key index. */
   scale_track_insert_key(track_idx: int, time: float, scale: Vector3 | Vector3i): int;
   /**
    * Returns the interpolated scale value at the given time (in seconds). The `track_idx` must be the index of a 3D scale track.
+   * **Note:** If `backward` is `true`, the keys are retrieved on the reversed timeline. See also {@link value_track_interpolate}.
    */
   scale_track_interpolate(track_idx: int, time_sec: float, backward?: boolean): Vector3;
   /** Sets the given marker's color. */
@@ -185,13 +189,13 @@ declare class Animation extends Resource {
    * If `backward` is `true`, the direction is reversed in methods that rely on one directional processing.
    * For example, in case `find_mode` is {@link FIND_MODE_NEAREST}, if there is no key in the current position just after seeked, the first key found is retrieved by searching before the position, but if `backward` is `true`, the first key found is retrieved after the position.
    */
-  track_find_key(track_idx: int, time: float, find_mode: int, limit?: boolean, backward?: boolean): int;
+  track_find_key(track_idx: int, time: float, find_mode?: _GDNativeEnums.Animation.FindMode, limit?: boolean, backward?: boolean): int;
   /**
    * Returns `true` if the track at `track_idx` wraps the interpolation loop. New tracks wrap the interpolation loop by default.
    */
   track_get_interpolation_loop_wrap(track_idx: int): boolean;
   /** Returns the interpolation type of a given track. */
-  track_get_interpolation_type(track_idx: int): int;
+  track_get_interpolation_type(track_idx: int): _GDNativeEnums.Animation.InterpolationType;
   /** Returns the number of keys in a given track. */
   track_get_key_count(track_idx: int): int;
   /** Returns the time at which the key is located. */
@@ -205,7 +209,7 @@ declare class Animation extends Resource {
   /** Gets the path of a track. For more information on the path format, see {@link track_set_path}. */
   track_get_path(track_idx: int): NodePath;
   /** Gets the type of a track. */
-  track_get_type(track_idx: int): int;
+  track_get_type(track_idx: int): _GDNativeEnums.Animation.TrackType;
   /** Inserts a generic key in a given track. Returns the key index. */
   track_insert_key(track_idx: int, time: float, key: unknown, transition?: float): int;
   /** Returns `true` if the track is compressed, `false` otherwise. See also {@link compress}. */
@@ -228,10 +232,13 @@ declare class Animation extends Resource {
   track_set_enabled(track_idx: int, enabled: boolean): void;
   /** Sets the given track as imported or not. */
   track_set_imported(track_idx: int, imported: boolean): void;
-  /** If `true`, the track at `track_idx` wraps the interpolation loop. */
+  /**
+   * If `true`, the track at `track_idx` wraps the interpolation loop.
+   * **Note:** If `interpolation` is `true`, the animation interpolates between the last and first key of the track. If the last key is placed exactly at the end of the animation, it is ignored as being placed outside the looped animation range.
+   */
   track_set_interpolation_loop_wrap(track_idx: int, interpolation: boolean): void;
   /** Sets the interpolation type of a given track. */
-  track_set_interpolation_type(track_idx: int, interpolation: int): void;
+  track_set_interpolation_type(track_idx: int, interpolation: _GDNativeEnums.Animation.InterpolationType): void;
   /** Sets the time of an existing key. */
   track_set_key_time(track_idx: int, key_idx: int, time: float): void;
   /**
@@ -248,93 +255,167 @@ declare class Animation extends Resource {
   /** Swaps the track `track_idx`'s index position with the track `with_idx`. */
   track_swap(track_idx: int, with_idx: int): void;
   /** Returns the update mode of a value track. */
-  value_track_get_update_mode(track_idx: int): int;
+  value_track_get_update_mode(track_idx: int): _GDNativeEnums.Animation.UpdateMode;
   /**
    * Returns the interpolated value at the given time (in seconds). The `track_idx` must be the index of a value track.
-   * A `backward` mainly affects the direction of key retrieval of the track with {@link UPDATE_DISCRETE} converted by {@link AnimationMixer.ANIMATION_CALLBACK_MODE_DISCRETE_FORCE_CONTINUOUS} to match the result with {@link track_find_key}.
+   * If `backward` is `true`, the keys are retrieved on the reversed timeline, so the base key is the key after `time_sec`. This changes the result only for {@link UPDATE_DISCRETE} and {@link INTERPOLATION_NEAREST}; the other interpolation types give the same result as forward.
+   * **Note:** {@link AnimationMixer} always passes `false` for continuous tracks with playback API.
    */
   value_track_interpolate(track_idx: int, time_sec: float, backward?: boolean): unknown;
   /** Sets the update mode of a value track. */
-  value_track_set_update_mode(track_idx: int, mode: int): void;
+  value_track_set_update_mode(track_idx: int, mode: _GDNativeEnums.Animation.UpdateMode): void;
 
   // enum TrackType
   /**
    * Value tracks set values in node properties, but only those which can be interpolated. For 3D position/rotation/scale, using the dedicated {@link TYPE_POSITION_3D}, {@link TYPE_ROTATION_3D} and {@link TYPE_SCALE_3D} track types instead of {@link TYPE_VALUE} is recommended for performance reasons.
    */
-  static readonly TYPE_VALUE: int;
+  static readonly TYPE_VALUE: _GDNativeEnums.Animation.TrackType;
   /** 3D position track (values are stored in {@link Vector3}s). */
-  static readonly TYPE_POSITION_3D: int;
+  static readonly TYPE_POSITION_3D: _GDNativeEnums.Animation.TrackType;
   /** 3D rotation track (values are stored in {@link Quaternion}s). */
-  static readonly TYPE_ROTATION_3D: int;
+  static readonly TYPE_ROTATION_3D: _GDNativeEnums.Animation.TrackType;
   /** 3D scale track (values are stored in {@link Vector3}s). */
-  static readonly TYPE_SCALE_3D: int;
+  static readonly TYPE_SCALE_3D: _GDNativeEnums.Animation.TrackType;
   /** Blend shape track. */
-  static readonly TYPE_BLEND_SHAPE: int;
+  static readonly TYPE_BLEND_SHAPE: _GDNativeEnums.Animation.TrackType;
   /** Method tracks call functions with given arguments per key. */
-  static readonly TYPE_METHOD: int;
+  static readonly TYPE_METHOD: _GDNativeEnums.Animation.TrackType;
   /**
    * Bezier tracks are used to interpolate a value using custom curves. They can also be used to animate sub-properties of vectors and colors (e.g. alpha value of a {@link Color}).
    */
-  static readonly TYPE_BEZIER: int;
+  static readonly TYPE_BEZIER: _GDNativeEnums.Animation.TrackType;
   /**
    * Audio tracks are used to play an audio stream with either type of {@link AudioStreamPlayer}. The stream can be trimmed and previewed in the animation.
    */
-  static readonly TYPE_AUDIO: int;
+  static readonly TYPE_AUDIO: _GDNativeEnums.Animation.TrackType;
   /** Animation tracks play animations in other {@link AnimationPlayer} nodes. */
-  static readonly TYPE_ANIMATION: int;
+  static readonly TYPE_ANIMATION: _GDNativeEnums.Animation.TrackType;
   // enum InterpolationType
   /** No interpolation (nearest value). */
-  static readonly INTERPOLATION_NEAREST: int;
+  static readonly INTERPOLATION_NEAREST: _GDNativeEnums.Animation.InterpolationType;
   /** Linear interpolation. */
-  static readonly INTERPOLATION_LINEAR: int;
+  static readonly INTERPOLATION_LINEAR: _GDNativeEnums.Animation.InterpolationType;
   /**
    * Cubic interpolation. This looks smoother than linear interpolation, but is more expensive to interpolate. Stick to {@link INTERPOLATION_LINEAR} for complex 3D animations imported from external software, even if it requires using a higher animation framerate in return.
+   * **Note:** If the last and first keys have different values and are close to the ends of the track, a huge overshoot in interpolation may occur if {@link track_set_interpolation_loop_wrap} is set to `true`.
    */
-  static readonly INTERPOLATION_CUBIC: int;
+  static readonly INTERPOLATION_CUBIC: _GDNativeEnums.Animation.InterpolationType;
   /**
    * Linear interpolation with shortest path rotation.
    * **Note:** The result value is always normalized and may not match the key value.
    */
-  static readonly INTERPOLATION_LINEAR_ANGLE: int;
+  static readonly INTERPOLATION_LINEAR_ANGLE: _GDNativeEnums.Animation.InterpolationType;
   /**
    * Cubic interpolation with shortest path rotation.
    * **Note:** The result value is always normalized and may not match the key value.
    */
-  static readonly INTERPOLATION_CUBIC_ANGLE: int;
+  static readonly INTERPOLATION_CUBIC_ANGLE: _GDNativeEnums.Animation.InterpolationType;
+  /**
+   * Modified Akima interpolation. Like {@link INTERPOLATION_CUBIC}, this produces a smooth curve through the keys, but it overshoots less and stays flat where three or more adjacent keys have the same value. It uses two keys on each side of the current segment, so it is slightly more expensive than cubic interpolation.
+   */
+  static readonly INTERPOLATION_MAKIMA: _GDNativeEnums.Animation.InterpolationType;
+  /**
+   * Modified Akima interpolation with shortest path rotation.
+   * **Note:** The result value is always normalized and may not match the key value.
+   */
+  static readonly INTERPOLATION_MAKIMA_ANGLE: _GDNativeEnums.Animation.InterpolationType;
   // enum UpdateMode
   /** Update between keyframes and hold the value. */
-  static readonly UPDATE_CONTINUOUS: int;
+  static readonly UPDATE_CONTINUOUS: _GDNativeEnums.Animation.UpdateMode;
   /** Update at the keyframes. */
-  static readonly UPDATE_DISCRETE: int;
+  static readonly UPDATE_DISCRETE: _GDNativeEnums.Animation.UpdateMode;
   /**
    * Same as {@link UPDATE_CONTINUOUS} but works as a flag to capture the value of the current object and perform interpolation in some methods. See also {@link AnimationMixer.capture}, {@link AnimationPlayer.playback_auto_capture}, and {@link AnimationPlayer.play_with_capture}.
    */
-  static readonly UPDATE_CAPTURE: int;
+  static readonly UPDATE_CAPTURE: _GDNativeEnums.Animation.UpdateMode;
   // enum LoopMode
   /** At both ends of the animation, the animation will stop playing. */
-  static readonly LOOP_NONE: int;
+  static readonly LOOP_NONE: _GDNativeEnums.Animation.LoopMode;
   /**
    * At both ends of the animation, the animation will be repeated without changing the playback direction.
    */
-  static readonly LOOP_LINEAR: int;
+  static readonly LOOP_LINEAR: _GDNativeEnums.Animation.LoopMode;
   /** Repeats playback and reverse playback at both ends of the animation. */
-  static readonly LOOP_PINGPONG: int;
+  static readonly LOOP_PINGPONG: _GDNativeEnums.Animation.LoopMode;
   // enum LoopedFlag
   /** This flag indicates that the animation proceeds without any looping. */
-  static readonly LOOPED_FLAG_NONE: int;
+  static readonly LOOPED_FLAG_NONE: _GDNativeEnums.Animation.LoopedFlag;
   /**
    * This flag indicates that the animation has reached the end of the animation and just after loop processed.
    */
-  static readonly LOOPED_FLAG_END: int;
+  static readonly LOOPED_FLAG_END: _GDNativeEnums.Animation.LoopedFlag;
   /**
    * This flag indicates that the animation has reached the start of the animation and just after loop processed.
    */
-  static readonly LOOPED_FLAG_START: int;
+  static readonly LOOPED_FLAG_START: _GDNativeEnums.Animation.LoopedFlag;
   // enum FindMode
   /** Finds the nearest time key. */
-  static readonly FIND_MODE_NEAREST: int;
+  static readonly FIND_MODE_NEAREST: _GDNativeEnums.Animation.FindMode;
   /** Finds only the key with approximating the time. */
-  static readonly FIND_MODE_APPROX: int;
+  static readonly FIND_MODE_APPROX: _GDNativeEnums.Animation.FindMode;
   /** Finds only the key with matching the time. */
-  static readonly FIND_MODE_EXACT: int;
+  static readonly FIND_MODE_EXACT: _GDNativeEnums.Animation.FindMode;
+  static readonly TrackType: typeof _GDNativeEnums.Animation.TrackType;
+  static readonly InterpolationType: typeof _GDNativeEnums.Animation.InterpolationType;
+  static readonly UpdateMode: typeof _GDNativeEnums.Animation.UpdateMode;
+  static readonly LoopMode: typeof _GDNativeEnums.Animation.LoopMode;
+  static readonly LoopedFlag: typeof _GDNativeEnums.Animation.LoopedFlag;
+  static readonly FindMode: typeof _GDNativeEnums.Animation.FindMode;
+  static readonly [__native_enum_qualifiers]: Record<"TrackType" | "InterpolationType" | "UpdateMode" | "LoopMode" | "LoopedFlag" | "FindMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface Animation extends _GDGetClassStaticProps<typeof Animation> {}
+
+declare namespace Animation {
+  export type TrackType = _GDNativeEnums.Animation.TrackType;
+  export type InterpolationType = _GDNativeEnums.Animation.InterpolationType;
+  export type UpdateMode = _GDNativeEnums.Animation.UpdateMode;
+  export type LoopMode = _GDNativeEnums.Animation.LoopMode;
+  export type LoopedFlag = _GDNativeEnums.Animation.LoopedFlag;
+  export type FindMode = _GDNativeEnums.Animation.FindMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Animation {
+  const enum TrackType {
+    TYPE_VALUE = 0,
+    TYPE_POSITION_3D = 1,
+    TYPE_ROTATION_3D = 2,
+    TYPE_SCALE_3D = 3,
+    TYPE_BLEND_SHAPE = 4,
+    TYPE_METHOD = 5,
+    TYPE_BEZIER = 6,
+    TYPE_AUDIO = 7,
+    TYPE_ANIMATION = 8,
+  }
+  const enum InterpolationType {
+    INTERPOLATION_NEAREST = 0,
+    INTERPOLATION_LINEAR = 1,
+    INTERPOLATION_CUBIC = 2,
+    INTERPOLATION_LINEAR_ANGLE = 3,
+    INTERPOLATION_CUBIC_ANGLE = 4,
+    INTERPOLATION_MAKIMA = 5,
+    INTERPOLATION_MAKIMA_ANGLE = 6,
+  }
+  const enum UpdateMode {
+    UPDATE_CONTINUOUS = 0,
+    UPDATE_DISCRETE = 1,
+    UPDATE_CAPTURE = 2,
+  }
+  const enum LoopMode {
+    LOOP_NONE = 0,
+    LOOP_LINEAR = 1,
+    LOOP_PINGPONG = 2,
+  }
+  const enum LoopedFlag {
+    LOOPED_FLAG_NONE = 0,
+    LOOPED_FLAG_END = 1,
+    LOOPED_FLAG_START = 2,
+  }
+  const enum FindMode {
+    FIND_MODE_NEAREST = 0,
+    FIND_MODE_APPROX = 1,
+    FIND_MODE_EXACT = 2,
+  }
 }

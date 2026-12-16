@@ -73,7 +73,7 @@ declare class ResourceImporterDynamicFont extends ResourceImporter {
    */
   opentype_features: Dictionary;
   /**
-   * If set to a positive value, overrides the oversampling factor of the viewport this font is used in. See {@link Viewport.oversampling}. This value doesn't override the [code skip-lint]oversampling[/code] parameter of [code skip-lint]draw_*[/code] methods.
+   * If set to a positive value, overrides the oversampling factor of the viewport this font is used in. See {@link Viewport.oversampling}. This value doesn't override the `oversampling` parameter of `draw_*` methods.
    */
   oversampling: float;
   /**
@@ -93,4 +93,9 @@ declare class ResourceImporterDynamicFont extends ResourceImporter {
    * **Auto (Except Pixel Fonts):** **Disabled** for pixel style fonts (each glyph's contours contain only straight horizontal and vertical lines), **Auto** for other fonts.
    */
   subpixel_positioning: int;
+}
+
+declare namespace ResourceImporterDynamicFont {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

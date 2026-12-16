@@ -4,13 +4,19 @@
 /** XR interface using WebXR. */
 declare class WebXRInterface extends XRInterface {
   /**
+   * If `true`, the WebXR Layers API won't be used even when the browser supports it.
+   * Godot falls back to this mode automatically when the browser doesn't support WebXR Layers and the polyfill isn't in use.
+   * This doesn't have any effect on the interface when already initialized.
+   */
+  disable_webxr_layers: boolean;
+  /**
    * A comma-separated list of features that were successfully enabled by {@link XRInterface.initialize} when setting up the WebXR session.
    * This may include features requested by setting {@link required_features} and {@link optional_features}, and will only be available after {@link session_started} has been emitted.
-   * **Note:** This may not be support by all web browsers, in which case it will be an empty string.
+   * **Note:** This may not be supported by all web browsers, in which case it will be an empty string.
    */
-  enabled_features: string;
+  readonly enabled_features: string;
   /**
-   * A comma-seperated list of optional features used by {@link XRInterface.initialize} when setting up the WebXR session.
+   * A comma-separated list of optional features used by {@link XRInterface.initialize} when setting up the WebXR session.
    * If a user's browser or device doesn't support one of the given features, initialization will continue, but you won't be able to use the requested feature.
    * This doesn't have any effect on the interface when already initialized.
    * See the MDN documentation on WebXR's session features (https://developer.mozilla.org/en-US/docs/Web/API/XRSystem/requestSession#session_features) for a list of possible values.
@@ -20,16 +26,16 @@ declare class WebXRInterface extends XRInterface {
    * The reference space type (from the list of requested types set in the {@link requested_reference_space_types} property), that was ultimately used by {@link XRInterface.initialize} when setting up the WebXR session.
    * Possible values come from WebXR's XRReferenceSpaceType (https://developer.mozilla.org/en-US/docs/Web/API/XRReferenceSpaceType). If you want to use a particular reference space type, it must be listed in either {@link required_features} or {@link optional_features}.
    */
-  reference_space_type: string;
+  readonly reference_space_type: string;
   /**
-   * A comma-seperated list of reference space types used by {@link XRInterface.initialize} when setting up the WebXR session.
+   * A comma-separated list of reference space types used by {@link XRInterface.initialize} when setting up the WebXR session.
    * The reference space types are requested in order, and the first one supported by the user's device or browser will be used. The {@link reference_space_type} property contains the reference space type that was ultimately selected.
    * This doesn't have any effect on the interface when already initialized.
    * Possible values come from WebXR's XRReferenceSpaceType (https://developer.mozilla.org/en-US/docs/Web/API/XRReferenceSpaceType). If you want to use a particular reference space type, it must be listed in either {@link required_features} or {@link optional_features}.
    */
   requested_reference_space_types: string;
   /**
-   * A comma-seperated list of required features used by {@link XRInterface.initialize} when setting up the WebXR session.
+   * A comma-separated list of required features used by {@link XRInterface.initialize} when setting up the WebXR session.
    * If a user's browser or device doesn't support one of the given features, initialization will fail and {@link session_failed} will be emitted.
    * This doesn't have any effect on the interface when already initialized.
    * See the MDN documentation on WebXR's session features (https://developer.mozilla.org/en-US/docs/Web/API/XRSystem/requestSession#session_features) for a list of possible values.
@@ -45,7 +51,9 @@ declare class WebXRInterface extends XRInterface {
    * Indicates if the WebXR session's imagery is visible to the user.
    * Possible values come from WebXR's XRVisibilityState (https://developer.mozilla.org/en-US/docs/Web/API/XRVisibilityState), including `"hidden"`, `"visible"`, and `"visible-blurred"`.
    */
-  visibility_state: string;
+  readonly visibility_state: string;
+  set_disable_webxr_layers(value: boolean): void;
+  get_disable_webxr_layers(): boolean;
   get_enabled_features(): string;
   set_optional_features(value: string | NodePath): void;
   get_optional_features(): string;
@@ -70,7 +78,7 @@ declare class WebXRInterface extends XRInterface {
    * Returns the target ray mode for the given `input_source_id`.
    * This can help interpret the input coming from that input source. See XRInputSource.targetRayMode (https://developer.mozilla.org/en-US/docs/Web/API/XRInputSource/targetRayMode) for more information.
    */
-  get_input_source_target_ray_mode(input_source_id: int): int;
+  get_input_source_target_ray_mode(input_source_id: int): _GDNativeEnums.WebXRInterface.TargetRayMode;
   /**
    * Gets an {@link XRControllerTracker} for the given `input_source_id`.
    * In the context of WebXR, an input source can be an advanced VR controller like the Oculus Touch or Index controllers, or even a tap on the screen, a spoken voice command or a button press on the device itself. When a non-traditional input source is used, interpret the position and orientation of the {@link XRPositionalTracker} as a ray pointing at the object the user wishes to interact with.
@@ -158,11 +166,34 @@ declare class WebXRInterface extends XRInterface {
 
   // enum TargetRayMode
   /** We don't know the target ray mode. */
-  static readonly TARGET_RAY_MODE_UNKNOWN: int;
+  static readonly TARGET_RAY_MODE_UNKNOWN: _GDNativeEnums.WebXRInterface.TargetRayMode;
   /** Target ray originates at the viewer's eyes and points in the direction they are looking. */
-  static readonly TARGET_RAY_MODE_GAZE: int;
+  static readonly TARGET_RAY_MODE_GAZE: _GDNativeEnums.WebXRInterface.TargetRayMode;
   /** Target ray from a handheld pointer, most likely a VR touch controller. */
-  static readonly TARGET_RAY_MODE_TRACKED_POINTER: int;
+  static readonly TARGET_RAY_MODE_TRACKED_POINTER: _GDNativeEnums.WebXRInterface.TargetRayMode;
   /** Target ray from touch screen, mouse or other tactile input device. */
-  static readonly TARGET_RAY_MODE_SCREEN: int;
+  static readonly TARGET_RAY_MODE_SCREEN: _GDNativeEnums.WebXRInterface.TargetRayMode;
+  static readonly TargetRayMode: typeof _GDNativeEnums.WebXRInterface.TargetRayMode;
+  static readonly [__native_enum_qualifiers]: Record<"TargetRayMode" | "Capabilities" | "TrackingStatus" | "PlayAreaMode" | "EnvironmentBlendMode" | "VRSTextureFormat" | "ConnectFlags", true>;
+}
+
+declare interface WebXRInterface extends _GDGetClassStaticProps<typeof WebXRInterface> {}
+
+declare namespace WebXRInterface {
+  export type TargetRayMode = _GDNativeEnums.WebXRInterface.TargetRayMode;
+  export type Capabilities = _GDNativeEnums.XRInterface.Capabilities;
+  export type TrackingStatus = _GDNativeEnums.XRInterface.TrackingStatus;
+  export type PlayAreaMode = _GDNativeEnums.XRInterface.PlayAreaMode;
+  export type EnvironmentBlendMode = _GDNativeEnums.XRInterface.EnvironmentBlendMode;
+  export type VRSTextureFormat = _GDNativeEnums.XRInterface.VRSTextureFormat;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.WebXRInterface {
+  const enum TargetRayMode {
+    TARGET_RAY_MODE_UNKNOWN = 0,
+    TARGET_RAY_MODE_GAZE = 1,
+    TARGET_RAY_MODE_TRACKED_POINTER = 2,
+    TARGET_RAY_MODE_SCREEN = 3,
+  }
 }

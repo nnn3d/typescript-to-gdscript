@@ -3,8 +3,12 @@
 
 /** Implementation for handling spatial entity plane tracking logic. */
 declare class OpenXRSpatialPlaneTrackingCapability extends OpenXRExtensionWrapper {
+  /** Returns the state of the built-in tracking system. */
+  get_built_in_tracking_state(): _GDNativeEnums.OpenXRSpatialEntityExtension.TrackingState;
   /** Returns `true` if plane tracking is supported by the current device. */
   is_supported(): boolean;
+  /** Starts the built-in plane tracking logic. This will fail if built-in tracking is already enabled. */
+  start_built_in_tracking(): boolean;
   /**
    * Calls {@link OpenXRSpatialEntityExtension.discover_spatial_entities} and {@link OpenXRSpatialEntityExtension.query_snapshot} with the plane entities associated with `spatial_context`.
    * `component_data` are the {@link OpenXRSpatialComponentData}s to discover for this plane capability.
@@ -14,4 +18,10 @@ declare class OpenXRSpatialPlaneTrackingCapability extends OpenXRExtensionWrappe
    * The returned {@link OpenXRFutureResult} is identical to the return from {@link OpenXRSpatialEntityExtension.discover_spatial_entities}.
    */
   start_entity_discovery(spatial_context: RID, component_data: Array<OpenXRSpatialComponentData>, next_snapshot_create?: OpenXRStructureBase, next_snapshot_query?: OpenXRStructureBase, user_callback?: Callable): OpenXRFutureResult | null;
+  /** Stops the built-in plane tracking logic. */
+  stop_built_in_tracking(clear_trackers?: boolean): void;
+}
+
+declare namespace OpenXRSpatialPlaneTrackingCapability {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

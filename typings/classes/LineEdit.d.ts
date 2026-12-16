@@ -4,7 +4,7 @@
 /** An input field for single-line text. */
 declare class LineEdit extends Control {
   /** The text's horizontal alignment. */
-  alignment: int;
+  alignment: HorizontalAlignment;
   /**
    * If `true` and {@link caret_mid_grapheme} is `false`, backspace deletes an entire composite character such as ❤️‍🩹, instead of deleting part of the composite character.
    */
@@ -46,9 +46,9 @@ declare class LineEdit extends Control {
   expand_to_text_length: boolean;
   /** If `true`, the {@link LineEdit} doesn't display decoration. */
   flat: boolean;
-  focus_mode: int;
-  /** Define the scaling behavior of the {@link right_icon}. */
-  icon_expand_mode: int;
+  focus_mode: _GDNativeEnums.Control.FocusMode;
+  /** Define the scaling behavior of the {@link right_icon} and the  button. */
+  icon_expand_mode: _GDNativeEnums.LineEdit.ExpandMode;
   /**
    * If `true`, the {@link LineEdit} will not exit edit mode when text is submitted by pressing `ui_text_submit` action (by default: `Enter` or `Kp Enter`).
    */
@@ -68,7 +68,7 @@ declare class LineEdit extends Control {
    * **Note:** This method is only implemented on Linux.
    */
   middle_mouse_paste_enabled: boolean;
-  mouse_default_cursor_shape: int;
+  mouse_default_cursor_shape: _GDNativeEnums.Control.CursorShape;
   /**
    * Text shown when the {@link LineEdit} is empty. It is **not** the {@link LineEdit}'s default value (see {@link text}).
    */
@@ -94,7 +94,7 @@ declare class LineEdit extends Control {
   /** If `true`, shortcut keys for context menu items are enabled, even if the context menu is disabled. */
   shortcut_keys_enabled: boolean;
   /** Set BiDi algorithm override for the structured text. */
-  structured_text_bidi_override: int;
+  structured_text_bidi_override: _GDNativeEnums.TextServer.StructuredTextParser;
   /** Set additional options for BiDi override. */
   structured_text_bidi_override_options: Array<unknown>;
   /**
@@ -103,15 +103,15 @@ declare class LineEdit extends Control {
    */
   text: string;
   /** Base text writing direction. */
-  text_direction: int;
+  text_direction: _GDNativeEnums.Control.TextDirection;
   /** If `true`, the native virtual keyboard is enabled on platforms that support it. */
   virtual_keyboard_enabled: boolean;
   /** If `true`, the native virtual keyboard is shown on focus events on platforms that support it. */
   virtual_keyboard_show_on_focus: boolean;
   /** Specifies the type of virtual keyboard to show. */
-  virtual_keyboard_type: int;
-  set_horizontal_alignment(value: int): void;
-  get_horizontal_alignment(): int;
+  virtual_keyboard_type: _GDNativeEnums.LineEdit.VirtualKeyboardType;
+  set_horizontal_alignment(value: HorizontalAlignment): void;
+  get_horizontal_alignment(): HorizontalAlignment;
   set_backspace_deletes_composite_character_enabled(value: boolean): void;
   is_backspace_deletes_composite_character_enabled(): boolean;
   set_caret_blink_enabled(value: boolean): void;
@@ -142,8 +142,8 @@ declare class LineEdit extends Control {
   is_expand_to_text_length_enabled(): boolean;
   set_flat(value: boolean): void;
   is_flat(): boolean;
-  set_icon_expand_mode(value: int): void;
-  get_icon_expand_mode(): int;
+  set_icon_expand_mode(value: _GDNativeEnums.LineEdit.ExpandMode): void;
+  get_icon_expand_mode(): _GDNativeEnums.LineEdit.ExpandMode;
   set_keep_editing_on_text_submit(value: boolean): void;
   is_editing_kept_on_text_submit(): boolean;
   set_language(value: string | NodePath): void;
@@ -168,20 +168,20 @@ declare class LineEdit extends Control {
   is_selecting_enabled(): boolean;
   set_shortcut_keys_enabled(value: boolean): void;
   is_shortcut_keys_enabled(): boolean;
-  set_structured_text_bidi_override(value: int): void;
-  get_structured_text_bidi_override(): int;
+  set_structured_text_bidi_override(value: _GDNativeEnums.TextServer.StructuredTextParser): void;
+  get_structured_text_bidi_override(): _GDNativeEnums.TextServer.StructuredTextParser;
   set_structured_text_bidi_override_options(value: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): void;
   get_structured_text_bidi_override_options(): Array<unknown>;
   set_text(value: string | NodePath): void;
   get_text(): string;
-  set_text_direction(value: int): void;
-  get_text_direction(): int;
+  set_text_direction(value: _GDNativeEnums.Control.TextDirection): void;
+  get_text_direction(): _GDNativeEnums.Control.TextDirection;
   set_virtual_keyboard_enabled(value: boolean): void;
   is_virtual_keyboard_enabled(): boolean;
   set_virtual_keyboard_show_on_focus(value: boolean): void;
   get_virtual_keyboard_show_on_focus(): boolean;
-  set_virtual_keyboard_type(value: int): void;
-  get_virtual_keyboard_type(): int;
+  set_virtual_keyboard_type(value: _GDNativeEnums.LineEdit.VirtualKeyboardType): void;
+  get_virtual_keyboard_type(): _GDNativeEnums.LineEdit.VirtualKeyboardType;
 
   /**
    * Applies text from the Input Method Editor (https://en.wikipedia.org/wiki/Input_method) (IME) and closes the IME if it is open.
@@ -276,97 +276,185 @@ declare class LineEdit extends Control {
 
   // enum MenuItems
   /** Cuts (copies and clears) the selected text. */
-  static readonly MENU_CUT: int;
+  static readonly MENU_CUT: _GDNativeEnums.LineEdit.MenuItems;
   /** Copies the selected text. */
-  static readonly MENU_COPY: int;
+  static readonly MENU_COPY: _GDNativeEnums.LineEdit.MenuItems;
   /**
    * Pastes the clipboard text over the selected text (or at the caret's position).
    * Non-printable escape characters are automatically stripped from the OS clipboard via {@link String.strip_escapes}.
    */
-  static readonly MENU_PASTE: int;
+  static readonly MENU_PASTE: _GDNativeEnums.LineEdit.MenuItems;
   /** Erases the whole {@link LineEdit} text. */
-  static readonly MENU_CLEAR: int;
+  static readonly MENU_CLEAR: _GDNativeEnums.LineEdit.MenuItems;
   /** Selects the whole {@link LineEdit} text. */
-  static readonly MENU_SELECT_ALL: int;
+  static readonly MENU_SELECT_ALL: _GDNativeEnums.LineEdit.MenuItems;
   /** Undoes the previous action. */
-  static readonly MENU_UNDO: int;
+  static readonly MENU_UNDO: _GDNativeEnums.LineEdit.MenuItems;
   /** Reverse the last undo action. */
-  static readonly MENU_REDO: int;
+  static readonly MENU_REDO: _GDNativeEnums.LineEdit.MenuItems;
   /** ID of "Text Writing Direction" submenu. */
-  static readonly MENU_SUBMENU_TEXT_DIR: int;
+  static readonly MENU_SUBMENU_TEXT_DIR: _GDNativeEnums.LineEdit.MenuItems;
   /** Sets text direction to inherited. */
-  static readonly MENU_DIR_INHERITED: int;
+  static readonly MENU_DIR_INHERITED: _GDNativeEnums.LineEdit.MenuItems;
   /** Sets text direction to automatic. */
-  static readonly MENU_DIR_AUTO: int;
+  static readonly MENU_DIR_AUTO: _GDNativeEnums.LineEdit.MenuItems;
   /** Sets text direction to left-to-right. */
-  static readonly MENU_DIR_LTR: int;
+  static readonly MENU_DIR_LTR: _GDNativeEnums.LineEdit.MenuItems;
   /** Sets text direction to right-to-left. */
-  static readonly MENU_DIR_RTL: int;
+  static readonly MENU_DIR_RTL: _GDNativeEnums.LineEdit.MenuItems;
   /** Toggles control character display. */
-  static readonly MENU_DISPLAY_UCC: int;
+  static readonly MENU_DISPLAY_UCC: _GDNativeEnums.LineEdit.MenuItems;
   /** ID of "Insert Control Character" submenu. */
-  static readonly MENU_SUBMENU_INSERT_UCC: int;
+  static readonly MENU_SUBMENU_INSERT_UCC: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts left-to-right mark (LRM) character. */
-  static readonly MENU_INSERT_LRM: int;
+  static readonly MENU_INSERT_LRM: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts right-to-left mark (RLM) character. */
-  static readonly MENU_INSERT_RLM: int;
+  static readonly MENU_INSERT_RLM: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts start of left-to-right embedding (LRE) character. */
-  static readonly MENU_INSERT_LRE: int;
+  static readonly MENU_INSERT_LRE: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts start of right-to-left embedding (RLE) character. */
-  static readonly MENU_INSERT_RLE: int;
+  static readonly MENU_INSERT_RLE: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts start of left-to-right override (LRO) character. */
-  static readonly MENU_INSERT_LRO: int;
+  static readonly MENU_INSERT_LRO: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts start of right-to-left override (RLO) character. */
-  static readonly MENU_INSERT_RLO: int;
+  static readonly MENU_INSERT_RLO: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts pop direction formatting (PDF) character. */
-  static readonly MENU_INSERT_PDF: int;
+  static readonly MENU_INSERT_PDF: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts Arabic letter mark (ALM) character. */
-  static readonly MENU_INSERT_ALM: int;
+  static readonly MENU_INSERT_ALM: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts left-to-right isolate (LRI) character. */
-  static readonly MENU_INSERT_LRI: int;
+  static readonly MENU_INSERT_LRI: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts right-to-left isolate (RLI) character. */
-  static readonly MENU_INSERT_RLI: int;
+  static readonly MENU_INSERT_RLI: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts first strong isolate (FSI) character. */
-  static readonly MENU_INSERT_FSI: int;
+  static readonly MENU_INSERT_FSI: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts pop direction isolate (PDI) character. */
-  static readonly MENU_INSERT_PDI: int;
+  static readonly MENU_INSERT_PDI: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts zero width joiner (ZWJ) character. */
-  static readonly MENU_INSERT_ZWJ: int;
+  static readonly MENU_INSERT_ZWJ: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts zero width non-joiner (ZWNJ) character. */
-  static readonly MENU_INSERT_ZWNJ: int;
+  static readonly MENU_INSERT_ZWNJ: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts word joiner (WJ) character. */
-  static readonly MENU_INSERT_WJ: int;
+  static readonly MENU_INSERT_WJ: _GDNativeEnums.LineEdit.MenuItems;
   /** Inserts soft hyphen (SHY) character. */
-  static readonly MENU_INSERT_SHY: int;
+  static readonly MENU_INSERT_SHY: _GDNativeEnums.LineEdit.MenuItems;
   /** Opens system emoji and symbol picker. */
-  static readonly MENU_EMOJI_AND_SYMBOL: int;
+  static readonly MENU_EMOJI_AND_SYMBOL: _GDNativeEnums.LineEdit.MenuItems;
   /** Represents the size of the {@link MenuItems} enum. */
-  static readonly MENU_MAX: int;
+  static readonly MENU_MAX: _GDNativeEnums.LineEdit.MenuItems;
   // enum VirtualKeyboardType
   /** Default text virtual keyboard. */
-  static readonly KEYBOARD_TYPE_DEFAULT: int;
+  static readonly KEYBOARD_TYPE_DEFAULT: _GDNativeEnums.LineEdit.VirtualKeyboardType;
   /** Multiline virtual keyboard. */
-  static readonly KEYBOARD_TYPE_MULTILINE: int;
+  static readonly KEYBOARD_TYPE_MULTILINE: _GDNativeEnums.LineEdit.VirtualKeyboardType;
   /** Virtual number keypad, useful for PIN entry. */
-  static readonly KEYBOARD_TYPE_NUMBER: int;
+  static readonly KEYBOARD_TYPE_NUMBER: _GDNativeEnums.LineEdit.VirtualKeyboardType;
   /** Virtual number keypad, useful for entering fractional numbers. */
-  static readonly KEYBOARD_TYPE_NUMBER_DECIMAL: int;
+  static readonly KEYBOARD_TYPE_NUMBER_DECIMAL: _GDNativeEnums.LineEdit.VirtualKeyboardType;
   /** Virtual phone number keypad. */
-  static readonly KEYBOARD_TYPE_PHONE: int;
+  static readonly KEYBOARD_TYPE_PHONE: _GDNativeEnums.LineEdit.VirtualKeyboardType;
   /** Virtual keyboard with additional keys to assist with typing email addresses. */
-  static readonly KEYBOARD_TYPE_EMAIL_ADDRESS: int;
+  static readonly KEYBOARD_TYPE_EMAIL_ADDRESS: _GDNativeEnums.LineEdit.VirtualKeyboardType;
   /**
    * Virtual keyboard for entering a password. On most platforms, this should disable autocomplete and autocapitalization.
    * **Note:** This is not supported on Web. Instead, this behaves identically to {@link KEYBOARD_TYPE_DEFAULT}.
    */
-  static readonly KEYBOARD_TYPE_PASSWORD: int;
+  static readonly KEYBOARD_TYPE_PASSWORD: _GDNativeEnums.LineEdit.VirtualKeyboardType;
   /** Virtual keyboard with additional keys to assist with typing URLs. */
-  static readonly KEYBOARD_TYPE_URL: int;
+  static readonly KEYBOARD_TYPE_URL: _GDNativeEnums.LineEdit.VirtualKeyboardType;
   // enum ExpandMode
   /** Use the original size for the right icon. */
-  static readonly EXPAND_MODE_ORIGINAL_SIZE: int;
+  static readonly EXPAND_MODE_ORIGINAL_SIZE: _GDNativeEnums.LineEdit.ExpandMode;
   /** Scale the right icon's size to match the size of the text. */
-  static readonly EXPAND_MODE_FIT_TO_TEXT: int;
+  static readonly EXPAND_MODE_FIT_TO_TEXT: _GDNativeEnums.LineEdit.ExpandMode;
   /** Scale the right icon to fit the LineEdit. */
-  static readonly EXPAND_MODE_FIT_TO_LINE_EDIT: int;
+  static readonly EXPAND_MODE_FIT_TO_LINE_EDIT: _GDNativeEnums.LineEdit.ExpandMode;
+  static readonly MenuItems: typeof _GDNativeEnums.LineEdit.MenuItems;
+  static readonly VirtualKeyboardType: typeof _GDNativeEnums.LineEdit.VirtualKeyboardType;
+  static readonly ExpandMode: typeof _GDNativeEnums.LineEdit.ExpandMode;
+  static readonly [__native_enum_qualifiers]: Record<"MenuItems" | "VirtualKeyboardType" | "ExpandMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface LineEdit extends _GDGetClassStaticProps<typeof LineEdit> {}
+
+declare namespace LineEdit {
+  export type MenuItems = _GDNativeEnums.LineEdit.MenuItems;
+  export type VirtualKeyboardType = _GDNativeEnums.LineEdit.VirtualKeyboardType;
+  export type ExpandMode = _GDNativeEnums.LineEdit.ExpandMode;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.LineEdit {
+  const enum MenuItems {
+    MENU_CUT = 0,
+    MENU_COPY = 1,
+    MENU_PASTE = 2,
+    MENU_CLEAR = 3,
+    MENU_SELECT_ALL = 4,
+    MENU_UNDO = 5,
+    MENU_REDO = 6,
+    MENU_SUBMENU_TEXT_DIR = 7,
+    MENU_DIR_INHERITED = 8,
+    MENU_DIR_AUTO = 9,
+    MENU_DIR_LTR = 10,
+    MENU_DIR_RTL = 11,
+    MENU_DISPLAY_UCC = 12,
+    MENU_SUBMENU_INSERT_UCC = 13,
+    MENU_INSERT_LRM = 14,
+    MENU_INSERT_RLM = 15,
+    MENU_INSERT_LRE = 16,
+    MENU_INSERT_RLE = 17,
+    MENU_INSERT_LRO = 18,
+    MENU_INSERT_RLO = 19,
+    MENU_INSERT_PDF = 20,
+    MENU_INSERT_ALM = 21,
+    MENU_INSERT_LRI = 22,
+    MENU_INSERT_RLI = 23,
+    MENU_INSERT_FSI = 24,
+    MENU_INSERT_PDI = 25,
+    MENU_INSERT_ZWJ = 26,
+    MENU_INSERT_ZWNJ = 27,
+    MENU_INSERT_WJ = 28,
+    MENU_INSERT_SHY = 29,
+    MENU_EMOJI_AND_SYMBOL = 30,
+    MENU_MAX = 31,
+  }
+  const enum VirtualKeyboardType {
+    KEYBOARD_TYPE_DEFAULT = 0,
+    KEYBOARD_TYPE_MULTILINE = 1,
+    KEYBOARD_TYPE_NUMBER = 2,
+    KEYBOARD_TYPE_NUMBER_DECIMAL = 3,
+    KEYBOARD_TYPE_PHONE = 4,
+    KEYBOARD_TYPE_EMAIL_ADDRESS = 5,
+    KEYBOARD_TYPE_PASSWORD = 6,
+    KEYBOARD_TYPE_URL = 7,
+  }
+  const enum ExpandMode {
+    EXPAND_MODE_ORIGINAL_SIZE = 0,
+    EXPAND_MODE_FIT_TO_TEXT = 1,
+    EXPAND_MODE_FIT_TO_LINE_EDIT = 2,
+  }
 }

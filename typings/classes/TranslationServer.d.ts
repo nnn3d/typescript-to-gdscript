@@ -113,5 +113,10 @@ declare interface TranslationServer extends GodotObject {
    */
   translate_plural(message: string, plural_message: string, n: int, context?: string): string;
 }
-declare const TranslationServer: TranslationServer;
+declare const TranslationServer: TranslationServer & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace TranslationServer {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

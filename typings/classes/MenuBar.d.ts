@@ -5,7 +5,7 @@
 declare class MenuBar extends Control {
   /** Flat {@link MenuBar} don't display item decoration. */
   flat: boolean;
-  focus_mode: int;
+  focus_mode: _GDNativeEnums.Control.FocusMode;
   /**
    * Language code used for line-breaking and text shaping algorithms. If left empty, the current locale is used instead.
    */
@@ -25,7 +25,7 @@ declare class MenuBar extends Control {
    */
   switch_on_hover: boolean;
   /** Base text writing direction. */
-  text_direction: int;
+  text_direction: _GDNativeEnums.Control.TextDirection;
   set_flat(value: boolean): void;
   is_flat(): boolean;
   set_language(value: string | NodePath): void;
@@ -36,8 +36,8 @@ declare class MenuBar extends Control {
   get_start_index(): int;
   set_switch_on_hover(value: boolean): void;
   is_switch_on_hover(): boolean;
-  set_text_direction(value: int): void;
-  get_text_direction(): int;
+  set_text_direction(value: _GDNativeEnums.Control.TextDirection): void;
+  get_text_direction(): _GDNativeEnums.Control.TextDirection;
 
   /** Returns number of menu items. */
   get_menu_count(): int;
@@ -63,4 +63,31 @@ declare class MenuBar extends Control {
   set_menu_title(menu: int, title: string | NodePath): void;
   /** Sets menu item tooltip. */
   set_menu_tooltip(menu: int, tooltip: string | NodePath): void;
+}
+
+declare namespace MenuBar {
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

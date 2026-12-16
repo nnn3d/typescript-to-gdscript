@@ -17,7 +17,7 @@
 declare interface Array<T = unknown> {
   /**
    * Calls the given {@link Callable} on each element in the array and returns `true` if the {@link Callable} returns `true` for *all* elements in the array. If the {@link Callable} returns `false` for one array element or more, this method returns `false`.
-   * The `method` should take one {@link Variant} parameter (the current array element) and return a [bool].
+   * The `callable` should take one {@link Variant} parameter (the current array element) and return a [bool].
    * See also {@link any}, {@link filter}, {@link map} and {@link reduce}.
    * **Note:** Unlike relying on the size of an array returned by {@link filter}, this method will return as early as possible to improve performance (especially with large arrays).
    * **Note:** For an empty array, this method always (https://en.wikipedia.org/wiki/Vacuous_truth) returns `true`.
@@ -25,7 +25,7 @@ declare interface Array<T = unknown> {
   all(method: (value: T) => boolean): boolean;
   /**
    * Calls the given {@link Callable} on each element in the array and returns `true` if the {@link Callable} returns `true` for *one or more* elements in the array. If the {@link Callable} returns `false` for all elements in the array, this method returns `false`.
-   * The `method` should take one {@link Variant} parameter (the current array element) and return a [bool].
+   * The `callable` should take one {@link Variant} parameter (the current array element) and return a [bool].
    * See also {@link all}, {@link filter}, {@link map} and {@link reduce}.
    * **Note:** Unlike relying on the size of an array returned by {@link filter}, this method will return as early as possible to improve performance (especially with large arrays).
    * **Note:** For an empty array, this method always returns `false`.
@@ -93,7 +93,7 @@ declare interface Array<T = unknown> {
   fill(value: T): void;
   /**
    * Calls the given {@link Callable} on each element in the array and returns a new, filtered {@link Array}.
-   * The `method` receives one of the array elements as an argument, and should return `true` to add the element to the filtered array, or `false` to exclude it.
+   * The `callable` receives one of the array elements as an argument, and should return `true` to add the element to the filtered array, or `false` to exclude it.
    * See also {@link any}, {@link all}, {@link map} and {@link reduce}.
    */
   filter(method: (value: T) => boolean): Array<T>;
@@ -104,9 +104,9 @@ declare interface Array<T = unknown> {
    */
   find(what: T, from_?: int): int;
   /**
-   * Returns the index of the **first** element in the array that causes `method` to return `true`, or `-1` if there are none. The search's start can be specified with `from`, continuing to the end of the array.
-   * `method` is a callable that takes an element of the array, and returns a [bool].
-   * **Note:** If you just want to know whether the array contains *anything* that satisfies `method`, use {@link any}.
+   * Returns the index of the **first** element in the array that causes `callable` to return `true`, or `-1` if there are none. The search's start can be specified with `from`, continuing to the end of the array.
+   * `callable` takes an element of the array and returns a [bool].
+   * **Note:** If you just want to know whether the array contains *anything* that satisfies `callable`, use {@link any}.
    */
   find_custom(method: (value: T) => boolean, from_?: int): int;
   /**
@@ -168,8 +168,8 @@ declare interface Array<T = unknown> {
    */
   make_read_only(): void;
   /**
-   * Calls the given {@link Callable} for each element in the array and returns a new array filled with values returned by the `method`.
-   * The `method` should take one {@link Variant} parameter (the current array element) and can return any {@link Variant}.
+   * Calls the given {@link Callable} for each element in the array and returns a new array filled with values returned by the `callable`.
+   * The `callable` should take one {@link Variant} parameter (the current array element) and can return any {@link Variant}.
    * See also {@link filter}, {@link reduce}, {@link any} and {@link all}.
    */
   map<U>(method: (value: T) => U): Array<U>;
@@ -210,7 +210,7 @@ declare interface Array<T = unknown> {
   push_front(value: T): void;
   /**
    * Calls the given {@link Callable} for each element in array, accumulates the result in `accum`, then returns it.
-   * The `method` takes two arguments: the current value of `accum` and the current array element. If `accum` is `null` (as by default), the iteration will start from the second element, with the first one used as initial value of `accum`.
+   * The `callable` takes two arguments: the current value of `accum` and the current array element. If `accum` is `null` (as by default), the iteration will start from the second element, with the first one used as initial value of `accum`.
    * If {@link max} is not desirable, this method may also be used to implement a custom comparator:
    * This method can also be used to count how many elements in an array satisfy a certain condition, similar to {@link count}:
    * See also {@link map}, {@link filter}, {@link any}, and {@link all}.
@@ -236,7 +236,7 @@ declare interface Array<T = unknown> {
    */
   rfind(what: T, from_?: int): int;
   /**
-   * Returns the index of the **last** element of the array that causes `method` to return `true`, or `-1` if there are none. The search's start can be specified with `from`, continuing to the beginning of the array. This method is the reverse of {@link find_custom}.
+   * Returns the index of the **last** element of the array that causes `callable` to return `true`, or `-1` if there are none. The search's start can be specified with `from`, continuing to the beginning of the array. This method is the reverse of {@link find_custom}.
    */
   rfind_custom(method: (value: T) => boolean, from_?: int): int;
   /**

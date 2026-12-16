@@ -2,7 +2,7 @@
 
 import type { _LootTable as ScriptClass } from "../LootTable";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 declare module "../LootTable" {
   interface _LootTable extends StaticProps {}

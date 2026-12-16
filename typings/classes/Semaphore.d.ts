@@ -12,3 +12,7 @@ declare class Semaphore extends RefCounted {
   /** Waits for the {@link Semaphore}, if its value is zero, blocks until non-zero. */
   wait(): void;
 }
+
+declare namespace Semaphore {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -10,3 +10,8 @@ declare class InputEventShortcut extends InputEvent {
   set_shortcut(value: Shortcut | null): void;
   get_shortcut(): Shortcut | null;
 }
+
+declare namespace InputEventShortcut {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

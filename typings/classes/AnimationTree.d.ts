@@ -9,7 +9,7 @@ declare class AnimationTree extends AnimationMixer {
   advance_expression_base_node: NodePath;
   /** The path to the {@link AnimationPlayer} used for animating. */
   anim_player: NodePath;
-  callback_mode_discrete: int;
+  callback_mode_discrete: _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete;
   deterministic: boolean;
   /** The root animation node of this {@link AnimationTree}. See {@link AnimationRootNode}. */
   tree_root: AnimationRootNode | null;
@@ -21,15 +21,42 @@ declare class AnimationTree extends AnimationMixer {
   get_tree_root(): AnimationRootNode | null;
 
   /** Returns the process notification in which to update animations. */
-  get_process_callback(): int;
+  get_process_callback(): _GDNativeEnums.AnimationTree.AnimationProcessCallback;
   /** Sets the process notification in which to update animations. */
-  set_process_callback(mode: int): void;
+  set_process_callback(mode: _GDNativeEnums.AnimationTree.AnimationProcessCallback): void;
 
   /** Emitted when the {@link anim_player} is changed. */
   animation_player_changed: Signal<[]>;
 
   // enum AnimationProcessCallback
-  static readonly ANIMATION_PROCESS_PHYSICS: int;
-  static readonly ANIMATION_PROCESS_IDLE: int;
-  static readonly ANIMATION_PROCESS_MANUAL: int;
+  static readonly ANIMATION_PROCESS_PHYSICS: _GDNativeEnums.AnimationTree.AnimationProcessCallback;
+  static readonly ANIMATION_PROCESS_IDLE: _GDNativeEnums.AnimationTree.AnimationProcessCallback;
+  static readonly ANIMATION_PROCESS_MANUAL: _GDNativeEnums.AnimationTree.AnimationProcessCallback;
+  static readonly AnimationProcessCallback: typeof _GDNativeEnums.AnimationTree.AnimationProcessCallback;
+  static readonly [__native_enum_qualifiers]: Record<"AnimationProcessCallback" | "AnimationCallbackModeProcess" | "AnimationCallbackModeMethod" | "AnimationCallbackModeDiscrete" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface AnimationTree extends _GDGetClassStaticProps<typeof AnimationTree> {}
+
+declare namespace AnimationTree {
+  export type AnimationProcessCallback = _GDNativeEnums.AnimationTree.AnimationProcessCallback;
+  export type AnimationCallbackModeProcess = _GDNativeEnums.AnimationMixer.AnimationCallbackModeProcess;
+  export type AnimationCallbackModeMethod = _GDNativeEnums.AnimationMixer.AnimationCallbackModeMethod;
+  export type AnimationCallbackModeDiscrete = _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.AnimationTree {
+  const enum AnimationProcessCallback {
+    ANIMATION_PROCESS_PHYSICS = 0,
+    ANIMATION_PROCESS_IDLE = 1,
+    ANIMATION_PROCESS_MANUAL = 2,
+  }
 }

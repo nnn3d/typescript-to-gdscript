@@ -32,3 +32,7 @@ declare class EditorResourcePreviewGenerator extends RefCounted {
   /** Call from within {@link _generate} to request the rendering server draw to the `viewport`. */
   request_draw_and_wait(viewport: RID): void;
 }
+
+declare namespace EditorResourcePreviewGenerator {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

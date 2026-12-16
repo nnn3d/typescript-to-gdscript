@@ -24,9 +24,9 @@ declare class ItemList extends Control {
    * If either X or Y component is not greater than zero, icon size won't be affected.
    */
   fixed_icon_size: Vector2i;
-  focus_mode: int;
+  focus_mode: _GDNativeEnums.Control.FocusMode;
   /** The icon position, whether above or to the left of the text. See the {@link IconMode} constants. */
-  icon_mode: int;
+  icon_mode: _GDNativeEnums.ItemList.IconMode;
   /** The scale of icon applied after {@link fixed_icon_size} and transposing takes effect. */
   icon_scale: float;
   /** The number of items currently in the list. */
@@ -70,11 +70,11 @@ declare class ItemList extends Control {
   /**
    * The way which scroll hints (indicators that show that the content can still be scrolled in a certain direction) will be shown.
    */
-  scroll_hint_mode: int;
+  scroll_hint_mode: _GDNativeEnums.ItemList.ScrollHintMode;
   /** Allows single or multiple item selection. See the {@link SelectMode} constants. */
-  select_mode: int;
+  select_mode: _GDNativeEnums.ItemList.SelectMode;
   /** The clipping behavior when the text exceeds an item's bounding rectangle. */
-  text_overrun_behavior: int;
+  text_overrun_behavior: _GDNativeEnums.TextServer.OverrunBehavior;
   /**
    * If `true`, the scroll hint texture will be tiled instead of stretched. See {@link scroll_hint_mode}.
    */
@@ -98,8 +98,8 @@ declare class ItemList extends Control {
   get_fixed_column_width(): int;
   set_fixed_icon_size(value: Vector2i | Vector2): void;
   get_fixed_icon_size(): Vector2i;
-  set_icon_mode(value: int): void;
-  get_icon_mode(): int;
+  set_icon_mode(value: _GDNativeEnums.ItemList.IconMode): void;
+  get_icon_mode(): _GDNativeEnums.ItemList.IconMode;
   set_icon_scale(value: float): void;
   get_icon_scale(): float;
   set_item_count(value: int): void;
@@ -110,12 +110,12 @@ declare class ItemList extends Control {
   get_max_text_lines(): int;
   set_same_column_width(value: boolean): void;
   is_same_column_width(): boolean;
-  set_scroll_hint_mode(value: int): void;
-  get_scroll_hint_mode(): int;
-  set_select_mode(value: int): void;
-  get_select_mode(): int;
-  set_text_overrun_behavior(value: int): void;
-  get_text_overrun_behavior(): int;
+  set_scroll_hint_mode(value: _GDNativeEnums.ItemList.ScrollHintMode): void;
+  get_scroll_hint_mode(): _GDNativeEnums.ItemList.ScrollHintMode;
+  set_select_mode(value: _GDNativeEnums.ItemList.SelectMode): void;
+  get_select_mode(): _GDNativeEnums.ItemList.SelectMode;
+  set_text_overrun_behavior(value: _GDNativeEnums.TextServer.OverrunBehavior): void;
+  get_text_overrun_behavior(): _GDNativeEnums.TextServer.OverrunBehavior;
   set_tile_scroll_hint(value: boolean): void;
   is_scroll_hint_tiled(): boolean;
   set_wraparound_items(value: boolean): void;
@@ -160,7 +160,7 @@ declare class ItemList extends Control {
    */
   get_item_at_position(position: Vector2 | Vector2i, exact?: boolean): int;
   /** Returns item's auto translate mode. */
-  get_item_auto_translate_mode(idx: int): int;
+  get_item_auto_translate_mode(idx: int): _GDNativeEnums.Node.AutoTranslateMode;
   /** Returns the custom background color of the item specified by `idx` index. */
   get_item_custom_bg_color(idx: int): Color;
   /** Returns the custom foreground color of the item specified by `idx` index. */
@@ -183,7 +183,7 @@ declare class ItemList extends Control {
   /** Returns the text associated with the specified index. */
   get_item_text(idx: int): string;
   /** Returns item's text base writing direction. */
-  get_item_text_direction(idx: int): int;
+  get_item_text_direction(idx: int): _GDNativeEnums.Control.TextDirection;
   /** Returns the tooltip hint associated with the specified index. */
   get_item_tooltip(idx: int): string;
   /** Returns an array with the indexes of the selected items. */
@@ -218,7 +218,7 @@ declare class ItemList extends Control {
    * Sets the auto translate mode of the item associated with the specified index.
    * Items use {@link Node.AUTO_TRANSLATE_MODE_INHERIT} by default, which uses the same auto translate mode as the {@link ItemList} itself.
    */
-  set_item_auto_translate_mode(idx: int, mode: int): void;
+  set_item_auto_translate_mode(idx: int, mode: _GDNativeEnums.Node.AutoTranslateMode): void;
   /** Sets the background color of the item specified by `idx` index to the specified {@link Color}. */
   set_item_custom_bg_color(idx: int, custom_bg_color: Color): void;
   /** Sets the foreground color of the item specified by `idx` index to the specified {@link Color}. */
@@ -247,7 +247,7 @@ declare class ItemList extends Control {
   /** Sets text of the item associated with the specified index. */
   set_item_text(idx: int, text: string | NodePath): void;
   /** Sets item's text base writing direction. */
-  set_item_text_direction(idx: int, direction: int): void;
+  set_item_text_direction(idx: int, direction: _GDNativeEnums.Control.TextDirection): void;
   /** Sets the tooltip hint for the item associated with the specified index. */
   set_item_tooltip(idx: int, tooltip: string | NodePath): void;
   /** Sets whether the tooltip hint is enabled for specified item index. */
@@ -277,23 +277,77 @@ declare class ItemList extends Control {
 
   // enum IconMode
   /** Icon is drawn above the text. */
-  static readonly ICON_MODE_TOP: int;
+  static readonly ICON_MODE_TOP: _GDNativeEnums.ItemList.IconMode;
   /** Icon is drawn to the left of the text. */
-  static readonly ICON_MODE_LEFT: int;
+  static readonly ICON_MODE_LEFT: _GDNativeEnums.ItemList.IconMode;
   // enum SelectMode
   /** Only allow selecting a single item. */
-  static readonly SELECT_SINGLE: int;
+  static readonly SELECT_SINGLE: _GDNativeEnums.ItemList.SelectMode;
   /** Allows selecting multiple items by holding `Ctrl` or `Shift`. */
-  static readonly SELECT_MULTI: int;
+  static readonly SELECT_MULTI: _GDNativeEnums.ItemList.SelectMode;
   /** Allows selecting multiple items by toggling them on and off. */
-  static readonly SELECT_TOGGLE: int;
+  static readonly SELECT_TOGGLE: _GDNativeEnums.ItemList.SelectMode;
   // enum ScrollHintMode
   /** Scroll hints will never be shown. */
-  static readonly SCROLL_HINT_MODE_DISABLED: int;
+  static readonly SCROLL_HINT_MODE_DISABLED: _GDNativeEnums.ItemList.ScrollHintMode;
   /** Scroll hints will be shown at the top and bottom. */
-  static readonly SCROLL_HINT_MODE_BOTH: int;
+  static readonly SCROLL_HINT_MODE_BOTH: _GDNativeEnums.ItemList.ScrollHintMode;
   /** Only the top scroll hint will be shown. */
-  static readonly SCROLL_HINT_MODE_TOP: int;
+  static readonly SCROLL_HINT_MODE_TOP: _GDNativeEnums.ItemList.ScrollHintMode;
   /** Only the bottom scroll hint will be shown. */
-  static readonly SCROLL_HINT_MODE_BOTTOM: int;
+  static readonly SCROLL_HINT_MODE_BOTTOM: _GDNativeEnums.ItemList.ScrollHintMode;
+  static readonly IconMode: typeof _GDNativeEnums.ItemList.IconMode;
+  static readonly SelectMode: typeof _GDNativeEnums.ItemList.SelectMode;
+  static readonly ScrollHintMode: typeof _GDNativeEnums.ItemList.ScrollHintMode;
+  static readonly [__native_enum_qualifiers]: Record<"IconMode" | "SelectMode" | "ScrollHintMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface ItemList extends _GDGetClassStaticProps<typeof ItemList> {}
+
+declare namespace ItemList {
+  export type IconMode = _GDNativeEnums.ItemList.IconMode;
+  export type SelectMode = _GDNativeEnums.ItemList.SelectMode;
+  export type ScrollHintMode = _GDNativeEnums.ItemList.ScrollHintMode;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.ItemList {
+  const enum IconMode {
+    ICON_MODE_TOP = 0,
+    ICON_MODE_LEFT = 1,
+  }
+  const enum SelectMode {
+    SELECT_SINGLE = 0,
+    SELECT_MULTI = 1,
+    SELECT_TOGGLE = 2,
+  }
+  const enum ScrollHintMode {
+    SCROLL_HINT_MODE_DISABLED = 0,
+    SCROLL_HINT_MODE_BOTH = 1,
+    SCROLL_HINT_MODE_TOP = 2,
+    SCROLL_HINT_MODE_BOTTOM = 3,
+  }
 }

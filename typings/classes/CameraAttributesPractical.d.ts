@@ -62,3 +62,8 @@ declare class CameraAttributesPractical extends CameraAttributes {
   set_dof_blur_near_transition(value: float): void;
   get_dof_blur_near_transition(): float;
 }
+
+declare namespace CameraAttributesPractical {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

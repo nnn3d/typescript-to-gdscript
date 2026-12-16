@@ -8,3 +8,8 @@ declare class ConvexPolygonShape3D extends Shape3D {
   set_points(value: PackedVector3Array | Array<unknown>): void;
   get_points(): PackedVector3Array;
 }
+
+declare namespace ConvexPolygonShape3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

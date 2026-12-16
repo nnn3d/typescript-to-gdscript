@@ -9,3 +9,7 @@ declare class OpenXRSpatialCapabilityConfigurationMicroQrCode extends OpenXRSpat
    */
   get_enabled_components(): PackedInt64Array;
 }
+
+declare namespace OpenXRSpatialCapabilityConfigurationMicroQrCode {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -10,3 +10,8 @@ declare class AudioStreamPolyphonic extends AudioStream {
   set_polyphony(value: int): void;
   get_polyphony(): int;
 }
+
+declare namespace AudioStreamPolyphonic {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

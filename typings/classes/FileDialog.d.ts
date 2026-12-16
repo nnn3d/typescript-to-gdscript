@@ -7,7 +7,7 @@ declare class FileDialog extends ConfirmationDialog {
    * The file system access scope.
    * **Warning:** In Web builds, FileDialog cannot access the host file system. In sandboxed Linux and macOS environments, {@link use_native_dialog} is automatically used to allow limited access to host file system.
    */
-  access: int;
+  access: _GDNativeEnums.FileDialog.Access;
   /**
    * The current working directory of the file dialog.
    * **Note:** For native file dialogs, this property is only treated as a hint and may not be respected by specific OS implementations.
@@ -23,13 +23,15 @@ declare class FileDialog extends ConfirmationDialog {
   deleting_enabled: boolean;
   dialog_hide_on_ok: boolean;
   /** Display mode of the dialog's file list. */
-  display_mode: int;
+  display_mode: _GDNativeEnums.FileDialog.DisplayMode;
+  /** If `true`, shows the drive select dropdown next to the current path. */
+  drive_selector_enabled: boolean;
   /** If `true`, shows the toggle favorite button and favorite list on the left side of the dialog. */
   favorites_enabled: boolean;
   /** If `true`, shows the toggle file filter button. */
   file_filter_toggle_enabled: boolean;
   /** The dialog's open or save mode, which affects the selection behavior. */
-  file_mode: int;
+  file_mode: _GDNativeEnums.FileDialog.FileMode;
   /** If `true`, shows the file sorting options button. */
   file_sort_options_enabled: boolean;
   /**
@@ -42,6 +44,8 @@ declare class FileDialog extends ConfirmationDialog {
    * **Note:** Embedded file dialogs and Windows file dialogs support only file extensions, while Android, Linux, and macOS file dialogs also support MIME types.
    */
   filters: PackedStringArray;
+  /** If `true`, shows the file extension filter dropdown next to the file name. */
+  filters_enabled: boolean;
   /**
    * If `true`, shows the button for creating new directories (when using {@link FILE_MODE_OPEN_DIR}, {@link FILE_MODE_OPEN_ANY}, or {@link FILE_MODE_SAVE_FILE}), and the context menu will have the "New Folder..." option.
    */
@@ -50,10 +54,10 @@ declare class FileDialog extends ConfirmationDialog {
   hidden_files_toggle_enabled: boolean;
   /** If `true`, shows the layout switch buttons (list/thumbnails). */
   layout_toggle_enabled: boolean;
-  /**
-   * If `true`, changing the {@link file_mode} property will set the window title accordingly (e.g. setting {@link file_mode} to {@link FILE_MODE_OPEN_FILE} will change the window title to "Open a File").
-   */
+  /** Has no effect and always equals to `true`. */
   mode_overrides_title: boolean;
+  /** If `true`, shows the go back/forward buttons on the toolbar. */
+  navigation_buttons_enabled: boolean;
   /** The number of additional {@link OptionButton}s and {@link CheckBox}es in the dialog. */
   option_count: int;
   /**
@@ -86,9 +90,9 @@ declare class FileDialog extends ConfirmationDialog {
    */
   show_hidden_files: boolean;
   size: Vector2i;
-  title: string;
   /**
    * If `true`, and if supported by the current {@link DisplayServer}, OS native dialog will be used instead of custom one.
+   * **Note:** Native dialogs can emit the following signals: {@link dir_selected}, {@link file_selected}, {@link files_selected}, and {@link AcceptDialog.canceled}.
    * **Note:** On Android, it is only supported when using {@link ACCESS_FILESYSTEM}. For access mode {@link ACCESS_RESOURCES} and {@link ACCESS_USERDATA}, the system will fall back to custom FileDialog.
    * **Note:** On Linux and macOS, sandboxed apps always use native dialogs to access the host file system.
    * **Note:** On macOS, sandboxed apps will save security-scoped bookmarks to retain access to the opened folders across multiple sessions. Use {@link OS.get_granted_permissions} to get a list of saved bookmarks.
@@ -96,18 +100,18 @@ declare class FileDialog extends ConfirmationDialog {
    * **Note:** This property is ignored in {@link EditorFileDialog}.
    */
   use_native_dialog: boolean;
-  set_access(value: int): void;
-  get_access(): int;
+  set_access(value: _GDNativeEnums.FileDialog.Access): void;
+  get_access(): _GDNativeEnums.FileDialog.Access;
   set_current_dir(value: string | NodePath): void;
   get_current_dir(): string;
   set_current_file(value: string | NodePath): void;
   get_current_file(): string;
   set_current_path(value: string | NodePath): void;
   get_current_path(): string;
-  set_display_mode(value: int): void;
-  get_display_mode(): int;
-  set_file_mode(value: int): void;
-  get_file_mode(): int;
+  set_display_mode(value: _GDNativeEnums.FileDialog.DisplayMode): void;
+  get_display_mode(): _GDNativeEnums.FileDialog.DisplayMode;
+  set_file_mode(value: _GDNativeEnums.FileDialog.FileMode): void;
+  get_file_mode(): _GDNativeEnums.FileDialog.FileMode;
   set_filename_filter(value: string | NodePath): void;
   get_filename_filter(): string;
   set_filters(value: PackedStringArray | Array<unknown>): void;
@@ -178,7 +182,7 @@ declare class FileDialog extends ConfirmationDialog {
    */
   invalidate(): void;
   /** Returns `true` if the provided `flag` is enabled. */
-  is_customization_flag_enabled(flag: int): boolean;
+  is_customization_flag_enabled(flag: _GDNativeEnums.FileDialog.Customization): boolean;
   /**
    * Shows the {@link FileDialog} using the default size and position for file dialogs, and selects the file name if there is a current file.
    */
@@ -186,7 +190,7 @@ declare class FileDialog extends ConfirmationDialog {
   /**
    * Sets the specified customization `flag`, allowing to customize the features available in this {@link FileDialog}.
    */
-  set_customization_flag_enabled(flag: int, enabled: boolean): void;
+  set_customization_flag_enabled(flag: _GDNativeEnums.FileDialog.Customization, enabled: boolean): void;
   /**
    * Sets the list of favorite directories, which is shared by all {@link FileDialog} nodes. Useful to restore the list of favorites saved with {@link get_favorite_list}. This method can be called only from the main thread.
    * **Note:** {@link FileDialog} will update its internal {@link ItemList} of favorites when its visibility changes. Be sure to call this method earlier if you want your changes to have effect.
@@ -224,71 +228,162 @@ declare class FileDialog extends ConfirmationDialog {
 
   // enum FileMode
   /** The dialog allows selecting one, and only one file. */
-  static readonly FILE_MODE_OPEN_FILE: int;
+  static readonly FILE_MODE_OPEN_FILE: _GDNativeEnums.FileDialog.FileMode;
   /** The dialog allows selecting multiple files. */
-  static readonly FILE_MODE_OPEN_FILES: int;
+  static readonly FILE_MODE_OPEN_FILES: _GDNativeEnums.FileDialog.FileMode;
   /** The dialog only allows selecting a directory, disallowing the selection of any file. */
-  static readonly FILE_MODE_OPEN_DIR: int;
+  static readonly FILE_MODE_OPEN_DIR: _GDNativeEnums.FileDialog.FileMode;
   /** The dialog allows selecting one file or directory. */
-  static readonly FILE_MODE_OPEN_ANY: int;
+  static readonly FILE_MODE_OPEN_ANY: _GDNativeEnums.FileDialog.FileMode;
   /** The dialog will warn when a file exists. */
-  static readonly FILE_MODE_SAVE_FILE: int;
+  static readonly FILE_MODE_SAVE_FILE: _GDNativeEnums.FileDialog.FileMode;
   // enum Access
   /** The dialog only allows accessing files under the {@link Resource} path (`res://`). */
-  static readonly ACCESS_RESOURCES: int;
+  static readonly ACCESS_RESOURCES: _GDNativeEnums.FileDialog.Access;
   /** The dialog only allows accessing files under user data path (`user://`). */
-  static readonly ACCESS_USERDATA: int;
+  static readonly ACCESS_USERDATA: _GDNativeEnums.FileDialog.Access;
   /** The dialog allows accessing files on the whole file system. */
-  static readonly ACCESS_FILESYSTEM: int;
+  static readonly ACCESS_FILESYSTEM: _GDNativeEnums.FileDialog.Access;
   // enum DisplayMode
   /** The dialog displays files as a grid of thumbnails. Use  to adjust their size. */
-  static readonly DISPLAY_THUMBNAILS: int;
+  static readonly DISPLAY_THUMBNAILS: _GDNativeEnums.FileDialog.DisplayMode;
   /** The dialog displays files as a list of filenames. */
-  static readonly DISPLAY_LIST: int;
+  static readonly DISPLAY_LIST: _GDNativeEnums.FileDialog.DisplayMode;
   // enum Customization
   /**
-   * Toggles visibility of the favorite button, and the favorite list on the left side of the dialog.
+   * If enabled, shows the toggle hidden files button.
    * Equivalent to {@link hidden_files_toggle_enabled}.
    */
-  static readonly CUSTOMIZATION_HIDDEN_FILES: int;
+  static readonly CUSTOMIZATION_HIDDEN_FILES: _GDNativeEnums.FileDialog.Customization;
   /**
    * If enabled, shows the button for creating new directories (when using {@link FILE_MODE_OPEN_DIR}, {@link FILE_MODE_OPEN_ANY}, or {@link FILE_MODE_SAVE_FILE}).
    * Equivalent to {@link folder_creation_enabled}.
    */
-  static readonly CUSTOMIZATION_CREATE_FOLDER: int;
+  static readonly CUSTOMIZATION_CREATE_FOLDER: _GDNativeEnums.FileDialog.Customization;
   /**
    * If enabled, shows the toggle file filter button.
    * Equivalent to {@link file_filter_toggle_enabled}.
    */
-  static readonly CUSTOMIZATION_FILE_FILTER: int;
+  static readonly CUSTOMIZATION_FILE_FILTER: _GDNativeEnums.FileDialog.Customization;
   /**
    * If enabled, shows the file sorting options button.
    * Equivalent to {@link file_sort_options_enabled}.
    */
-  static readonly CUSTOMIZATION_FILE_SORT: int;
+  static readonly CUSTOMIZATION_FILE_SORT: _GDNativeEnums.FileDialog.Customization;
   /**
    * If enabled, shows the toggle favorite button and favorite list on the left side of the dialog.
    * Equivalent to {@link favorites_enabled}.
    */
-  static readonly CUSTOMIZATION_FAVORITES: int;
+  static readonly CUSTOMIZATION_FAVORITES: _GDNativeEnums.FileDialog.Customization;
   /**
    * If enabled, shows the recent directories list on the left side of the dialog.
    * Equivalent to {@link recent_list_enabled}.
    */
-  static readonly CUSTOMIZATION_RECENT: int;
+  static readonly CUSTOMIZATION_RECENT: _GDNativeEnums.FileDialog.Customization;
   /**
    * If enabled, shows the layout switch buttons (list/thumbnails).
    * Equivalent to {@link layout_toggle_enabled}.
    */
-  static readonly CUSTOMIZATION_LAYOUT: int;
+  static readonly CUSTOMIZATION_LAYOUT: _GDNativeEnums.FileDialog.Customization;
   /**
    * If enabled, the {@link FileDialog} will warn the user before overwriting files in save mode.
    * Equivalent to {@link overwrite_warning_enabled}.
    */
-  static readonly CUSTOMIZATION_OVERWRITE_WARNING: int;
+  static readonly CUSTOMIZATION_OVERWRITE_WARNING: _GDNativeEnums.FileDialog.Customization;
   /**
    * If enabled, the context menu will show the "Delete" option, which allows moving files and folders to trash.
    * Equivalent to {@link deleting_enabled}.
    */
-  static readonly CUSTOMIZATION_DELETE: int;
+  static readonly CUSTOMIZATION_DELETE: _GDNativeEnums.FileDialog.Customization;
+  /**
+   * If enabled, shows the go back/forward buttons on the toolbar.
+   * Equivalent to {@link navigation_buttons_enabled}.
+   */
+  static readonly CUSTOMIZATION_NAVIGATION_BUTTONS: _GDNativeEnums.FileDialog.Customization;
+  /**
+   * If enabled, shows the drive select dropdown next to the current path.
+   * Equivalent to {@link drive_selector_enabled}.
+   */
+  static readonly CUSTOMIZATION_DRIVE_SELECTOR: _GDNativeEnums.FileDialog.Customization;
+  /**
+   * If enabled, shows the file extension filter dropdown next to the file name.
+   * Equivalent to {@link filters_enabled}.
+   */
+  static readonly CUSTOMIZATION_FILTERS: _GDNativeEnums.FileDialog.Customization;
+  static readonly FileMode: typeof _GDNativeEnums.FileDialog.FileMode;
+  static readonly Access: typeof _GDNativeEnums.FileDialog.Access;
+  static readonly DisplayMode: typeof _GDNativeEnums.FileDialog.DisplayMode;
+  static readonly Customization: typeof _GDNativeEnums.FileDialog.Customization;
+  static readonly [__native_enum_qualifiers]: Record<"FileMode" | "Access" | "DisplayMode" | "Customization" | "Mode" | "Flags" | "ContentScaleMode" | "ContentScaleAspect" | "ContentScaleStretch" | "LayoutDirection" | "WindowInitialPosition" | "PositionalShadowAtlasQuadrantSubdiv" | "Scaling3DMode" | "MSAA" | "AnisotropicFiltering" | "ScreenSpaceAA" | "RenderInfo" | "RenderInfoType" | "DebugDraw" | "DefaultCanvasItemTextureFilter" | "DefaultCanvasItemTextureRepeat" | "SDFOversize" | "SDFScale" | "VRSMode" | "VRSUpdateMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface FileDialog extends _GDGetClassStaticProps<typeof FileDialog> {}
+
+declare namespace FileDialog {
+  export type FileMode = _GDNativeEnums.FileDialog.FileMode;
+  export type Access = _GDNativeEnums.FileDialog.Access;
+  export type DisplayMode = _GDNativeEnums.FileDialog.DisplayMode;
+  export type Customization = _GDNativeEnums.FileDialog.Customization;
+  export type Mode = _GDNativeEnums.Window.Mode;
+  export type Flags = _GDNativeEnums.Window.Flags;
+  export type ContentScaleMode = _GDNativeEnums.Window.ContentScaleMode;
+  export type ContentScaleAspect = _GDNativeEnums.Window.ContentScaleAspect;
+  export type ContentScaleStretch = _GDNativeEnums.Window.ContentScaleStretch;
+  export type LayoutDirection = _GDNativeEnums.Window.LayoutDirection;
+  export type WindowInitialPosition = _GDNativeEnums.Window.WindowInitialPosition;
+  export type PositionalShadowAtlasQuadrantSubdiv = _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
+  export type Scaling3DMode = _GDNativeEnums.Viewport.Scaling3DMode;
+  export type MSAA = _GDNativeEnums.Viewport.MSAA;
+  export type AnisotropicFiltering = _GDNativeEnums.Viewport.AnisotropicFiltering;
+  export type ScreenSpaceAA = _GDNativeEnums.Viewport.ScreenSpaceAA;
+  export type RenderInfo = _GDNativeEnums.Viewport.RenderInfo;
+  export type RenderInfoType = _GDNativeEnums.Viewport.RenderInfoType;
+  export type DebugDraw = _GDNativeEnums.Viewport.DebugDraw;
+  export type DefaultCanvasItemTextureFilter = _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
+  export type DefaultCanvasItemTextureRepeat = _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
+  export type SDFOversize = _GDNativeEnums.Viewport.SDFOversize;
+  export type SDFScale = _GDNativeEnums.Viewport.SDFScale;
+  export type VRSMode = _GDNativeEnums.Viewport.VRSMode;
+  export type VRSUpdateMode = _GDNativeEnums.Viewport.VRSUpdateMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.FileDialog {
+  const enum FileMode {
+    FILE_MODE_OPEN_FILE = 0,
+    FILE_MODE_OPEN_FILES = 1,
+    FILE_MODE_OPEN_DIR = 2,
+    FILE_MODE_OPEN_ANY = 3,
+    FILE_MODE_SAVE_FILE = 4,
+  }
+  const enum Access {
+    ACCESS_RESOURCES = 0,
+    ACCESS_USERDATA = 1,
+    ACCESS_FILESYSTEM = 2,
+  }
+  const enum DisplayMode {
+    DISPLAY_THUMBNAILS = 0,
+    DISPLAY_LIST = 1,
+  }
+  const enum Customization {
+    CUSTOMIZATION_HIDDEN_FILES = 0,
+    CUSTOMIZATION_CREATE_FOLDER = 1,
+    CUSTOMIZATION_FILE_FILTER = 2,
+    CUSTOMIZATION_FILE_SORT = 3,
+    CUSTOMIZATION_FAVORITES = 4,
+    CUSTOMIZATION_RECENT = 5,
+    CUSTOMIZATION_LAYOUT = 6,
+    CUSTOMIZATION_OVERWRITE_WARNING = 7,
+    CUSTOMIZATION_DELETE = 8,
+    CUSTOMIZATION_NAVIGATION_BUTTONS = 9,
+    CUSTOMIZATION_DRIVE_SELECTOR = 10,
+    CUSTOMIZATION_FILTERS = 11,
+  }
 }

@@ -27,7 +27,7 @@ declare class PathFollow3D extends Node3D {
   /**
    * Allows or forbids rotation on one or more axes, depending on the {@link RotationMode} constants being used.
    */
-  rotation_mode: int;
+  rotation_mode: _GDNativeEnums.PathFollow3D.RotationMode;
   /** If `true`, the tilt property of {@link Curve3D} takes effect. */
   tilt_enabled: boolean;
   /**
@@ -46,8 +46,8 @@ declare class PathFollow3D extends Node3D {
   get_progress(): float;
   set_progress_ratio(value: float): void;
   get_progress_ratio(): float;
-  set_rotation_mode(value: int): void;
-  get_rotation_mode(): int;
+  set_rotation_mode(value: _GDNativeEnums.PathFollow3D.RotationMode): void;
+  get_rotation_mode(): _GDNativeEnums.PathFollow3D.RotationMode;
   set_tilt_enabled(value: boolean): void;
   is_tilt_enabled(): boolean;
   set_use_model_front(value: boolean): void;
@@ -58,19 +58,46 @@ declare class PathFollow3D extends Node3D {
   /**
    * Correct the `transform`. `rotation_mode` implicitly specifies how posture (forward, up and sideway direction) is calculated.
    */
-  static correct_posture(transform: Transform3D | Projection, rotation_mode: int): Transform3D;
+  static correct_posture(transform: Transform3D | Projection, rotation_mode: _GDNativeEnums.PathFollow3D.RotationMode): Transform3D;
 
   // enum RotationMode
   /** Forbids the PathFollow3D to rotate. */
-  static readonly ROTATION_NONE: int;
+  static readonly ROTATION_NONE: _GDNativeEnums.PathFollow3D.RotationMode;
   /** Allows the PathFollow3D to rotate in the Y axis only. */
-  static readonly ROTATION_Y: int;
+  static readonly ROTATION_Y: _GDNativeEnums.PathFollow3D.RotationMode;
   /** Allows the PathFollow3D to rotate in both the X, and Y axes. */
-  static readonly ROTATION_XY: int;
+  static readonly ROTATION_XY: _GDNativeEnums.PathFollow3D.RotationMode;
   /** Allows the PathFollow3D to rotate in any axis. */
-  static readonly ROTATION_XYZ: int;
+  static readonly ROTATION_XYZ: _GDNativeEnums.PathFollow3D.RotationMode;
   /**
    * Uses the up vector information in a {@link Curve3D} to enforce orientation. This rotation mode requires the {@link Path3D}'s {@link Curve3D.up_vector_enabled} property to be set to `true`.
    */
-  static readonly ROTATION_ORIENTED: int;
+  static readonly ROTATION_ORIENTED: _GDNativeEnums.PathFollow3D.RotationMode;
+  static readonly RotationMode: typeof _GDNativeEnums.PathFollow3D.RotationMode;
+  static readonly [__native_enum_qualifiers]: Record<"RotationMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface PathFollow3D extends _GDGetClassStaticProps<typeof PathFollow3D> {}
+
+declare namespace PathFollow3D {
+  export type RotationMode = _GDNativeEnums.PathFollow3D.RotationMode;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.PathFollow3D {
+  const enum RotationMode {
+    ROTATION_NONE = 0,
+    ROTATION_Y = 1,
+    ROTATION_XY = 2,
+    ROTATION_XYZ = 3,
+    ROTATION_ORIENTED = 4,
+  }
 }

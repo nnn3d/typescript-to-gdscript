@@ -1,0 +1,62 @@
+[
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 21
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 22
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 23
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 24
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 37
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 41
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 49
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 54
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 55
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 56
+  },
+  {
+    "message": "Computed key can select",
+    "severity": "error",
+    "line": 63
+  },
+  {
+    "message": "Computed key can select `AnimationProcessCallback`",
+    "severity": "error",
+    "line": 66
+  }
+]

@@ -26,6 +26,8 @@ declare interface ResourceLoader extends GodotObject {
   get_dependencies(path: string | NodePath): PackedStringArray;
   /** Returns the list of recognized extensions for a resource type. */
   get_recognized_extensions_for_type(type_: string | NodePath): PackedStringArray;
+  /** Returns the resource type associated with a given resource path. */
+  get_resource_type(path: string | NodePath): string;
   /** Returns the ID associated with a given resource path, or `-1` when no such ID exists. */
   get_resource_uid(path: string | NodePath): int;
   /**
@@ -49,7 +51,7 @@ declare interface ResourceLoader extends GodotObject {
    * **Note:** If {@link ProjectSettings.editor/export/convert_text_resources_to_binary} is `true`, {@link @GDScript.load} will not be able to read converted files in an exported project. If you rely on run-time loading of files present within the PCK, set {@link ProjectSettings.editor/export/convert_text_resources_to_binary} to `false`.
    * **Note:** Relative paths will be prefixed with `"res://"` before loading, to avoid unexpected results make sure your paths are absolute.
    */
-  load(path: string | NodePath, type_hint?: string | NodePath, cache_mode?: int): Resource | null;
+  load(path: string | NodePath, type_hint?: string | NodePath, cache_mode?: _GDNativeEnums.ResourceLoader.CacheMode): Resource | null;
   /**
    * Returns the resource loaded by {@link load_threaded_request}.
    * If this is called before the loading thread is done (i.e. {@link load_threaded_get_status} is not {@link THREAD_LOAD_LOADED}), the calling thread will be blocked until the resource has finished loading. However, it's recommended to use {@link load_threaded_get_status} to known when the load has actually completed.
@@ -60,12 +62,12 @@ declare interface ResourceLoader extends GodotObject {
    * An array variable can optionally be passed via `progress`, and will return a one-element array containing the ratio of completion of the threaded loading (between `0.0` and `1.0`).
    * **Note:** The recommended way of using this method is to call it during different frames (e.g., in {@link Node._process}, instead of a loop).
    */
-  load_threaded_get_status(path: string | NodePath, progress?: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): int;
+  load_threaded_get_status(path: string | NodePath, progress?: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): _GDNativeEnums.ResourceLoader.ThreadLoadStatus;
   /**
    * Loads the resource using threads. If `use_sub_threads` is `true`, multiple threads will be used to load the resource, which makes loading faster, but may affect the main thread (and thus cause game slowdowns).
    * The `cache_mode` parameter defines whether and how the cache should be used or updated when loading the resource.
    */
-  load_threaded_request(path: string | NodePath, type_hint?: string | NodePath, use_sub_threads?: boolean, cache_mode?: int): int;
+  load_threaded_request(path: string | NodePath, type_hint?: string | NodePath, use_sub_threads?: boolean, cache_mode?: _GDNativeEnums.ResourceLoader.CacheMode): Error;
   /** Unregisters the given {@link ResourceFormatLoader}. */
   remove_resource_format_loader(format_loader: ResourceFormatLoader): void;
   /** Changes the behavior on missing sub-resources. The default behavior is to abort loading. */
@@ -73,34 +75,59 @@ declare interface ResourceLoader extends GodotObject {
 
   // enum ThreadLoadStatus
   /** The resource is invalid, or has not been loaded with {@link load_threaded_request}. */
-  readonly THREAD_LOAD_INVALID_RESOURCE: int;
+  readonly THREAD_LOAD_INVALID_RESOURCE: _GDNativeEnums.ResourceLoader.ThreadLoadStatus;
   /** The resource is still being loaded. */
-  readonly THREAD_LOAD_IN_PROGRESS: int;
+  readonly THREAD_LOAD_IN_PROGRESS: _GDNativeEnums.ResourceLoader.ThreadLoadStatus;
   /** Some error occurred during loading and it failed. */
-  readonly THREAD_LOAD_FAILED: int;
+  readonly THREAD_LOAD_FAILED: _GDNativeEnums.ResourceLoader.ThreadLoadStatus;
   /** The resource was loaded successfully and can be accessed via {@link load_threaded_get}. */
-  readonly THREAD_LOAD_LOADED: int;
+  readonly THREAD_LOAD_LOADED: _GDNativeEnums.ResourceLoader.ThreadLoadStatus;
   // enum CacheMode
   /**
    * Neither the main resource (the one requested to be loaded) nor any of its subresources are retrieved from cache nor stored into it. Dependencies (external resources) are loaded with {@link CACHE_MODE_REUSE}.
    */
-  readonly CACHE_MODE_IGNORE: int;
+  readonly CACHE_MODE_IGNORE: _GDNativeEnums.ResourceLoader.CacheMode;
   /**
    * The main resource (the one requested to be loaded), its subresources, and its dependencies (external resources) are retrieved from cache if present, instead of loaded. Those not cached are loaded and then stored into the cache. The same rules are propagated recursively down the tree of dependencies (external resources).
    */
-  readonly CACHE_MODE_REUSE: int;
+  readonly CACHE_MODE_REUSE: _GDNativeEnums.ResourceLoader.CacheMode;
   /**
    * Like {@link CACHE_MODE_REUSE}, but the cache is checked for the main resource (the one requested to be loaded) as well as for each of its subresources. Those already in the cache, as long as the loaded and cached types match, have their data refreshed from storage into the already existing instances. Otherwise, they are recreated as completely new objects.
    */
-  readonly CACHE_MODE_REPLACE: int;
+  readonly CACHE_MODE_REPLACE: _GDNativeEnums.ResourceLoader.CacheMode;
   /**
    * Like {@link CACHE_MODE_IGNORE}, but propagated recursively down the tree of dependencies (external resources).
    */
-  readonly CACHE_MODE_IGNORE_DEEP: int;
+  readonly CACHE_MODE_IGNORE_DEEP: _GDNativeEnums.ResourceLoader.CacheMode;
   /**
    * Like {@link CACHE_MODE_REPLACE}, but propagated recursively down the tree of dependencies (external resources).
    */
-  readonly CACHE_MODE_REPLACE_DEEP: int;
+  readonly CACHE_MODE_REPLACE_DEEP: _GDNativeEnums.ResourceLoader.CacheMode;
 }
-declare const ResourceLoader: ResourceLoader;
+declare const ResourceLoader: ResourceLoader & {
+  readonly ThreadLoadStatus: typeof _GDNativeEnums.ResourceLoader.ThreadLoadStatus;
+  readonly CacheMode: typeof _GDNativeEnums.ResourceLoader.CacheMode;
+  readonly [__native_enum_qualifiers]: Record<"ThreadLoadStatus" | "CacheMode" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace ResourceLoader {
+  export type ThreadLoadStatus = _GDNativeEnums.ResourceLoader.ThreadLoadStatus;
+  export type CacheMode = _GDNativeEnums.ResourceLoader.CacheMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.ResourceLoader {
+  const enum ThreadLoadStatus {
+    THREAD_LOAD_INVALID_RESOURCE = 0,
+    THREAD_LOAD_IN_PROGRESS = 1,
+    THREAD_LOAD_FAILED = 2,
+    THREAD_LOAD_LOADED = 3,
+  }
+  const enum CacheMode {
+    CACHE_MODE_IGNORE = 0,
+    CACHE_MODE_REUSE = 1,
+    CACHE_MODE_REPLACE = 2,
+    CACHE_MODE_IGNORE_DEEP = 3,
+    CACHE_MODE_REPLACE_DEEP = 4,
+  }
+}

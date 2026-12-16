@@ -6,7 +6,7 @@ declare class RDPipelineRasterizationState extends RefCounted {
   /**
    * The cull mode to use when drawing polygons, which determines whether front faces or backfaces are hidden.
    */
-  cull_mode: int;
+  cull_mode: _GDNativeEnums.RenderingDevice.PolygonCullMode;
   /**
    * A limit for how much each depth value can be offset. If negative, it serves as a minimum value, but if positive, it serves as a maximum value.
    */
@@ -18,7 +18,7 @@ declare class RDPipelineRasterizationState extends RefCounted {
    */
   depth_bias_enabled: boolean;
   /**
-   * A constant scale applied to the slope of each polygons' depth. Applied before {@link depth_bias_constant_factor}.
+   * A constant scale applied to the slope of each polygon's depth. Applied before {@link depth_bias_constant_factor}.
    */
   depth_bias_slope_factor: float;
   /** If `true`, primitives are discarded immediately before the rasterization stage. */
@@ -28,7 +28,7 @@ declare class RDPipelineRasterizationState extends RefCounted {
    */
   enable_depth_clamp: boolean;
   /** The winding order to use to determine which face of a triangle is considered its front face. */
-  front_face: int;
+  front_face: _GDNativeEnums.RenderingDevice.PolygonFrontFace;
   /**
    * The line width to use when drawing lines (in pixels). Thick lines may not be supported on all hardware.
    */
@@ -39,8 +39,8 @@ declare class RDPipelineRasterizationState extends RefCounted {
   patch_control_points: int;
   /** If `true`, performs wireframe rendering for triangles instead of flat or textured rendering. */
   wireframe: boolean;
-  set_cull_mode(value: int): void;
-  get_cull_mode(): int;
+  set_cull_mode(value: _GDNativeEnums.RenderingDevice.PolygonCullMode): void;
+  get_cull_mode(): _GDNativeEnums.RenderingDevice.PolygonCullMode;
   set_depth_bias_clamp(value: float): void;
   get_depth_bias_clamp(): float;
   set_depth_bias_constant_factor(value: float): void;
@@ -53,12 +53,16 @@ declare class RDPipelineRasterizationState extends RefCounted {
   get_discard_primitives(): boolean;
   set_enable_depth_clamp(value: boolean): void;
   get_enable_depth_clamp(): boolean;
-  set_front_face(value: int): void;
-  get_front_face(): int;
+  set_front_face(value: _GDNativeEnums.RenderingDevice.PolygonFrontFace): void;
+  get_front_face(): _GDNativeEnums.RenderingDevice.PolygonFrontFace;
   set_line_width(value: float): void;
   get_line_width(): float;
   set_patch_control_points(value: int): void;
   get_patch_control_points(): int;
   set_wireframe(value: boolean): void;
   get_wireframe(): boolean;
+}
+
+declare namespace RDPipelineRasterizationState {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

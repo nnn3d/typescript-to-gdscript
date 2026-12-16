@@ -11,3 +11,9 @@ declare class AnimationNodeSync extends AnimationNode {
   set_use_sync(value: boolean): void;
   is_using_sync(): boolean;
 }
+
+declare namespace AnimationNodeSync {
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

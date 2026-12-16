@@ -18,5 +18,10 @@ declare interface NavigationMeshGenerator extends GodotObject {
    */
   parse_source_geometry_data(navigation_mesh: NavigationMesh, source_geometry_data: NavigationMeshSourceGeometryData3D, root_node: Node, callback?: Callable): void;
 }
-declare const NavigationMeshGenerator: NavigationMeshGenerator;
+declare const NavigationMeshGenerator: NavigationMeshGenerator & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace NavigationMeshGenerator {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -8,3 +8,7 @@ declare class OpenXRSpatialComponentPersistenceList extends OpenXRSpatialCompone
   /** Returns the persistent uuid for the entity at this `index`. */
   get_persistent_uuid(index: int): string;
 }
+
+declare namespace OpenXRSpatialComponentPersistenceList {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -27,5 +27,10 @@ declare interface TextServerManager extends GodotObject {
   /** Emitted when an interface is removed. */
   interface_removed: Signal<[string]>;
 }
-declare const TextServerManager: TextServerManager;
+declare const TextServerManager: TextServerManager & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace TextServerManager {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

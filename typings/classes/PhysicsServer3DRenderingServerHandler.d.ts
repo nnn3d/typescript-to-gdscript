@@ -24,3 +24,7 @@ declare class PhysicsServer3DRenderingServerHandler extends GodotObject {
   /** Sets the position for the {@link SoftBody3D} vertex at the index specified by `vertex_id`. */
   set_vertex(vertex_id: int, vertex: Vector3 | Vector3i): void;
 }
+
+declare namespace PhysicsServer3DRenderingServerHandler {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

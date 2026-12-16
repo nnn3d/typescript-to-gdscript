@@ -52,3 +52,8 @@ declare class InputEventScreenDrag extends InputEventFromWindow {
   set_velocity(value: Vector2 | Vector2i): void;
   get_velocity(): Vector2;
 }
+
+declare namespace InputEventScreenDrag {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

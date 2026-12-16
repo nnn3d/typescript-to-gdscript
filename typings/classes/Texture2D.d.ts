@@ -19,7 +19,7 @@ declare class Texture2D extends Texture {
    */
   _draw_rect_region(to_canvas_item: RID, rect: Rect2 | Rect2i, src_rect: Rect2 | Rect2i, modulate: Color, transpose: boolean, clip_uv: boolean): void;
   /** Called when {@link get_format} is called. */
-  _get_format(): int;
+  _get_format(): _GDNativeEnums.Image.Format;
   /** Called when the {@link Texture2D}'s height is queried. */
   _get_height(): int;
   /** Called when {@link get_image} is called. */
@@ -47,7 +47,7 @@ declare class Texture2D extends Texture {
   /** Draws a part of the texture using a {@link CanvasItem} with the {@link RenderingServer} API. */
   draw_rect_region(canvas_item: RID, rect: Rect2 | Rect2i, src_rect: Rect2 | Rect2i, modulate?: Color, transpose?: boolean, clip_uv?: boolean): void;
   /** Returns the image format of the texture. */
-  get_format(): int;
+  get_format(): _GDNativeEnums.Image.Format;
   /** Returns the texture height in pixels. */
   get_height(): int;
   /**
@@ -66,4 +66,9 @@ declare class Texture2D extends Texture {
   has_alpha(): boolean;
   /** Returns `true` if the texture has mipmaps. */
   has_mipmaps(): boolean;
+}
+
+declare namespace Texture2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

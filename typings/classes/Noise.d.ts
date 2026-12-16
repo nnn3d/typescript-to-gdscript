@@ -34,3 +34,8 @@ declare class Noise extends Resource {
    */
   get_seamless_image_3d(width: int, height: int, depth: int, invert?: boolean, skirt?: float, normalize?: boolean): Array<Image>;
 }
+
+declare namespace Noise {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

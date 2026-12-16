@@ -3,8 +3,6 @@
 
 /** Document related language server functionality. */
 declare class GDScriptTextDocument extends RefCounted {
-  codeLens(params: Dictionary): Array<unknown>;
-  colorPresentation(params: Dictionary): Array<unknown>;
   completion(params: Dictionary): Array<unknown>;
   declaration(params: Dictionary): unknown;
   definition(params: Dictionary): Array<unknown>;
@@ -14,7 +12,6 @@ declare class GDScriptTextDocument extends RefCounted {
   didSave(params: unknown): void;
   documentLink(params: Dictionary): Array<unknown>;
   documentSymbol(params: Dictionary): Array<unknown>;
-  foldingRange(params: Dictionary): Array<unknown>;
   hover(params: Dictionary): unknown;
   nativeSymbol(params: Dictionary): unknown;
   prepareRename(params: Dictionary): unknown;
@@ -24,4 +21,8 @@ declare class GDScriptTextDocument extends RefCounted {
   show_native_symbol_in_editor(symbol_id: string | NodePath): void;
   signatureHelp(params: Dictionary): unknown;
   willSaveWaitUntil(params: unknown): void;
+}
+
+declare namespace GDScriptTextDocument {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

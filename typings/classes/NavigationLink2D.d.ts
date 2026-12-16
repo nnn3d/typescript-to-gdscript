@@ -18,7 +18,7 @@ declare class NavigationLink2D extends Node2D {
    */
   end_position: Vector2;
   /**
-   * When pathfinding enters this link from another regions navigation mesh the {@link enter_cost} value is added to the path distance for determining the shortest path.
+   * When pathfinding enters this link from another region's navigation mesh the {@link enter_cost} value is added to the path distance for determining the shortest path.
    */
   enter_cost: float;
   /**
@@ -74,4 +74,19 @@ declare class NavigationLink2D extends Node2D {
    * Sets the {@link RID} of the navigation map this link should use. By default the link will automatically join the {@link World2D} default navigation map so this function is only required to override the default map.
    */
   set_navigation_map(navigation_map: RID): void;
+}
+
+declare namespace NavigationLink2D {
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

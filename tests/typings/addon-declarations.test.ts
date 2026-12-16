@@ -31,8 +31,9 @@ describe('Addon declaration emit', () => {
       ].join('\n'),
     });
 
-    const { writtenFiles } = generateAddonTypings({ rootDir, outputDir, tsConfigPath });
-    expect(writtenFiles.length).toBeGreaterThan(0);
+    const { writtenFiles, diagnostics } = generateAddonTypings({ rootDir, outputDir, tsConfigPath });
+    expect(writtenFiles).toContain(join(outputDir, 'addons/Demo/widget.gd.d.ts'));
+    expect(diagnostics).toEqual([]);
 
     // A `widget.ts` next to `widget.d.ts` would win module resolution and
     // shadow the declaration, so the typings tree must hold none at all.
@@ -40,6 +41,9 @@ describe('Addon declaration emit', () => {
     expect(emitted.filter((f) => f.endsWith('.ts') && !f.endsWith('.d.ts'))).toEqual([]);
     expect(emitted).toContain('addons/Demo/widget.d.ts');
     expect(emitted).toContain('addons/Demo/widget.gd.d.ts');
+    expect(emitted).not.toContain('_class-static-props.d.ts');
+    const augmentation = readFileSync(join(outputDir, 'addons/Demo/widget.gd.d.ts'), 'utf-8');
+    expect(augmentation).toContain('type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;');
 
     const decl = readFileSync(join(outputDir, 'addons/Demo/widget.d.ts'), 'utf-8');
 

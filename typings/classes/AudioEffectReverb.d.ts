@@ -53,3 +53,8 @@ declare class AudioEffectReverb extends AudioEffect {
   set_wet(value: float): void;
   get_wet(): float;
 }
+
+declare namespace AudioEffectReverb {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

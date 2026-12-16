@@ -16,3 +16,8 @@ declare class ConvexPolygonShape2D extends Shape2D {
    */
   set_point_cloud(point_cloud: PackedVector2Array | Array<unknown>): void;
 }
+
+declare namespace ConvexPolygonShape2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

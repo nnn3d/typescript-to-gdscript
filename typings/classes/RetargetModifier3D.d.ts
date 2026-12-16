@@ -6,6 +6,12 @@
  */
 declare class RetargetModifier3D extends SkeletonModifier3D {
   /**
+   * If `true`, copies {@link Skeleton3D.get_bone_skin_scale} of the source skeleton's bones to the child skeletons' mapped bones.
+   * If `false`, the skin scale of the child skeletons' mapped bones are reset to `Vector3(1, 1, 1)` once and will not be overwritten after that.
+   * **Note:** If you want to use {@link Skeleton3D.set_bone_skin_scale} on a child skeleton's mapped bone, set this to `false`. Even if you are not using {@link Skeleton3D.set_bone_skin_scale} with parent skeleton, `Vector3(1, 1, 1)` will always be set for the child skeletons' mapped bones.
+   */
+  copy_bone_skin_scale: boolean;
+  /**
    * Flags to control the process of the transform elements individually when {@link use_global_pose} is disabled.
    */
   enable: int;
@@ -19,6 +25,8 @@ declare class RetargetModifier3D extends SkeletonModifier3D {
    * This is useful for using dummy bone with length `0` to match postures when retargeting between models with different number of bones.
    */
   use_global_pose: boolean;
+  set_copy_bone_skin_scale(value: boolean): void;
+  is_copying_bone_skin_scale(): boolean;
   set_enable_flags(value: int): void;
   get_enable_flags(): int;
   set_profile(value: SkeletonProfile | null): void;
@@ -48,4 +56,34 @@ declare class RetargetModifier3D extends SkeletonModifier3D {
   static readonly TRANSFORM_FLAG_SCALE: int;
   /** If set, allows to retarget the position/rotation/scale. */
   static readonly TRANSFORM_FLAG_ALL: int;
+  static readonly TransformFlag: typeof _GDNativeEnums.RetargetModifier3D.TransformFlag;
+  static readonly [__native_enum_qualifiers]: Record<"TransformFlag" | "BoneAxis" | "BoneDirection" | "SecondaryDirection" | "RotationAxis" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface RetargetModifier3D extends _GDGetClassStaticProps<typeof RetargetModifier3D> {}
+
+declare namespace RetargetModifier3D {
+  export type TransformFlag = _GDNativeEnums.RetargetModifier3D.TransformFlag;
+  export type BoneAxis = _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  export type BoneDirection = _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  export type SecondaryDirection = _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  export type RotationAxis = _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.RetargetModifier3D {
+  const enum TransformFlag {
+    TRANSFORM_FLAG_POSITION = 1,
+    TRANSFORM_FLAG_ROTATION = 2,
+    TRANSFORM_FLAG_SCALE = 4,
+    TRANSFORM_FLAG_ALL = 7,
+  }
 }

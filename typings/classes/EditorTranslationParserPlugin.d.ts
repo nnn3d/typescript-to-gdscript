@@ -14,3 +14,7 @@ declare class EditorTranslationParserPlugin extends RefCounted {
   /** Override this method to define a custom parsing logic to extract the translatable strings. */
   _parse_file(path: string | NodePath): Array<PackedStringArray>;
 }
+
+declare namespace EditorTranslationParserPlugin {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

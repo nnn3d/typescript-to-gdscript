@@ -20,12 +20,12 @@ declare class Timer extends Node {
    */
   paused: boolean;
   /** Specifies when the timer is updated during the main loop. */
-  process_callback: int;
+  process_callback: _GDNativeEnums.Timer.TimerProcessCallback;
   /**
    * The timer's remaining time in seconds. This is always `0` if the timer is stopped.
    * **Note:** This property is read-only and cannot be modified. It is based on {@link wait_time}.
    */
-  time_left: float;
+  readonly time_left: float;
   /**
    * The time required for the timer to end, in seconds. This property can also be set every time {@link start} is called.
    * **Note:** Timers can only process once per physics or process frame (depending on the {@link process_callback}). An unstable framerate may cause the timer to end inconsistently, which is especially noticeable if the wait time is lower than roughly `0.05` seconds. For very short timers, it is recommended to write your own code instead of using a {@link Timer} node. Timers are also affected by {@link Engine.time_scale}.
@@ -39,8 +39,8 @@ declare class Timer extends Node {
   is_one_shot(): boolean;
   set_paused(value: boolean): void;
   is_paused(): boolean;
-  set_timer_process_callback(value: int): void;
-  get_timer_process_callback(): int;
+  set_timer_process_callback(value: _GDNativeEnums.Timer.TimerProcessCallback): void;
+  get_timer_process_callback(): _GDNativeEnums.Timer.TimerProcessCallback;
   get_time_left(): float;
   set_wait_time(value: float): void;
   get_wait_time(): float;
@@ -65,7 +65,30 @@ declare class Timer extends Node {
   /**
    * Update the timer every physics process frame (see {@link Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS}).
    */
-  static readonly TIMER_PROCESS_PHYSICS: int;
+  static readonly TIMER_PROCESS_PHYSICS: _GDNativeEnums.Timer.TimerProcessCallback;
   /** Update the timer every process (rendered) frame (see {@link Node.NOTIFICATION_INTERNAL_PROCESS}). */
-  static readonly TIMER_PROCESS_IDLE: int;
+  static readonly TIMER_PROCESS_IDLE: _GDNativeEnums.Timer.TimerProcessCallback;
+  static readonly TimerProcessCallback: typeof _GDNativeEnums.Timer.TimerProcessCallback;
+  static readonly [__native_enum_qualifiers]: Record<"TimerProcessCallback" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface Timer extends _GDGetClassStaticProps<typeof Timer> {}
+
+declare namespace Timer {
+  export type TimerProcessCallback = _GDNativeEnums.Timer.TimerProcessCallback;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Timer {
+  const enum TimerProcessCallback {
+    TIMER_PROCESS_PHYSICS = 0,
+    TIMER_PROCESS_IDLE = 1,
+  }
 }

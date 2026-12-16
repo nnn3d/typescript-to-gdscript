@@ -37,3 +37,8 @@ declare class InputEventWithModifiers extends InputEventFromWindow {
    */
   is_command_or_control_pressed(): boolean;
 }
+
+declare namespace InputEventWithModifiers {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

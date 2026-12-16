@@ -18,8 +18,14 @@ declare interface GDScriptLanguageProtocol extends JSONRPC {
    */
   is_smart_resolve_enabled(): boolean;
   notify_client(method: string | NodePath, params?: unknown, client_id?: int): void;
-  on_client_connected(): int;
+  on_client_connected(): Error;
   on_client_disconnected(client_id: int): void;
 }
-declare const GDScriptLanguageProtocol: GDScriptLanguageProtocol;
+declare const GDScriptLanguageProtocol: GDScriptLanguageProtocol & {
+  readonly [__native_enum_qualifiers]: Record<"ErrorCode" | "ConnectFlags", true>;
+} & Pick<typeof JSONRPC, "ErrorCode"> & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace GDScriptLanguageProtocol {
+  export type ErrorCode = _GDNativeEnums.JSONRPC.ErrorCode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

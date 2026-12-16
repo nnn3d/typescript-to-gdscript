@@ -4,23 +4,23 @@
 /** Pipeline depth/stencil state (used by {@link RenderingDevice}). */
 declare class RDPipelineDepthStencilState extends RefCounted {
   /** The method used for comparing the previous back stencil value and {@link back_op_reference}. */
-  back_op_compare: int;
+  back_op_compare: _GDNativeEnums.RenderingDevice.CompareOperator;
   /** Selects which bits from the back stencil value will be compared. */
   back_op_compare_mask: int;
   /**
    * The operation to perform on the stencil buffer for back pixels that pass the stencil test but fail the depth test.
    */
-  back_op_depth_fail: int;
+  back_op_depth_fail: _GDNativeEnums.RenderingDevice.StencilOperation;
   /** The operation to perform on the stencil buffer for back pixels that fail the stencil test. */
-  back_op_fail: int;
+  back_op_fail: _GDNativeEnums.RenderingDevice.StencilOperation;
   /** The operation to perform on the stencil buffer for back pixels that pass the stencil test. */
-  back_op_pass: int;
+  back_op_pass: _GDNativeEnums.RenderingDevice.StencilOperation;
   /** The value the previous back stencil value will be compared to. */
   back_op_reference: int;
   /** Selects which bits from the back stencil value will be changed. */
   back_op_write_mask: int;
   /** The method used for comparing the previous and current depth values. */
-  depth_compare_operator: int;
+  depth_compare_operator: _GDNativeEnums.RenderingDevice.CompareOperator;
   /** The maximum depth that returns `true` for {@link enable_depth_range}. */
   depth_range_max: float;
   /** The minimum depth that returns `true` for {@link enable_depth_range}. */
@@ -42,37 +42,37 @@ declare class RDPipelineDepthStencilState extends RefCounted {
    */
   enable_stencil: boolean;
   /** The method used for comparing the previous front stencil value and {@link front_op_reference}. */
-  front_op_compare: int;
+  front_op_compare: _GDNativeEnums.RenderingDevice.CompareOperator;
   /** Selects which bits from the front stencil value will be compared. */
   front_op_compare_mask: int;
   /**
    * The operation to perform on the stencil buffer for front pixels that pass the stencil test but fail the depth test.
    */
-  front_op_depth_fail: int;
+  front_op_depth_fail: _GDNativeEnums.RenderingDevice.StencilOperation;
   /** The operation to perform on the stencil buffer for front pixels that fail the stencil test. */
-  front_op_fail: int;
+  front_op_fail: _GDNativeEnums.RenderingDevice.StencilOperation;
   /** The operation to perform on the stencil buffer for front pixels that pass the stencil test. */
-  front_op_pass: int;
+  front_op_pass: _GDNativeEnums.RenderingDevice.StencilOperation;
   /** The value the previous front stencil value will be compared to. */
   front_op_reference: int;
   /** Selects which bits from the front stencil value will be changed. */
   front_op_write_mask: int;
-  set_back_op_compare(value: int): void;
-  get_back_op_compare(): int;
+  set_back_op_compare(value: _GDNativeEnums.RenderingDevice.CompareOperator): void;
+  get_back_op_compare(): _GDNativeEnums.RenderingDevice.CompareOperator;
   set_back_op_compare_mask(value: int): void;
   get_back_op_compare_mask(): int;
-  set_back_op_depth_fail(value: int): void;
-  get_back_op_depth_fail(): int;
-  set_back_op_fail(value: int): void;
-  get_back_op_fail(): int;
-  set_back_op_pass(value: int): void;
-  get_back_op_pass(): int;
+  set_back_op_depth_fail(value: _GDNativeEnums.RenderingDevice.StencilOperation): void;
+  get_back_op_depth_fail(): _GDNativeEnums.RenderingDevice.StencilOperation;
+  set_back_op_fail(value: _GDNativeEnums.RenderingDevice.StencilOperation): void;
+  get_back_op_fail(): _GDNativeEnums.RenderingDevice.StencilOperation;
+  set_back_op_pass(value: _GDNativeEnums.RenderingDevice.StencilOperation): void;
+  get_back_op_pass(): _GDNativeEnums.RenderingDevice.StencilOperation;
   set_back_op_reference(value: int): void;
   get_back_op_reference(): int;
   set_back_op_write_mask(value: int): void;
   get_back_op_write_mask(): int;
-  set_depth_compare_operator(value: int): void;
-  get_depth_compare_operator(): int;
+  set_depth_compare_operator(value: _GDNativeEnums.RenderingDevice.CompareOperator): void;
+  get_depth_compare_operator(): _GDNativeEnums.RenderingDevice.CompareOperator;
   set_depth_range_max(value: float): void;
   get_depth_range_max(): float;
   set_depth_range_min(value: float): void;
@@ -85,18 +85,22 @@ declare class RDPipelineDepthStencilState extends RefCounted {
   get_enable_depth_write(): boolean;
   set_enable_stencil(value: boolean): void;
   get_enable_stencil(): boolean;
-  set_front_op_compare(value: int): void;
-  get_front_op_compare(): int;
+  set_front_op_compare(value: _GDNativeEnums.RenderingDevice.CompareOperator): void;
+  get_front_op_compare(): _GDNativeEnums.RenderingDevice.CompareOperator;
   set_front_op_compare_mask(value: int): void;
   get_front_op_compare_mask(): int;
-  set_front_op_depth_fail(value: int): void;
-  get_front_op_depth_fail(): int;
-  set_front_op_fail(value: int): void;
-  get_front_op_fail(): int;
-  set_front_op_pass(value: int): void;
-  get_front_op_pass(): int;
+  set_front_op_depth_fail(value: _GDNativeEnums.RenderingDevice.StencilOperation): void;
+  get_front_op_depth_fail(): _GDNativeEnums.RenderingDevice.StencilOperation;
+  set_front_op_fail(value: _GDNativeEnums.RenderingDevice.StencilOperation): void;
+  get_front_op_fail(): _GDNativeEnums.RenderingDevice.StencilOperation;
+  set_front_op_pass(value: _GDNativeEnums.RenderingDevice.StencilOperation): void;
+  get_front_op_pass(): _GDNativeEnums.RenderingDevice.StencilOperation;
   set_front_op_reference(value: int): void;
   get_front_op_reference(): int;
   set_front_op_write_mask(value: int): void;
   get_front_op_write_mask(): int;
+}
+
+declare namespace RDPipelineDepthStencilState {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

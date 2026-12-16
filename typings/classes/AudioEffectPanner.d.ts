@@ -13,3 +13,8 @@ declare class AudioEffectPanner extends AudioEffect {
   set_pan(value: float): void;
   get_pan(): float;
 }
+
+declare namespace AudioEffectPanner {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

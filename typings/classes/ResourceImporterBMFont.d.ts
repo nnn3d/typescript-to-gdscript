@@ -12,3 +12,8 @@ declare class ResourceImporterBMFont extends ResourceImporter {
   /** Font scaling mode. */
   scaling_mode: int;
 }
+
+declare namespace ResourceImporterBMFont {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

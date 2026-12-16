@@ -62,3 +62,8 @@ declare class SkeletonModification2DCCDIK extends SkeletonModification2D {
    */
   set_ccdik_joint_rotate_from_joint(joint_idx: int, rotate_from_joint: boolean): void;
 }
+
+declare namespace SkeletonModification2DCCDIK {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

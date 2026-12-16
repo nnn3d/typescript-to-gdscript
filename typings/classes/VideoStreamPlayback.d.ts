@@ -50,3 +50,8 @@ declare class VideoStreamPlayback extends Resource {
    */
   mix_audio(num_frames: int, buffer?: PackedFloat32Array | Array<unknown>, offset?: int): int;
 }
+
+declare namespace VideoStreamPlayback {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

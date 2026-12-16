@@ -11,3 +11,8 @@ declare class PolygonOccluder3D extends Occluder3D {
   set_polygon(value: PackedVector2Array | Array<unknown>): void;
   get_polygon(): PackedVector2Array;
 }
+
+declare namespace PolygonOccluder3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

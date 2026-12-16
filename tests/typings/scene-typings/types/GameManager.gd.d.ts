@@ -2,7 +2,7 @@
 
 import type { __CLASS__ as ScriptClass } from "../GameManager";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 declare module "../GameManager" {
   interface __CLASS__ extends StaticProps {}

@@ -4,7 +4,7 @@
 /** Casts light in a 2D environment. */
 declare class Light2D extends Node2D {
   /** The Light2D's blend mode. */
-  blend_mode: int;
+  blend_mode: _GDNativeEnums.Light2D.BlendMode;
   /** The Light2D's {@link Color}. */
   color: Color;
   /** If `true`, Light2D will only appear when editing the scene. */
@@ -31,7 +31,7 @@ declare class Light2D extends Node2D {
   /** If `true`, the Light2D will cast shadows. */
   shadow_enabled: boolean;
   /** Shadow filter type. */
-  shadow_filter: int;
+  shadow_filter: _GDNativeEnums.Light2D.ShadowFilter;
   /**
    * Smoothing value for shadows. Higher values will result in softer shadows, at the cost of visible streaks that can appear in shadow rendering. {@link shadow_filter_smooth} only has an effect if {@link shadow_filter} is {@link SHADOW_FILTER_PCF5} or {@link SHADOW_FILTER_PCF13}.
    */
@@ -40,8 +40,8 @@ declare class Light2D extends Node2D {
    * The shadow mask. Used with {@link LightOccluder2D} to cast shadows. Only occluders with a matching {@link CanvasItem.light_mask} will cast shadows. See also {@link range_item_cull_mask}, which affects which objects can *receive* the light.
    */
   shadow_item_cull_mask: int;
-  set_blend_mode(value: int): void;
-  get_blend_mode(): int;
+  set_blend_mode(value: _GDNativeEnums.Light2D.BlendMode): void;
+  get_blend_mode(): _GDNativeEnums.Light2D.BlendMode;
   set_color(value: Color): void;
   get_color(): Color;
   set_editor_only(value: boolean): void;
@@ -64,8 +64,8 @@ declare class Light2D extends Node2D {
   get_shadow_color(): Color;
   set_shadow_enabled(value: boolean): void;
   is_shadow_enabled(): boolean;
-  set_shadow_filter(value: int): void;
-  get_shadow_filter(): int;
+  set_shadow_filter(value: _GDNativeEnums.Light2D.ShadowFilter): void;
+  get_shadow_filter(): _GDNativeEnums.Light2D.ShadowFilter;
   set_shadow_smooth(value: float): void;
   get_shadow_smooth(): float;
   set_item_shadow_cull_mask(value: int): void;
@@ -84,26 +84,61 @@ declare class Light2D extends Node2D {
   /**
    * No filter applies to the shadow map. This provides hard shadow edges and is the fastest to render. See {@link shadow_filter}.
    */
-  static readonly SHADOW_FILTER_NONE: int;
+  static readonly SHADOW_FILTER_NONE: _GDNativeEnums.Light2D.ShadowFilter;
   /**
    * Percentage closer filtering (5 samples) applies to the shadow map. This is slower compared to hard shadow rendering. See {@link shadow_filter}.
    */
-  static readonly SHADOW_FILTER_PCF5: int;
+  static readonly SHADOW_FILTER_PCF5: _GDNativeEnums.Light2D.ShadowFilter;
   /**
    * Percentage closer filtering (13 samples) applies to the shadow map. This is the slowest shadow filtering mode, and should be used sparingly. See {@link shadow_filter}.
    */
-  static readonly SHADOW_FILTER_PCF13: int;
+  static readonly SHADOW_FILTER_PCF13: _GDNativeEnums.Light2D.ShadowFilter;
   // enum BlendMode
   /**
    * Adds the value of pixels corresponding to the Light2D to the values of pixels under it. This is the common behavior of a light.
    */
-  static readonly BLEND_MODE_ADD: int;
+  static readonly BLEND_MODE_ADD: _GDNativeEnums.Light2D.BlendMode;
   /**
    * Subtracts the value of pixels corresponding to the Light2D to the values of pixels under it, resulting in inversed light effect.
    */
-  static readonly BLEND_MODE_SUB: int;
+  static readonly BLEND_MODE_SUB: _GDNativeEnums.Light2D.BlendMode;
   /**
    * Mix the value of pixels corresponding to the Light2D to the values of pixels under it by linear interpolation.
    */
-  static readonly BLEND_MODE_MIX: int;
+  static readonly BLEND_MODE_MIX: _GDNativeEnums.Light2D.BlendMode;
+  static readonly ShadowFilter: typeof _GDNativeEnums.Light2D.ShadowFilter;
+  static readonly BlendMode: typeof _GDNativeEnums.Light2D.BlendMode;
+  static readonly [__native_enum_qualifiers]: Record<"ShadowFilter" | "BlendMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface Light2D extends _GDGetClassStaticProps<typeof Light2D> {}
+
+declare namespace Light2D {
+  export type ShadowFilter = _GDNativeEnums.Light2D.ShadowFilter;
+  export type BlendMode = _GDNativeEnums.Light2D.BlendMode;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Light2D {
+  const enum ShadowFilter {
+    SHADOW_FILTER_NONE = 0,
+    SHADOW_FILTER_PCF5 = 1,
+    SHADOW_FILTER_PCF13 = 2,
+  }
+  const enum BlendMode {
+    BLEND_MODE_ADD = 0,
+    BLEND_MODE_SUB = 1,
+    BLEND_MODE_MIX = 2,
+  }
 }

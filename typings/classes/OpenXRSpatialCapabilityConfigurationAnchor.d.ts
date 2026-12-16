@@ -9,3 +9,7 @@ declare class OpenXRSpatialCapabilityConfigurationAnchor extends OpenXRSpatialCa
    */
   get_enabled_components(): PackedInt64Array;
 }
+
+declare namespace OpenXRSpatialCapabilityConfigurationAnchor {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

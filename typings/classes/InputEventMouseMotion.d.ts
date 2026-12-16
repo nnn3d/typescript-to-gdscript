@@ -52,3 +52,8 @@ declare class InputEventMouseMotion extends InputEventMouse {
   set_velocity(value: Vector2 | Vector2i): void;
   get_velocity(): Vector2;
 }
+
+declare namespace InputEventMouseMotion {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

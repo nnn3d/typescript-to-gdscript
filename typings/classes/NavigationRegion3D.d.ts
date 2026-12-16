@@ -6,7 +6,7 @@ declare class NavigationRegion3D extends Node3D {
   /** Determines if the {@link NavigationRegion3D} is enabled or disabled. */
   enabled: boolean;
   /**
-   * When pathfinding enters this region's navigation mesh from another regions navigation mesh the {@link enter_cost} value is added to the path distance for determining the shortest path.
+   * When pathfinding enters this region's navigation mesh from another region's navigation mesh, this property's value is added to the path distance used to determine the shortest path.
    */
   enter_cost: float;
   /**
@@ -69,4 +69,16 @@ declare class NavigationRegion3D extends Node3D {
   bake_finished: Signal<[]>;
   /** Notifies when the {@link NavigationMesh} has changed. */
   navigation_mesh_changed: Signal<[]>;
+}
+
+declare namespace NavigationRegion3D {
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -18,3 +18,7 @@ declare class GodotInstance extends GodotObject {
   /** Finishes this instance's startup sequence. Returns `true` on success. */
   start(): boolean;
 }
+
+declare namespace GodotInstance {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

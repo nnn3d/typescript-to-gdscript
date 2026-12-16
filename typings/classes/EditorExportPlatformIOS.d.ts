@@ -5,14 +5,10 @@
 declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded {
   /**
    * Additional data added to the root `<dict>` section of the Info.plist (https://developer.apple.com/documentation/bundleresources/information_property_list) file. The value should be an XML section with pairs of key-value elements, e.g.:
-   * [codeblock lang=text]
-   * <key>key_name</key>
-   * <string>value</string>
-   * [/codeblock]
    */
   'application/additional_plist_content': string;
   /**
-   * Apple Team ID, unique 10-character string. To locate your Team ID check "Membership details" section in your Apple developer account dashboard, or "Organizational Unit" of your code signing certificate. See Locate your Team ID (https://developer.apple.com/help/account/manage-your-team/locate-your-team-id).
+   * Apple Team ID, unique 10-character string. To locate your Team ID check the "Membership details" section in your Apple developer account dashboard, or "Organizational Unit" of your code signing certificate. See Locate your Team ID (https://developer.apple.com/help/account/manage-your-team/locate-your-team-id).
    */
   'application/app_store_team_id': string;
   /**
@@ -42,12 +38,12 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
    */
   'application/min_ios_version': string;
   /**
-   * Name of the provisioning profile. Sets Xcode PROVISIONING_PROFILE_SPECIFIER for debug. Used for manual provisioning (https://developer.apple.com/documentation/xcode/build-settings-reference#Provisioning-Profile).
+   * Name of the provisioning profile. Sets Xcode `PROVISIONING_PROFILE_SPECIFIER` for debug. Used for manual provisioning (https://developer.apple.com/documentation/xcode/build-settings-reference#Provisioning-Profile).
    * Can be overridden with the environment variable `GODOT_APPLE_PLATFORM_PROFILE_SPECIFIER_DEBUG`.
    */
   'application/provisioning_profile_specifier_debug': string;
   /**
-   * Name of the provisioning profile. Sets Xcode PROVISIONING_PROFILE_SPECIFIER for release. Used for manual provisioning (https://developer.apple.com/documentation/xcode/build-settings-reference#Provisioning-Profile).
+   * Name of the provisioning profile. Sets Xcode `PROVISIONING_PROFILE_SPECIFIER` for release. Used for manual provisioning (https://developer.apple.com/documentation/xcode/build-settings-reference#Provisioning-Profile).
    * Can be overridden with the environment variable `GODOT_APPLE_PLATFORM_PROFILE_SPECIFIER_RELEASE`.
    */
   'application/provisioning_profile_specifier_release': string;
@@ -75,7 +71,7 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
    * **Note:** This value is used for the *Identity > Build* value in the generated Xcode project.
    */
   'application/version': string;
-  /** If `true`, `arm64` binaries are included into exported project. */
+  /** If `true`, `arm64` binaries are included in the exported project. */
   'architectures/arm64': boolean;
   /**
    * If `true`, networking features related to Wi-Fi access are enabled. See Required Device Capabilities (https://developer.apple.com/support/required-device-capabilities/).
@@ -99,10 +95,6 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
   'custom_template/release': string;
   /**
    * Additional data added to the root `<dict>` section of the .entitlements (https://developer.apple.com/documentation/bundleresources/entitlements) file. The value should be an XML section with pairs of key-value elements, for example:
-   * [codeblock lang=text]
-   * <key>key_name</key>
-   * <string>value</string>
-   * [/codeblock]
    */
   'entitlements/additional': string;
   /**
@@ -118,7 +110,7 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
    */
   'entitlements/push_notifications': string;
   /**
-   * App Store application icon file. If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * App Store application icon file. If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/app_store_1024x1024': string;
   /**
@@ -130,7 +122,7 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
    */
   'icons/app_store_1024x1024_tinted': string;
   /**
-   * Base application icon used to generate other icons. If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Base application icon used to generate other icons. If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/icon_1024x1024': string;
   /**
@@ -142,189 +134,189 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
    */
   'icons/icon_1024x1024_tinted': string;
   /**
-   * iOS application 64x64 icon file (2x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * iOS application 64×64 icon file (2× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ios_128x128': string;
   /**
-   * iOS application 64x64 icon file (2x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * iOS application 64×64 icon file (2× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ios_128x128_dark': string;
   /**
-   * iOS application 64x64 icon file (2x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * iOS application 64×64 icon file (2× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ios_128x128_tinted': string;
   /**
-   * iOS application 68x68 icon file (2x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * iOS application 68×68 icon file (2× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ios_136x136': string;
   /**
-   * iOS application 68x68 icon file (2x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * iOS application 68×68 icon file (2× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ios_136x136_dark': string;
   /**
-   * iOS application 68x68 icon file (2x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * iOS application 68×68 icon file (2× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ios_136x136_tinted': string;
   /**
-   * iOS application 64x64 icon file (3x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * iOS application 64×64 icon file (3× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ios_192x192': string;
   /**
-   * iOS application 64x64 icon file (3x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * iOS application 64×64 icon file (3× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ios_192x192_dark': string;
   /**
-   * iOS application 64x64 icon file (3x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * iOS application 64×64 icon file (3× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ios_192x192_tinted': string;
   /**
-   * Home screen application icon file on iPad (2x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPad (2× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ipad_152x152': string;
   /**
-   * Home screen application icon file on iPad (2x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPad (2× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ipad_152x152_dark': string;
   /**
-   * Home screen application icon file on iPad (2x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPad (2× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ipad_152x152_tinted': string;
   /**
-   * Home screen application icon file on iPad (3x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPad (3× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ipad_167x167': string;
   /**
-   * Home screen application icon file on iPad (3x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPad (3× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ipad_167x167_dark': string;
   /**
-   * Home screen application icon file on iPad (3x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPad (3× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/ipad_167x167_tinted': string;
   /**
-   * Home screen application icon file on iPhone (2x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPhone (2× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/iphone_120x120': string;
   /**
-   * Home screen application icon file on iPhone (2x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPhone (2× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/iphone_120x120_dark': string;
   /**
-   * Home screen application icon file on iPhone (2x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPhone (2× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/iphone_120x120_tinted': string;
   /**
-   * Home screen application icon file on iPhone (3x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPhone (3× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/iphone_180x180': string;
   /**
-   * Home screen application icon file on iPhone (3x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPhone (3× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/iphone_180x180_dark': string;
   /**
-   * Home screen application icon file on iPhone (3x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Home screen application icon file on iPhone (3× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/iphone_180x180_tinted': string;
   /**
-   * Notification icon file on iPad and iPhone (2x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPad and iPhone (2× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_40x40': string;
   /**
-   * Notification icon file on iPad and iPhone (2x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPad and iPhone (2× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_40x40_dark': string;
   /**
-   * Notification icon file on iPad and iPhone (2x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPad and iPhone (2× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_40x40_tinted': string;
   /**
-   * Notification icon file on iPhone (3x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPhone (3× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_60x60': string;
   /**
-   * Notification icon file on iPhone (3x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPhone (3× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_60x60_dark': string;
   /**
-   * Notification icon file on iPhone (3x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPhone (3× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_60x60_tinted': string;
   /**
-   * Notification icon file on iPad and iPhone (2x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPad and iPhone (2× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_76x76': string;
   /**
-   * Notification icon file on iPad and iPhone (2x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPad and iPhone (2× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_76x76_dark': string;
   /**
-   * Notification icon file on iPad and iPhone (2x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPad and iPhone (2× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_76x76_tinted': string;
   /**
-   * Notification icon file on iPad and iPhone (3x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPad and iPhone (3× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_114x114': string;
   /**
-   * Notification icon file on iPad and iPhone (3x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPad and iPhone (3× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_114x114_dark': string;
   /**
-   * Notification icon file on iPad and iPhone (3x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Notification icon file on iPad and iPhone (3× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/notification_114x114_tinted': string;
   /**
-   * Application settings icon file on iPad and iPhone (2x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Application settings icon file on iPad and iPhone (2× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/settings_58x58': string;
   /**
-   * Application settings icon file on iPad and iPhone (2x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Application settings icon file on iPad and iPhone (2× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/settings_58x58_dark': string;
   /**
-   * Application settings icon file on iPad and iPhone (2x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Application settings icon file on iPad and iPhone (2× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/settings_58x58_tinted': string;
   /**
-   * Application settings icon file on iPhone (3x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Application settings icon file on iPhone (3× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/settings_87x87': string;
   /**
-   * Application settings icon file on iPhone (3x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Application settings icon file on iPhone (3× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/settings_87x87_dark': string;
   /**
-   * Application settings icon file on iPhone (3x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Application settings icon file on iPhone (3× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/settings_87x87_tinted': string;
   /**
-   * Spotlight icon file on iPad and iPhone (2x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Spotlight icon file on iPad and iPhone (2× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/spotlight_80x80': string;
   /**
-   * Spotlight icon file on iPad and iPhone (2x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Spotlight icon file on iPad and iPhone (2× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/spotlight_80x80_dark': string;
   /**
-   * Spotlight icon file on iPad and iPhone (2x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Spotlight icon file on iPad and iPhone (2× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/spotlight_80x80_tinted': string;
   /**
-   * Spotlight icon file on iPad and iPhone (3x DPI). If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Spotlight icon file on iPad and iPhone (3× DPI). If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/spotlight_120x120': string;
   /**
-   * Spotlight icon file on iPad and iPhone (3x DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Spotlight icon file on iPad and iPhone (3× DPI), dark version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/spotlight_120x120_dark': string;
   /**
-   * Spotlight icon file on iPad and iPhone (3x DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Spotlight icon file on iPad and iPhone (3× DPI), tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/spotlight_120x120_tinted': string;
   /** If `true`, {@link CameraServer} module is added to the exported project. */
   'modules/camera': boolean;
   /**
-   * The reasons your app use active keyboard API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
+   * The reasons your app uses active keyboard API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
    */
   'privacy/active_keyboard_access_reasons': int;
   /** A message displayed when requesting access to the device's camera (in English). */
@@ -421,15 +413,15 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
   'privacy/collected_data/device_id/linked_to_user': boolean;
   /** Indicates whether your app uses device IDs for tracking. */
   'privacy/collected_data/device_id/used_for_tracking': boolean;
-  /** Indicates whether your app collects email address. */
+  /** Indicates whether your app collects email addresses. */
   'privacy/collected_data/email_address/collected': boolean;
   /**
-   * The reasons your app collects email address. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+   * The reasons your app collects email addresses. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
    */
   'privacy/collected_data/email_address/collection_purposes': int;
-  /** Indicates whether your app links email address to the user's identity. */
+  /** Indicates whether your app links email addresses to the user's identity. */
   'privacy/collected_data/email_address/linked_to_user': boolean;
-  /** Indicates whether your app uses email address for tracking. */
+  /** Indicates whether your app uses email addresses for tracking. */
   'privacy/collected_data/email_address/used_for_tracking': boolean;
   /** Indicates whether your app collects emails or text messages. */
   'privacy/collected_data/emails_or_text_messages/collected': boolean;
@@ -591,15 +583,15 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
   'privacy/collected_data/performance_data/linked_to_user': boolean;
   /** Indicates whether your app uses performance data for tracking. */
   'privacy/collected_data/performance_data/used_for_tracking': boolean;
-  /** Indicates whether your app collects phone number. */
+  /** Indicates whether your app collects phone numbers. */
   'privacy/collected_data/phone_number/collected': boolean;
   /**
-   * The reasons your app collects phone number. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+   * The reasons your app collects phone numbers. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
    */
   'privacy/collected_data/phone_number/collection_purposes': int;
-  /** Indicates whether your app links phone number to the user's identity. */
+  /** Indicates whether your app links phone numbers to the user's identity. */
   'privacy/collected_data/phone_number/linked_to_user': boolean;
-  /** Indicates whether your app uses phone number for tracking. */
+  /** Indicates whether your app uses phone numbers for tracking. */
   'privacy/collected_data/phone_number/used_for_tracking': boolean;
   /** Indicates whether your app collects photos or videos. */
   'privacy/collected_data/photos_or_videos/collected': boolean;
@@ -611,15 +603,15 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
   'privacy/collected_data/photos_or_videos/linked_to_user': boolean;
   /** Indicates whether your app uses photos or videos for tracking. */
   'privacy/collected_data/photos_or_videos/used_for_tracking': boolean;
-  /** Indicates whether your app collects physical address. */
+  /** Indicates whether your app collects physical addresses. */
   'privacy/collected_data/physical_address/collected': boolean;
   /**
-   * The reasons your app collects physical address. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+   * The reasons your app collects physical addresses. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
    */
   'privacy/collected_data/physical_address/collection_purposes': int;
-  /** Indicates whether your app links physical address to the user's identity. */
+  /** Indicates whether your app links physical addresses to the user's identity. */
   'privacy/collected_data/physical_address/linked_to_user': boolean;
-  /** Indicates whether your app uses physical address for tracking. */
+  /** Indicates whether your app uses physical addresses for tracking. */
   'privacy/collected_data/physical_address/used_for_tracking': boolean;
   /** Indicates whether your app collects precise location data. */
   'privacy/collected_data/precise_location/collected': boolean;
@@ -682,11 +674,11 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
   /** Indicates whether your app uses user IDs for tracking. */
   'privacy/collected_data/user_id/used_for_tracking': boolean;
   /**
-   * The reasons your app use free disk space API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
+   * The reasons your app uses free disk space API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
    */
   'privacy/disk_space_access_reasons': int;
   /**
-   * The reasons your app use file timestamp/metadata API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
+   * The reasons your app uses file timestamp/metadata API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
    */
   'privacy/file_timestamp_access_reasons': int;
   /** A message displayed when requesting access to the device's microphone (in English). */
@@ -698,7 +690,7 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
   /** A message displayed when requesting access to the user's photo library (localized). */
   'privacy/photolibrary_usage_description_localized': Dictionary;
   /**
-   * The reasons your app use system boot time / absolute time API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
+   * The reasons your app uses system boot time / absolute time API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
    */
   'privacy/system_boot_time_access_reasons': int;
   /**
@@ -710,7 +702,7 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
    */
   'privacy/tracking_enabled': boolean;
   /**
-   * The reasons your app use user defaults API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
+   * The reasons your app uses user defaults API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
    */
   'privacy/user_defaults_access_reasons': int;
   /**
@@ -721,17 +713,17 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
   /** A custom background color of the storyboard launch screen. */
   'storyboard/custom_bg_color': Color;
   /**
-   * Application launch screen image file (2x DPI). If left empty, it will fallback to {@link ProjectSettings.application/boot_splash/image}.
+   * Application launch screen image file (2× DPI). If left empty, it will fall back to {@link ProjectSettings.application/boot_splash/image}.
    */
   'storyboard/custom_image@2x': string;
   /**
-   * Application launch screen image file (3x DPI). If left empty, it will fallback to {@link ProjectSettings.application/boot_splash/image}.
+   * Application launch screen image file (3× DPI). If left empty, it will fall back to {@link ProjectSettings.application/boot_splash/image}.
    */
   'storyboard/custom_image@3x': string;
   /** Launch screen image scaling mode. */
   'storyboard/image_scale_mode': int;
   /**
-   * If `true`, {@link storyboard/custom_bg_color} is used as a launch screen background color, otherwise `application/boot_splash/bg_color` project setting is used.
+   * If `true`, {@link storyboard/custom_bg_color} is used as a launch screen background color, otherwise the `application/boot_splash/bg_color` project setting is used.
    */
   'storyboard/use_custom_bg_color': boolean;
   /**
@@ -742,4 +734,10 @@ declare class EditorExportPlatformIOS extends EditorExportPlatformAppleEmbedded 
    * If `true`, the app "Documents" folder can be accessed via iTunes file sharing. See UIFileSharingEnabled (https://developer.apple.com/documentation/bundleresources/information_property_list/uifilesharingenabled).
    */
   'user_data/accessible_from_itunes_sharing': boolean;
+}
+
+declare namespace EditorExportPlatformIOS {
+  export type ExportMessageType = _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  export type DebugFlags = _GDNativeEnums.EditorExportPlatform.DebugFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

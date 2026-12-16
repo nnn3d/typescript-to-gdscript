@@ -91,7 +91,7 @@ declare interface PackedByteArray {
   decompress(buffer_size: int, compression_mode?: int): PackedByteArray;
   /**
    * Returns a new {@link PackedByteArray} with the data decompressed. Set the compression mode using one of {@link FileAccess.CompressionMode}'s constants. **This method only accepts brotli, gzip, and deflate compression modes.**
-   * This method is potentially slower than {@link decompress}, as it may have to re-allocate its output buffer multiple times while decompressing, whereas {@link decompress} knows it's output buffer size from the beginning.
+   * This method is potentially slower than {@link decompress}, as it may have to re-allocate its output buffer multiple times while decompressing, whereas {@link decompress} knows the size of its output buffer from the beginning.
    * GZIP has a maximal compression ratio of 1032:1, meaning it's very possible for a small compressed payload to decompress to a potentially very large output. To guard against this, you may provide a maximum size this function is allowed to allocate in bytes via `max_output_size`. Passing -1 will allow for unbounded output. If any positive value is passed, and the decompression exceeds that amount in bytes, then an error will be returned.
    * **Note:** Decompression is not guaranteed to work with data not compressed by Godot, for example if data compressed with the deflate compression mode lacks a checksum or header.
    */
@@ -143,7 +143,7 @@ declare interface PackedByteArray {
    */
   encode_u64(byte_offset: int, value: int): void;
   /**
-   * Encodes a {@link Variant} at the index of `byte_offset` bytes. A sufficient space must be allocated, depending on the encoded variant's size. If `allow_objects` is `false`, {@link Object}-derived values are not permitted and will instead be serialized as ID-only.
+   * Encodes a {@link Variant} at the index of `byte_offset` bytes. A sufficient space must be allocated, depending on the encoded variant's size. If `allow_objects` is `false`, {@link Object}-derived values are not permitted and will instead be serialized as ID-only. Returns the length of the encoded data in bytes.
    */
   encode_var(byte_offset: int, value: unknown, allow_objects?: boolean): int;
   /**
@@ -206,7 +206,9 @@ declare interface PackedByteArray {
   is_empty(): boolean;
   /** Appends an element at the end of the array. */
   push_back(value: int): boolean;
-  /** Removes an element from the array by index. */
+  /**
+   * Removes an element from the array by index. If `index` is out-of-bounds or negative, this method fails.
+   */
   remove_at(index: int): void;
   /**
    * Sets the size of the array. If the array is grown, reserves elements at the end of the array. If the array is shrunk, truncates the array to the new size. Calling {@link resize} once and assigning the new values is faster than adding new elements one by one.
@@ -237,7 +239,7 @@ declare interface PackedByteArray {
    */
   to_color_array(): PackedColorArray;
   /**
-   * Returns a copy of the data converted to a {@link PackedFloat32Array}, where each block of 4 bytes has been converted to a 32-bit float (C++ [code skip-lint]float[/code]).
+   * Returns a copy of the data converted to a {@link PackedFloat32Array}, where each block of 4 bytes has been converted to a 32-bit float (C++ `float`).
    * The size of the input array must be a multiple of 4 (size of 32-bit float). The size of the new array will be `byte_array.size() / 4`.
    * If the original data can't be converted to 32-bit floats, the resulting data is undefined.
    */
@@ -320,7 +322,12 @@ declare interface PackedByteArrayConstructor {
   /** Constructs a {@link PackedByteArray} as a copy of the given {@link PackedByteArray}. */
   (from_: PackedByteArray): PackedByteArray;
   /**
-   * Constructs a new {@link PackedByteArray}. Optionally, you can pass in a generic {@link Array} that will be converted.
+   * Constructs a new {@link PackedByteArray} from a generic {@link Array}.
+   * Boolean `false` and `true` are converted to `0` and `1` respectively.
+   * Integers from the generic Array outside the byte range will overflow and roll over.
+   * Floating-point numbers from the generic Array are converted to integers by truncating the decimal part. If the resulting integer is outside the byte range, it will overflow and roll over.
+   * Strings from the generic Array are converted to integers using {@link String.to_int}, with `0` as a fallback value if no integer can be parsed from the string. If the resulting integer is outside the byte range, it will overflow and roll over.
+   * Other values from the generic Array that cannot be converted into an integer are initialized to `0`.
    */
   (from_: Array<unknown>): PackedByteArray;
 }

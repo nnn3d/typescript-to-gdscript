@@ -88,11 +88,11 @@ declare interface Quaternion {
    */
   slerpni(to: Quaternion | Basis, weight: float): Quaternion;
   /**
-   * Performs a spherical cubic interpolation between quaternions `pre_a`, this vector, `b`, and `post_b`, by the given amount `weight`.
+   * Performs a spherical cubic interpolation between quaternions `pre_a`, this quaternion, `b`, and `post_b`, by the given amount `weight`.
    */
   spherical_cubic_interpolate(b: Quaternion | Basis, pre_a: Quaternion | Basis, post_b: Quaternion | Basis, weight: float): Quaternion;
   /**
-   * Performs a spherical cubic interpolation between quaternions `pre_a`, this vector, `b`, and `post_b`, by the given amount `weight`.
+   * Performs a spherical cubic interpolation between quaternions `pre_a`, this quaternion, `b`, and `post_b`, by the given amount `weight`.
    * It can perform smoother interpolation than {@link spherical_cubic_interpolate} by the time values.
    */
   spherical_cubic_interpolate_in_time(b: Quaternion | Basis, pre_a: Quaternion | Basis, post_b: Quaternion | Basis, weight: float, b_t: float, pre_a_t: float, post_b_t: float): Quaternion;

@@ -78,3 +78,9 @@ declare class MainLoop extends GodotObject {
   /** Notification received when the application exits picture-in-picture mode. */
   static readonly NOTIFICATION_APPLICATION_PIP_MODE_EXITED: int;
 }
+
+declare interface MainLoop extends _GDGetClassStaticProps<typeof MainLoop> {}
+
+declare namespace MainLoop {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

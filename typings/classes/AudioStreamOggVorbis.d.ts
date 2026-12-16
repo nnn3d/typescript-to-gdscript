@@ -49,3 +49,10 @@ declare class AudioStreamOggVorbis extends AudioStream {
    */
   static load_from_file(path: string | NodePath): AudioStreamOggVorbis | null;
 }
+
+declare interface AudioStreamOggVorbis extends _GDGetClassStaticProps<typeof AudioStreamOggVorbis> {}
+
+declare namespace AudioStreamOggVorbis {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -14,3 +14,7 @@ declare class PacketPeerStream extends PacketPeer {
   set_stream_peer(value: StreamPeer | null): void;
   get_stream_peer(): StreamPeer | null;
 }
+
+declare namespace PacketPeerStream {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

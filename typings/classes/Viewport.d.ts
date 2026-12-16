@@ -9,7 +9,7 @@ declare class Viewport extends Node {
    * **Note:** In 3D, for this setting to have an effect, set {@link BaseMaterial3D.texture_filter} to {@link BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC} or {@link BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC} on materials.
    * **Note:** In 2D, for this setting to have an effect, set {@link CanvasItem.texture_filter} to {@link CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC} or {@link CanvasItem.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC} on the {@link CanvasItem} node displaying the texture (or in {@link CanvasTexture}). However, anisotropic filtering is rarely useful in 2D, so only enable it for textures in 2D if it makes a meaningful visual difference.
    */
-  anisotropic_filtering_level: int;
+  anisotropic_filtering_level: _GDNativeEnums.Viewport.AnisotropicFiltering;
   /** If `true`, the viewport will process 2D audio streams. */
   audio_listener_enable_2d: boolean;
   /** If `true`, the viewport will process 3D audio streams. */
@@ -20,15 +20,15 @@ declare class Viewport extends Node {
    */
   canvas_cull_mask: int;
   /** The default filter mode used by {@link CanvasItem} nodes in this viewport. */
-  canvas_item_default_texture_filter: int;
+  canvas_item_default_texture_filter: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
   /** The default repeat mode used by {@link CanvasItem} nodes in this viewport. */
-  canvas_item_default_texture_repeat: int;
+  canvas_item_default_texture_repeat: _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
   /**
    * The canvas transform of the viewport, useful for changing the on-screen positions of all child {@link CanvasItem}s. This is relative to the global canvas transform of the viewport.
    */
   canvas_transform: Transform2D;
   /** The overlay mode for test rendered geometry in debug purposes. */
-  debug_draw: int;
+  debug_draw: _GDNativeEnums.Viewport.DebugDraw;
   /** Disable 3D rendering (but keep 2D rendering). */
   disable_3d: boolean;
   /**
@@ -65,12 +65,12 @@ declare class Viewport extends Node {
    * The multisample antialiasing mode for 2D/Canvas rendering. A higher number results in smoother edges at the cost of significantly worse performance. A value of {@link Viewport.MSAA_2X} or {@link Viewport.MSAA_4X} is best unless targeting very high-end systems. This has no effect on shader-induced aliasing or texture aliasing.
    * See also {@link ProjectSettings.rendering/anti_aliasing/quality/msaa_2d} and {@link RenderingServer.viewport_set_msaa_2d}.
    */
-  msaa_2d: int;
+  msaa_2d: _GDNativeEnums.Viewport.MSAA;
   /**
    * The multisample antialiasing mode for 3D rendering. A higher number results in smoother edges at the cost of significantly worse performance. A value of {@link Viewport.MSAA_2X} or {@link Viewport.MSAA_4X} is best unless targeting very high-end systems. See also bilinear scaling 3D {@link scaling_3d_mode} for supersampling, which provides higher quality but is much more expensive. This has no effect on shader-induced aliasing or texture aliasing.
    * See also {@link ProjectSettings.rendering/anti_aliasing/quality/msaa_3d} and {@link RenderingServer.viewport_set_msaa_3d}.
    */
-  msaa_3d: int;
+  msaa_3d: _GDNativeEnums.Viewport.MSAA;
   /**
    * If `true` and one of the following conditions are true: {@link SubViewport.size_2d_override_stretch} and {@link SubViewport.size_2d_override} are set, {@link Window.content_scale_factor} is set and scaling is enabled, {@link oversampling_override} is set, font and {@link DPITexture} oversampling are enabled.
    */
@@ -81,22 +81,22 @@ declare class Viewport extends Node {
   oversampling_override: float;
   /** If `true`, the viewport will use a unique copy of the {@link World3D} defined in {@link world_3d}. */
   own_world_3d: boolean;
-  physics_interpolation_mode: int;
+  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
   /**
    * If `true`, the objects rendered by viewport become subjects of mouse picking process.
-   * **Note:** The number of simultaneously pickable objects is limited to 64 and they are selected in a non-deterministic order, which can be different in each picking process.
+   * **Note:** The number of {@link CanvasItem}s pickable by a single input is limited to 64 and they are selected in a non-deterministic order. The number of pickable 3D objects is not limited.
    */
   physics_object_picking: boolean;
   /**
    * If `true`, the input_event signal will only be sent to one physics object in the mouse picking process. If you want to get the top object only, you must also enable {@link physics_object_picking_sort}.
    * If `false`, an input_event signal will be sent to all physics objects in the mouse picking process.
-   * This applies to 2D CanvasItem object picking only.
+   * This applies to {@link CanvasItem} picking only.
    */
   physics_object_picking_first_only: boolean;
   /**
-   * If `true`, objects receive mouse picking events sorted primarily by their {@link CanvasItem.z_index} and secondarily by their position in the scene tree. If `false`, the order is undetermined.
+   * If `true`, objects receive mouse picking events sorted primarily by their {@link CanvasItem.z_index} and secondarily by their position in the scene tree. If `false`, the order is non-deterministic.
    * **Note:** This setting is disabled by default because of its potential expensive computational cost.
-   * **Note:** Sorting happens after selecting the pickable objects. Because of the limitation of 64 simultaneously pickable objects, it is not guaranteed that the object with the highest {@link CanvasItem.z_index} receives the picking event.
+   * **Note:** Sorting happens after selecting the pickable objects. If surpassing the maximum of 64 {@link CanvasItem}s pickable by a single input, it is not guaranteed that the object with the highest {@link CanvasItem.z_index} receives the picking event.
    */
   physics_object_picking_sort: boolean;
   /**
@@ -104,15 +104,15 @@ declare class Viewport extends Node {
    */
   positional_shadow_atlas_16_bits: boolean;
   /** The subdivision amount of the first quadrant on the shadow atlas. */
-  positional_shadow_atlas_quad_0: int;
+  positional_shadow_atlas_quad_0: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /** The subdivision amount of the second quadrant on the shadow atlas. */
-  positional_shadow_atlas_quad_1: int;
+  positional_shadow_atlas_quad_1: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /** The subdivision amount of the third quadrant on the shadow atlas. */
-  positional_shadow_atlas_quad_2: int;
+  positional_shadow_atlas_quad_2: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /** The subdivision amount of the fourth quadrant on the shadow atlas. */
-  positional_shadow_atlas_quad_3: int;
+  positional_shadow_atlas_quad_3: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /**
-   * The shadow atlas' resolution (used for omni and spot lights). The value is rounded up to the nearest power of 2.
+   * The shadow atlas's resolution (used for omni and spot lights). The final value is rounded up to the nearest power of 2.
    * **Note:** If this is set to `0`, no positional shadows will be visible at all. This can improve performance significantly on low-end systems by reducing both the CPU and GPU load (as fewer draw calls are needed to draw the scene without shadows).
    */
   positional_shadow_atlas_size: int;
@@ -120,7 +120,7 @@ declare class Viewport extends Node {
    * Sets scaling 3D mode. Bilinear scaling renders at different resolution to either undersample or supersample the viewport. FidelityFX Super Resolution 1.0, abbreviated to FSR, is an upscaling technology that produces high quality images at fast framerates by using a spatially aware upscaling algorithm. FSR is slightly more expensive than bilinear, but it produces significantly higher image quality. FSR should be used where possible.
    * To control this property on the root viewport, set the {@link ProjectSettings.rendering/scaling_3d/mode} project setting.
    */
-  scaling_3d_mode: int;
+  scaling_3d_mode: _GDNativeEnums.Viewport.Scaling3DMode;
   /**
    * Scales the 3D render buffer based on the viewport size uses an image filter specified in {@link ProjectSettings.rendering/scaling_3d/mode} to scale the output image to the full viewport size. Values lower than `1.0` can be used to speed up 3D rendering at the cost of quality (undersampling). Values greater than `1.0` are only valid for bilinear mode and can be used to improve 3D rendering quality at a high performance cost (supersampling). See also {@link ProjectSettings.rendering/anti_aliasing/quality/msaa_3d} for multi-sample antialiasing, which is significantly cheaper but only smooths the edges of polygons.
    * When using FSR upscaling, AMD recommends exposing the following values as preset options to users "Ultra Quality: 0.77", "Quality: 0.67", "Balanced: 0.59", "Performance: 0.5" instead of exposing the entire scale.
@@ -131,16 +131,16 @@ declare class Viewport extends Node {
    * Sets the screen-space antialiasing method used. Screen-space antialiasing works by selectively blurring edges in a post-process shader. It differs from MSAA which takes multiple coverage samples while rendering objects. Screen-space AA methods are typically faster than MSAA and will smooth out specular aliasing, but tend to make scenes appear blurry.
    * See also {@link ProjectSettings.rendering/anti_aliasing/quality/screen_space_aa} and {@link RenderingServer.viewport_set_screen_space_aa}.
    */
-  screen_space_aa: int;
+  screen_space_aa: _GDNativeEnums.Viewport.ScreenSpaceAA;
   /**
    * Controls how much of the original viewport's size should be covered by the 2D signed distance field. This SDF can be sampled in {@link CanvasItem} shaders and is also used for {@link GPUParticles2D} collision. Higher values allow portions of occluders located outside the viewport to still be taken into account in the generated signed distance field, at the cost of performance. If you notice particles falling through {@link LightOccluder2D}s as the occluders leave the viewport, increase this setting.
    * The percentage is added on each axis and on both sides. For example, with the default {@link SDF_OVERSIZE_120_PERCENT}, the signed distance field will cover 20% of the viewport's size outside the viewport on each side (top, right, bottom, left).
    */
-  sdf_oversize: int;
+  sdf_oversize: _GDNativeEnums.Viewport.SDFOversize;
   /**
    * The resolution scale to use for the 2D signed distance field. Higher values lead to a more precise and more stable signed distance field as the camera moves, at the cost of performance.
    */
-  sdf_scale: int;
+  sdf_scale: _GDNativeEnums.Viewport.SDFScale;
   /**
    * If `true`, {@link CanvasItem} nodes will internally snap to full pixels. Their position can still be sub-pixel, but the decimals will not have effect. This can lead to a crisper appearance at the cost of less smooth movement, especially when {@link Camera2D} smoothing is enabled.
    */
@@ -192,48 +192,36 @@ declare class Viewport extends Node {
   /**
    * The Variable Rate Shading (VRS) mode that is used for this viewport. Note, if hardware does not support VRS this property is ignored.
    */
-  vrs_mode: int;
+  vrs_mode: _GDNativeEnums.Viewport.VRSMode;
   /**
    * Texture to use when {@link vrs_mode} is set to {@link Viewport.VRS_TEXTURE}.
    * The texture *must* use a lossless compression format so that colors can be matched precisely. The following VRS densities are mapped to various colors, with brighter colors representing a lower level of shading precision:
-   * [codeblock lang=text]
-   * - 1×1 = rgb(0, 0, 0)     - #000000
-   * - 1×2 = rgb(0, 85, 0)    - #005500
-   * - 2×1 = rgb(85, 0, 0)    - #550000
-   * - 2×2 = rgb(85, 85, 0)   - #555500
-   * - 2×4 = rgb(85, 170, 0)  - #55aa00
-   * - 4×2 = rgb(170, 85, 0)  - #aa5500
-   * - 4×4 = rgb(170, 170, 0) - #aaaa00
-   * - 4×8 = rgb(170, 255, 0) - #aaff00 - Not supported on most hardware
-   * - 8×4 = rgb(255, 170, 0) - #ffaa00 - Not supported on most hardware
-   * - 8×8 = rgb(255, 255, 0) - #ffff00 - Not supported on most hardware
-   * [/codeblock]
    */
   vrs_texture: Texture2D | null;
   /**
    * Sets the update mode for Variable Rate Shading (VRS) for the viewport. VRS requires the input texture to be converted to the format usable by the VRS method supported by the hardware. The update mode defines how often this happens. If the GPU does not support VRS, or VRS is not enabled, this property is ignored.
    */
-  vrs_update_mode: int;
+  vrs_update_mode: _GDNativeEnums.Viewport.VRSUpdateMode;
   /** The custom {@link World2D} which can be used as 2D environment source. */
   world_2d: World2D | null;
   /** The custom {@link World3D} which can be used as 3D environment source. */
   world_3d: World3D | null;
-  set_anisotropic_filtering_level(value: int): void;
-  get_anisotropic_filtering_level(): int;
+  set_anisotropic_filtering_level(value: _GDNativeEnums.Viewport.AnisotropicFiltering): void;
+  get_anisotropic_filtering_level(): _GDNativeEnums.Viewport.AnisotropicFiltering;
   set_as_audio_listener_2d(value: boolean): void;
   is_audio_listener_2d(): boolean;
   set_as_audio_listener_3d(value: boolean): void;
   is_audio_listener_3d(): boolean;
   set_canvas_cull_mask(value: int): void;
   get_canvas_cull_mask(): int;
-  set_default_canvas_item_texture_filter(value: int): void;
-  get_default_canvas_item_texture_filter(): int;
-  set_default_canvas_item_texture_repeat(value: int): void;
-  get_default_canvas_item_texture_repeat(): int;
+  set_default_canvas_item_texture_filter(value: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter): void;
+  get_default_canvas_item_texture_filter(): _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
+  set_default_canvas_item_texture_repeat(value: _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat): void;
+  get_default_canvas_item_texture_repeat(): _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
   set_canvas_transform(value: Transform2D): void;
   get_canvas_transform(): Transform2D;
-  set_debug_draw(value: int): void;
-  get_debug_draw(): int;
+  set_debug_draw(value: _GDNativeEnums.Viewport.DebugDraw): void;
+  get_debug_draw(): _GDNativeEnums.Viewport.DebugDraw;
   set_disable_3d(value: boolean): void;
   is_3d_disabled(): boolean;
   set_fsr_sharpness(value: float): void;
@@ -252,10 +240,10 @@ declare class Viewport extends Node {
   is_handling_input_locally(): boolean;
   set_mesh_lod_threshold(value: float): void;
   get_mesh_lod_threshold(): float;
-  set_msaa_2d(value: int): void;
-  get_msaa_2d(): int;
-  set_msaa_3d(value: int): void;
-  get_msaa_3d(): int;
+  set_msaa_2d(value: _GDNativeEnums.Viewport.MSAA): void;
+  get_msaa_2d(): _GDNativeEnums.Viewport.MSAA;
+  set_msaa_3d(value: _GDNativeEnums.Viewport.MSAA): void;
+  get_msaa_3d(): _GDNativeEnums.Viewport.MSAA;
   set_use_oversampling(value: boolean): void;
   is_using_oversampling(): boolean;
   set_oversampling_override(value: float): void;
@@ -272,16 +260,16 @@ declare class Viewport extends Node {
   get_positional_shadow_atlas_16_bits(): boolean;
   set_positional_shadow_atlas_size(value: int): void;
   get_positional_shadow_atlas_size(): int;
-  set_scaling_3d_mode(value: int): void;
-  get_scaling_3d_mode(): int;
+  set_scaling_3d_mode(value: _GDNativeEnums.Viewport.Scaling3DMode): void;
+  get_scaling_3d_mode(): _GDNativeEnums.Viewport.Scaling3DMode;
   set_scaling_3d_scale(value: float): void;
   get_scaling_3d_scale(): float;
-  set_screen_space_aa(value: int): void;
-  get_screen_space_aa(): int;
-  set_sdf_oversize(value: int): void;
-  get_sdf_oversize(): int;
-  set_sdf_scale(value: int): void;
-  get_sdf_scale(): int;
+  set_screen_space_aa(value: _GDNativeEnums.Viewport.ScreenSpaceAA): void;
+  get_screen_space_aa(): _GDNativeEnums.Viewport.ScreenSpaceAA;
+  set_sdf_oversize(value: _GDNativeEnums.Viewport.SDFOversize): void;
+  get_sdf_oversize(): _GDNativeEnums.Viewport.SDFOversize;
+  set_sdf_scale(value: _GDNativeEnums.Viewport.SDFScale): void;
+  get_sdf_scale(): _GDNativeEnums.Viewport.SDFScale;
   set_snap_2d_transforms_to_pixel(value: boolean): void;
   is_snap_2d_transforms_to_pixel_enabled(): boolean;
   set_snap_2d_vertices_to_pixel(value: boolean): void;
@@ -300,12 +288,12 @@ declare class Viewport extends Node {
   is_using_taa(): boolean;
   set_use_xr(value: boolean): void;
   is_using_xr(): boolean;
-  set_vrs_mode(value: int): void;
-  get_vrs_mode(): int;
+  set_vrs_mode(value: _GDNativeEnums.Viewport.VRSMode): void;
+  get_vrs_mode(): _GDNativeEnums.Viewport.VRSMode;
   set_vrs_texture(value: Texture2D | null): void;
   get_vrs_texture(): Texture2D | null;
-  set_vrs_update_mode(value: int): void;
-  get_vrs_update_mode(): int;
+  set_vrs_update_mode(value: _GDNativeEnums.Viewport.VRSUpdateMode): void;
+  get_vrs_update_mode(): _GDNativeEnums.Viewport.VRSUpdateMode;
   set_world_2d(value: World2D | null): void;
   get_world_2d(): World2D | null;
   set_world_3d(value: World3D | null): void;
@@ -353,9 +341,9 @@ declare class Viewport extends Node {
   /** Returns viewport oversampling factor. */
   get_oversampling(): float;
   /** Returns the positional shadow atlas quadrant subdivision of the specified quadrant. */
-  get_positional_shadow_atlas_quadrant_subdiv(quadrant: int): int;
+  get_positional_shadow_atlas_quadrant_subdiv(quadrant: int): _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /** Returns rendering statistics of the given type. */
-  get_render_info(type_: int, info: int): int;
+  get_render_info(type_: _GDNativeEnums.Viewport.RenderInfoType, info: _GDNativeEnums.Viewport.RenderInfo): int;
   /**
    * Returns the transform from the Viewport's coordinates to the screen coordinates of the containing window manager window.
    */
@@ -463,7 +451,7 @@ declare class Viewport extends Node {
   /**
    * Sets the number of subdivisions to use in the specified quadrant. A higher number of subdivisions allows you to have more shadows in the scene at once, but reduces the quality of the shadows. A good practice is to have quadrants with a varying number of subdivisions and to have as few subdivisions as possible.
    */
-  set_positional_shadow_atlas_quadrant_subdiv(quadrant: int, subdiv: int): void;
+  set_positional_shadow_atlas_quadrant_subdiv(quadrant: int, subdiv: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv): void;
   /**
    * Force instantly updating the display based on the current mouse cursor position. This includes updating the mouse cursor shape and sending necessary {@link Control.mouse_entered}, {@link CollisionObject2D.mouse_entered}, {@link CollisionObject3D.mouse_entered} and {@link Window.mouse_entered} signals and their respective `mouse_exited` counterparts.
    */
@@ -486,38 +474,38 @@ declare class Viewport extends Node {
 
   // enum PositionalShadowAtlasQuadrantSubdiv
   /** This quadrant will not be used. */
-  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_DISABLED: int;
+  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_DISABLED: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /** This quadrant will only be used by one shadow map. */
-  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_1: int;
+  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_1: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /** This quadrant will be split in 4 and used by up to 4 shadow maps. */
-  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_4: int;
+  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_4: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /** This quadrant will be split 16 ways and used by up to 16 shadow maps. */
-  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_16: int;
+  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_16: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /** This quadrant will be split 64 ways and used by up to 64 shadow maps. */
-  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_64: int;
+  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_64: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /**
    * This quadrant will be split 256 ways and used by up to 256 shadow maps. Unless the {@link positional_shadow_atlas_size} is very high, the shadows in this quadrant will be very low resolution.
    */
-  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_256: int;
+  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_256: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /**
    * This quadrant will be split 1024 ways and used by up to 1024 shadow maps. Unless the {@link positional_shadow_atlas_size} is very high, the shadows in this quadrant will be very low resolution.
    */
-  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_1024: int;
+  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_1024: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   /** Represents the size of the {@link PositionalShadowAtlasQuadrantSubdiv} enum. */
-  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_MAX: int;
+  static readonly SHADOW_ATLAS_QUADRANT_SUBDIV_MAX: _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
   // enum Scaling3DMode
   /**
    * Use bilinear scaling for the viewport's 3D buffer. The amount of scaling can be set using {@link scaling_3d_scale}. Values less than `1.0` will result in undersampling while values greater than `1.0` will result in supersampling. A value of `1.0` disables scaling.
    */
-  static readonly SCALING_3D_MODE_BILINEAR: int;
+  static readonly SCALING_3D_MODE_BILINEAR: _GDNativeEnums.Viewport.Scaling3DMode;
   /**
    * Use AMD FidelityFX Super Resolution 1.0 upscaling for the viewport's 3D buffer. The amount of scaling can be set using {@link scaling_3d_scale}. Values less than `1.0` will result in the viewport being upscaled using FSR. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` disables scaling.
    */
-  static readonly SCALING_3D_MODE_FSR: int;
+  static readonly SCALING_3D_MODE_FSR: _GDNativeEnums.Viewport.Scaling3DMode;
   /**
    * Use AMD FidelityFX Super Resolution 2.2 upscaling for the viewport's 3D buffer. The amount of scaling can be set using {@link Viewport.scaling_3d_scale}. Values less than `1.0` will result in the viewport being upscaled using FSR2. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` will use FSR2 at native resolution as a TAA solution.
    */
-  static readonly SCALING_3D_MODE_FSR2: int;
+  static readonly SCALING_3D_MODE_FSR2: _GDNativeEnums.Viewport.Scaling3DMode;
   /**
    * Use the MetalFX spatial upscaler (https://developer.apple.com/documentation/metalfx/mtlfxspatialscaler#overview) for the viewport's 3D buffer.
    * The amount of scaling can be set using {@link scaling_3d_scale}.
@@ -525,7 +513,7 @@ declare class Viewport extends Node {
    * More information: MetalFX (https://developer.apple.com/documentation/metalfx).
    * **Note:** Only supported when the Metal rendering driver is in use, which limits this scaling mode to macOS and iOS.
    */
-  static readonly SCALING_3D_MODE_METALFX_SPATIAL: int;
+  static readonly SCALING_3D_MODE_METALFX_SPATIAL: _GDNativeEnums.Viewport.Scaling3DMode;
   /**
    * Use the MetalFX temporal upscaler (https://developer.apple.com/documentation/metalfx/mtlfxtemporalscaler#overview) for the viewport's 3D buffer.
    * The amount of scaling can be set using {@link scaling_3d_scale}. To determine the minimum input scale, use the {@link RenderingDevice.limit_get} method with {@link RenderingDevice.LIMIT_METALFX_TEMPORAL_SCALER_MIN_SCALE}.
@@ -533,301 +521,469 @@ declare class Viewport extends Node {
    * More information: MetalFX (https://developer.apple.com/documentation/metalfx).
    * **Note:** Only supported when the Metal rendering driver is in use, which limits this scaling mode to macOS and iOS.
    */
-  static readonly SCALING_3D_MODE_METALFX_TEMPORAL: int;
+  static readonly SCALING_3D_MODE_METALFX_TEMPORAL: _GDNativeEnums.Viewport.Scaling3DMode;
   /**
    * Use nearest-neighbor filtering for the viewport's 3D buffer. This looks crisper than {@link SCALING_3D_MODE_BILINEAR} and has no additional rendering cost. The amount of scaling can be set using {@link scaling_3d_scale}. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` disables scaling.
    * **Note:** When using the **Nearest** scaling mode, to avoid uneven pixel scaling, it's highly recommended to use a value equal to an integer divisor with a dividend of `1`. For example, it's best to use a scale of `0.5` (1/2), `0.3333` (1/3), `0.25` (1/4), `0.2` (1/5), and so on.
    */
-  static readonly SCALING_3D_MODE_NEAREST: int;
+  static readonly SCALING_3D_MODE_NEAREST: _GDNativeEnums.Viewport.Scaling3DMode;
   /** Represents the size of the {@link Scaling3DMode} enum. */
-  static readonly SCALING_3D_MODE_MAX: int;
+  static readonly SCALING_3D_MODE_MAX: _GDNativeEnums.Viewport.Scaling3DMode;
   // enum MSAA
   /** Multisample antialiasing mode disabled. This is the default value, and is also the fastest setting. */
-  static readonly MSAA_DISABLED: int;
+  static readonly MSAA_DISABLED: _GDNativeEnums.Viewport.MSAA;
   /**
    * Use 2× Multisample Antialiasing. This has a moderate performance cost. It helps reduce aliasing noticeably, but 4× MSAA still looks substantially better.
    */
-  static readonly MSAA_2X: int;
+  static readonly MSAA_2X: _GDNativeEnums.Viewport.MSAA;
   /**
    * Use 4× Multisample Antialiasing. This has a significant performance cost, and is generally a good compromise between performance and quality.
    */
-  static readonly MSAA_4X: int;
+  static readonly MSAA_4X: _GDNativeEnums.Viewport.MSAA;
   /**
    * Use 8× Multisample Antialiasing. This has a very high performance cost. The difference between 4× and 8× MSAA may not always be visible in real gameplay conditions. Likely unsupported on low-end and older hardware.
    */
-  static readonly MSAA_8X: int;
+  static readonly MSAA_8X: _GDNativeEnums.Viewport.MSAA;
   /** Represents the size of the {@link MSAA} enum. */
-  static readonly MSAA_MAX: int;
+  static readonly MSAA_MAX: _GDNativeEnums.Viewport.MSAA;
   // enum AnisotropicFiltering
   /** Anisotropic filtering is disabled. */
-  static readonly ANISOTROPY_DISABLED: int;
+  static readonly ANISOTROPY_DISABLED: _GDNativeEnums.Viewport.AnisotropicFiltering;
   /** Use 2× anisotropic filtering. */
-  static readonly ANISOTROPY_2X: int;
+  static readonly ANISOTROPY_2X: _GDNativeEnums.Viewport.AnisotropicFiltering;
   /** Use 4× anisotropic filtering. This is the default value. */
-  static readonly ANISOTROPY_4X: int;
+  static readonly ANISOTROPY_4X: _GDNativeEnums.Viewport.AnisotropicFiltering;
   /** Use 8× anisotropic filtering. */
-  static readonly ANISOTROPY_8X: int;
+  static readonly ANISOTROPY_8X: _GDNativeEnums.Viewport.AnisotropicFiltering;
   /** Use 16× anisotropic filtering. */
-  static readonly ANISOTROPY_16X: int;
+  static readonly ANISOTROPY_16X: _GDNativeEnums.Viewport.AnisotropicFiltering;
   /** Represents the size of the {@link AnisotropicFiltering} enum. */
-  static readonly ANISOTROPY_MAX: int;
+  static readonly ANISOTROPY_MAX: _GDNativeEnums.Viewport.AnisotropicFiltering;
   // enum ScreenSpaceAA
   /** Do not perform any antialiasing in the full screen post-process. */
-  static readonly SCREEN_SPACE_AA_DISABLED: int;
+  static readonly SCREEN_SPACE_AA_DISABLED: _GDNativeEnums.Viewport.ScreenSpaceAA;
   /**
    * Use fast approximate antialiasing. FXAA is a popular screen-space antialiasing method, which is fast but will make the image look blurry, especially at lower resolutions. It can still work relatively well at large resolutions such as 1440p and 4K.
    */
-  static readonly SCREEN_SPACE_AA_FXAA: int;
+  static readonly SCREEN_SPACE_AA_FXAA: _GDNativeEnums.Viewport.ScreenSpaceAA;
   /**
    * Use subpixel morphological antialiasing. SMAA may produce clearer results than FXAA, but at a slightly higher performance cost.
    */
-  static readonly SCREEN_SPACE_AA_SMAA: int;
+  static readonly SCREEN_SPACE_AA_SMAA: _GDNativeEnums.Viewport.ScreenSpaceAA;
   /** Represents the size of the {@link ScreenSpaceAA} enum. */
-  static readonly SCREEN_SPACE_AA_MAX: int;
+  static readonly SCREEN_SPACE_AA_MAX: _GDNativeEnums.Viewport.ScreenSpaceAA;
   // enum RenderInfo
   /** Amount of objects in frame. */
-  static readonly RENDER_INFO_OBJECTS_IN_FRAME: int;
+  static readonly RENDER_INFO_OBJECTS_IN_FRAME: _GDNativeEnums.Viewport.RenderInfo;
   /** Amount of vertices in frame. */
-  static readonly RENDER_INFO_PRIMITIVES_IN_FRAME: int;
+  static readonly RENDER_INFO_PRIMITIVES_IN_FRAME: _GDNativeEnums.Viewport.RenderInfo;
   /** Amount of draw calls in frame. */
-  static readonly RENDER_INFO_DRAW_CALLS_IN_FRAME: int;
+  static readonly RENDER_INFO_DRAW_CALLS_IN_FRAME: _GDNativeEnums.Viewport.RenderInfo;
   /** Represents the size of the {@link RenderInfo} enum. */
-  static readonly RENDER_INFO_MAX: int;
+  static readonly RENDER_INFO_MAX: _GDNativeEnums.Viewport.RenderInfo;
   // enum RenderInfoType
   /** Visible render pass (excluding shadows). */
-  static readonly RENDER_INFO_TYPE_VISIBLE: int;
+  static readonly RENDER_INFO_TYPE_VISIBLE: _GDNativeEnums.Viewport.RenderInfoType;
   /**
    * Shadow render pass. Objects will be rendered several times depending on the number of amounts of lights with shadows and the number of directional shadow splits.
    */
-  static readonly RENDER_INFO_TYPE_SHADOW: int;
+  static readonly RENDER_INFO_TYPE_SHADOW: _GDNativeEnums.Viewport.RenderInfoType;
   /** Canvas item rendering. This includes all 2D rendering. */
-  static readonly RENDER_INFO_TYPE_CANVAS: int;
+  static readonly RENDER_INFO_TYPE_CANVAS: _GDNativeEnums.Viewport.RenderInfoType;
   /** Represents the size of the {@link RenderInfoType} enum. */
-  static readonly RENDER_INFO_TYPE_MAX: int;
+  static readonly RENDER_INFO_TYPE_MAX: _GDNativeEnums.Viewport.RenderInfoType;
   // enum DebugDraw
   /** Objects are displayed normally. */
-  static readonly DEBUG_DRAW_DISABLED: int;
+  static readonly DEBUG_DRAW_DISABLED: _GDNativeEnums.Viewport.DebugDraw;
   /** Objects are displayed without light information. */
-  static readonly DEBUG_DRAW_UNSHADED: int;
+  static readonly DEBUG_DRAW_UNSHADED: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Objects are displayed without textures and only with lighting information.
    * **Note:** When using this debug draw mode, custom shaders are ignored since all materials in the scene temporarily use a debug material. This means the result from custom shader functions (such as vertex displacement) won't be visible anymore when using this debug draw mode.
    */
-  static readonly DEBUG_DRAW_LIGHTING: int;
+  static readonly DEBUG_DRAW_LIGHTING: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Objects are displayed semi-transparent with additive blending so you can see where they are drawing over top of one another. A higher overdraw means you are wasting performance on drawing pixels that are being hidden behind others.
    * **Note:** When using this debug draw mode, custom shaders are ignored since all materials in the scene temporarily use a debug material. This means the result from custom shader functions (such as vertex displacement) won't be visible anymore when using this debug draw mode.
    */
-  static readonly DEBUG_DRAW_OVERDRAW: int;
+  static readonly DEBUG_DRAW_OVERDRAW: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Objects are displayed as wireframe models.
    * **Note:** {@link RenderingServer.set_debug_generate_wireframes} must be called before loading any meshes for wireframes to be visible when using the Compatibility renderer.
    * **Note:** In the Compatibility renderer, backfaces are always visible when using wireframe rendering. In the Forward+ and Mobile renderers, wireframes follow the material's backface culling properties instead.
    */
-  static readonly DEBUG_DRAW_WIREFRAME: int;
+  static readonly DEBUG_DRAW_WIREFRAME: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Objects are displayed without lighting information and their textures replaced by normal mapping.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_NORMAL_BUFFER: int;
+  static readonly DEBUG_DRAW_NORMAL_BUFFER: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Objects are displayed with only the albedo value from {@link VoxelGI}s. Requires at least one visible {@link VoxelGI} node that has been baked to have a visible effect.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_VOXEL_GI_ALBEDO: int;
+  static readonly DEBUG_DRAW_VOXEL_GI_ALBEDO: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Objects are displayed with only the lighting value from {@link VoxelGI}s. Requires at least one visible {@link VoxelGI} node that has been baked to have a visible effect.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_VOXEL_GI_LIGHTING: int;
+  static readonly DEBUG_DRAW_VOXEL_GI_LIGHTING: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Objects are displayed with only the emission color from {@link VoxelGI}s. Requires at least one visible {@link VoxelGI} node that has been baked to have a visible effect.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_VOXEL_GI_EMISSION: int;
+  static readonly DEBUG_DRAW_VOXEL_GI_EMISSION: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the shadow atlas that stores shadows from {@link OmniLight3D}s and {@link SpotLight3D}s in the upper left quadrant of the {@link Viewport}.
    */
-  static readonly DEBUG_DRAW_SHADOW_ATLAS: int;
+  static readonly DEBUG_DRAW_SHADOW_ATLAS: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the shadow atlas that stores shadows from {@link DirectionalLight3D}s in the upper left quadrant of the {@link Viewport}.
    */
-  static readonly DEBUG_DRAW_DIRECTIONAL_SHADOW_ATLAS: int;
+  static readonly DEBUG_DRAW_DIRECTIONAL_SHADOW_ATLAS: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the scene luminance buffer (if available) in the upper left quadrant of the {@link Viewport}.
    * **Note:** Only supported when using the Forward+ or Mobile rendering methods.
    */
-  static readonly DEBUG_DRAW_SCENE_LUMINANCE: int;
+  static readonly DEBUG_DRAW_SCENE_LUMINANCE: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the screen-space ambient occlusion texture instead of the scene so that you can clearly see how it is affecting objects. In order for this display mode to work, you must have {@link Environment.ssao_enabled} set in your {@link WorldEnvironment}.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_SSAO: int;
+  static readonly DEBUG_DRAW_SSAO: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the screen-space indirect lighting texture instead of the scene so that you can clearly see how it is affecting objects. In order for this display mode to work, you must have {@link Environment.ssil_enabled} set in your {@link WorldEnvironment}.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_SSIL: int;
+  static readonly DEBUG_DRAW_SSIL: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Colors each PSSM split for the {@link DirectionalLight3D}s in the scene a different color so you can see where the splits are. In order (from closest to furthest from the camera), they are colored red, green, blue, and yellow.
    * **Note:** When using this debug draw mode, custom shaders are ignored since all materials in the scene temporarily use a debug material. This means the result from custom shader functions (such as vertex displacement) won't be visible anymore when using this debug draw mode.
    * **Note:** Only supported when using the Forward+ or Mobile rendering methods.
    */
-  static readonly DEBUG_DRAW_PSSM_SPLITS: int;
+  static readonly DEBUG_DRAW_PSSM_SPLITS: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the decal atlas used by {@link Decal}s and light projector textures in the upper left quadrant of the {@link Viewport}.
    * **Note:** Only supported when using the Forward+ or Mobile rendering methods.
    */
-  static readonly DEBUG_DRAW_DECAL_ATLAS: int;
+  static readonly DEBUG_DRAW_DECAL_ATLAS: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the cascades used to render signed distance field global illumination (SDFGI).
    * Does nothing if the current environment's {@link Environment.sdfgi_enabled} is `false`.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_SDFGI: int;
+  static readonly DEBUG_DRAW_SDFGI: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the probes used for signed distance field global illumination (SDFGI).
    * When in the editor, left-clicking a probe will display additional bright dots that show its occlusion information. A white dot means the light is not occluded at all at the dot's position, while a red dot means the light is fully occluded. Intermediate values are possible.
    * Does nothing if the current environment's {@link Environment.sdfgi_enabled} is `false`.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_SDFGI_PROBES: int;
+  static readonly DEBUG_DRAW_SDFGI_PROBES: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the buffer used for global illumination from {@link VoxelGI} or SDFGI. Requires {@link VoxelGI} (at least one visible baked VoxelGI node) or SDFGI ({@link Environment.sdfgi_enabled}) to be enabled to have a visible effect.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_GI_BUFFER: int;
+  static readonly DEBUG_DRAW_GI_BUFFER: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws all of the objects at their highest polycount regardless of their distance from the camera. No low level of detail (LOD) is applied.
    */
-  static readonly DEBUG_DRAW_DISABLE_LOD: int;
+  static readonly DEBUG_DRAW_DISABLE_LOD: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the cluster used by {@link OmniLight3D} nodes to optimize light rendering.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_CLUSTER_OMNI_LIGHTS: int;
+  static readonly DEBUG_DRAW_CLUSTER_OMNI_LIGHTS: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the cluster used by {@link SpotLight3D} nodes to optimize light rendering.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_CLUSTER_SPOT_LIGHTS: int;
+  static readonly DEBUG_DRAW_CLUSTER_SPOT_LIGHTS: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the cluster used by {@link Decal} nodes to optimize decal rendering.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_CLUSTER_DECALS: int;
+  static readonly DEBUG_DRAW_CLUSTER_DECALS: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the cluster used by {@link ReflectionProbe} nodes to optimize reflection probes.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_CLUSTER_REFLECTION_PROBES: int;
+  static readonly DEBUG_DRAW_CLUSTER_REFLECTION_PROBES: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the buffer used for occlusion culling.
    * **Note:** Only supported when using the Forward+ or Mobile rendering methods.
    */
-  static readonly DEBUG_DRAW_OCCLUDERS: int;
+  static readonly DEBUG_DRAW_OCCLUDERS: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws vector lines over the viewport to indicate the movement of pixels between frames.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_MOTION_VECTORS: int;
+  static readonly DEBUG_DRAW_MOTION_VECTORS: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the internal resolution buffer of the scene in linear colorspace before tonemapping or post-processing is applied.
    * **Note:** Only supported when using the Forward+ or Mobile rendering methods.
    */
-  static readonly DEBUG_DRAW_INTERNAL_BUFFER: int;
+  static readonly DEBUG_DRAW_INTERNAL_BUFFER: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the cluster used by {@link AreaLight3D} nodes to optimize light rendering.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  static readonly DEBUG_DRAW_CLUSTER_AREA_LIGHTS: int;
+  static readonly DEBUG_DRAW_CLUSTER_AREA_LIGHTS: _GDNativeEnums.Viewport.DebugDraw;
   /**
    * Draws the atlas used by {@link AreaLight3D} nodes in the upper left quadrant of the {@link Viewport}.
    * **Note:** Only supported when using the Forward+ or Mobile rendering method.
    */
-  static readonly DEBUG_DRAW_AREA_LIGHT_ATLAS: int;
+  static readonly DEBUG_DRAW_AREA_LIGHT_ATLAS: _GDNativeEnums.Viewport.DebugDraw;
   // enum DefaultCanvasItemTextureFilter
   /**
    * The texture filter reads from the nearest pixel only. This makes the texture look pixelated from up close, and grainy from a distance (due to mipmaps not being sampled).
    */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels. This makes the texture look smooth from up close, and grainy from a distance (due to mipmaps not being sampled).
    */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels and between the nearest 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`). This makes the texture look smooth from up close, and smooth from a distance.
    * Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to {@link Camera2D} zoom or sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen pixels.
    */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
   /**
    * The texture filter reads from the nearest pixel and blends between the nearest 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`). This makes the texture look pixelated from up close, and smooth from a distance.
    * Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to {@link Camera2D} zoom or sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen pixels.
    */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
   /**
    * The {@link Viewport} will inherit the filter from its parent {@link CanvasItem} or {@link Viewport}.
    */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_PARENT_NODE: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_PARENT_NODE: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
   /** Represents the size of the {@link DefaultCanvasItemTextureFilter} enum. */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_MAX: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_MAX: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
   // enum DefaultCanvasItemTextureRepeat
   /**
    * Disables textures repeating. Instead, when reading UVs outside the 0-1 range, the value will be clamped to the edge of the texture, resulting in a stretched out look at the borders of the texture.
    */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_DISABLED: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_DISABLED: _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
   /**
    * Enables the texture to repeat when UV coordinates are outside the 0-1 range. If using one of the linear filtering modes, this can result in artifacts at the edges of a texture when the sampler filters across the edges of the texture.
    */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_ENABLED: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_ENABLED: _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
   /** Flip the texture when repeating so that the edge lines up instead of abruptly changing. */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MIRROR: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MIRROR: _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
   /**
    * The {@link Viewport} will inherit the repeat mode from its parent {@link CanvasItem} or {@link Viewport}.
    */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_PARENT_NODE: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_PARENT_NODE: _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
   /** Represents the size of the {@link DefaultCanvasItemTextureRepeat} enum. */
-  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MAX: int;
+  static readonly DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MAX: _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
   // enum SDFOversize
   /** The signed distance field only covers the viewport's own rectangle. */
-  static readonly SDF_OVERSIZE_100_PERCENT: int;
+  static readonly SDF_OVERSIZE_100_PERCENT: _GDNativeEnums.Viewport.SDFOversize;
   /** The signed distance field is expanded to cover 20% of the viewport's size around the borders. */
-  static readonly SDF_OVERSIZE_120_PERCENT: int;
+  static readonly SDF_OVERSIZE_120_PERCENT: _GDNativeEnums.Viewport.SDFOversize;
   /** The signed distance field is expanded to cover 50% of the viewport's size around the borders. */
-  static readonly SDF_OVERSIZE_150_PERCENT: int;
+  static readonly SDF_OVERSIZE_150_PERCENT: _GDNativeEnums.Viewport.SDFOversize;
   /**
    * The signed distance field is expanded to cover 100% (double) of the viewport's size around the borders.
    */
-  static readonly SDF_OVERSIZE_200_PERCENT: int;
+  static readonly SDF_OVERSIZE_200_PERCENT: _GDNativeEnums.Viewport.SDFOversize;
   /** Represents the size of the {@link SDFOversize} enum. */
-  static readonly SDF_OVERSIZE_MAX: int;
+  static readonly SDF_OVERSIZE_MAX: _GDNativeEnums.Viewport.SDFOversize;
   // enum SDFScale
   /** The signed distance field is rendered at full resolution. */
-  static readonly SDF_SCALE_100_PERCENT: int;
+  static readonly SDF_SCALE_100_PERCENT: _GDNativeEnums.Viewport.SDFScale;
   /** The signed distance field is rendered at half the resolution of this viewport. */
-  static readonly SDF_SCALE_50_PERCENT: int;
+  static readonly SDF_SCALE_50_PERCENT: _GDNativeEnums.Viewport.SDFScale;
   /** The signed distance field is rendered at a quarter the resolution of this viewport. */
-  static readonly SDF_SCALE_25_PERCENT: int;
+  static readonly SDF_SCALE_25_PERCENT: _GDNativeEnums.Viewport.SDFScale;
   /** Represents the size of the {@link SDFScale} enum. */
-  static readonly SDF_SCALE_MAX: int;
+  static readonly SDF_SCALE_MAX: _GDNativeEnums.Viewport.SDFScale;
   // enum VRSMode
   /** Variable Rate Shading is disabled. */
-  static readonly VRS_DISABLED: int;
+  static readonly VRS_DISABLED: _GDNativeEnums.Viewport.VRSMode;
   /**
    * Variable Rate Shading uses a texture. Note, for stereoscopic use a texture atlas with a texture for each view.
    */
-  static readonly VRS_TEXTURE: int;
+  static readonly VRS_TEXTURE: _GDNativeEnums.Viewport.VRSMode;
   /** Variable Rate Shading's texture is supplied by the primary {@link XRInterface}. */
-  static readonly VRS_XR: int;
+  static readonly VRS_XR: _GDNativeEnums.Viewport.VRSMode;
   /** Represents the size of the {@link VRSMode} enum. */
-  static readonly VRS_MAX: int;
+  static readonly VRS_MAX: _GDNativeEnums.Viewport.VRSMode;
   // enum VRSUpdateMode
   /** The input texture for variable rate shading will not be processed. */
-  static readonly VRS_UPDATE_DISABLED: int;
+  static readonly VRS_UPDATE_DISABLED: _GDNativeEnums.Viewport.VRSUpdateMode;
   /** The input texture for variable rate shading will be processed once. */
-  static readonly VRS_UPDATE_ONCE: int;
+  static readonly VRS_UPDATE_ONCE: _GDNativeEnums.Viewport.VRSUpdateMode;
   /** The input texture for variable rate shading will be processed each frame. */
-  static readonly VRS_UPDATE_ALWAYS: int;
+  static readonly VRS_UPDATE_ALWAYS: _GDNativeEnums.Viewport.VRSUpdateMode;
   /** Represents the size of the {@link VRSUpdateMode} enum. */
-  static readonly VRS_UPDATE_MAX: int;
+  static readonly VRS_UPDATE_MAX: _GDNativeEnums.Viewport.VRSUpdateMode;
+  static readonly PositionalShadowAtlasQuadrantSubdiv: typeof _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
+  static readonly Scaling3DMode: typeof _GDNativeEnums.Viewport.Scaling3DMode;
+  static readonly MSAA: typeof _GDNativeEnums.Viewport.MSAA;
+  static readonly AnisotropicFiltering: typeof _GDNativeEnums.Viewport.AnisotropicFiltering;
+  static readonly ScreenSpaceAA: typeof _GDNativeEnums.Viewport.ScreenSpaceAA;
+  static readonly RenderInfo: typeof _GDNativeEnums.Viewport.RenderInfo;
+  static readonly RenderInfoType: typeof _GDNativeEnums.Viewport.RenderInfoType;
+  static readonly DebugDraw: typeof _GDNativeEnums.Viewport.DebugDraw;
+  static readonly DefaultCanvasItemTextureFilter: typeof _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
+  static readonly DefaultCanvasItemTextureRepeat: typeof _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
+  static readonly SDFOversize: typeof _GDNativeEnums.Viewport.SDFOversize;
+  static readonly SDFScale: typeof _GDNativeEnums.Viewport.SDFScale;
+  static readonly VRSMode: typeof _GDNativeEnums.Viewport.VRSMode;
+  static readonly VRSUpdateMode: typeof _GDNativeEnums.Viewport.VRSUpdateMode;
+  static readonly [__native_enum_qualifiers]: Record<"PositionalShadowAtlasQuadrantSubdiv" | "Scaling3DMode" | "MSAA" | "AnisotropicFiltering" | "ScreenSpaceAA" | "RenderInfo" | "RenderInfoType" | "DebugDraw" | "DefaultCanvasItemTextureFilter" | "DefaultCanvasItemTextureRepeat" | "SDFOversize" | "SDFScale" | "VRSMode" | "VRSUpdateMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface Viewport extends _GDGetClassStaticProps<typeof Viewport> {}
+
+declare namespace Viewport {
+  export type PositionalShadowAtlasQuadrantSubdiv = _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
+  export type Scaling3DMode = _GDNativeEnums.Viewport.Scaling3DMode;
+  export type MSAA = _GDNativeEnums.Viewport.MSAA;
+  export type AnisotropicFiltering = _GDNativeEnums.Viewport.AnisotropicFiltering;
+  export type ScreenSpaceAA = _GDNativeEnums.Viewport.ScreenSpaceAA;
+  export type RenderInfo = _GDNativeEnums.Viewport.RenderInfo;
+  export type RenderInfoType = _GDNativeEnums.Viewport.RenderInfoType;
+  export type DebugDraw = _GDNativeEnums.Viewport.DebugDraw;
+  export type DefaultCanvasItemTextureFilter = _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
+  export type DefaultCanvasItemTextureRepeat = _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
+  export type SDFOversize = _GDNativeEnums.Viewport.SDFOversize;
+  export type SDFScale = _GDNativeEnums.Viewport.SDFScale;
+  export type VRSMode = _GDNativeEnums.Viewport.VRSMode;
+  export type VRSUpdateMode = _GDNativeEnums.Viewport.VRSUpdateMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Viewport {
+  const enum PositionalShadowAtlasQuadrantSubdiv {
+    SHADOW_ATLAS_QUADRANT_SUBDIV_DISABLED = 0,
+    SHADOW_ATLAS_QUADRANT_SUBDIV_1 = 1,
+    SHADOW_ATLAS_QUADRANT_SUBDIV_4 = 2,
+    SHADOW_ATLAS_QUADRANT_SUBDIV_16 = 3,
+    SHADOW_ATLAS_QUADRANT_SUBDIV_64 = 4,
+    SHADOW_ATLAS_QUADRANT_SUBDIV_256 = 5,
+    SHADOW_ATLAS_QUADRANT_SUBDIV_1024 = 6,
+    SHADOW_ATLAS_QUADRANT_SUBDIV_MAX = 7,
+  }
+  const enum Scaling3DMode {
+    SCALING_3D_MODE_BILINEAR = 0,
+    SCALING_3D_MODE_FSR = 1,
+    SCALING_3D_MODE_FSR2 = 2,
+    SCALING_3D_MODE_METALFX_SPATIAL = 3,
+    SCALING_3D_MODE_METALFX_TEMPORAL = 4,
+    SCALING_3D_MODE_NEAREST = 5,
+    SCALING_3D_MODE_MAX = 6,
+  }
+  const enum MSAA {
+    MSAA_DISABLED = 0,
+    MSAA_2X = 1,
+    MSAA_4X = 2,
+    MSAA_8X = 3,
+    MSAA_MAX = 4,
+  }
+  const enum AnisotropicFiltering {
+    ANISOTROPY_DISABLED = 0,
+    ANISOTROPY_2X = 1,
+    ANISOTROPY_4X = 2,
+    ANISOTROPY_8X = 3,
+    ANISOTROPY_16X = 4,
+    ANISOTROPY_MAX = 5,
+  }
+  const enum ScreenSpaceAA {
+    SCREEN_SPACE_AA_DISABLED = 0,
+    SCREEN_SPACE_AA_FXAA = 1,
+    SCREEN_SPACE_AA_SMAA = 2,
+    SCREEN_SPACE_AA_MAX = 3,
+  }
+  const enum RenderInfo {
+    RENDER_INFO_OBJECTS_IN_FRAME = 0,
+    RENDER_INFO_PRIMITIVES_IN_FRAME = 1,
+    RENDER_INFO_DRAW_CALLS_IN_FRAME = 2,
+    RENDER_INFO_MAX = 3,
+  }
+  const enum RenderInfoType {
+    RENDER_INFO_TYPE_VISIBLE = 0,
+    RENDER_INFO_TYPE_SHADOW = 1,
+    RENDER_INFO_TYPE_CANVAS = 2,
+    RENDER_INFO_TYPE_MAX = 3,
+  }
+  const enum DebugDraw {
+    DEBUG_DRAW_DISABLED = 0,
+    DEBUG_DRAW_UNSHADED = 1,
+    DEBUG_DRAW_LIGHTING = 2,
+    DEBUG_DRAW_OVERDRAW = 3,
+    DEBUG_DRAW_WIREFRAME = 4,
+    DEBUG_DRAW_NORMAL_BUFFER = 5,
+    DEBUG_DRAW_VOXEL_GI_ALBEDO = 6,
+    DEBUG_DRAW_VOXEL_GI_LIGHTING = 7,
+    DEBUG_DRAW_VOXEL_GI_EMISSION = 8,
+    DEBUG_DRAW_SHADOW_ATLAS = 9,
+    DEBUG_DRAW_DIRECTIONAL_SHADOW_ATLAS = 10,
+    DEBUG_DRAW_SCENE_LUMINANCE = 11,
+    DEBUG_DRAW_SSAO = 12,
+    DEBUG_DRAW_SSIL = 13,
+    DEBUG_DRAW_PSSM_SPLITS = 14,
+    DEBUG_DRAW_DECAL_ATLAS = 15,
+    DEBUG_DRAW_SDFGI = 16,
+    DEBUG_DRAW_SDFGI_PROBES = 17,
+    DEBUG_DRAW_GI_BUFFER = 18,
+    DEBUG_DRAW_DISABLE_LOD = 19,
+    DEBUG_DRAW_CLUSTER_OMNI_LIGHTS = 20,
+    DEBUG_DRAW_CLUSTER_SPOT_LIGHTS = 21,
+    DEBUG_DRAW_CLUSTER_DECALS = 22,
+    DEBUG_DRAW_CLUSTER_REFLECTION_PROBES = 23,
+    DEBUG_DRAW_OCCLUDERS = 24,
+    DEBUG_DRAW_MOTION_VECTORS = 25,
+    DEBUG_DRAW_INTERNAL_BUFFER = 26,
+    DEBUG_DRAW_CLUSTER_AREA_LIGHTS = 27,
+    DEBUG_DRAW_AREA_LIGHT_ATLAS = 28,
+  }
+  const enum DefaultCanvasItemTextureFilter {
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST = 0,
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR = 1,
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS = 2,
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS = 3,
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_PARENT_NODE = 4,
+    DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_MAX = 5,
+  }
+  const enum DefaultCanvasItemTextureRepeat {
+    DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_DISABLED = 0,
+    DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_ENABLED = 1,
+    DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MIRROR = 2,
+    DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_PARENT_NODE = 3,
+    DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MAX = 4,
+  }
+  const enum SDFOversize {
+    SDF_OVERSIZE_100_PERCENT = 0,
+    SDF_OVERSIZE_120_PERCENT = 1,
+    SDF_OVERSIZE_150_PERCENT = 2,
+    SDF_OVERSIZE_200_PERCENT = 3,
+    SDF_OVERSIZE_MAX = 4,
+  }
+  const enum SDFScale {
+    SDF_SCALE_100_PERCENT = 0,
+    SDF_SCALE_50_PERCENT = 1,
+    SDF_SCALE_25_PERCENT = 2,
+    SDF_SCALE_MAX = 3,
+  }
+  const enum VRSMode {
+    VRS_DISABLED = 0,
+    VRS_TEXTURE = 1,
+    VRS_XR = 2,
+    VRS_MAX = 3,
+  }
+  const enum VRSUpdateMode {
+    VRS_UPDATE_DISABLED = 0,
+    VRS_UPDATE_ONCE = 1,
+    VRS_UPDATE_ALWAYS = 2,
+    VRS_UPDATE_MAX = 3,
+  }
 }

@@ -10,3 +10,8 @@ declare class OptimizedTranslation extends Translation {
    */
   generate(from_: Translation): boolean;
 }
+
+declare namespace OptimizedTranslation {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

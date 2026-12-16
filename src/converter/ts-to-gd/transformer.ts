@@ -26,7 +26,7 @@ import {
   emitStringLiteral as emitStringLiteralImpl,
   escapeGdString as escapeGdStringImpl,
   emitMultiLineDict as emitMultiLineDictImpl,
-  checkExplicitPromiseTypes,
+  checkSourceReferences,
 } from './expressions.ts';
 
 export interface TransformerOptions {
@@ -123,11 +123,8 @@ export class TsToGdTransformer implements TransformerDelegate {
       this.ctx.diagnostics.push(err);
     }
 
-    // Whole-file type-annotation checks that need to see every user
-    // type reference — runs once, before emission, so the diagnostics
-    // list is populated irrespective of which statements actually
-    // reach the emitter.
-    checkExplicitPromiseTypes(this);
+    // See source references in type declarations and other erased code.
+    checkSourceReferences(this);
 
     this.visitSourceFile(this.ctx.sourceFile);
     // Every lambda body reserved during emission must have been

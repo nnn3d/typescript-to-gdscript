@@ -19,7 +19,7 @@ declare class Parallax2D extends Node2D {
    * Bottom-right limits for scrolling to end. If the camera is outside of this limit, the {@link Parallax2D} will stop scrolling. Must be higher than {@link limit_begin} and the viewport size combined to work.
    */
   limit_end: Vector2;
-  physics_interpolation_mode: int;
+  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
   /**
    * Repeats the {@link Texture2D} of each of this node's children and offsets them by this value. When scrolling, the node's position loops, giving the illusion of an infinite scrolling background if the values are larger than the screen size. If an axis is set to `0`, the {@link Texture2D} will not be repeated.
    */
@@ -62,4 +62,19 @@ declare class Parallax2D extends Node2D {
   get_scroll_offset(): Vector2;
   set_scroll_scale(value: Vector2 | Vector2i): void;
   get_scroll_scale(): Vector2;
+}
+
+declare namespace Parallax2D {
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -19,7 +19,7 @@ declare class TabBar extends Control {
   deselect_enabled: boolean;
   /** If `true`, tabs can be rearranged with mouse drag. */
   drag_to_rearrange_enabled: boolean;
-  focus_mode: int;
+  focus_mode: _GDNativeEnums.Control.FocusMode;
   /** Sets the maximum width which all tabs should be limited to. Unlimited if set to `0`. */
   max_tab_width: int;
   /** If `true`, the tab offset will be changed to keep the currently selected tab visible. */
@@ -33,11 +33,13 @@ declare class TabBar extends Control {
    */
   switch_on_drag_hover: boolean;
   /** The horizontal alignment of the tabs. */
-  tab_alignment: int;
+  tab_alignment: _GDNativeEnums.TabBar.AlignmentMode;
   /** When the close button will appear on the tabs. */
-  tab_close_display_policy: int;
+  tab_close_display_policy: _GDNativeEnums.TabBar.CloseButtonDisplayPolicy;
   /** The number of tabs currently in the bar. */
   tab_count: int;
+  /** The sizing strategy used to determine tab widths. */
+  tab_sizing: _GDNativeEnums.TabBar.SizingMode;
   /**
    * If `true`, the tab at `index` is disabled.
    * **Note:** `index` is a value in the `0 .. tab_count - 1` range.
@@ -83,12 +85,14 @@ declare class TabBar extends Control {
   get_select_with_rmb(): boolean;
   set_switch_on_drag_hover(value: boolean): void;
   get_switch_on_drag_hover(): boolean;
-  set_tab_alignment(value: int): void;
-  get_tab_alignment(): int;
-  set_tab_close_display_policy(value: int): void;
-  get_tab_close_display_policy(): int;
+  set_tab_alignment(value: _GDNativeEnums.TabBar.AlignmentMode): void;
+  get_tab_alignment(): _GDNativeEnums.TabBar.AlignmentMode;
+  set_tab_close_display_policy(value: _GDNativeEnums.TabBar.CloseButtonDisplayPolicy): void;
+  get_tab_close_display_policy(): _GDNativeEnums.TabBar.CloseButtonDisplayPolicy;
   set_tab_count(value: int): void;
   get_tab_count(): int;
+  set_tab_sizing(value: _GDNativeEnums.TabBar.SizingMode): void;
+  get_tab_sizing(): _GDNativeEnums.TabBar.SizingMode;
   set_tabs_rearrange_group(value: int): void;
   get_tabs_rearrange_group(): int;
 
@@ -127,7 +131,7 @@ declare class TabBar extends Control {
   /** Returns tab {@link Rect2} with local position and size. */
   get_tab_rect(tab_idx: int): Rect2;
   /** Returns tab title text base writing direction. */
-  get_tab_text_direction(tab_idx: int): int;
+  get_tab_text_direction(tab_idx: int): _GDNativeEnums.Control.TextDirection;
   /** Returns the title of the tab at index `tab_idx`. */
   get_tab_title(tab_idx: int): string;
   /** Returns the tooltip text of the tab at index `tab_idx`. */
@@ -171,7 +175,7 @@ declare class TabBar extends Control {
    */
   set_tab_metadata(tab_idx: int, metadata: unknown): void;
   /** Sets tab title base writing direction. */
-  set_tab_text_direction(tab_idx: int, direction: int): void;
+  set_tab_text_direction(tab_idx: int, direction: _GDNativeEnums.Control.TextDirection): void;
   /** Sets a `title` for the tab at index `tab_idx`. */
   set_tab_title(tab_idx: int, title: string | NodePath): void;
   /**
@@ -204,20 +208,93 @@ declare class TabBar extends Control {
 
   // enum AlignmentMode
   /** Aligns tabs to the left. */
-  static readonly ALIGNMENT_LEFT: int;
+  static readonly ALIGNMENT_LEFT: _GDNativeEnums.TabBar.AlignmentMode;
   /** Aligns tabs in the middle. */
-  static readonly ALIGNMENT_CENTER: int;
+  static readonly ALIGNMENT_CENTER: _GDNativeEnums.TabBar.AlignmentMode;
   /** Aligns tabs to the right. */
-  static readonly ALIGNMENT_RIGHT: int;
+  static readonly ALIGNMENT_RIGHT: _GDNativeEnums.TabBar.AlignmentMode;
   /** Represents the size of the {@link AlignmentMode} enum. */
-  static readonly ALIGNMENT_MAX: int;
+  static readonly ALIGNMENT_MAX: _GDNativeEnums.TabBar.AlignmentMode;
+  // enum SizingMode
+  /** Size tabs individually according to the size of their content. */
+  static readonly TAB_SIZING_FIT_CONTENT: _GDNativeEnums.TabBar.SizingMode;
+  /**
+   * Size tabs uniformly, with the widest tab determining the size of all tabs. This may trigger clipping sooner than other sizing modes due to increased tab sizes.
+   */
+  static readonly TAB_SIZING_UNIFORM: _GDNativeEnums.TabBar.SizingMode;
+  /** Size tabs individually according to their content, expanding to the full width of the tab bar. */
+  static readonly TAB_SIZING_JUSTIFY: _GDNativeEnums.TabBar.SizingMode;
+  /**
+   * Size tabs equally, expanding to the full width of the tab bar if there is room, otherwise fall back to {@link TAB_SIZING_FIT_CONTENT}.
+   */
+  static readonly TAB_SIZING_EXPAND: _GDNativeEnums.TabBar.SizingMode;
+  /** Represents the size of the {@link SizingMode} enum. */
+  static readonly TAB_SIZING_MAX: _GDNativeEnums.TabBar.SizingMode;
   // enum CloseButtonDisplayPolicy
   /** Never show the close buttons. */
-  static readonly CLOSE_BUTTON_SHOW_NEVER: int;
+  static readonly CLOSE_BUTTON_SHOW_NEVER: _GDNativeEnums.TabBar.CloseButtonDisplayPolicy;
   /** Only show the close button on the currently active tab. */
-  static readonly CLOSE_BUTTON_SHOW_ACTIVE_ONLY: int;
+  static readonly CLOSE_BUTTON_SHOW_ACTIVE_ONLY: _GDNativeEnums.TabBar.CloseButtonDisplayPolicy;
   /** Show the close button on all tabs. */
-  static readonly CLOSE_BUTTON_SHOW_ALWAYS: int;
+  static readonly CLOSE_BUTTON_SHOW_ALWAYS: _GDNativeEnums.TabBar.CloseButtonDisplayPolicy;
   /** Represents the size of the {@link CloseButtonDisplayPolicy} enum. */
-  static readonly CLOSE_BUTTON_MAX: int;
+  static readonly CLOSE_BUTTON_MAX: _GDNativeEnums.TabBar.CloseButtonDisplayPolicy;
+  static readonly AlignmentMode: typeof _GDNativeEnums.TabBar.AlignmentMode;
+  static readonly SizingMode: typeof _GDNativeEnums.TabBar.SizingMode;
+  static readonly CloseButtonDisplayPolicy: typeof _GDNativeEnums.TabBar.CloseButtonDisplayPolicy;
+  static readonly [__native_enum_qualifiers]: Record<"AlignmentMode" | "SizingMode" | "CloseButtonDisplayPolicy" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface TabBar extends _GDGetClassStaticProps<typeof TabBar> {}
+
+declare namespace TabBar {
+  export type AlignmentMode = _GDNativeEnums.TabBar.AlignmentMode;
+  export type SizingMode = _GDNativeEnums.TabBar.SizingMode;
+  export type CloseButtonDisplayPolicy = _GDNativeEnums.TabBar.CloseButtonDisplayPolicy;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.TabBar {
+  const enum AlignmentMode {
+    ALIGNMENT_LEFT = 0,
+    ALIGNMENT_CENTER = 1,
+    ALIGNMENT_RIGHT = 2,
+    ALIGNMENT_MAX = 3,
+  }
+  const enum SizingMode {
+    TAB_SIZING_FIT_CONTENT = 0,
+    TAB_SIZING_UNIFORM = 1,
+    TAB_SIZING_JUSTIFY = 2,
+    TAB_SIZING_EXPAND = 3,
+    TAB_SIZING_MAX = 4,
+  }
+  const enum CloseButtonDisplayPolicy {
+    CLOSE_BUTTON_SHOW_NEVER = 0,
+    CLOSE_BUTTON_SHOW_ACTIVE_ONLY = 1,
+    CLOSE_BUTTON_SHOW_ALWAYS = 2,
+    CLOSE_BUTTON_MAX = 3,
+  }
 }

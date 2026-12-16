@@ -10,3 +10,10 @@ declare class VisualShaderNodeTexture2DArray extends VisualShaderNodeSample3D {
   set_texture_array(value: TextureLayered | null): void;
   get_texture_array(): TextureLayered | null;
 }
+
+declare namespace VisualShaderNodeTexture2DArray {
+  export type Source = _GDNativeEnums.VisualShaderNodeSample3D.Source;
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

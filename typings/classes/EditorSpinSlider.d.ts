@@ -4,7 +4,7 @@
 /** Godot editor's control for editing numeric values. */
 declare class EditorSpinSlider extends Range {
   /** The state in which the control used to manipulate the value will be. */
-  control_state: int;
+  control_state: _GDNativeEnums.EditorSpinSlider.ControlState;
   /**
    * If `true`, changing via dragging is applied only at the end of the input (for example, when the user releases a mouse button).
    */
@@ -15,7 +15,7 @@ declare class EditorSpinSlider extends Range {
   editing_integer: boolean;
   /** If `true`, the slider will not draw background. */
   flat: boolean;
-  focus_mode: int;
+  focus_mode: _GDNativeEnums.Control.FocusMode;
   /** If `true`, the slider and up/down arrows are hidden. */
   hide_slider: boolean;
   /** The text that displays to the left of the value. */
@@ -28,8 +28,8 @@ declare class EditorSpinSlider extends Range {
    * The suffix to display after the value (in a faded color). This should generally be a plural word. You may have to use an abbreviation if the suffix is too long to be displayed.
    */
   suffix: string;
-  set_control_state(value: int): void;
-  get_control_state(): int;
+  set_control_state(value: _GDNativeEnums.EditorSpinSlider.ControlState): void;
+  get_control_state(): _GDNativeEnums.EditorSpinSlider.ControlState;
   set_deferred_drag_mode_enabled(value: boolean): void;
   is_deferred_drag_mode_enabled(): boolean;
   set_editing_integer(value: boolean): void;
@@ -60,9 +60,49 @@ declare class EditorSpinSlider extends Range {
   /**
    * The type of control used will depend on the value of {@link editing_integer}. Up-down arrows if `true`, a slider if `false`.
    */
-  static readonly CONTROL_STATE_DEFAULT: int;
+  static readonly CONTROL_STATE_DEFAULT: _GDNativeEnums.EditorSpinSlider.ControlState;
   /** A slider will always be used, even if {@link editing_integer} is enabled. */
-  static readonly CONTROL_STATE_PREFER_SLIDER: int;
+  static readonly CONTROL_STATE_PREFER_SLIDER: _GDNativeEnums.EditorSpinSlider.ControlState;
   /** Neither the up-down arrows nor the slider will be shown. */
-  static readonly CONTROL_STATE_HIDE: int;
+  static readonly CONTROL_STATE_HIDE: _GDNativeEnums.EditorSpinSlider.ControlState;
+  static readonly ControlState: typeof _GDNativeEnums.EditorSpinSlider.ControlState;
+  static readonly [__native_enum_qualifiers]: Record<"ControlState" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface EditorSpinSlider extends _GDGetClassStaticProps<typeof EditorSpinSlider> {}
+
+declare namespace EditorSpinSlider {
+  export type ControlState = _GDNativeEnums.EditorSpinSlider.ControlState;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.EditorSpinSlider {
+  const enum ControlState {
+    CONTROL_STATE_DEFAULT = 0,
+    CONTROL_STATE_PREFER_SLIDER = 1,
+    CONTROL_STATE_HIDE = 2,
+  }
 }

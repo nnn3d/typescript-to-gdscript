@@ -45,3 +45,8 @@ declare class OpenXRDpadBindingModifier extends OpenXRIPBindingModifier {
   set_wedge_angle(value: float): void;
   get_wedge_angle(): float;
 }
+
+declare namespace OpenXRDpadBindingModifier {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

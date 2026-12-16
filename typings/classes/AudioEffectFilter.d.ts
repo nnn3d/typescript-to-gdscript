@@ -8,7 +8,7 @@ declare class AudioEffectFilter extends AudioEffect {
   /**
    * Steepness of the cutoff curve in dB per octave (twice the frequency above {@link cutoff_hz}, or half the frequency below {@link cutoff_hz}), also known as the "order" of the filter. Higher orders have a more aggressive cutoff.
    */
-  db: int;
+  db: _GDNativeEnums.AudioEffectFilter.FilterDB;
   /**
    * Gain of the frequencies affected by the filter. This property is only available for {@link AudioEffectLowShelfFilter} and {@link AudioEffectHighShelfFilter}. Value can range from 0 to 4.
    */
@@ -23,8 +23,8 @@ declare class AudioEffectFilter extends AudioEffect {
   resonance: float;
   set_cutoff(value: float): void;
   get_cutoff(): float;
-  set_db(value: int): void;
-  get_db(): int;
+  set_db(value: _GDNativeEnums.AudioEffectFilter.FilterDB): void;
+  get_db(): _GDNativeEnums.AudioEffectFilter.FilterDB;
   set_gain(value: float): void;
   get_gain(): float;
   set_resonance(value: float): void;
@@ -34,17 +34,36 @@ declare class AudioEffectFilter extends AudioEffect {
   /**
    * Cutting off at 6 dB per octave. One octave is twice the frequency above {@link cutoff_hz}, or half the frequency below {@link cutoff_hz}.
    */
-  static readonly FILTER_6DB: int;
+  static readonly FILTER_6DB: _GDNativeEnums.AudioEffectFilter.FilterDB;
   /**
    * Cutting off at 12 dB per octave. One octave is twice the frequency above {@link cutoff_hz}, or half the frequency below {@link cutoff_hz}.
    */
-  static readonly FILTER_12DB: int;
+  static readonly FILTER_12DB: _GDNativeEnums.AudioEffectFilter.FilterDB;
   /**
    * Cutting off at 18 dB per octave. One octave is twice the frequency above {@link cutoff_hz}, or half the frequency below {@link cutoff_hz}.
    */
-  static readonly FILTER_18DB: int;
+  static readonly FILTER_18DB: _GDNativeEnums.AudioEffectFilter.FilterDB;
   /**
    * Cutting off at 24 dB per octave. One octave is twice the frequency above {@link cutoff_hz}, or half the frequency below {@link cutoff_hz}.
    */
-  static readonly FILTER_24DB: int;
+  static readonly FILTER_24DB: _GDNativeEnums.AudioEffectFilter.FilterDB;
+  static readonly FilterDB: typeof _GDNativeEnums.AudioEffectFilter.FilterDB;
+  static readonly [__native_enum_qualifiers]: Record<"FilterDB" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface AudioEffectFilter extends _GDGetClassStaticProps<typeof AudioEffectFilter> {}
+
+declare namespace AudioEffectFilter {
+  export type FilterDB = _GDNativeEnums.AudioEffectFilter.FilterDB;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.AudioEffectFilter {
+  const enum FilterDB {
+    FILTER_6DB = 0,
+    FILTER_12DB = 1,
+    FILTER_18DB = 2,
+    FILTER_24DB = 3,
+  }
 }

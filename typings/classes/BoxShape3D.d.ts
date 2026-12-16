@@ -8,3 +8,8 @@ declare class BoxShape3D extends Shape3D {
   set_size(value: Vector3 | Vector3i): void;
   get_size(): Vector3;
 }
+
+declare namespace BoxShape3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

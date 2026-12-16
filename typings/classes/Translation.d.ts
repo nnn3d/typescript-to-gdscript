@@ -49,3 +49,8 @@ declare class Translation extends Resource {
   /** Returns all the translated strings. */
   get_translated_message_list(): PackedStringArray;
 }
+
+declare namespace Translation {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

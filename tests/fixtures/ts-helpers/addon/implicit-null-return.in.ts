@@ -89,6 +89,12 @@ export class ImplicitNull extends Node {
     }
     return 0;
   }
+
+  native_modes(flag: boolean) {
+    if (flag) {
+      return [AnimationPlayer.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS];
+    }
+  }
 }
 
 export namespace ImplicitNull {

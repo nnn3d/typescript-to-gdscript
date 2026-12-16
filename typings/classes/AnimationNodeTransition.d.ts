@@ -43,3 +43,9 @@ declare class AnimationNodeTransition extends AnimationNodeSync {
   /** If `true`, the destination animation is restarted when the animation transitions. */
   set_input_reset(input: int, enable: boolean): void;
 }
+
+declare namespace AnimationNodeTransition {
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

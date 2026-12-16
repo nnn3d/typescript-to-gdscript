@@ -13,3 +13,7 @@ declare class WeakRef<T extends GodotObject = GodotObject> extends RefCounted {
    */
   get_ref(): T | null;
 }
+
+declare namespace WeakRef {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

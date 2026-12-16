@@ -2,7 +2,7 @@
 // Manual overrides applied from typings-overrides/*.d.ts
 
 /** Godot editor's script editor. */
-declare class ScriptEditor extends PanelContainer {
+declare class ScriptEditor extends EditorDock {
   /**
    * Removes the documentation for the given `script`.
    * **Note:** This should be called whenever the script is changed to keep the open documentation state up to date.
@@ -12,7 +12,7 @@ declare class ScriptEditor extends PanelContainer {
    * Closes the file at the given `path`, discarding any unsaved changes.
    * Returns {@link OK} on success or {@link ERR_FILE_NOT_FOUND} if the file is not found.
    */
-  close_file(path: string | NodePath): int;
+  close_file(path: string | NodePath): Error;
   /** Returns array of breakpoints. */
   get_breakpoints(): PackedStringArray;
   /** Returns the {@link ScriptEditorBase} object that the user is currently editing. */
@@ -64,4 +64,33 @@ declare class ScriptEditor extends PanelContainer {
    * Emitted when editor is about to close the active script. Argument is a {@link Script} that is going to be closed.
    */
   script_close: Signal<[Script]>;
+}
+
+declare namespace ScriptEditor {
+  export type DockLayout = _GDNativeEnums.EditorDock.DockLayout;
+  export type DockSlot = _GDNativeEnums.EditorDock.DockSlot;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

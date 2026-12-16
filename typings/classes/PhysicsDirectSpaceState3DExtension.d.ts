@@ -14,3 +14,7 @@ declare class PhysicsDirectSpaceState3DExtension extends PhysicsDirectSpaceState
   _rest_info(shape_rid: RID, transform: Transform3D | Projection, motion: Vector3 | Vector3i, margin: float, collision_mask: int, collide_with_bodies: boolean, collide_with_areas: boolean, r_rest_info: unknown): boolean;
   is_body_excluded_from_query(body: RID): boolean;
 }
+
+declare namespace PhysicsDirectSpaceState3DExtension {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

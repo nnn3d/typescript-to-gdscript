@@ -4,3 +4,7 @@
 /** Playback class used for {@link AudioStreamPlaylist}. */
 declare class AudioStreamPlaybackPlaylist extends AudioStreamPlayback {
 }
+
+declare namespace AudioStreamPlaybackPlaylist {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

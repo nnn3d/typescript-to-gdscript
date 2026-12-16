@@ -21,3 +21,8 @@ declare class ResourceImporterCSVTranslation extends ResourceImporter {
    */
   unescape_translations: boolean;
 }
+
+declare namespace ResourceImporterCSVTranslation {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

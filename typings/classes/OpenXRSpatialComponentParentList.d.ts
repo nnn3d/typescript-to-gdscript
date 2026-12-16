@@ -6,3 +6,7 @@ declare class OpenXRSpatialComponentParentList extends OpenXRSpatialComponentDat
   /** Returns the RID for the parent entity at this `index`. */
   get_parent(index: int): RID;
 }
+
+declare namespace OpenXRSpatialComponentParentList {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

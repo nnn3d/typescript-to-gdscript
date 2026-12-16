@@ -1,0 +1,17 @@
+[
+  {
+    "message": "`_GDNativeEnums` is internal",
+    "severity": "error",
+    "line": 2
+  },
+  {
+    "message": "`_GDNativeEnums` is internal",
+    "severity": "error",
+    "line": 5
+  },
+  {
+    "message": "`_GDNativeEnums` is internal",
+    "severity": "error",
+    "line": 6
+  }
+]

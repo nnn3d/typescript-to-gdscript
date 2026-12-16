@@ -11,6 +11,14 @@ declare class OpenXRStructureBase extends RefCounted {
   get_next(): OpenXRStructureBase | null;
 
   _get_header(next: int): int;
+  /**
+   * Returns the structure pointer (any OpenXR structure that has an `XrStructureType`) used for this structure. The pointer is valid as long as the instance exists.
+   */
+  get_header(next: int): int;
   /** Returns the structure type (OpenXR `XrStructureType`) used for this structure. */
   get_structure_type(): int;
+}
+
+declare namespace OpenXRStructureBase {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

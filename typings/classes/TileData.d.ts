@@ -96,7 +96,7 @@ declare class TileData extends GodotObject {
   /**
    * Returns the tile's terrain bit for the given `peering_bit` direction. To check that a direction is valid, use {@link is_valid_terrain_peering_bit}.
    */
-  get_terrain_peering_bit(peering_bit: int): int;
+  get_terrain_peering_bit(peering_bit: _GDNativeEnums.TileSet.CellNeighbor): int;
   /** Returns whether there exists a custom data layer named `layer_name`. */
   has_custom_data(layer_name: string | NodePath): boolean;
   /**
@@ -104,7 +104,7 @@ declare class TileData extends GodotObject {
    */
   is_collision_polygon_one_way(layer_id: int, polygon_index: int): boolean;
   /** Returns whether the given `peering_bit` direction is valid for this tile. */
-  is_valid_terrain_peering_bit(peering_bit: int): boolean;
+  is_valid_terrain_peering_bit(peering_bit: _GDNativeEnums.TileSet.CellNeighbor): boolean;
   /** Removes the polygon at index `polygon_index` for TileSet physics layer with index `layer_id`. */
   remove_collision_polygon(layer_id: int, polygon_index: int): void;
   /** Removes the polygon at index `polygon_index` for TileSet occlusion layer with index `layer_id`. */
@@ -148,8 +148,12 @@ declare class TileData extends GodotObject {
   /**
    * Sets the tile's terrain bit for the given `peering_bit` direction. To check that a direction is valid, use {@link is_valid_terrain_peering_bit}.
    */
-  set_terrain_peering_bit(peering_bit: int, terrain: int): void;
+  set_terrain_peering_bit(peering_bit: _GDNativeEnums.TileSet.CellNeighbor, terrain: int): void;
 
   /** Emitted when any of the properties are changed. */
   changed: Signal<[]>;
+}
+
+declare namespace TileData {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

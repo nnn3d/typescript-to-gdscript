@@ -20,7 +20,7 @@ The output is ordinary GDScript you can read and ship. TypeScript is only how yo
 
 ## Features
 
-- **Type-safe Godot API** — all 900+ engine classes generated as `.d.ts` from the official Godot XML docs, with nullable reference types where appropriate
+- **Type-safe Godot API** — engine typings generated from the official Godot 4.8 XML docs, with nullable reference types where appropriate
 - **Live IDE diagnostics** — TypeScript language service plugin surfaces converter and Godot CLI errors as squiggles, on unsaved buffers
 - **Watch mode** — auto-convert on save and keep typings in sync (it watches your `.tscn` scenes and assets too), then run a debounced full-project check (TypeScript + converter + Godot CLI)
 - **Source maps** — Godot script parse errors, runtime errors and stack traces map back to your TypeScript line/column
@@ -123,7 +123,7 @@ Try more in the [playground](https://nnn3d.github.io/typescript-to-gdscript/play
 
 ## Quick start
 
-You need Node.js 22+ and Godot 4. In your Godot project folder:
+You need Node.js 22+ and Godot 4. Use Godot 4.8 to match the bundled engine typings. Run these commands from your Godot project folder.
 
 ```bash
 npm install --save-dev typescript-to-gdscript

@@ -6,3 +6,7 @@ declare class PackedDataContainerRef extends RefCounted {
   /** Returns the size of the packed container (see {@link Array.size} and {@link Dictionary.size}). */
   size(): int;
 }
+
+declare namespace PackedDataContainerRef {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

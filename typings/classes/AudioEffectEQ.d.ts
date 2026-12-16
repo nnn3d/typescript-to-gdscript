@@ -13,3 +13,8 @@ declare class AudioEffectEQ extends AudioEffect {
   /** Sets band's gain at the specified index, in dB. */
   set_band_gain_db(band_idx: int, volume_db: float): void;
 }
+
+declare namespace AudioEffectEQ {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

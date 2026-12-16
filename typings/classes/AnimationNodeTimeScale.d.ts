@@ -4,3 +4,9 @@
 /** A time-scaling animation node used in {@link AnimationTree}. */
 declare class AnimationNodeTimeScale extends AnimationNode {
 }
+
+declare namespace AnimationNodeTimeScale {
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

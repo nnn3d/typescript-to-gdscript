@@ -113,3 +113,7 @@ declare class TranslationDomain extends RefCounted {
    */
   translate_plural(message: string, message_plural: string, n: int, context?: string): string;
 }
+
+declare namespace TranslationDomain {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

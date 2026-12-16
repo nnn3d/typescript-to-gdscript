@@ -49,7 +49,12 @@ declare interface WorkerThreadPool extends GodotObject {
    * Returns {@link @GlobalScope.ERR_INVALID_PARAMETER} if a task with the passed ID does not exist (maybe because it was already awaited and disposed of).
    * Returns {@link @GlobalScope.ERR_BUSY} if the call is made from another running task and, due to task scheduling, there's potential for deadlocking (e.g., the task to await may be at a lower level in the call stack and therefore can't progress). This is an advanced situation that should only matter when some tasks depend on others (in the current implementation, the tricky case is a task trying to wait on an older one).
    */
-  wait_for_task_completion(task_id: int): int;
+  wait_for_task_completion(task_id: int): Error;
 }
-declare const WorkerThreadPool: WorkerThreadPool;
+declare const WorkerThreadPool: WorkerThreadPool & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace WorkerThreadPool {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

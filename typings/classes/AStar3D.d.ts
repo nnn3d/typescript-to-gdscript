@@ -106,3 +106,7 @@ declare class AStar3D extends RefCounted {
    */
   set_point_weight_scale(id: int, weight_scale: float): void;
 }
+
+declare namespace AStar3D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -16,16 +16,42 @@ declare class OmniLight3D extends Light3D {
    * **Note:** {@link omni_range} is not affected by {@link Node3D.scale} (the light's scale or its parent's scale).
    */
   omni_range: float;
-  omni_shadow_mode: int;
+  omni_shadow_mode: _GDNativeEnums.OmniLight3D.ShadowMode;
   shadow_normal_bias: float;
-  set_shadow_mode(value: int): void;
-  get_shadow_mode(): int;
+  set_shadow_mode(value: _GDNativeEnums.OmniLight3D.ShadowMode): void;
+  get_shadow_mode(): _GDNativeEnums.OmniLight3D.ShadowMode;
 
   // enum ShadowMode
   /**
    * Shadows are rendered to a dual-paraboloid texture. Faster than {@link SHADOW_CUBE}, but lower-quality.
    */
-  static readonly SHADOW_DUAL_PARABOLOID: int;
+  static readonly SHADOW_DUAL_PARABOLOID: _GDNativeEnums.OmniLight3D.ShadowMode;
   /** Shadows are rendered to a cubemap. Slower than {@link SHADOW_DUAL_PARABOLOID}, but higher-quality. */
-  static readonly SHADOW_CUBE: int;
+  static readonly SHADOW_CUBE: _GDNativeEnums.OmniLight3D.ShadowMode;
+  static readonly ShadowMode: typeof _GDNativeEnums.OmniLight3D.ShadowMode;
+  static readonly [__native_enum_qualifiers]: Record<"ShadowMode" | "Param" | "BakeMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface OmniLight3D extends _GDGetClassStaticProps<typeof OmniLight3D> {}
+
+declare namespace OmniLight3D {
+  export type ShadowMode = _GDNativeEnums.OmniLight3D.ShadowMode;
+  export type Param = _GDNativeEnums.Light3D.Param;
+  export type BakeMode = _GDNativeEnums.Light3D.BakeMode;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.OmniLight3D {
+  const enum ShadowMode {
+    SHADOW_DUAL_PARABOLOID = 0,
+    SHADOW_CUBE = 1,
+  }
 }

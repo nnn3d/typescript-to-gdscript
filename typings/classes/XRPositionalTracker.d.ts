@@ -4,13 +4,13 @@
 /** A tracked object. */
 declare class XRPositionalTracker extends XRTracker {
   /** Defines which hand this tracker relates to. */
-  hand: int;
+  hand: _GDNativeEnums.XRPositionalTracker.TrackerHand;
   /**
    * The profile associated with this tracker, interface dependent but will indicate the type of controller being tracked.
    */
   profile: string;
-  set_tracker_hand(value: int): void;
-  get_tracker_hand(): int;
+  set_tracker_hand(value: _GDNativeEnums.XRPositionalTracker.TrackerHand): void;
+  get_tracker_hand(): _GDNativeEnums.XRPositionalTracker.TrackerHand;
   set_tracker_profile(value: string | NodePath): void;
   get_tracker_profile(): string;
 
@@ -33,7 +33,7 @@ declare class XRPositionalTracker extends XRTracker {
   /**
    * Sets the transform, linear velocity, angular velocity and tracking confidence for the given pose. This method is called by an {@link XRInterface} implementation and should not be used directly.
    */
-  set_pose(name: string, transform: Transform3D | Projection, linear_velocity: Vector3 | Vector3i, angular_velocity: Vector3 | Vector3i, tracking_confidence: int): void;
+  set_pose(name: string, transform: Transform3D | Projection, linear_velocity: Vector3 | Vector3i, angular_velocity: Vector3 | Vector3i, tracking_confidence: _GDNativeEnums.XRPose.TrackingConfidence): void;
 
   /**
    * Emitted when a button on this tracker is pressed. Note that many XR runtimes allow other inputs to be mapped to buttons.
@@ -54,11 +54,29 @@ declare class XRPositionalTracker extends XRTracker {
 
   // enum TrackerHand
   /** The hand this tracker is held in is unknown or not applicable. */
-  static readonly TRACKER_HAND_UNKNOWN: int;
+  static readonly TRACKER_HAND_UNKNOWN: _GDNativeEnums.XRPositionalTracker.TrackerHand;
   /** This tracker is the left hand controller. */
-  static readonly TRACKER_HAND_LEFT: int;
+  static readonly TRACKER_HAND_LEFT: _GDNativeEnums.XRPositionalTracker.TrackerHand;
   /** This tracker is the right hand controller. */
-  static readonly TRACKER_HAND_RIGHT: int;
+  static readonly TRACKER_HAND_RIGHT: _GDNativeEnums.XRPositionalTracker.TrackerHand;
   /** Represents the size of the {@link TrackerHand} enum. */
-  static readonly TRACKER_HAND_MAX: int;
+  static readonly TRACKER_HAND_MAX: _GDNativeEnums.XRPositionalTracker.TrackerHand;
+  static readonly TrackerHand: typeof _GDNativeEnums.XRPositionalTracker.TrackerHand;
+  static readonly [__native_enum_qualifiers]: Record<"TrackerHand" | "ConnectFlags", true>;
+}
+
+declare interface XRPositionalTracker extends _GDGetClassStaticProps<typeof XRPositionalTracker> {}
+
+declare namespace XRPositionalTracker {
+  export type TrackerHand = _GDNativeEnums.XRPositionalTracker.TrackerHand;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.XRPositionalTracker {
+  const enum TrackerHand {
+    TRACKER_HAND_UNKNOWN = 0,
+    TRACKER_HAND_LEFT = 1,
+    TRACKER_HAND_RIGHT = 2,
+    TRACKER_HAND_MAX = 3,
+  }
 }

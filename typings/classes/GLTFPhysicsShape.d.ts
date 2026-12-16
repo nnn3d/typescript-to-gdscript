@@ -8,7 +8,7 @@ declare class GLTFPhysicsShape extends Resource {
    */
   height: float;
   /**
-   * The {@link ImporterMesh} resource of the shape. This is only used when the shape type is `"hull"` (convex hull) or `"trimesh"` (concave trimesh).
+   * The {@link ImporterMesh} resource of the shape. This is only used when the shape type is `"convex"` (convex hull) or `"trimesh"` (concave trimesh).
    */
   importer_mesh: ImporterMesh | null;
   /**
@@ -17,7 +17,7 @@ declare class GLTFPhysicsShape extends Resource {
    */
   is_trigger: boolean;
   /**
-   * The index of the shape's mesh in the glTF file. This is only used when the shape type is `"hull"` (convex hull) or `"trimesh"` (concave trimesh).
+   * The index of the shape's mesh in the glTF file. This is only used when the shape type is `"convex"` (convex hull) or `"trimesh"` (concave trimesh).
    */
   mesh_index: int;
   /**
@@ -25,7 +25,7 @@ declare class GLTFPhysicsShape extends Resource {
    */
   radius: float;
   /**
-   * The type of shape this shape represents. Valid values are `"box"`, `"capsule"`, `"cylinder"`, `"sphere"`, `"hull"`, and `"trimesh"`.
+   * The type of shape this shape represents. Valid values are `"box"`, `"capsule"`, `"cylinder"`, `"sphere"`, `"convex"`, and `"trimesh"`.
    */
   shape_type: string;
   /**
@@ -61,4 +61,11 @@ declare class GLTFPhysicsShape extends Resource {
   to_node(cache_shapes?: boolean): CollisionShape3D | null;
   /** Converts this GLTFPhysicsShape instance into a Godot {@link Shape3D} resource. */
   to_resource(cache_shapes?: boolean): Shape3D | null;
+}
+
+declare interface GLTFPhysicsShape extends _GDGetClassStaticProps<typeof GLTFPhysicsShape> {}
+
+declare namespace GLTFPhysicsShape {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -27,6 +27,7 @@ export interface GodotClassXml {
 export interface GodotMethodXml {
   name: string;
   returnType: string;
+  returnEnum?: GodotEnumRef;
   parameters: GodotParamXml[];
   description?: string;
   isVirtual: boolean;
@@ -35,13 +36,18 @@ export interface GodotMethodXml {
   isVararg: boolean;
 }
 
-export interface GodotParamXml {
+export interface GodotEnumRef {
+  enumName?: string;
+  isBitfield?: boolean;
+}
+
+export interface GodotParamXml extends GodotEnumRef {
   name: string;
   type: string;
   defaultValue?: string;
 }
 
-export interface GodotPropertyXml {
+export interface GodotPropertyXml extends GodotEnumRef {
   name: string;
   type: string;
   description?: string;
@@ -55,11 +61,10 @@ export interface GodotSignalXml {
   description?: string;
 }
 
-export interface GodotConstantXml {
+export interface GodotConstantXml extends GodotEnumRef {
   name: string;
   value: string;
   description?: string;
-  enumName?: string;
 }
 
 export interface GodotAnnotationXml {
@@ -96,11 +101,15 @@ function extractDescription(body: string): string | undefined {
  * Strips [code], [b], [i], [url], [param], etc. tags.
  */
 export function gdDocToPlain(text: string): string {
+  // XML cannot contain NUL. Keep code out of the prose replacements while
+  // allowing tags such as [b] to wrap both prose and inline code.
+  const snippets: string[] = [];
   return (
     text
-      .replace(/\[codeblock\][\s\S]*?\[\/codeblock\]/g, '') // remove code blocks entirely
-      .replace(/\[codeblocks\][\s\S]*?\[\/codeblocks\]/g, '')
-      .replace(/\[code\](.*?)\[\/code\]/g, '`$1`')
+      .replace(/\[(codeblocks?|code)(?: [^\]\n]+)?\]([\s\S]*?)\[\/\1\]/g, (_match, tag: string, snippet: string) => {
+        if (tag !== 'code') return '';
+        return `\0${snippets.push(snippet) - 1}\0`;
+      })
       .replace(/\[param\s+(\w+)\]/g, '`$1`')
       .replace(/\[b\](.*?)\[\/b\]/g, '**$1**')
       .replace(/\[i\](.*?)\[\/i\]/g, '*$1*')
@@ -117,16 +126,54 @@ export function gdDocToPlain(text: string): string {
       .replace(/\[color=[^\]]*\](.*?)\[\/color\]/g, '$1')
       .replace(/\[font=[^\]]*\](.*?)\[\/font\]/g, '$1')
       .replace(/\[br\]/g, '\n')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&amp;/g, '&')
       // Normalize indentation: replace tabs and collapse multi-spaces
       .split('\n')
       .map((l) => l.replace(/\t/g, '').trim())
       .join('\n')
       .replace(/\n{3,}/g, '\n\n')
       .trim()
+      .replace(/\0(\d+)\0/g, (_match, index: string) => {
+        const code = snippets[Number(index)]!;
+        const longestRun = (code.match(/`+/g) ?? []).reduce(
+          (max, run) => Math.max(max, run.length),
+          0,
+        );
+        const fence = '`'.repeat(longestRun + 1);
+        const pad = /^\s|\s$|^`|`$/.test(code) ? ' ' : '';
+        return `${fence}${pad}${code}${pad}${fence}`;
+      })
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&')
   );
+}
+
+function xmlAttributes(text: string): Record<string, string> {
+  return Object.fromEntries(
+    Array.from(text.matchAll(/([\w-]+)="([^"]*)"/g), (match) => [
+      match[1]!,
+      match[2]!,
+    ]),
+  );
+}
+
+function enumAttributes(attrs: Record<string, string>): GodotEnumRef {
+  return { enumName: attrs.enum, isBitfield: attrs.is_bitfield === 'true' };
+}
+
+function parseParameters(body: string): GodotParamXml[] {
+  const parameters: GodotParamXml[] = [];
+  for (const match of body.matchAll(/<param\s+([^>]*?)\/>/g)) {
+    const attrs = xmlAttributes(match[1]!);
+    if (attrs.name === undefined || attrs.type === undefined) continue;
+    parameters.push({
+      name: attrs.name,
+      type: attrs.type,
+      defaultValue: attrs.default,
+      ...enumAttributes(attrs),
+    });
+  }
+  return parameters;
 }
 
 // ─── Main Parsers ────────────────────────────────────────────
@@ -165,27 +212,15 @@ export function parseClassXml(xmlContent: string): GodotClassXml | null {
     const attrs = match[2]!;
     const body = match[3]!;
 
-    const returnMatch = /<return type="([^"]*)"/.exec(body);
-    const returnType = returnMatch?.[1] ?? 'void';
-
-    const params: GodotParamXml[] = [];
-    const paramRegex =
-      /<param index="\d+" name="([^"]+)" type="([^"]+)"(?:\s+default="([^"]*)")?/g;
-    let paramMatch: RegExpExecArray | null;
-    while ((paramMatch = paramRegex.exec(body)) !== null) {
-      params.push({
-        name: paramMatch[1]!,
-        type: paramMatch[2]!,
-        defaultValue: paramMatch[3],
-      });
-    }
+    const result = xmlAttributes(/<return\s+([^>]*)>/.exec(body)?.[1] ?? '');
 
     const qualifiers = attrs.match(/qualifiers="([^"]*)"/)?.[1] ?? '';
 
     methods.push({
       name: methodName,
-      returnType,
-      parameters: params,
+      returnType: result.type ?? 'void',
+      returnEnum: result.enum ? enumAttributes(result) : undefined,
+      parameters: parseParameters(body),
       description: extractDescription(body),
       isVirtual: qualifiers.includes('virtual'),
       isStatic: qualifiers.includes('static'),
@@ -201,16 +236,17 @@ export function parseClassXml(xmlContent: string): GodotClassXml | null {
   // `>…</member>` succeeds by matching across the *next* `<member>`, which
   // disappears into this one's body. Alternation is tried before the run
   // gives the `/` back, so backtracking never rescues it.
-  const propRegex =
-    /<member name="([^"]+)" type="([^"]+)"(?:\s+setter="([^"]*)")?(?:\s+getter="([^"]*)")?[^>]*?(?:\/>|>([\s\S]*?)<\/member>)/g;
+  const propRegex = /<member\s+([^>]*?)(?:\/>|>([\s\S]*?)<\/member>)/g;
   while ((match = propRegex.exec(xmlContent)) !== null) {
-    const propDesc = match[5]?.trim() || undefined;
+    const attrs = xmlAttributes(match[1]!);
+    if (attrs.name === undefined || attrs.type === undefined) continue;
     properties.push({
-      name: match[1]!,
-      type: match[2]!,
-      description: propDesc,
-      setter: match[3],
-      getter: match[4],
+      name: attrs.name,
+      type: attrs.type,
+      description: match[2]?.trim() || undefined,
+      setter: attrs.setter,
+      getter: attrs.getter,
+      ...enumAttributes(attrs),
     });
   }
 
@@ -221,29 +257,23 @@ export function parseClassXml(xmlContent: string): GodotClassXml | null {
   while ((match = signalRegex.exec(xmlContent)) !== null) {
     const sigName = match[1]!;
     const body = match[2] ?? '';
-    const params: GodotParamXml[] = [];
-    const paramRegex2 = /<param index="\d+" name="([^"]+)" type="([^"]+)"/g;
-    let paramMatch: RegExpExecArray | null;
-    while ((paramMatch = paramRegex2.exec(body)) !== null) {
-      params.push({ name: paramMatch[1]!, type: paramMatch[2]! });
-    }
     signals.push({
       name: sigName,
-      parameters: params,
+      parameters: parseParameters(body),
       description: extractDescription(body),
     });
   }
 
   // Parse constants -- may have inline text or child content
-  const constRegex =
-    /<constant name="([^"]+)" value="([^"]*)"(?:\s+enum="([^"]*)")?[^>]*(?:\/>|>([\s\S]*?)<\/constant>)/g;
+  const constRegex = /<constant\s+([^>]*?)(?:\/>|>([\s\S]*?)<\/constant>)/g;
   while ((match = constRegex.exec(xmlContent)) !== null) {
-    const constContent = match[4]?.trim() || undefined;
+    const attrs = xmlAttributes(match[1]!);
+    if (attrs.name === undefined || attrs.value === undefined) continue;
     constants.push({
-      name: match[1]!,
-      value: match[2]!,
-      description: constContent,
-      enumName: match[3],
+      name: attrs.name,
+      value: attrs.value,
+      description: match[2]?.trim() || undefined,
+      ...enumAttributes(attrs),
     });
   }
 
@@ -296,21 +326,10 @@ export function parseClassXml(xmlContent: string): GodotClassXml | null {
     const ctorBody = match[2]!;
     const returnMatch = /<return type="([^"]*)"/.exec(ctorBody);
     const returnType = returnMatch?.[1] ?? name;
-    const params: GodotParamXml[] = [];
-    const paramRegex3 =
-      /<param index="\d+" name="([^"]+)" type="([^"]+)"(?:\s+default="([^"]*)")?/g;
-    let paramMatch: RegExpExecArray | null;
-    while ((paramMatch = paramRegex3.exec(ctorBody)) !== null) {
-      params.push({
-        name: paramMatch[1]!,
-        type: paramMatch[2]!,
-        defaultValue: paramMatch[3],
-      });
-    }
     constructorMethods.push({
       name: match[1]!,
       returnType,
-      parameters: params,
+      parameters: parseParameters(ctorBody),
       description: extractDescription(ctorBody),
       isVirtual: false,
       isStatic: false,
@@ -327,20 +346,9 @@ export function parseClassXml(xmlContent: string): GodotClassXml | null {
     const annName = match[1]!;
     const qualifiers = match[2] ?? '';
     const annBody = match[3]!;
-    const params: GodotParamXml[] = [];
-    const paramRegex4 =
-      /<param index="\d+" name="([^"]+)" type="([^"]+)"(?:\s+default="([^"]*)")?/g;
-    let paramMatch: RegExpExecArray | null;
-    while ((paramMatch = paramRegex4.exec(annBody)) !== null) {
-      params.push({
-        name: paramMatch[1]!,
-        type: paramMatch[2]!,
-        defaultValue: paramMatch[3],
-      });
-    }
     annotations.push({
       name: annName,
-      parameters: params,
+      parameters: parseParameters(annBody),
       description: extractDescription(annBody),
       isVararg: qualifiers.includes('vararg'),
     });

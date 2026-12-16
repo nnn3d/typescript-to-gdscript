@@ -44,3 +44,10 @@ declare class AudioStreamMP3 extends AudioStream {
    */
   static load_from_file(path: string | NodePath): AudioStreamMP3 | null;
 }
+
+declare interface AudioStreamMP3 extends _GDGetClassStaticProps<typeof AudioStreamMP3> {}
+
+declare namespace AudioStreamMP3 {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

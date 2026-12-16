@@ -4,9 +4,9 @@
 /** A texture-based nine-patch {@link StyleBox}. */
 declare class StyleBoxTexture extends StyleBox {
   /** Controls how the stylebox's texture will be stretched or tiled horizontally. */
-  axis_stretch_horizontal: int;
+  axis_stretch_horizontal: _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
   /** Controls how the stylebox's texture will be stretched or tiled vertically. */
-  axis_stretch_vertical: int;
+  axis_stretch_vertical: _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
   /** If `true`, the nine-patch texture's center tile will be drawn. */
   draw_center: boolean;
   /**
@@ -59,10 +59,10 @@ declare class StyleBoxTexture extends StyleBox {
    * This is also the value used as fallback for {@link StyleBox.content_margin_top} if it is negative.
    */
   texture_margin_top: float;
-  set_h_axis_stretch_mode(value: int): void;
-  get_h_axis_stretch_mode(): int;
-  set_v_axis_stretch_mode(value: int): void;
-  get_v_axis_stretch_mode(): int;
+  set_h_axis_stretch_mode(value: _GDNativeEnums.StyleBoxTexture.AxisStretchMode): void;
+  get_h_axis_stretch_mode(): _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
+  set_v_axis_stretch_mode(value: _GDNativeEnums.StyleBoxTexture.AxisStretchMode): void;
+  get_v_axis_stretch_mode(): _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
   set_draw_center(value: boolean): void;
   is_draw_center_enabled(): boolean;
   set_modulate(value: Color): void;
@@ -73,15 +73,15 @@ declare class StyleBoxTexture extends StyleBox {
   get_texture(): Texture2D | null;
 
   /** Returns the expand margin size of the specified {@link Side}. */
-  get_expand_margin(margin: int): float;
+  get_expand_margin(margin: Side): float;
   /** Returns the margin size of the specified {@link Side}. */
-  get_texture_margin(margin: int): float;
+  get_texture_margin(margin: Side): float;
   /** Sets the expand margin to `size` pixels for the specified {@link Side}. */
-  set_expand_margin(margin: int, size: float): void;
+  set_expand_margin(margin: Side, size: float): void;
   /** Sets the expand margin to `size` pixels for all sides. */
   set_expand_margin_all(size: float): void;
   /** Sets the margin to `size` pixels for the specified {@link Side}. */
-  set_texture_margin(margin: int, size: float): void;
+  set_texture_margin(margin: Side, size: float): void;
   /** Sets the margin to `size` pixels for all sides. */
   set_texture_margin_all(size: float): void;
 
@@ -89,11 +89,29 @@ declare class StyleBoxTexture extends StyleBox {
   /**
    * Stretch the stylebox's texture. This results in visible distortion unless the texture size matches the stylebox's size perfectly.
    */
-  static readonly AXIS_STRETCH_MODE_STRETCH: int;
+  static readonly AXIS_STRETCH_MODE_STRETCH: _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
   /** Repeats the stylebox's texture to match the stylebox's size according to the nine-patch system. */
-  static readonly AXIS_STRETCH_MODE_TILE: int;
+  static readonly AXIS_STRETCH_MODE_TILE: _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
   /**
    * Repeats the stylebox's texture to match the stylebox's size according to the nine-patch system. Unlike {@link AXIS_STRETCH_MODE_TILE}, the texture may be slightly stretched to make the nine-patch texture tile seamlessly.
    */
-  static readonly AXIS_STRETCH_MODE_TILE_FIT: int;
+  static readonly AXIS_STRETCH_MODE_TILE_FIT: _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
+  static readonly AxisStretchMode: typeof _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
+  static readonly [__native_enum_qualifiers]: Record<"AxisStretchMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface StyleBoxTexture extends _GDGetClassStaticProps<typeof StyleBoxTexture> {}
+
+declare namespace StyleBoxTexture {
+  export type AxisStretchMode = _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.StyleBoxTexture {
+  const enum AxisStretchMode {
+    AXIS_STRETCH_MODE_STRETCH = 0,
+    AXIS_STRETCH_MODE_TILE = 1,
+    AXIS_STRETCH_MODE_TILE_FIT = 2,
+  }
 }

@@ -35,22 +35,22 @@ declare class MultiplayerAPI extends RefCounted {
    * Notifies the MultiplayerAPI of a new `configuration` for the given `object`. This method is used internally by {@link SceneTree} to configure the root path for this MultiplayerAPI (passing `null` and a valid {@link NodePath} as `configuration`). This method can be further used by MultiplayerAPI implementations to provide additional features, refer to specific implementation (e.g. {@link SceneMultiplayer}) for details on how they use it.
    * **Note:** This method is mostly relevant when extending or overriding the MultiplayerAPI behavior via {@link MultiplayerAPIExtension}.
    */
-  object_configuration_add(object: GodotObject, configuration: unknown): int;
+  object_configuration_add(object: GodotObject, configuration: unknown): Error;
   /**
    * Notifies the MultiplayerAPI to remove a `configuration` for the given `object`. This method is used internally by {@link SceneTree} to configure the root path for this MultiplayerAPI (passing `null` and an empty {@link NodePath} as `configuration`). This method can be further used by MultiplayerAPI implementations to provide additional features, refer to specific implementation (e.g. {@link SceneMultiplayer}) for details on how they use it.
    * **Note:** This method is mostly relevant when extending or overriding the MultiplayerAPI behavior via {@link MultiplayerAPIExtension}.
    */
-  object_configuration_remove(object: GodotObject, configuration: unknown): int;
+  object_configuration_remove(object: GodotObject, configuration: unknown): Error;
   /**
    * Method used for polling the MultiplayerAPI. You only need to worry about this if you set {@link SceneTree.multiplayer_poll} to `false`. By default, {@link SceneTree} will poll its MultiplayerAPI(s) for you.
    * **Note:** This method results in RPCs being called, so they will be executed in the same context of this function (e.g. `_process`, `physics`, {@link Thread}).
    */
-  poll(): int;
+  poll(): Error;
   /**
    * Sends an RPC to the target `peer`. The given `method` will be called on the remote `object` with the provided `arguments`. The RPC may also be called locally depending on the implementation and RPC configuration. See {@link Node.rpc} and {@link Node.rpc_config}.
    * **Note:** Prefer using {@link Node.rpc}, {@link Node.rpc_id}, or `my_method.rpc(peer, arg1, arg2, ...)` (in GDScript), since they are faster. This method is mostly useful in conjunction with {@link MultiplayerAPIExtension} when extending or replacing the multiplayer capabilities.
    */
-  rpc(peer: int, object: GodotObject, method: string, arguments?: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): int;
+  rpc(peer: int, object: GodotObject, method: string, arguments?: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): Error;
   /**
    * Sets the default MultiplayerAPI implementation class. This method can be used by modules and extensions to configure which implementation will be used by {@link SceneTree} when the engine starts.
    */
@@ -81,13 +81,30 @@ declare class MultiplayerAPI extends RefCounted {
   /**
    * Used with {@link Node.rpc_config} to disable a method or property for all RPC calls, making it unavailable. Default for all methods.
    */
-  static readonly RPC_MODE_DISABLED: int;
+  static readonly RPC_MODE_DISABLED: _GDNativeEnums.MultiplayerAPI.RPCMode;
   /**
    * Used with {@link Node.rpc_config} to set a method to be callable remotely by any peer. Analogous to the `@rpc("any_peer")` annotation. Calls are accepted from all remote peers, no matter if they are node's authority or not.
    */
-  static readonly RPC_MODE_ANY_PEER: int;
+  static readonly RPC_MODE_ANY_PEER: _GDNativeEnums.MultiplayerAPI.RPCMode;
   /**
    * Used with {@link Node.rpc_config} to set a method to be callable remotely only by the current multiplayer authority (which is the server by default). Analogous to the `@rpc("authority")` annotation. See {@link Node.set_multiplayer_authority}.
    */
-  static readonly RPC_MODE_AUTHORITY: int;
+  static readonly RPC_MODE_AUTHORITY: _GDNativeEnums.MultiplayerAPI.RPCMode;
+  static readonly RPCMode: typeof _GDNativeEnums.MultiplayerAPI.RPCMode;
+  static readonly [__native_enum_qualifiers]: Record<"RPCMode" | "ConnectFlags", true>;
+}
+
+declare interface MultiplayerAPI extends _GDGetClassStaticProps<typeof MultiplayerAPI> {}
+
+declare namespace MultiplayerAPI {
+  export type RPCMode = _GDNativeEnums.MultiplayerAPI.RPCMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.MultiplayerAPI {
+  const enum RPCMode {
+    RPC_MODE_DISABLED = 0,
+    RPC_MODE_ANY_PEER = 1,
+    RPC_MODE_AUTHORITY = 2,
+  }
 }

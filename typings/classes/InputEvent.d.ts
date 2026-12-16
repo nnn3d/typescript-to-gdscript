@@ -19,7 +19,7 @@ declare class InputEvent extends Resource {
   /** Returns a {@link String} representation of the event. */
   as_text(): string;
   /**
-   * Returns a value between 0.0 and 1.0 depending on the given actions' state. Useful for getting the value of events of type {@link InputEventJoypadMotion}.
+   * Returns a value between `0.0` and `1.0` depending on the given action's state. Useful for getting the value of events of type {@link InputEventJoypadMotion}.
    * If `exact_match` is `false`, it ignores additional input modifiers for {@link InputEventKey} and {@link InputEventMouseButton} events, and the direction for {@link InputEventJoypadMotion} events.
    */
   get_action_strength(action: string, exact_match?: boolean): float;
@@ -82,4 +82,11 @@ declare class InputEvent extends Resource {
    * Device ID used for input from a mouse. This can be used to distinguish mouse input events from joypad input events.
    */
   static readonly DEVICE_ID_MOUSE: int;
+}
+
+declare interface InputEvent extends _GDGetClassStaticProps<typeof InputEvent> {}
+
+declare namespace InputEvent {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

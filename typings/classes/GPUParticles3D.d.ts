@@ -22,7 +22,7 @@ declare class GPUParticles3D extends GeometryInstance3D {
    * Particle draw order.
    * **Note:** {@link DRAW_ORDER_INDEX} is the only option that supports motion vectors for effects like TAA. It is suggested to use this draw order if the particles are opaque to fix ghosting artifacts.
    */
-  draw_order: int;
+  draw_order: _GDNativeEnums.GPUParticles3D.DrawOrder;
   /** {@link Mesh} that is drawn for the first draw pass. */
   draw_pass_1: Mesh | null;
   /** {@link Mesh} that is drawn for the second draw pass. */
@@ -33,6 +33,10 @@ declare class GPUParticles3D extends GeometryInstance3D {
   draw_pass_4: Mesh | null;
   /** The number of draw passes when rendering particles. */
   draw_passes: int;
+  /**
+   * Defines a skin to use with particle trails when {@link trail_enabled} is enabled. It will apply this skin to a skinned mesh assigned as a draw pass. This should be left empty if using {@link RibbonTrailMesh} or {@link TubeTrailMesh}.
+   * **Note:** Bones will be positioned in the trail in order based on the ID of the bone, no matter their position in the skeleton. Bone `0`, followed by Bone `1`, followed by Bone `2`, etc. When making a skinned mesh for this purpose, care should be taken that the bones are evenly spaced and facing away from the following bone, or the result will look incorrect. This means that if each parent bone points toward its child, that is 180 degrees off from what it should be, and could result in a trail that looks "inside-out."
+   */
   draw_skin: Skin | null;
   /**
    * If `true`, particles are being emitted. {@link emitting} can be used to start and stop particles from emitting. However, if {@link one_shot} is `true` setting {@link emitting} to `true` will not restart the emission cycle unless all active particles have finished processing. Use the {@link finished} signal to be notified once all active particles finish processing.
@@ -92,9 +96,9 @@ declare class GPUParticles3D extends GeometryInstance3D {
    */
   sub_emitter: NodePath;
   /**
-   * If `true`, enables particle trails using a mesh skinning system. Designed to work with {@link RibbonTrailMesh} and {@link TubeTrailMesh}.
+   * If `true`, enables particle trails using a mesh skinning system. Designed to work with {@link RibbonTrailMesh} and {@link TubeTrailMesh} or with a custom skinned mesh if {@link draw_skin} is set.
    * **Note:** {@link BaseMaterial3D.use_particle_trails} must also be enabled on the particle mesh's material. Otherwise, setting {@link trail_enabled} to `true` will have no effect.
-   * **Note:** Unlike {@link GPUParticles2D}, the number of trail sections and subdivisions is set in the {@link RibbonTrailMesh} or the {@link TubeTrailMesh}'s properties.
+   * **Note:** Unlike {@link GPUParticles2D}, the number of trail sections and subdivisions is set in the {@link RibbonTrailMesh} or the {@link TubeTrailMesh}'s properties. If {@link draw_skin} is set, the number of trail sections will be based on the number of bones in the skin.
    */
   trail_enabled: boolean;
   /**
@@ -102,13 +106,13 @@ declare class GPUParticles3D extends GeometryInstance3D {
    */
   trail_lifetime: float;
   /** The alignment of particles. Use this for billboarding and aligning to velocity. */
-  transform_align: int;
+  transform_align: _GDNativeEnums.GPUParticles3D.TransformAlign;
   /**
    * When using transform align local billboard, which axis to use for the billboarding. Supports only X or Y.
    */
-  transform_align_axis: int;
+  transform_align_axis: _GDNativeEnums.RenderingServer.ParticlesTransformAlignAxis;
   /** In the case of billboarded particles, which custom channel to read from to calculate their angle. */
-  transform_align_channel_filter: int;
+  transform_align_channel_filter: _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc;
   /**
    * If `true`, particles will use the same seed for every simulation using the seed defined in {@link seed}. This is useful for situations where the visual outcome should be consistent across replays, for example when using Movie Maker mode.
    */
@@ -125,8 +129,8 @@ declare class GPUParticles3D extends GeometryInstance3D {
   get_amount_ratio(): float;
   set_collision_base_size(value: float): void;
   get_collision_base_size(): float;
-  set_draw_order(value: int): void;
-  get_draw_order(): int;
+  set_draw_order(value: _GDNativeEnums.GPUParticles3D.DrawOrder): void;
+  get_draw_order(): _GDNativeEnums.GPUParticles3D.DrawOrder;
   set_draw_passes(value: int): void;
   get_draw_passes(): int;
   set_skin(value: Skin | null): void;
@@ -165,12 +169,12 @@ declare class GPUParticles3D extends GeometryInstance3D {
   is_trail_enabled(): boolean;
   set_trail_lifetime(value: float): void;
   get_trail_lifetime(): float;
-  set_transform_align(value: int): void;
-  get_transform_align(): int;
-  set_transform_align_axis(value: int): void;
-  get_transform_align_axis(): int;
-  set_transform_align_channel_filter(value: int): void;
-  get_transform_align_channel_filter(): int;
+  set_transform_align(value: _GDNativeEnums.GPUParticles3D.TransformAlign): void;
+  get_transform_align(): _GDNativeEnums.GPUParticles3D.TransformAlign;
+  set_transform_align_axis(value: _GDNativeEnums.RenderingServer.ParticlesTransformAlignAxis): void;
+  get_transform_align_axis(): _GDNativeEnums.RenderingServer.ParticlesTransformAlignAxis;
+  set_transform_align_channel_filter(value: _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc): void;
+  get_transform_align_channel_filter(): _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc;
   set_use_fixed_seed(value: boolean): void;
   get_use_fixed_seed(): boolean;
   set_visibility_aabb(value: AABB): void;
@@ -184,7 +188,8 @@ declare class GPUParticles3D extends GeometryInstance3D {
   convert_from_particles(particles: Node): void;
   /**
    * Emits a single particle. Whether `xform`, `velocity`, `color` and `custom` are applied depends on the value of `flags`. See {@link EmitFlags}.
-   * The default ParticleProcessMaterial will overwrite `color` and use the contents of `custom` as `(rotation, age, animation, lifetime)`.
+   * The default ParticleProcessMaterial needs to have {@link ParticleProcessMaterial.particle_flag_preserve_color} set to `true` to correctly use the color given from this function.
+   * Additionally, it will use the contents of `custom` as `(rotation, lifetime, animation, lifetime randomness)`.
    * **Note:** {@link emit_particle} is only supported on the Forward+ and Mobile rendering methods, not Compatibility.
    */
   emit_particle(xform: Transform3D | Projection, velocity: Vector3 | Vector3i, color: Color, custom: Color, flags: int): void;
@@ -213,40 +218,88 @@ declare class GPUParticles3D extends GeometryInstance3D {
 
   // enum DrawOrder
   /** Particles are drawn in the order emitted. */
-  static readonly DRAW_ORDER_INDEX: int;
+  static readonly DRAW_ORDER_INDEX: _GDNativeEnums.GPUParticles3D.DrawOrder;
   /**
    * Particles are drawn in order of remaining lifetime. In other words, the particle with the highest lifetime is drawn at the front.
    */
-  static readonly DRAW_ORDER_LIFETIME: int;
+  static readonly DRAW_ORDER_LIFETIME: _GDNativeEnums.GPUParticles3D.DrawOrder;
   /**
    * Particles are drawn in reverse order of remaining lifetime. In other words, the particle with the lowest lifetime is drawn at the front.
    */
-  static readonly DRAW_ORDER_REVERSE_LIFETIME: int;
+  static readonly DRAW_ORDER_REVERSE_LIFETIME: _GDNativeEnums.GPUParticles3D.DrawOrder;
   /** Particles are drawn in order of depth. */
-  static readonly DRAW_ORDER_VIEW_DEPTH: int;
+  static readonly DRAW_ORDER_VIEW_DEPTH: _GDNativeEnums.GPUParticles3D.DrawOrder;
   // enum EmitFlags
   /** Particle starts at the specified position. */
-  static readonly EMIT_FLAG_POSITION: int;
+  static readonly EMIT_FLAG_POSITION: _GDNativeEnums.GPUParticles3D.EmitFlags;
   /** Particle starts with specified rotation and scale. */
-  static readonly EMIT_FLAG_ROTATION_SCALE: int;
+  static readonly EMIT_FLAG_ROTATION_SCALE: _GDNativeEnums.GPUParticles3D.EmitFlags;
   /** Particle starts with the specified velocity vector, which defines the emission direction and speed. */
-  static readonly EMIT_FLAG_VELOCITY: int;
+  static readonly EMIT_FLAG_VELOCITY: _GDNativeEnums.GPUParticles3D.EmitFlags;
   /** Particle starts with specified color. */
-  static readonly EMIT_FLAG_COLOR: int;
+  static readonly EMIT_FLAG_COLOR: _GDNativeEnums.GPUParticles3D.EmitFlags;
   /** Particle starts with specified `CUSTOM` data. */
-  static readonly EMIT_FLAG_CUSTOM: int;
+  static readonly EMIT_FLAG_CUSTOM: _GDNativeEnums.GPUParticles3D.EmitFlags;
   // enum TransformAlign
   /** Do not align particle transforms relative to the camera or velocity. */
-  static readonly TRANSFORM_ALIGN_DISABLED: int;
+  static readonly TRANSFORM_ALIGN_DISABLED: _GDNativeEnums.GPUParticles3D.TransformAlign;
   /** Align each particle's Z axis to face the camera. */
-  static readonly TRANSFORM_ALIGN_Z_BILLBOARD: int;
+  static readonly TRANSFORM_ALIGN_Z_BILLBOARD: _GDNativeEnums.GPUParticles3D.TransformAlign;
   /** Align each particle's Y axis to the velocity vector. */
-  static readonly TRANSFORM_ALIGN_Y_TO_VELOCITY: int;
+  static readonly TRANSFORM_ALIGN_Y_TO_VELOCITY: _GDNativeEnums.GPUParticles3D.TransformAlign;
   /** Align each particle's Z axis to face the camera and Y axis to the velocity vector. */
-  static readonly TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY: int;
+  static readonly TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY: _GDNativeEnums.GPUParticles3D.TransformAlign;
   /** Align each particle's Z axis to face the camera, while preserving a given axis (X or Y). */
-  static readonly TRANSFORM_ALIGN_LOCAL_BILLBOARD: int;
+  static readonly TRANSFORM_ALIGN_LOCAL_BILLBOARD: _GDNativeEnums.GPUParticles3D.TransformAlign;
+  static readonly DrawOrder: typeof _GDNativeEnums.GPUParticles3D.DrawOrder;
+  static readonly EmitFlags: typeof _GDNativeEnums.GPUParticles3D.EmitFlags;
+  static readonly TransformAlign: typeof _GDNativeEnums.GPUParticles3D.TransformAlign;
+  static readonly [__native_enum_qualifiers]: Record<"DrawOrder" | "EmitFlags" | "TransformAlign" | "ShadowCastingSetting" | "GIMode" | "LightmapScale" | "VisibilityRangeFadeMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 
   /** Maximum number of draw passes supported. */
   static readonly MAX_DRAW_PASSES: int;
+}
+
+declare interface GPUParticles3D extends _GDGetClassStaticProps<typeof GPUParticles3D> {}
+
+declare namespace GPUParticles3D {
+  export type DrawOrder = _GDNativeEnums.GPUParticles3D.DrawOrder;
+  export type EmitFlags = _GDNativeEnums.GPUParticles3D.EmitFlags;
+  export type TransformAlign = _GDNativeEnums.GPUParticles3D.TransformAlign;
+  export type ShadowCastingSetting = _GDNativeEnums.GeometryInstance3D.ShadowCastingSetting;
+  export type GIMode = _GDNativeEnums.GeometryInstance3D.GIMode;
+  export type LightmapScale = _GDNativeEnums.GeometryInstance3D.LightmapScale;
+  export type VisibilityRangeFadeMode = _GDNativeEnums.GeometryInstance3D.VisibilityRangeFadeMode;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.GPUParticles3D {
+  const enum DrawOrder {
+    DRAW_ORDER_INDEX = 0,
+    DRAW_ORDER_LIFETIME = 1,
+    DRAW_ORDER_REVERSE_LIFETIME = 2,
+    DRAW_ORDER_VIEW_DEPTH = 3,
+  }
+  const enum EmitFlags {
+    EMIT_FLAG_POSITION = 1,
+    EMIT_FLAG_ROTATION_SCALE = 2,
+    EMIT_FLAG_VELOCITY = 4,
+    EMIT_FLAG_COLOR = 8,
+    EMIT_FLAG_CUSTOM = 16,
+  }
+  const enum TransformAlign {
+    TRANSFORM_ALIGN_DISABLED = 0,
+    TRANSFORM_ALIGN_Z_BILLBOARD = 1,
+    TRANSFORM_ALIGN_Y_TO_VELOCITY = 2,
+    TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY = 3,
+    TRANSFORM_ALIGN_LOCAL_BILLBOARD = 4,
+  }
 }

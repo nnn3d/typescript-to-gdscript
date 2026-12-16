@@ -10,3 +10,8 @@ declare class SkeletonModification2DStackHolder extends SkeletonModification2D {
    */
   set_held_modification_stack(held_modification_stack: SkeletonModificationStack2D): void;
 }
+
+declare namespace SkeletonModification2DStackHolder {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -142,13 +142,14 @@ declare interface Vector4iConstructor {
 
   // enum Axis
   /** Enumerated value for the X axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_X: int;
+  readonly AXIS_X: _GDNativeEnums.Vector4i.Axis;
   /** Enumerated value for the Y axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Y: int;
+  readonly AXIS_Y: _GDNativeEnums.Vector4i.Axis;
   /** Enumerated value for the Z axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Z: int;
+  readonly AXIS_Z: _GDNativeEnums.Vector4i.Axis;
   /** Enumerated value for the W axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_W: int;
+  readonly AXIS_W: _GDNativeEnums.Vector4i.Axis;
+  readonly Axis: typeof _GDNativeEnums.Vector4i.Axis;
 
   /** Zero vector, a vector with all components set to `0`. */
   readonly ZERO: Vector4i;
@@ -164,3 +165,16 @@ declare interface Vector4iConstructor {
   readonly MAX: Vector4i;
 }
 declare const Vector4i: Vector4iConstructor;
+
+declare namespace Vector4i {
+  export type Axis = _GDNativeEnums.Vector4i.Axis;
+}
+
+declare namespace _GDNativeEnums.Vector4i {
+  const enum Axis {
+    AXIS_X = 0,
+    AXIS_Y = 1,
+    AXIS_Z = 2,
+    AXIS_W = 3,
+  }
+}

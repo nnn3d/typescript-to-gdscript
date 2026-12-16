@@ -8,3 +8,8 @@ declare class Occluder3D extends Resource {
   /** Returns the occluder shape's vertex positions. */
   get_vertices(): PackedVector3Array;
 }
+
+declare namespace Occluder3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

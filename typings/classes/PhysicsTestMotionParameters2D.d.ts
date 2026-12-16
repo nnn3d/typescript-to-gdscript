@@ -44,3 +44,7 @@ declare class PhysicsTestMotionParameters2D extends RefCounted {
   set_recovery_as_collision_enabled(value: boolean): void;
   is_recovery_as_collision_enabled(): boolean;
 }
+
+declare namespace PhysicsTestMotionParameters2D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

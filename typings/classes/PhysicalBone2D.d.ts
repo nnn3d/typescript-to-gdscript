@@ -42,3 +42,23 @@ declare class PhysicalBone2D extends RigidBody2D {
    */
   is_simulating_physics(): boolean;
 }
+
+declare namespace PhysicalBone2D {
+  export type FreezeMode = _GDNativeEnums.RigidBody2D.FreezeMode;
+  export type CenterOfMassMode = _GDNativeEnums.RigidBody2D.CenterOfMassMode;
+  export type DampMode = _GDNativeEnums.RigidBody2D.DampMode;
+  export type CCDMode = _GDNativeEnums.RigidBody2D.CCDMode;
+  export type DisableMode = _GDNativeEnums.CollisionObject2D.DisableMode;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

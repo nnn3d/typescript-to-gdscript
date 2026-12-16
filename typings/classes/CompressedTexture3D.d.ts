@@ -8,5 +8,10 @@ declare class CompressedTexture3D extends Texture3D {
   get_load_path(): string;
 
   /** Loads the texture from the specified `path`. */
-  load(path: string | NodePath): int;
+  load(path: string | NodePath): Error;
+}
+
+declare namespace CompressedTexture3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

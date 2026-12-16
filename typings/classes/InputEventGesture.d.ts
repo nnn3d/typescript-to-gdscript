@@ -11,3 +11,8 @@ declare class InputEventGesture extends InputEventWithModifiers {
   set_position(value: Vector2 | Vector2i): void;
   get_position(): Vector2;
 }
+
+declare namespace InputEventGesture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

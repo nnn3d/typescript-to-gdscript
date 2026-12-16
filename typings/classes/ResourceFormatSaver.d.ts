@@ -18,9 +18,13 @@ declare class ResourceFormatSaver extends RefCounted {
    * Saves the given resource object to a file at the target `path`. `flags` is a bitmask composed with {@link ResourceSaver.SaverFlags} constants.
    * Returns {@link OK} on success, or an {@link Error} constant in case of failure.
    */
-  _save(resource: Resource, path: string | NodePath, flags: int): int;
+  _save(resource: Resource, path: string | NodePath, flags: int): Error;
   /**
    * Sets a new UID for the resource at the given `path`. Returns {@link OK} on success, or an {@link Error} constant in case of failure.
    */
-  _set_uid(path: string | NodePath, uid: int): int;
+  _set_uid(path: string | NodePath, uid: int): Error;
+}
+
+declare namespace ResourceFormatSaver {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

@@ -45,3 +45,8 @@ declare class AudioEffectCompressor extends AudioEffect {
   set_threshold(value: float): void;
   get_threshold(): float;
 }
+
+declare namespace AudioEffectCompressor {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -21,3 +21,8 @@ declare class GLTFAnimation extends Resource {
    */
   set_additional_data(extension_name: string, additional_data: unknown): void;
 }
+
+declare namespace GLTFAnimation {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

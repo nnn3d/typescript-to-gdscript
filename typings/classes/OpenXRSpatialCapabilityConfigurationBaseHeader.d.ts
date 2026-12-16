@@ -21,3 +21,7 @@ declare class OpenXRSpatialCapabilityConfigurationBaseHeader extends RefCounted 
    */
   has_valid_configuration(): boolean;
 }
+
+declare namespace OpenXRSpatialCapabilityConfigurationBaseHeader {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

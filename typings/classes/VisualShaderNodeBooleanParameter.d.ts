@@ -12,3 +12,10 @@ declare class VisualShaderNodeBooleanParameter extends VisualShaderNodeParameter
   set_default_value_enabled(value: boolean): void;
   is_default_value_enabled(): boolean;
 }
+
+declare namespace VisualShaderNodeBooleanParameter {
+  export type Qualifier = _GDNativeEnums.VisualShaderNodeParameter.Qualifier;
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -20,7 +20,7 @@ declare class SoftBody3D extends MeshInstance3D {
   /**
    * Defines the behavior in physics when {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}.
    */
-  disable_mode: int;
+  disable_mode: _GDNativeEnums.SoftBody3D.DisableMode;
   /**
    * The body's drag coefficient. Higher values increase this body's air resistance.
    * **Note:** This value is currently unused by Godot's default physics implementation.
@@ -32,6 +32,8 @@ declare class SoftBody3D extends MeshInstance3D {
   linear_stiffness: float;
   /** {@link NodePath} to a {@link CollisionObject3D} this SoftBody3D should avoid clipping. */
   parent_collision_ignore: NodePath;
+  /** The number of vertices (points) on the soft body mesh. */
+  readonly point_count: int;
   /**
    * The pressure coefficient of this soft body. Simulate pressure build-up from inside this body. Higher values increase the strength of this effect.
    */
@@ -55,14 +57,15 @@ declare class SoftBody3D extends MeshInstance3D {
   get_collision_mask(): int;
   set_damping_coefficient(value: float): void;
   get_damping_coefficient(): float;
-  set_disable_mode(value: int): void;
-  get_disable_mode(): int;
+  set_disable_mode(value: _GDNativeEnums.SoftBody3D.DisableMode): void;
+  get_disable_mode(): _GDNativeEnums.SoftBody3D.DisableMode;
   set_drag_coefficient(value: float): void;
   get_drag_coefficient(): float;
   set_linear_stiffness(value: float): void;
   get_linear_stiffness(): float;
   set_parent_collision_ignore(value: NodePath | string): void;
   get_parent_collision_ignore(): NodePath;
+  get_point_count(): int;
   set_pressure_coefficient(value: float): void;
   get_pressure_coefficient(): float;
   set_ray_pickable(value: boolean): void;
@@ -128,9 +131,37 @@ declare class SoftBody3D extends MeshInstance3D {
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, remove from the physics simulation to stop all physics interactions with this {@link SoftBody3D}.
    * Automatically re-added to the physics simulation when the {@link Node} is processed again.
    */
-  static readonly DISABLE_MODE_REMOVE: int;
+  static readonly DISABLE_MODE_REMOVE: _GDNativeEnums.SoftBody3D.DisableMode;
   /**
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, do not affect the physics simulation.
    */
-  static readonly DISABLE_MODE_KEEP_ACTIVE: int;
+  static readonly DISABLE_MODE_KEEP_ACTIVE: _GDNativeEnums.SoftBody3D.DisableMode;
+  static readonly DisableMode: typeof _GDNativeEnums.SoftBody3D.DisableMode;
+  static readonly [__native_enum_qualifiers]: Record<"DisableMode" | "ShadowCastingSetting" | "GIMode" | "LightmapScale" | "VisibilityRangeFadeMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface SoftBody3D extends _GDGetClassStaticProps<typeof SoftBody3D> {}
+
+declare namespace SoftBody3D {
+  export type DisableMode = _GDNativeEnums.SoftBody3D.DisableMode;
+  export type ShadowCastingSetting = _GDNativeEnums.GeometryInstance3D.ShadowCastingSetting;
+  export type GIMode = _GDNativeEnums.GeometryInstance3D.GIMode;
+  export type LightmapScale = _GDNativeEnums.GeometryInstance3D.LightmapScale;
+  export type VisibilityRangeFadeMode = _GDNativeEnums.GeometryInstance3D.VisibilityRangeFadeMode;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.SoftBody3D {
+  const enum DisableMode {
+    DISABLE_MODE_REMOVE = 0,
+    DISABLE_MODE_KEEP_ACTIVE = 1,
+  }
 }

@@ -44,3 +44,9 @@ declare class PhysicsRayQueryParameters2D extends RefCounted {
    */
   static create(from_: Vector2 | Vector2i, to: Vector2 | Vector2i, collision_mask?: int, exclude?: Array<RID>): PhysicsRayQueryParameters2D;
 }
+
+declare interface PhysicsRayQueryParameters2D extends _GDGetClassStaticProps<typeof PhysicsRayQueryParameters2D> {}
+
+declare namespace PhysicsRayQueryParameters2D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

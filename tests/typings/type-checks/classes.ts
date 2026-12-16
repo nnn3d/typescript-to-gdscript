@@ -42,7 +42,7 @@ class NodeMethodsTest extends Node {
     // Node inherits GodotObject methods
     let cls: string = this.get_class();
     let id: int = this.get_instance_id();
-    this.free();
+    child.free();
   }
 }
 
@@ -176,4 +176,116 @@ class NodePathLookupTest extends Node {
     // A string path still resolves through the literal overloads.
     let byString: Node | null = this.get_node('Whatever/Deep');
   }
+}
+
+function test_native_enum_parameters(image: Image, profile: int) {
+  image.compress(Image.COMPRESS_ASTC);
+  image.compress_from_channels(Image.COMPRESS_ASTC, Image.USED_CHANNELS_RGBA);
+  image.compress(
+    Image.COMPRESS_ASTC,
+    Image.COMPRESS_SOURCE_GENERIC,
+    Image.COMPRESS_PROFILE_MAX_COMPRESSION,
+  );
+  image.compress(Image.COMPRESS_ASTC, Image.COMPRESS_SOURCE_GENERIC, profile);
+
+  // @ts-expect-error — ASTCFormat is distinct from CompressProfile
+  image.compress(Image.COMPRESS_ASTC, Image.COMPRESS_SOURCE_GENERIC, Image.ASTC_FORMAT_8x8);
+  // @ts-expect-error — the other compression entry point also takes a profile
+  image.compress_from_channels(Image.COMPRESS_ASTC, Image.USED_CHANNELS_RGBA, Image.ASTC_FORMAT_8x8);
+  new Control().set_h_size_flags(Control.SIZE_FILL | Control.SIZE_EXPAND);
+}
+
+function test_native_enum_properties_and_results(image: Image, control: Control, mask: int) {
+  Input.mouse_mode = Input.MouseMode.MOUSE_MODE_VISIBLE;
+  Input.set_mouse_mode(Input.get_mouse_mode());
+  image.convert(image.get_format());
+  control.size_flags_horizontal = mask;
+  control.set_h_size_flags(mask);
+
+  // @ts-expect-error — a cursor shape is not a mouse mode
+  Input.mouse_mode = Input.CURSOR_ARROW;
+  // @ts-expect-error — implicit setters take the property's enum
+  Input.set_mouse_mode(Input.CURSOR_ARROW);
+  // @ts-expect-error — get_current_cursor_shape returns CursorShape
+  Input.set_mouse_mode(Input.get_current_cursor_shape());
+  // @ts-expect-error — property reads retain the enum
+  const shape: Input.CursorShape = Input.mouse_mode;
+  // @ts-expect-error — implicit getters return the property's enum
+  const cursor: Input.CursorShape = Input.get_mouse_mode();
+  // @ts-expect-error — get_format returns Format, not CompressProfile
+  image.compress(Image.COMPRESS_ASTC, Image.COMPRESS_SOURCE_GENERIC, image.get_format());
+}
+
+function test_scene_result_enum(tree: SceneTree, path: GodotScenePaths) {
+  const result: Error = tree.change_scene_to_file(path);
+  // @ts-expect-error — both overloads return Error, not an arbitrary number
+  const mode: Node.ProcessMode = tree.change_scene_to_file(path);
+  // @ts-expect-error — the fallback for an unknown path has the same result
+  const other: Node.ProcessMode = tree.change_scene_to_file('res://unknown.tscn');
+}
+
+function test_native_readonly_properties(
+  motion: PhysicsCastMotionResult2D,
+  collisions: PhysicsCollideShapeResult2D,
+) {
+  const fraction: float = motion.safe_fraction;
+  // @ts-expect-error — the engine exposes only a getter
+  motion.safe_fraction = fraction;
+  collisions.max_collisions = 2;
+  const vector = Vector2();
+  vector.x = fraction;
+}
+
+function test_native_statics_on_instances(player: AnimationPlayer, image: Image) {
+  player.set_process_callback(player.ANIMATION_PROCESS_PHYSICS);
+  player.set_callback_mode_process(player.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS);
+  image.create_empty(8, 8, false, image.FORMAT_RGBA8);
+
+  // @ts-expect-error — mirroring a constant retains readonly
+  player.ANIMATION_PROCESS_PHYSICS = AnimationPlayer.ANIMATION_PROCESS_IDLE;
+  // @ts-expect-error — the instance keeps the enum's distinct type
+  player.set_process_callback(player.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS);
+  // @ts-expect-error — Godot exposes value-type constants only via the type
+  Vector2().AXIS_X;
+}
+
+function test_native_named_enums(player: AnimationPlayer, control: Control) {
+  const mode = AnimationPlayer.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS;
+  player.set_process_callback(mode);
+  player.set_process_callback(player.ANIMATION_PROCESS_IDLE);
+  player.set_process_callback(AnimationPlayer.ANIMATION_PROCESS_PHYSICS);
+  player.set_callback_mode_process(
+    AnimationPlayer.AnimationCallbackModeProcess.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS,
+  );
+
+  Input.set_mouse_mode(Input.MouseMode.MOUSE_MODE_VISIBLE);
+  const axis: int = Vector2.Axis.AXIS_X;
+  control.set_h_size_flags(Control.SizeFlags.SIZE_FILL | Control.SizeFlags.SIZE_EXPAND);
+
+  // @ts-expect-error — a member of another engine enum is still a different type
+  player.set_process_callback(AnimationMixer.AnimationCallbackModeProcess.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS);
+
+  const animationMode: Animation.LoopMode = Animation.LoopMode.LOOP_LINEAR;
+  const spriteFramesMode: SpriteFrames.LoopMode = SpriteFrames.LoopMode.LOOP_LINEAR;
+  // @ts-expect-error — the two LoopMode enums have different owners
+  const wrongMode: Animation.LoopMode = spriteFramesMode;
+
+  // @ts-expect-error — the enum name is a qualifier for a member
+  const group = AnimationPlayer.AnimationProcessCallback;
+  // @ts-expect-error — named enum access through a plain instance can fail in Godot
+  player.AnimationProcessCallback.ANIMATION_PROCESS_IDLE;
+  // @ts-expect-error — built-in value instances expose no static enum groups
+  Vector2().Axis.AXIS_X;
+}
+
+declare class NativeClassWithoutEnumQualifiers {
+  static readonly LIMIT: 3;
+}
+
+function test_native_static_props_without_enum_qualifiers(
+  statics: _GDGetClassStaticProps<typeof NativeClassWithoutEnumQualifiers>,
+) {
+  const limit: 3 = statics.LIMIT;
+  // @ts-expect-error — the constructor's prototype is not an instance static
+  statics.prototype;
 }

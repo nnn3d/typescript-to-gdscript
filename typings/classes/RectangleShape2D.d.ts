@@ -8,3 +8,8 @@ declare class RectangleShape2D extends Shape2D {
   set_size(value: Vector2 | Vector2i): void;
   get_size(): Vector2;
 }
+
+declare namespace RectangleShape2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

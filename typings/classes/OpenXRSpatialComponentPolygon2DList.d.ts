@@ -8,3 +8,7 @@ declare class OpenXRSpatialComponentPolygon2DList extends OpenXRSpatialComponent
   /** Returns the polygon vertices for the entity at this `index`. */
   get_vertices(snapshot: RID, index: int): PackedVector2Array;
 }
+
+declare namespace OpenXRSpatialComponentPolygon2DList {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

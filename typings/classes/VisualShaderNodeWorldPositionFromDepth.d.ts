@@ -6,3 +6,9 @@
  */
 declare class VisualShaderNodeWorldPositionFromDepth extends VisualShaderNode {
 }
+
+declare namespace VisualShaderNodeWorldPositionFromDepth {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

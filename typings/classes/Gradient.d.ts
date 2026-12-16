@@ -12,9 +12,9 @@ declare class Gradient extends Resource {
    * The color space used to interpolate between points of the gradient. It does not affect the returned colors, which will always use nonlinear sRGB encoding.
    * **Note:** This setting has no effect when {@link interpolation_mode} is set to {@link GRADIENT_INTERPOLATE_CONSTANT}.
    */
-  interpolation_color_space: int;
+  interpolation_color_space: _GDNativeEnums.Gradient.ColorSpace;
   /** The algorithm used to interpolate between points of the gradient. */
-  interpolation_mode: int;
+  interpolation_mode: _GDNativeEnums.Gradient.InterpolationMode;
   /**
    * Gradient's offsets as a {@link PackedFloat32Array}.
    * **Note:** Setting this property updates all offsets at once. To update any offset individually use {@link set_offset}.
@@ -22,10 +22,10 @@ declare class Gradient extends Resource {
   offsets: PackedFloat32Array;
   set_colors(value: PackedColorArray | Array<unknown>): void;
   get_colors(): PackedColorArray;
-  set_interpolation_color_space(value: int): void;
-  get_interpolation_color_space(): int;
-  set_interpolation_mode(value: int): void;
-  get_interpolation_mode(): int;
+  set_interpolation_color_space(value: _GDNativeEnums.Gradient.ColorSpace): void;
+  get_interpolation_color_space(): _GDNativeEnums.Gradient.ColorSpace;
+  set_interpolation_mode(value: _GDNativeEnums.Gradient.InterpolationMode): void;
+  get_interpolation_mode(): _GDNativeEnums.Gradient.InterpolationMode;
   set_offsets(value: PackedFloat32Array | Array<unknown>): void;
   get_offsets(): PackedFloat32Array;
 
@@ -55,20 +55,45 @@ declare class Gradient extends Resource {
 
   // enum InterpolationMode
   /** Linear interpolation. */
-  static readonly GRADIENT_INTERPOLATE_LINEAR: int;
+  static readonly GRADIENT_INTERPOLATE_LINEAR: _GDNativeEnums.Gradient.InterpolationMode;
   /**
    * Constant interpolation, color changes abruptly at each point and stays uniform between. This might cause visible aliasing when used for a gradient texture in some cases.
    */
-  static readonly GRADIENT_INTERPOLATE_CONSTANT: int;
+  static readonly GRADIENT_INTERPOLATE_CONSTANT: _GDNativeEnums.Gradient.InterpolationMode;
   /** Cubic interpolation. */
-  static readonly GRADIENT_INTERPOLATE_CUBIC: int;
+  static readonly GRADIENT_INTERPOLATE_CUBIC: _GDNativeEnums.Gradient.InterpolationMode;
   // enum ColorSpace
   /** sRGB color space. */
-  static readonly GRADIENT_COLOR_SPACE_SRGB: int;
+  static readonly GRADIENT_COLOR_SPACE_SRGB: _GDNativeEnums.Gradient.ColorSpace;
   /** Linear sRGB color space. */
-  static readonly GRADIENT_COLOR_SPACE_LINEAR_SRGB: int;
+  static readonly GRADIENT_COLOR_SPACE_LINEAR_SRGB: _GDNativeEnums.Gradient.ColorSpace;
   /**
    * Oklab (https://bottosson.github.io/posts/oklab/) color space. This color space provides a smooth and uniform-looking transition between colors.
    */
-  static readonly GRADIENT_COLOR_SPACE_OKLAB: int;
+  static readonly GRADIENT_COLOR_SPACE_OKLAB: _GDNativeEnums.Gradient.ColorSpace;
+  static readonly InterpolationMode: typeof _GDNativeEnums.Gradient.InterpolationMode;
+  static readonly ColorSpace: typeof _GDNativeEnums.Gradient.ColorSpace;
+  static readonly [__native_enum_qualifiers]: Record<"InterpolationMode" | "ColorSpace" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface Gradient extends _GDGetClassStaticProps<typeof Gradient> {}
+
+declare namespace Gradient {
+  export type InterpolationMode = _GDNativeEnums.Gradient.InterpolationMode;
+  export type ColorSpace = _GDNativeEnums.Gradient.ColorSpace;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.Gradient {
+  const enum InterpolationMode {
+    GRADIENT_INTERPOLATE_LINEAR = 0,
+    GRADIENT_INTERPOLATE_CONSTANT = 1,
+    GRADIENT_INTERPOLATE_CUBIC = 2,
+  }
+  const enum ColorSpace {
+    GRADIENT_COLOR_SPACE_SRGB = 0,
+    GRADIENT_COLOR_SPACE_LINEAR_SRGB = 1,
+    GRADIENT_COLOR_SPACE_OKLAB = 2,
+  }
 }

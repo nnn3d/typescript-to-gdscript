@@ -10,3 +10,10 @@ declare class VisualShaderNodeTexture3D extends VisualShaderNodeSample3D {
   set_texture(value: Texture3D | null): void;
   get_texture(): Texture3D | null;
 }
+
+declare namespace VisualShaderNodeTexture3D {
+  export type Source = _GDNativeEnums.VisualShaderNodeSample3D.Source;
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

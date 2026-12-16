@@ -39,3 +39,7 @@ declare class EditorDebuggerSession extends RefCounted {
   /** Emitted when a remote instance is detached from this session (i.e. the session becomes inactive). */
   stopped: Signal<[]>;
 }
+
+declare namespace EditorDebuggerSession {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

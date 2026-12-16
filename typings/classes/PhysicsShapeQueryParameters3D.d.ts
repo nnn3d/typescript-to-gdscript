@@ -49,3 +49,7 @@ declare class PhysicsShapeQueryParameters3D extends RefCounted {
   set_transform(value: Transform3D | Projection): void;
   get_transform(): Transform3D;
 }
+
+declare namespace PhysicsShapeQueryParameters3D {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

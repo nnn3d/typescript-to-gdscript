@@ -2,7 +2,7 @@
 
 import type { Armory as ScriptClass } from "../Armory";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 type ScriptTree = _GDGetInterfaceTree<__ArmoryGd__Trees>;
 type ScriptPaths = _GDGetTreePaths<ScriptTree>;

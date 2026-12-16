@@ -45,7 +45,9 @@ declare interface PackedStringArray {
   is_empty(): boolean;
   /** Appends a string element at end of the array. */
   push_back(value: string | NodePath): boolean;
-  /** Removes an element from the array by index. */
+  /**
+   * Removes an element from the array by index. If `index` is out-of-bounds or negative, this method fails.
+   */
   remove_at(index: int): void;
   /**
    * Sets the size of the array. If the array is grown, reserves elements at the end of the array. If the array is shrunk, truncates the array to the new size. Calling {@link resize} once and assigning the new values is faster than adding new elements one by one.

@@ -16,12 +16,15 @@ declare class Script extends Resource {
   get_base_script(): Script | null;
   /**
    * Returns the class name associated with the script, if there is one. Returns an empty string otherwise.
-   * To give the script a global name, you can use the `class_name` keyword in GDScript and the `{@link GlobalClass}` attribute in C#.
+   * To give the script a global name, you can use the `class_name` keyword in GDScript and the `[GlobalClass]` attribute in C#.
    */
   get_global_name(): string;
   /** Returns the script's base type. */
   get_instance_base_type(): string;
-  /** Returns the default value of the specified property. */
+  /**
+   * Returns the default value of the specified property.
+   * **Note:** In GDScript and C#, this method returns `null` outside of editor builds.
+   */
   get_property_default_value(property: string): unknown;
   /**
    * Returns a {@link Dictionary} mapping method names to their RPC configuration defined by this script.
@@ -62,5 +65,10 @@ declare class Script extends Resource {
   /** Returns `true` if the script is a tool script. A tool script can run in the editor. */
   is_tool(): boolean;
   /** Reloads the script's class implementation. Returns an error code. */
-  reload(keep_state?: boolean): int;
+  reload(keep_state?: boolean): Error;
+}
+
+declare namespace Script {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

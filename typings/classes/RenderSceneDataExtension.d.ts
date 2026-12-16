@@ -18,3 +18,7 @@ declare class RenderSceneDataExtension extends RenderSceneData {
   /** Implement this in GDExtension to return the view {@link Projection} for the given `view`. */
   _get_view_projection(view: int): Projection;
 }
+
+declare namespace RenderSceneDataExtension {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

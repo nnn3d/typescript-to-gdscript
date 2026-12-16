@@ -8,3 +8,9 @@ declare class VisualShaderNodeCurveXYZTexture extends VisualShaderNodeResizableB
   set_texture(value: CurveXYZTexture | null): void;
   get_texture(): CurveXYZTexture | null;
 }
+
+declare namespace VisualShaderNodeCurveXYZTexture {
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

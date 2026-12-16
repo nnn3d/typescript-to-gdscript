@@ -8,3 +8,8 @@ declare class InputEventPanGesture extends InputEventGesture {
   set_delta(value: Vector2 | Vector2i): void;
   get_delta(): Vector2;
 }
+
+declare namespace InputEventPanGesture {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

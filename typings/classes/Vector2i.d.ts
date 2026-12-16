@@ -140,9 +140,10 @@ declare interface Vector2iConstructor {
 
   // enum Axis
   /** Enumerated value for the X axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_X: int;
+  readonly AXIS_X: _GDNativeEnums.Vector2i.Axis;
   /** Enumerated value for the Y axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Y: int;
+  readonly AXIS_Y: _GDNativeEnums.Vector2i.Axis;
+  readonly Axis: typeof _GDNativeEnums.Vector2i.Axis;
 
   /** Zero vector, a vector with all components set to `0`. */
   readonly ZERO: Vector2i;
@@ -166,3 +167,14 @@ declare interface Vector2iConstructor {
   readonly DOWN: Vector2i;
 }
 declare const Vector2i: Vector2iConstructor;
+
+declare namespace Vector2i {
+  export type Axis = _GDNativeEnums.Vector2i.Axis;
+}
+
+declare namespace _GDNativeEnums.Vector2i {
+  const enum Axis {
+    AXIS_X = 0,
+    AXIS_Y = 1,
+  }
+}

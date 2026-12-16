@@ -14,7 +14,7 @@ declare class ShapeCast2D extends Node2D {
   /**
    * Returns the complete collision information from the collision sweep. The data returned is the same as in the {@link PhysicsDirectSpaceState2D.get_rest_info} method.
    */
-  collision_result: Array<unknown>;
+  readonly collision_result: Array<unknown>;
   /** If `true`, collisions will be reported. */
   enabled: boolean;
   /** If `true`, the parent node will be excluded from collision detection. */
@@ -104,4 +104,19 @@ declare class ShapeCast2D extends Node2D {
    * Based on `value`, enables or disables the specified layer in the {@link collision_mask}, given a `layer_number` between 1 and 32.
    */
   set_collision_mask_value(layer_number: int, value: boolean): void;
+}
+
+declare namespace ShapeCast2D {
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

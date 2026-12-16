@@ -5,7 +5,7 @@
 declare class SkeletonProfile extends Resource {
   /**
    * The amount of bones in retargeting section's {@link BoneMap} editor. For example, {@link SkeletonProfileHumanoid} has 56 bones.
-   * The size of elements in {@link BoneMap} updates when changing this property in it's assigned {@link SkeletonProfile}.
+   * The size of elements in {@link BoneMap} updates when changing this property in its assigned {@link SkeletonProfile}.
    */
   bone_size: int;
   /**
@@ -57,7 +57,7 @@ declare class SkeletonProfile extends Resource {
   /** Returns the reference pose transform for bone `bone_idx`. */
   get_reference_pose(bone_idx: int): Transform3D;
   /** Returns the tail direction of the bone at `bone_idx`. */
-  get_tail_direction(bone_idx: int): int;
+  get_tail_direction(bone_idx: int): _GDNativeEnums.SkeletonProfile.TailDirection;
   /**
    * Returns the texture of the group at `group_idx` that will be the drawing group background image in the {@link BoneMap} editor.
    */
@@ -97,7 +97,7 @@ declare class SkeletonProfile extends Resource {
    * Sets the tail direction of the bone at `bone_idx`.
    * **Note:** This only specifies the method of calculation. The actual coordinates required should be stored in an external skeleton, so the calculation itself needs to be done externally.
    */
-  set_tail_direction(bone_idx: int, tail_direction: int): void;
+  set_tail_direction(bone_idx: int, tail_direction: _GDNativeEnums.SkeletonProfile.TailDirection): void;
   /**
    * Sets the texture of the group at `group_idx` that will be the drawing group background image in the {@link BoneMap} editor.
    */
@@ -111,9 +111,27 @@ declare class SkeletonProfile extends Resource {
 
   // enum TailDirection
   /** Direction to the average coordinates of bone children. */
-  static readonly TAIL_DIRECTION_AVERAGE_CHILDREN: int;
+  static readonly TAIL_DIRECTION_AVERAGE_CHILDREN: _GDNativeEnums.SkeletonProfile.TailDirection;
   /** Direction to the coordinates of specified bone child. */
-  static readonly TAIL_DIRECTION_SPECIFIC_CHILD: int;
+  static readonly TAIL_DIRECTION_SPECIFIC_CHILD: _GDNativeEnums.SkeletonProfile.TailDirection;
   /** Direction is not calculated. */
-  static readonly TAIL_DIRECTION_END: int;
+  static readonly TAIL_DIRECTION_END: _GDNativeEnums.SkeletonProfile.TailDirection;
+  static readonly TailDirection: typeof _GDNativeEnums.SkeletonProfile.TailDirection;
+  static readonly [__native_enum_qualifiers]: Record<"TailDirection" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface SkeletonProfile extends _GDGetClassStaticProps<typeof SkeletonProfile> {}
+
+declare namespace SkeletonProfile {
+  export type TailDirection = _GDNativeEnums.SkeletonProfile.TailDirection;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.SkeletonProfile {
+  const enum TailDirection {
+    TAIL_DIRECTION_AVERAGE_CHILDREN = 0,
+    TAIL_DIRECTION_SPECIFIC_CHILD = 1,
+    TAIL_DIRECTION_END = 2,
+  }
 }

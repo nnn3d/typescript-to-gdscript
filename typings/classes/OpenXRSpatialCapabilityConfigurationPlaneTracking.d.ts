@@ -21,3 +21,7 @@ declare class OpenXRSpatialCapabilityConfigurationPlaneTracking extends OpenXRSp
    */
   supports_polygons(): boolean;
 }
+
+declare namespace OpenXRSpatialCapabilityConfigurationPlaneTracking {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

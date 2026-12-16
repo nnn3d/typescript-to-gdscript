@@ -98,23 +98,28 @@ declare class StyleBoxFlat extends StyleBox {
   get_skew(): Vector2;
 
   /** Returns the specified {@link Side}'s border width. */
-  get_border_width(margin: int): int;
+  get_border_width(margin: Side): int;
   /** Returns the smallest border width out of all four borders. */
   get_border_width_min(): int;
   /** Returns the given `corner`'s radius. */
-  get_corner_radius(corner: int): int;
+  get_corner_radius(corner: Corner): int;
   /** Returns the size of the specified {@link Side}'s expand margin. */
-  get_expand_margin(margin: int): float;
+  get_expand_margin(margin: Side): float;
   /** Sets the specified {@link Side}'s border width to `width` pixels. */
-  set_border_width(margin: int, width: int): void;
+  set_border_width(margin: Side, width: int): void;
   /** Sets the border width to `width` pixels for all sides. */
   set_border_width_all(width: int): void;
   /** Sets the corner radius to `radius` pixels for the given `corner`. */
-  set_corner_radius(corner: int, radius: int): void;
+  set_corner_radius(corner: Corner, radius: int): void;
   /** Sets the corner radius to `radius` pixels for all corners. */
   set_corner_radius_all(radius: int): void;
   /** Sets the expand margin to `size` pixels for the specified {@link Side}. */
-  set_expand_margin(margin: int, size: float): void;
+  set_expand_margin(margin: Side, size: float): void;
   /** Sets the expand margin to `size` pixels for all sides. */
   set_expand_margin_all(size: float): void;
+}
+
+declare namespace StyleBoxFlat {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

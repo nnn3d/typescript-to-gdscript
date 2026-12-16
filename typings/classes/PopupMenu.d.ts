@@ -5,8 +5,8 @@
 declare class PopupMenu extends Popup {
   /** If `true`, allows navigating {@link PopupMenu} with letter keys. */
   allow_search: boolean;
-  canvas_item_default_texture_filter: int;
-  canvas_item_default_texture_repeat: int;
+  canvas_item_default_texture_filter: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
+  canvas_item_default_texture_repeat: _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
   /** If `true`, hides the {@link PopupMenu} when a checkbox or radio button is selected. */
   hide_on_checkable_item_selection: boolean;
   /** If `true`, hides the {@link PopupMenu} when an item is selected. */
@@ -40,6 +40,11 @@ declare class PopupMenu extends Popup {
    * **Note:** `index` is a value in the `0 .. item_count - 1` range.
    */
   'item_{index}/id': int;
+  /**
+   * If `true`, the item at `index` is in an indeterminate state.
+   * **Note:** `index` is a value in the `0 .. item_count - 1` range.
+   */
+  'item_{index}/indeterminate': boolean;
   /**
    * If `true`, the item at `index` is a separator.
    * **Note:** `index` is a value in the `0 .. item_count - 1` range.
@@ -85,7 +90,7 @@ declare class PopupMenu extends Popup {
   /**
    * If set to one of the values of {@link NativeMenu.SystemMenus}, this {@link PopupMenu} is bound to the special system menu. Only one {@link PopupMenu} can be bound to each special menu at a time.
    */
-  system_menu_id: int;
+  system_menu_id: _GDNativeEnums.NativeMenu.SystemMenus;
   transparent: boolean;
   transparent_bg: boolean;
   set_allow_search(value: boolean): void;
@@ -114,8 +119,8 @@ declare class PopupMenu extends Popup {
   get_shrink_width(): boolean;
   set_submenu_popup_delay(value: float): void;
   get_submenu_popup_delay(): float;
-  set_system_menu(value: int): void;
-  get_system_menu(): int;
+  set_system_menu(value: _GDNativeEnums.NativeMenu.SystemMenus): void;
+  get_system_menu(): _GDNativeEnums.NativeMenu.SystemMenus;
 
   /**
    * Checks the provided `event` against the {@link PopupMenu}'s shortcuts and accelerators, and activates the first item with matching events. If `for_global_only` is `true`, only shortcuts and accelerators with `global` set to `true` will be called.
@@ -128,7 +133,7 @@ declare class PopupMenu extends Popup {
    * An `id` can optionally be provided, as well as an accelerator (`accel`). If no `id` is provided, one will be created from the index. If no `accel` is provided, then the default value of 0 (corresponding to {@link @GlobalScope.KEY_NONE}) will be assigned to the item (which means it won't have any accelerator). See {@link get_item_accelerator} for more info on accelerators.
    * **Note:** Checkable items just display a checkmark, but don't have any built-in checking behavior and must be checked/unchecked manually. See {@link set_item_checked} for more info on how to control it.
    */
-  add_check_item(label: string | NodePath, id?: int, accel?: int): void;
+  add_check_item(label: string | NodePath, id?: int, accel?: Key): void;
   /**
    * Adds a new checkable item and assigns the specified {@link Shortcut} to it. Sets the label of the checkbox to the {@link Shortcut}'s name.
    * An `id` can optionally be provided. If no `id` is provided, one will be created from the index.
@@ -140,7 +145,7 @@ declare class PopupMenu extends Popup {
    * An `id` can optionally be provided, as well as an accelerator (`accel`). If no `id` is provided, one will be created from the index. If no `accel` is provided, then the default value of 0 (corresponding to {@link @GlobalScope.KEY_NONE}) will be assigned to the item (which means it won't have any accelerator). See {@link get_item_accelerator} for more info on accelerators.
    * **Note:** Checkable items just display a checkmark, but don't have any built-in checking behavior and must be checked/unchecked manually. See {@link set_item_checked} for more info on how to control it.
    */
-  add_icon_check_item(texture: Texture2D, label: string | NodePath, id?: int, accel?: int): void;
+  add_icon_check_item(texture: Texture2D, label: string | NodePath, id?: int, accel?: Key): void;
   /**
    * Adds a new checkable item and assigns the specified {@link Shortcut} and icon `texture` to it. Sets the label of the checkbox to the {@link Shortcut}'s name.
    * An `id` can optionally be provided. If no `id` is provided, one will be created from the index.
@@ -151,9 +156,9 @@ declare class PopupMenu extends Popup {
    * Adds a new item with text `label` and icon `texture`.
    * An `id` can optionally be provided, as well as an accelerator (`accel`). If no `id` is provided, one will be created from the index. If no `accel` is provided, then the default value of 0 (corresponding to {@link @GlobalScope.KEY_NONE}) will be assigned to the item (which means it won't have any accelerator). See {@link get_item_accelerator} for more info on accelerators.
    */
-  add_icon_item(texture: Texture2D, label: string | NodePath, id?: int, accel?: int): void;
+  add_icon_item(texture: Texture2D, label: string | NodePath, id?: int, accel?: Key): void;
   /** Same as {@link add_icon_check_item}, but uses a radio check button. */
-  add_icon_radio_check_item(texture: Texture2D, label: string | NodePath, id?: int, accel?: int): void;
+  add_icon_radio_check_item(texture: Texture2D, label: string | NodePath, id?: int, accel?: Key): void;
   /** Same as {@link add_icon_check_shortcut}, but uses a radio check button. */
   add_icon_radio_check_shortcut(texture: Texture2D, shortcut: Shortcut, id?: int, global?: boolean): void;
   /**
@@ -167,20 +172,20 @@ declare class PopupMenu extends Popup {
    * An `id` can optionally be provided, as well as an accelerator (`accel`). If no `id` is provided, one will be created from the index. If no `accel` is provided, then the default value of 0 (corresponding to {@link @GlobalScope.KEY_NONE}) will be assigned to the item (which means it won't have any accelerator). See {@link get_item_accelerator} for more info on accelerators.
    * **Note:** The provided `id` is used only in {@link id_pressed} and {@link id_focused} signals. It's not related to the `index` arguments in e.g. {@link set_item_checked}.
    */
-  add_item(label: string | NodePath, id?: int, accel?: int): void;
+  add_item(label: string | NodePath, id?: int, accel?: Key): void;
   /**
    * Adds a new multistate item with text `label`.
    * Contrarily to normal binary items, multistate items can have more than two states, as defined by `max_states`. The default value is defined by `default_state`.
    * An `id` can optionally be provided, as well as an accelerator (`accel`). If no `id` is provided, one will be created from the index. If no `accel` is provided, then the default value of 0 (corresponding to {@link @GlobalScope.KEY_NONE}) will be assigned to the item (which means it won't have any accelerator). See {@link get_item_accelerator} for more info on accelerators.
    * **Note:** Multistate items don't update their state automatically and must be done manually. See {@link toggle_item_multistate}, {@link set_item_multistate} and {@link get_item_multistate} for more info on how to control it.
    */
-  add_multistate_item(label: string | NodePath, max_states: int, default_state?: int, id?: int, accel?: int): void;
+  add_multistate_item(label: string | NodePath, max_states: int, default_state?: int, id?: int, accel?: Key): void;
   /**
    * Adds a new radio check button with text `label`.
    * An `id` can optionally be provided, as well as an accelerator (`accel`). If no `id` is provided, one will be created from the index. If no `accel` is provided, then the default value of 0 (corresponding to {@link @GlobalScope.KEY_NONE}) will be assigned to the item (which means it won't have any accelerator). See {@link get_item_accelerator} for more info on accelerators.
    * **Note:** Checkable items just display a checkmark, but don't have any built-in checking behavior and must be checked/unchecked manually. See {@link set_item_checked} for more info on how to control it.
    */
-  add_radio_check_item(label: string | NodePath, id?: int, accel?: int): void;
+  add_radio_check_item(label: string | NodePath, id?: int, accel?: Key): void;
   /**
    * Adds a new radio check button and assigns a {@link Shortcut} to it. Sets the label of the checkbox to the {@link Shortcut}'s name.
    * An `id` can optionally be provided. If no `id` is provided, one will be created from the index.
@@ -218,9 +223,9 @@ declare class PopupMenu extends Popup {
   /**
    * Returns the accelerator of the item at the given `index`. An accelerator is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The return value is an integer which is generally a combination of {@link KeyModifierMask}s and {@link Key}s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`). If no accelerator is defined for the specified `index`, {@link get_item_accelerator} returns `0` (corresponding to {@link @GlobalScope.KEY_NONE}).
    */
-  get_item_accelerator(index: int): int;
+  get_item_accelerator(index: int): Key;
   /** Returns the auto translate mode of the item at the given `index`. */
-  get_item_auto_translate_mode(index: int): int;
+  get_item_auto_translate_mode(index: int): _GDNativeEnums.Node.AutoTranslateMode;
   /** Returns the icon of the item at the given `index`. */
   get_item_icon(index: int): Texture2D | null;
   /** Returns the maximum allowed width of the icon for the item at the given `index`. */
@@ -258,7 +263,7 @@ declare class PopupMenu extends Popup {
   /** Returns the text of the item at the given `index`. */
   get_item_text(index: int): string;
   /** Returns item's text base writing direction. */
-  get_item_text_direction(index: int): int;
+  get_item_text_direction(index: int): _GDNativeEnums.Control.TextDirection;
   /** Returns the tooltip associated with the item at the given `index`. */
   get_item_tooltip(index: int): string;
   /**
@@ -273,6 +278,12 @@ declare class PopupMenu extends Popup {
    * See {@link set_item_disabled} for more info on how to disable an item.
    */
   is_item_disabled(index: int): boolean;
+  /**
+   * Returns `true` if the item at the given `index` is in an indeterminate state. This only applies to checkable items and is represented visually by a horizontal line instead of a checkmark or radio button.
+   * See {@link set_item_indeterminate} for more info on how to set an item as indeterminate.
+   * **Note:** Indeterminate items just display a horizontal line, but don't have any built-in behavior and must be set as indeterminate manually.
+   */
+  is_item_indeterminate(index: int): boolean;
   /**
    * Returns `true` if the item at the given `index` has radio button-style checkability.
    * **Note:** This is purely cosmetic; you must add the logic for checking/unchecking items in radio groups.
@@ -303,7 +314,7 @@ declare class PopupMenu extends Popup {
   /**
    * Sets the accelerator of the item at the given `index`. An accelerator is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. `accel` is generally a combination of {@link KeyModifierMask}s and {@link Key}s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
    */
-  set_item_accelerator(index: int, accel: int): void;
+  set_item_accelerator(index: int, accel: Key): void;
   /**
    * Sets whether the item at the given `index` has a checkbox. If `false`, sets the type of the item to plain text.
    * **Note:** Checkable items just display a checkmark, but don't have any built-in checking behavior and must be checked/unchecked manually.
@@ -321,7 +332,7 @@ declare class PopupMenu extends Popup {
    * Sets the auto translate mode of the item at the given `index`.
    * Items use {@link Node.AUTO_TRANSLATE_MODE_INHERIT} by default, which uses the same auto translate mode as the {@link PopupMenu} itself.
    */
-  set_item_auto_translate_mode(index: int, mode: int): void;
+  set_item_auto_translate_mode(index: int, mode: _GDNativeEnums.Node.AutoTranslateMode): void;
   /** Sets the checkstate status of the item at the given `index`. */
   set_item_checked(index: int, checked: boolean): void;
   /**
@@ -343,6 +354,11 @@ declare class PopupMenu extends Popup {
   set_item_id(index: int, id: int): void;
   /** Sets the horizontal offset of the item at the given `index`. */
   set_item_indent(index: int, indent: int): void;
+  /**
+   * Sets the indeterminate status of the item at the given `index`. This only applies to checkable items and is represented visually by a horizontal line instead of a checkmark or radio button.
+   * **Note:** Indeterminate items just display a horizontal line, but don't have any built-in behavior and must be set as indeterminate manually.
+   */
+  set_item_indeterminate(index: int, indeterminate: boolean): void;
   /**
    * Changes the index of the item at index `index` to be at index `target_index`. This can be used to move an item above other items. The moved item will keep the same ID, even if it was generated from the original index.
    * **Note:** The indices of any items between index `index` and index `target_index` will be shifted by one.
@@ -375,7 +391,7 @@ declare class PopupMenu extends Popup {
   /** Sets the text of the item at the given `index`. */
   set_item_text(index: int, text: string | NodePath): void;
   /** Sets item's text base writing direction. */
-  set_item_text_direction(index: int, direction: int): void;
+  set_item_text_direction(index: int, direction: _GDNativeEnums.Control.TextDirection): void;
   /** Sets the {@link String} tooltip of the item at the given `index`. */
   set_item_tooltip(index: int, tooltip: string | NodePath): void;
   /** Toggles the check state of the item at the given `index`. */
@@ -398,4 +414,36 @@ declare class PopupMenu extends Popup {
   index_pressed: Signal<[int]>;
   /** Emitted when any item is added, modified or removed. */
   menu_changed: Signal<[]>;
+}
+
+declare namespace PopupMenu {
+  export type Mode = _GDNativeEnums.Window.Mode;
+  export type Flags = _GDNativeEnums.Window.Flags;
+  export type ContentScaleMode = _GDNativeEnums.Window.ContentScaleMode;
+  export type ContentScaleAspect = _GDNativeEnums.Window.ContentScaleAspect;
+  export type ContentScaleStretch = _GDNativeEnums.Window.ContentScaleStretch;
+  export type LayoutDirection = _GDNativeEnums.Window.LayoutDirection;
+  export type WindowInitialPosition = _GDNativeEnums.Window.WindowInitialPosition;
+  export type PositionalShadowAtlasQuadrantSubdiv = _GDNativeEnums.Viewport.PositionalShadowAtlasQuadrantSubdiv;
+  export type Scaling3DMode = _GDNativeEnums.Viewport.Scaling3DMode;
+  export type MSAA = _GDNativeEnums.Viewport.MSAA;
+  export type AnisotropicFiltering = _GDNativeEnums.Viewport.AnisotropicFiltering;
+  export type ScreenSpaceAA = _GDNativeEnums.Viewport.ScreenSpaceAA;
+  export type RenderInfo = _GDNativeEnums.Viewport.RenderInfo;
+  export type RenderInfoType = _GDNativeEnums.Viewport.RenderInfoType;
+  export type DebugDraw = _GDNativeEnums.Viewport.DebugDraw;
+  export type DefaultCanvasItemTextureFilter = _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
+  export type DefaultCanvasItemTextureRepeat = _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
+  export type SDFOversize = _GDNativeEnums.Viewport.SDFOversize;
+  export type SDFScale = _GDNativeEnums.Viewport.SDFScale;
+  export type VRSMode = _GDNativeEnums.Viewport.VRSMode;
+  export type VRSUpdateMode = _GDNativeEnums.Viewport.VRSUpdateMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

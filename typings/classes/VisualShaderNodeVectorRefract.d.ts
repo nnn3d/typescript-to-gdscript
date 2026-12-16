@@ -6,3 +6,10 @@
  */
 declare class VisualShaderNodeVectorRefract extends VisualShaderNodeVectorBase {
 }
+
+declare namespace VisualShaderNodeVectorRefract {
+  export type OpType = _GDNativeEnums.VisualShaderNodeVectorBase.OpType;
+  export type PortType = _GDNativeEnums.VisualShaderNode.PortType;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

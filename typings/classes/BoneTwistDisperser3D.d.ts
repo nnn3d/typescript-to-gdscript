@@ -20,13 +20,13 @@ declare class BoneTwistDisperser3D extends SkeletonModifier3D {
   /** Returns the damping curve when {@link get_disperse_mode} is {@link DISPERSE_MODE_CUSTOM}. */
   get_damping_curve(index: int): Curve | null;
   /** Returns whether to use automatic amount assignment or to allow manual assignment. */
-  get_disperse_mode(index: int): int;
+  get_disperse_mode(index: int): _GDNativeEnums.BoneTwistDisperser3D.DisperseMode;
   /** Returns the end bone index of the bone chain. */
   get_end_bone(index: int): int;
   /**
    * Returns the tail direction of the end bone of the bone chain when {@link is_end_bone_extended} is `true`.
    */
-  get_end_bone_direction(index: int): int;
+  get_end_bone_direction(index: int): _GDNativeEnums.SkeletonModifier3D.BoneDirection;
   /** Returns the end bone name of the bone chain. */
   get_end_bone_name(index: int): string;
   /** Returns the bone index at `joint` in the bone chain's joint list. */
@@ -70,11 +70,11 @@ declare class BoneTwistDisperser3D extends SkeletonModifier3D {
   /** Sets the damping curve when {@link get_disperse_mode} is {@link DISPERSE_MODE_CUSTOM}. */
   set_damping_curve(index: int, curve: Curve): void;
   /** Sets whether to use automatic amount assignment or to allow manual assignment. */
-  set_disperse_mode(index: int, disperse_mode: int): void;
+  set_disperse_mode(index: int, disperse_mode: _GDNativeEnums.BoneTwistDisperser3D.DisperseMode): void;
   /** Sets the end bone index of the bone chain. */
   set_end_bone(index: int, bone: int): void;
   /** Sets the end bone tail direction of the bone chain when {@link is_end_bone_extended} is `true`. */
-  set_end_bone_direction(index: int, bone_direction: int): void;
+  set_end_bone_direction(index: int, bone_direction: _GDNativeEnums.SkeletonModifier3D.BoneDirection): void;
   /**
    * Sets the end bone name of the bone chain.
    * **Note:** The end bone must be a child of the root bone.
@@ -113,14 +113,43 @@ declare class BoneTwistDisperser3D extends SkeletonModifier3D {
   /**
    * Assign amounts so that they monotonically increase from `0.0` to `1.0`, ensuring all weights are equal. For example, with five joints, the amounts would be `0.2`, `0.4`, `0.6`, `0.8`, and `1.0` starting from the root bone.
    */
-  static readonly DISPERSE_MODE_EVEN: int;
+  static readonly DISPERSE_MODE_EVEN: _GDNativeEnums.BoneTwistDisperser3D.DisperseMode;
   /**
    * Assign amounts so that they monotonically increase from `0.0` to `1.0`, based on the length of the bones between joint segments. See also {@link set_weight_position}.
    */
-  static readonly DISPERSE_MODE_WEIGHTED: int;
+  static readonly DISPERSE_MODE_WEIGHTED: _GDNativeEnums.BoneTwistDisperser3D.DisperseMode;
   /**
    * You can assign arbitrary amounts to the joint list. See also {@link set_joint_twist_amount}.
    * When {@link is_end_bone_extended} is `false`, a child of the reference bone exists solely to determine the twist axis, so its custom amount has absolutely no effect at all.
    */
-  static readonly DISPERSE_MODE_CUSTOM: int;
+  static readonly DISPERSE_MODE_CUSTOM: _GDNativeEnums.BoneTwistDisperser3D.DisperseMode;
+  static readonly DisperseMode: typeof _GDNativeEnums.BoneTwistDisperser3D.DisperseMode;
+  static readonly [__native_enum_qualifiers]: Record<"DisperseMode" | "BoneAxis" | "BoneDirection" | "SecondaryDirection" | "RotationAxis" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface BoneTwistDisperser3D extends _GDGetClassStaticProps<typeof BoneTwistDisperser3D> {}
+
+declare namespace BoneTwistDisperser3D {
+  export type DisperseMode = _GDNativeEnums.BoneTwistDisperser3D.DisperseMode;
+  export type BoneAxis = _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  export type BoneDirection = _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  export type SecondaryDirection = _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  export type RotationAxis = _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.BoneTwistDisperser3D {
+  const enum DisperseMode {
+    DISPERSE_MODE_EVEN = 0,
+    DISPERSE_MODE_WEIGHTED = 1,
+    DISPERSE_MODE_CUSTOM = 2,
+  }
 }

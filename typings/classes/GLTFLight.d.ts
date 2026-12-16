@@ -54,3 +54,10 @@ declare class GLTFLight extends Resource {
   /** Converts this GLTFLight instance into a Godot {@link Light3D} node. */
   to_node(): Light3D | null;
 }
+
+declare interface GLTFLight extends _GDGetClassStaticProps<typeof GLTFLight> {}
+
+declare namespace GLTFLight {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

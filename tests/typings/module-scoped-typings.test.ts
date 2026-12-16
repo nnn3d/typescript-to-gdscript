@@ -26,6 +26,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { join, resolve } from 'path';
 import { tmpdir } from 'os';
 import { randomBytes } from 'crypto';
+import ts from 'typescript';
 import { generateTypings } from '../../src/typings/scenes.ts';
 
 interface Project {
@@ -161,10 +162,104 @@ describe('Typings: StaticProps augmentation regardless of base class', () => {
 
     // The augmentation must be present so `this.MAX` resolves on
     // instances — even without any of the Node tree-method overloads.
-    expect(dts).toContain('type StaticProps = Omit<typeof ScriptClass');
+    expect(dts).toContain('type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;');
     expect(dts).toMatch(/declare module "[^"]+" \{[\s\S]*interface Bag extends StaticProps/);
     // No Node-specific overloads when the base class isn't a Node.
     expect(dts).not.toContain('get_node<P extends string & ScriptPaths>');
+  });
+
+  it('omits inherited native enum qualifiers and keeps other statics with the same name', () => {
+    const base = project.write('base.ts', `
+      export class Playback extends AnimationPlayer { static readonly LIMIT = 3; }
+    `);
+    const child = project.write('child.ts', `
+      import { Playback } from './base';
+      export class Child extends Playback {
+        configure() {
+          this.set_process_callback(this.ANIMATION_PROCESS_PHYSICS);
+          this.set_callback_mode_process(this.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS);
+          const limit: 3 = this.LIMIT;
+          // @ts-expect-error a native enum group belongs to the class
+          this.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS;
+          // @ts-expect-error so does a group inherited from AnimationMixer
+          this.AnimationCallbackModeProcess.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS;
+          // @ts-expect-error the metadata is class-side as well
+          this[__native_enum_qualifiers];
+        }
+      }
+      export namespace Child {
+        export const DEFAULT_MODE = Child.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS;
+      }
+    `);
+    const bag = project.write('bag.ts', `
+      export class Bag extends RefCounted {
+        static readonly AnimationProcessCallback = {
+          ANIMATION_PROCESS_PHYSICS: 0, ANIMATION_PROCESS_IDLE: 1, ANIMATION_PROCESS_MANUAL: 2,
+        } as const;
+        read(): 0 { return this.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS; }
+      }
+    `);
+    const preloadChild = project.write('preload_child.ts', `
+      export class PreloadChild extends preload('res://base.gd') {
+        configure() {
+          this.set_process_callback(this.ANIMATION_PROCESS_PHYSICS);
+          // @ts-expect-error the preloaded base carries the same metadata
+          this.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS;
+        }
+      }
+    `);
+    const childDts = project.generate(false, 'child');
+    expect(childDts).toContain('type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;');
+    expect(childDts).not.toContain('"AnimationProcessCallback"');
+
+    const sources = [base, child, bag, preloadChild];
+    const declarations = ['_index.d.ts', 'base.gd.d.ts', 'child.gd.d.ts', 'bag.gd.d.ts', 'preload_child.gd.d.ts'];
+    const program = ts.createProgram([
+      ...sources,
+      resolve(__dirname, '../../typings/index.d.ts'),
+      ...declarations.map(file => join(project.outputDir, file)),
+    ], { noLib: true, noEmit: true, strict: true, types: [] });
+    expect(ts.getPreEmitDiagnostics(program).map(d =>
+      ts.flattenDiagnosticMessageText(d.messageText, '\n'),
+    )).toEqual([]);
+  });
+
+  it('reads only the native enum qualifier symbol', () => {
+    const engine = project.write('custom-engine.d.ts', `
+      interface GodotScripts {}
+      interface GodotResources {}
+      declare const details: unique symbol;
+      declare class CustomBase {
+        static readonly [__native_enum_qualifiers]: Record<'Mode', true>;
+        static readonly Mode: { readonly ON: 1 };
+        static readonly MODE_ON: 1;
+        static readonly [details]: Record<'INFO', true>;
+        static readonly INFO: true;
+      }
+    `);
+    const script = project.write('custom.ts', `
+      export class CustomScript extends CustomBase {
+        read() {
+          const flat: 1 = this.MODE_ON;
+          const info: true = this.INFO;
+          const detail: true = this[details].INFO;
+          // @ts-expect-error the native metadata excludes the enum group
+          this.Mode;
+        }
+      }
+    `);
+    project.generate(false, 'custom');
+
+    const program = ts.createProgram([
+      engine, script,
+      resolve(__dirname, '../../typings/index.d.ts'),
+      join(project.outputDir, 'custom.gd.d.ts'),
+    ], {
+      noLib: true, noEmit: true, strict: true, types: [],
+    });
+    expect(ts.getPreEmitDiagnostics(program).map(d =>
+      ts.flattenDiagnosticMessageText(d.messageText, '\n'),
+    )).toEqual([]);
   });
 });
 

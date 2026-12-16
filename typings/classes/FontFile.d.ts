@@ -6,7 +6,7 @@ declare class FontFile extends Font {
   /** If set to `true`, system fonts can be automatically used as fallbacks. */
   allow_system_fallback: boolean;
   /** Font anti-aliasing mode. */
-  antialiasing: int;
+  antialiasing: _GDNativeEnums.TextServer.FontAntialiasing;
   /** Contents of the dynamic font source file. */
   data: PackedByteArray;
   /**
@@ -16,7 +16,7 @@ declare class FontFile extends Font {
   /** Font size, used only for the bitmap fonts. */
   fixed_size: int;
   /** Scaling mode, used only for the bitmap fonts with {@link fixed_size} greater than zero. */
-  fixed_size_scale_mode: int;
+  fixed_size_scale_mode: _GDNativeEnums.TextServer.FixedSizeScaleMode;
   /** Font family name. */
   font_name: string;
   /** Font stretch amount, compared to a normal width. A percentage value between `50%` and `200%`. */
@@ -34,7 +34,7 @@ declare class FontFile extends Font {
   /** If set to `true`, generate mipmaps for the font textures. */
   generate_mipmaps: boolean;
   /** Font hinting mode. Used by dynamic fonts only. */
-  hinting: int;
+  hinting: _GDNativeEnums.TextServer.Hinting;
   /**
    * If set to `true`, when aligning glyphs to the pixel boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no effect if subpixel positioning is enabled.
    */
@@ -60,7 +60,7 @@ declare class FontFile extends Font {
   /** Font OpenType feature set override. */
   opentype_feature_overrides: Dictionary;
   /**
-   * If set to a positive value, overrides the oversampling factor of the viewport this font is used in. See {@link Viewport.oversampling}. This value doesn't override the [code skip-lint]oversampling[/code] parameter of [code skip-lint]draw_*[/code] methods.
+   * If set to a positive value, overrides the oversampling factor of the viewport this font is used in. See {@link Viewport.oversampling}. This value doesn't override the `oversampling` parameter of `draw_*` methods.
    */
   oversampling: float;
   /** Font style name. */
@@ -68,19 +68,19 @@ declare class FontFile extends Font {
   /**
    * Font glyph subpixel positioning mode. Subpixel positioning provides shaper text and better kerning for smaller font sizes, at the cost of higher memory usage and lower font rasterization speed. Use {@link TextServer.SUBPIXEL_POSITIONING_AUTO} to automatically enable it based on the font size.
    */
-  subpixel_positioning: int;
+  subpixel_positioning: _GDNativeEnums.TextServer.SubpixelPositioning;
   set_allow_system_fallback(value: boolean): void;
   is_allow_system_fallback(): boolean;
-  set_antialiasing(value: int): void;
-  get_antialiasing(): int;
+  set_antialiasing(value: _GDNativeEnums.TextServer.FontAntialiasing): void;
+  get_antialiasing(): _GDNativeEnums.TextServer.FontAntialiasing;
   set_data(value: PackedByteArray | Array<unknown>): void;
   get_data(): PackedByteArray;
   set_disable_embedded_bitmaps(value: boolean): void;
   get_disable_embedded_bitmaps(): boolean;
   set_fixed_size(value: int): void;
   get_fixed_size(): int;
-  set_fixed_size_scale_mode(value: int): void;
-  get_fixed_size_scale_mode(): int;
+  set_fixed_size_scale_mode(value: _GDNativeEnums.TextServer.FixedSizeScaleMode): void;
+  get_fixed_size_scale_mode(): _GDNativeEnums.TextServer.FixedSizeScaleMode;
   set_font_name(value: string | NodePath): void;
   set_font_stretch(value: int): void;
   set_font_style(value: int): void;
@@ -89,8 +89,8 @@ declare class FontFile extends Font {
   is_force_autohinter(): boolean;
   set_generate_mipmaps(value: boolean): void;
   get_generate_mipmaps(): boolean;
-  set_hinting(value: int): void;
-  get_hinting(): int;
+  set_hinting(value: _GDNativeEnums.TextServer.Hinting): void;
+  get_hinting(): _GDNativeEnums.TextServer.Hinting;
   set_keep_rounding_remainders(value: boolean): void;
   get_keep_rounding_remainders(): boolean;
   set_modulate_color_glyphs(value: boolean): void;
@@ -106,8 +106,8 @@ declare class FontFile extends Font {
   set_oversampling(value: float): void;
   get_oversampling(): float;
   set_font_style_name(value: string | NodePath): void;
-  set_subpixel_positioning(value: int): void;
-  get_subpixel_positioning(): int;
+  set_subpixel_positioning(value: _GDNativeEnums.TextServer.SubpixelPositioning): void;
+  get_subpixel_positioning(): _GDNativeEnums.TextServer.SubpixelPositioning;
 
   /** Removes all font cache entries. */
   clear_cache(): void;
@@ -148,7 +148,7 @@ declare class FontFile extends Font {
   /** Returns extra baseline offset (as a fraction of font height). */
   get_extra_baseline_offset(cache_index: int): float;
   /** Returns spacing for `spacing` in pixels (not relative to the font size). */
-  get_extra_spacing(cache_index: int, spacing: int): int;
+  get_extra_spacing(cache_index: int, spacing: _GDNativeEnums.TextServer.SpacingType): int;
   /** Returns an active face index in the TrueType / OpenType collection. */
   get_face_index(cache_index: int): int;
   /**
@@ -202,12 +202,12 @@ declare class FontFile extends Font {
    * Loads an AngelCode BMFont (.fnt, .font) bitmap font from file `path`.
    * **Warning:** This method should only be used in the editor or in cases when you need to load external fonts at run-time, such as fonts located at the `user://` directory.
    */
-  load_bitmap_font(path: string | NodePath): int;
+  load_bitmap_font(path: string | NodePath): Error;
   /**
    * Loads a TrueType (.ttf), OpenType (.otf), WOFF (.woff), WOFF2 (.woff2) or Type 1 (.pfb, .pfm) dynamic font from file `path`.
    * **Warning:** This method should only be used in the editor or in cases when you need to load external fonts at run-time, such as fonts located at the `user://` directory.
    */
-  load_dynamic_font(path: string | NodePath): int;
+  load_dynamic_font(path: string | NodePath): Error;
   /** Removes specified font cache entry. */
   remove_cache(cache_index: int): void;
   /**
@@ -249,7 +249,7 @@ declare class FontFile extends Font {
   /** Sets extra baseline offset (as a fraction of font height). */
   set_extra_baseline_offset(cache_index: int, baseline_offset: float): void;
   /** Sets the spacing for `spacing` to `value` in pixels (not relative to the font size). */
-  set_extra_spacing(cache_index: int, spacing: int, value: int): void;
+  set_extra_spacing(cache_index: int, spacing: _GDNativeEnums.TextServer.SpacingType, value: int): void;
   /** Sets an active face index in the TrueType / OpenType collection. */
   set_face_index(cache_index: int, face_index: int): void;
   /**
@@ -283,4 +283,9 @@ declare class FontFile extends Font {
    * Sets variation coordinates for the specified font cache entry. See {@link Font.get_supported_variation_list} for more info.
    */
   set_variation_coordinates(cache_index: int, variation_coordinates: Dictionary): void;
+}
+
+declare namespace FontFile {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

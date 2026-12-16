@@ -66,3 +66,8 @@ declare class ProceduralSkyMaterial extends Material {
   set_use_debanding(value: boolean): void;
   get_use_debanding(): boolean;
 }
+
+declare namespace ProceduralSkyMaterial {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

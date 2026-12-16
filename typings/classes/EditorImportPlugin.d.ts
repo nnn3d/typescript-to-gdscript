@@ -54,14 +54,19 @@ declare class EditorImportPlugin extends ResourceImporter {
    */
   _get_visible_name(): string;
   /**
-   * Imports `source_file` with the import `options` specified. Should return {@link @GlobalScope.OK} if the import is successful, other values indicate failure.
+   * Imports `source_file` with the specified import `options`. Should return {@link @GlobalScope.OK} if the import is successful.
    * The imported resource is expected to be saved to `save_path + "." + _get_save_extension()`. If a different variant is preferred for a feature tag ($DOCS_URL/tutorials/export/feature_tags.html), save the variant to `save_path + "." + tag + "." + _get_save_extension()` and add the feature tag to `platform_variants`.
    * If additional resource files are generated in the resource filesystem (`res://`), add their full path to `gen_files` so that the editor knows they depend on `source_file`.
-   * This method must be overridden to do the actual importing work. See this class' description for an example of overriding this method.
+   * This method must be overridden to do the actual importing work. See this class's description for an example of overriding this method.
    */
-  _import(source_file: string | NodePath, save_path: string | NodePath, options: Dictionary, platform_variants: Array<string>, gen_files: Array<string>): int;
+  _import(source_file: string | NodePath, save_path: string | NodePath, options: Dictionary, platform_variants: Array<string>, gen_files: Array<string>): Error;
   /**
-   * This function can only be called during the {@link _import} callback and it allows manually importing resources from it. This is useful when the imported file generates external resources that require importing (as example, images). Custom parameters for the ".import" file can be passed via the `custom_options`. Additionally, in cases where multiple importers can handle a file, the `custom_importer` can be specified to force a specific one. This function performs a resource import and returns immediately with a success or error code. `generator_parameters` defines optional extra metadata which will be stored as [code skip-lint]generator_parameters[/code] in the `remap` section of the `.import` file, for example to store a md5 hash of the source data.
+   * This function can only be called during the {@link _import} callback and it allows manually importing resources from it. This is useful when the imported file generates external resources that require importing (as example, images). Custom parameters for the ".import" file can be passed via the `custom_options`. Additionally, in cases where multiple importers can handle a file, the `custom_importer` can be specified to force a specific one. This function performs a resource import and returns immediately with a success or error code. `generator_parameters` defines optional extra metadata which will be stored as `generator_parameters` in the `remap` section of the `.import` file, for example to store a md5 hash of the source data.
    */
-  append_import_external_resource(path: string | NodePath, custom_options?: Dictionary, custom_importer?: string | NodePath, generator_parameters?: unknown): int;
+  append_import_external_resource(path: string | NodePath, custom_options?: Dictionary, custom_importer?: string | NodePath, generator_parameters?: unknown): Error;
+}
+
+declare namespace EditorImportPlugin {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

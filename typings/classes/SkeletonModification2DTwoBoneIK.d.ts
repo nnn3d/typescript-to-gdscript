@@ -55,3 +55,8 @@ declare class SkeletonModification2DTwoBoneIK extends SkeletonModification2D {
    */
   set_joint_two_bone_idx(bone_idx: int): void;
 }
+
+declare namespace SkeletonModification2DTwoBoneIK {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

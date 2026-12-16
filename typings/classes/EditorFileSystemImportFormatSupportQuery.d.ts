@@ -10,3 +10,7 @@ declare class EditorFileSystemImportFormatSupportQuery extends RefCounted {
   /** Query support. Return `false` if import must not continue. */
   _query(): boolean;
 }
+
+declare namespace EditorFileSystemImportFormatSupportQuery {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

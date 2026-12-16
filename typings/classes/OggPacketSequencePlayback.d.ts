@@ -3,3 +3,7 @@
 
 declare class OggPacketSequencePlayback extends RefCounted {
 }
+
+declare namespace OggPacketSequencePlayback {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

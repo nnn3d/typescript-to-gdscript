@@ -16,3 +16,7 @@ declare class RenderDataExtension extends RenderData {
    */
   _get_render_scene_data(): RenderSceneData | null;
 }
+
+declare namespace RenderDataExtension {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

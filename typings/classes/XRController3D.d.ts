@@ -14,7 +14,7 @@ declare class XRController3D extends XRNode3D {
    */
   get_input(name: string): unknown;
   /** Returns the hand holding this controller, if known. */
-  get_tracker_hand(): int;
+  get_tracker_hand(): _GDNativeEnums.XRPositionalTracker.TrackerHand;
   /**
    * Returns a {@link Vector2} for the input with the given `name`. This is used for thumbsticks and thumbpads found on many controllers.
    * **Note:** The current {@link XRInterface} defines the `name` for each input. In the case of OpenXR, these are the names of actions in the current action set.
@@ -36,4 +36,16 @@ declare class XRController3D extends XRNode3D {
   input_vector2_changed: Signal<[string, Vector2]>;
   /** Emitted when the interaction profile on this controller is changed. */
   profile_changed: Signal<[string]>;
+}
+
+declare namespace XRController3D {
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

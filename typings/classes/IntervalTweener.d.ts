@@ -4,3 +4,7 @@
 /** Creates an idle interval in a {@link Tween} animation. */
 declare class IntervalTweener extends Tweener {
 }
+
+declare namespace IntervalTweener {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

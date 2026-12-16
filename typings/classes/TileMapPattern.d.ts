@@ -24,3 +24,8 @@ declare class TileMapPattern extends Resource {
   /** Sets the size of the pattern. */
   set_size(size: Vector2i | Vector2): void;
 }
+
+declare namespace TileMapPattern {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

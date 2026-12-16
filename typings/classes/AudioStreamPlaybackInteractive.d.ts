@@ -13,3 +13,7 @@ declare class AudioStreamPlaybackInteractive extends AudioStreamPlayback {
   /** Switch to a clip (by name). */
   switch_to_clip_by_name(clip_name: string): void;
 }
+
+declare namespace AudioStreamPlaybackInteractive {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

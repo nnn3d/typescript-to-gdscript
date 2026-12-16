@@ -51,11 +51,11 @@ declare class TreeItem extends GodotObject {
   /** Removes the button at index `button_index` in column `column`. */
   erase_button(column: int, button_index: int): void;
   /** Returns the column's auto translate mode. */
-  get_auto_translate_mode(column: int): int;
+  get_auto_translate_mode(column: int): _GDNativeEnums.Node.AutoTranslateMode;
   /**
    * Returns the text autowrap mode in the given `column`. By default it is {@link TextServer.AUTOWRAP_OFF}.
    */
-  get_autowrap_mode(column: int): int;
+  get_autowrap_mode(column: int): _GDNativeEnums.TextServer.AutowrapMode;
   /**
    * Returns the autowrap trim flags for the given `column`. By default, both {@link TextServer.BREAK_TRIM_START_EDGE_SPACES} and {@link TextServer.BREAK_TRIM_END_EDGE_SPACES} are enabled.
    */
@@ -77,7 +77,7 @@ declare class TreeItem extends GodotObject {
   /** Returns the tooltip text for the button at index `button_index` in column `column`. */
   get_button_tooltip_text(column: int, button_index: int): string;
   /** Returns the column's cell mode. */
-  get_cell_mode(column: int): int;
+  get_cell_mode(column: int): _GDNativeEnums.TreeItem.TreeCellMode;
   /**
    * Returns a child item by its `index` (see {@link get_child_count}). This method is often used for iterating all children of an item.
    * Negative indices access the children from the last one.
@@ -156,7 +156,7 @@ declare class TreeItem extends GodotObject {
    */
   get_range_config(column: int): Dictionary;
   /** Returns the BiDi algorithm override set for this cell. */
-  get_structured_text_bidi_override(column: int): int;
+  get_structured_text_bidi_override(column: int): _GDNativeEnums.TextServer.StructuredTextParser;
   /** Returns the additional BiDi options set for this cell. */
   get_structured_text_bidi_override_options(column: int): Array<unknown>;
   /** Gets the suffix string shown after the column value. */
@@ -164,13 +164,13 @@ declare class TreeItem extends GodotObject {
   /** Returns the given column's text. */
   get_text(column: int): string;
   /** Returns the given column's text alignment. */
-  get_text_alignment(column: int): int;
+  get_text_alignment(column: int): HorizontalAlignment;
   /** Returns item's text base writing direction. */
-  get_text_direction(column: int): int;
+  get_text_direction(column: int): _GDNativeEnums.Control.TextDirection;
   /**
    * Returns the clipping behavior when the text exceeds the item's bounding rectangle in the given `column`. By default it is {@link TextServer.OVERRUN_TRIM_ELLIPSIS}.
    */
-  get_text_overrun_behavior(column: int): int;
+  get_text_overrun_behavior(column: int): _GDNativeEnums.TextServer.OverrunBehavior;
   /** Returns the given column's tooltip text. */
   get_tooltip_text(column: int): string;
   /** Returns the {@link Tree} that owns this TreeItem. */
@@ -229,11 +229,11 @@ declare class TreeItem extends GodotObject {
    * Sets the given column's auto translate mode to `mode`.
    * All columns use {@link Node.AUTO_TRANSLATE_MODE_INHERIT} by default, which uses the same auto translate mode as the {@link Tree} itself.
    */
-  set_auto_translate_mode(column: int, mode: int): void;
+  set_auto_translate_mode(column: int, mode: _GDNativeEnums.Node.AutoTranslateMode): void;
   /**
    * Sets the autowrap mode in the given `column`. If set to something other than {@link TextServer.AUTOWRAP_OFF}, the text gets wrapped inside the cell's bounding rectangle.
    */
-  set_autowrap_mode(column: int, autowrap_mode: int): void;
+  set_autowrap_mode(column: int, autowrap_mode: _GDNativeEnums.TextServer.AutowrapMode): void;
   /**
    * Sets the autowrap trim flags for the given `column`. These flags control whether leading and trailing spaces are trimmed on wrapped lines. Set to `0` to disable all trimming.
    */
@@ -249,7 +249,7 @@ declare class TreeItem extends GodotObject {
   /** Sets the tooltip text for the button at index `button_index` in the given `column`. */
   set_button_tooltip_text(column: int, button_index: int, tooltip: string | NodePath): void;
   /** Sets the given column's cell mode to `mode`. This determines how the cell is displayed and edited. */
-  set_cell_mode(column: int, mode: int): void;
+  set_cell_mode(column: int, mode: _GDNativeEnums.TreeItem.TreeCellMode): void;
   /** If `checked` is `true`, the given `column` is checked. Clears column's indeterminate status. */
   set_checked(column: int, checked: boolean): void;
   /** Collapses or uncollapses this {@link TreeItem} and all the descendants of this item. */
@@ -269,7 +269,7 @@ declare class TreeItem extends GodotObject {
    */
   set_custom_draw(column: int, object: GodotObject, callback: string): void;
   /**
-   * Sets the given column's custom draw callback. Use an empty {@link Callable} ([code skip-lint]Callable()[/code]) to clear the custom callback. The cell has to be in {@link CELL_MODE_CUSTOM} to use this feature.
+   * Sets the given column's custom draw callback. Use an empty {@link Callable} (`Callable()`) to clear the custom callback. The cell has to be in {@link CELL_MODE_CUSTOM} to use this feature.
    * The `callback` should accept two arguments: the {@link TreeItem} that is drawn and its position and size as a {@link Rect2}.
    * To draw custom content over the native style, please use {@link Tree.get_custom_drawing_canvas_item}.
    */
@@ -333,7 +333,7 @@ declare class TreeItem extends GodotObject {
   /** If `selectable` is `true`, the given `column` is selectable. */
   set_selectable(column: int, selectable: boolean): void;
   /** Set BiDi algorithm override for the structured text. Has effect for cells that display text. */
-  set_structured_text_bidi_override(column: int, parser: int): void;
+  set_structured_text_bidi_override(column: int, parser: _GDNativeEnums.TextServer.StructuredTextParser): void;
   /** Set additional options for BiDi override. Has effect for cells that display text. */
   set_structured_text_bidi_override_options(column: int, args: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): void;
   /** Sets a string to be shown after a column's value (for example, a unit abbreviation). */
@@ -341,13 +341,13 @@ declare class TreeItem extends GodotObject {
   /** Sets the given column's text value. */
   set_text(column: int, text: string | NodePath): void;
   /** Sets the given column's text alignment to `text_alignment`. */
-  set_text_alignment(column: int, text_alignment: int): void;
+  set_text_alignment(column: int, text_alignment: HorizontalAlignment): void;
   /** Sets item's text base writing direction. */
-  set_text_direction(column: int, direction: int): void;
+  set_text_direction(column: int, direction: _GDNativeEnums.Control.TextDirection): void;
   /**
    * Sets the clipping behavior when the text exceeds the item's bounding rectangle in the given `column`.
    */
-  set_text_overrun_behavior(column: int, overrun_behavior: int): void;
+  set_text_overrun_behavior(column: int, overrun_behavior: _GDNativeEnums.TextServer.OverrunBehavior): void;
   /** Sets the given column's tooltip text. */
   set_tooltip_text(column: int, tooltip: string | NodePath): void;
   /**
@@ -359,23 +359,42 @@ declare class TreeItem extends GodotObject {
   /**
    * Cell shows a string label, optionally with an icon. When editable, the text can be edited using a {@link LineEdit}, or a {@link TextEdit} popup if {@link set_edit_multiline} is used.
    */
-  static readonly CELL_MODE_STRING: int;
+  static readonly CELL_MODE_STRING: _GDNativeEnums.TreeItem.TreeCellMode;
   /**
    * Cell shows a checkbox, optionally with text and an icon. The checkbox can be pressed, released, or indeterminate (via {@link set_indeterminate}). The checkbox can't be clicked unless the cell is editable.
    */
-  static readonly CELL_MODE_CHECK: int;
+  static readonly CELL_MODE_CHECK: _GDNativeEnums.TreeItem.TreeCellMode;
   /**
    * Cell shows a numeric range. When editable, it can be edited using a range slider. Use {@link set_range} to set the value and {@link set_range_config} to configure the range.
    * This cell can also be used in a text dropdown mode when you assign a text with {@link set_text}. Separate options with a comma, e.g. `"Option1,Option2,Option3"`.
    */
-  static readonly CELL_MODE_RANGE: int;
+  static readonly CELL_MODE_RANGE: _GDNativeEnums.TreeItem.TreeCellMode;
   /**
    * Cell shows an icon. It can't be edited nor display text. The icon is always centered within the cell.
    */
-  static readonly CELL_MODE_ICON: int;
+  static readonly CELL_MODE_ICON: _GDNativeEnums.TreeItem.TreeCellMode;
   /**
    * Cell shows as a clickable button. It will display an arrow similar to {@link OptionButton}, but doesn't feature a dropdown (for that you can use {@link CELL_MODE_RANGE}). Clicking the button emits the {@link Tree.item_edited} signal. The button is flat by default, you can use {@link set_custom_as_button} to display it with a {@link StyleBox}.
    * This mode also supports custom drawing using {@link set_custom_draw_callback}.
    */
-  static readonly CELL_MODE_CUSTOM: int;
+  static readonly CELL_MODE_CUSTOM: _GDNativeEnums.TreeItem.TreeCellMode;
+  static readonly TreeCellMode: typeof _GDNativeEnums.TreeItem.TreeCellMode;
+  static readonly [__native_enum_qualifiers]: Record<"TreeCellMode" | "ConnectFlags", true>;
+}
+
+declare interface TreeItem extends _GDGetClassStaticProps<typeof TreeItem> {}
+
+declare namespace TreeItem {
+  export type TreeCellMode = _GDNativeEnums.TreeItem.TreeCellMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.TreeItem {
+  const enum TreeCellMode {
+    CELL_MODE_STRING = 0,
+    CELL_MODE_CHECK = 1,
+    CELL_MODE_RANGE = 2,
+    CELL_MODE_ICON = 3,
+    CELL_MODE_CUSTOM = 4,
+  }
 }

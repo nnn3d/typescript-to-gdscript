@@ -3,7 +3,7 @@ title: 'Custom Godot builds'
 description: 'typescript-to-gdscript ships typings for one stock Godot version. If your engine is different, such as another release, a fork, or a build with your own C++…'
 ---
 
-typescript-to-gdscript ships typings for one stock Godot version. If your engine is different, such as another release, a fork, or a build with your own C++ modules, generate typings from your Godot's class docs so TypeScript knows exactly the classes and methods your build has.
+typescript-to-gdscript ships typings for Godot 4.8. For another release, a fork, or a build with your own C++ modules, generate typings from your Godot's class docs so TypeScript knows the classes and methods your build has.
 
 ## Do you need this?
 
@@ -48,7 +48,7 @@ Set `godotTypingsDir` to the same folder:
 }
 ```
 
-Run step 1 again whenever you rebuild Godot with new or changed classes. Commit `_godot-typings/`, so your team and CI work against the same engine.
+Run step 1 again whenever you rebuild Godot with new or changed classes. After a breaking tstogd upgrade, run it before regenerating script and addon typings. Commit `_godot-typings/`, so your team and CI work against the same engine.
 
 ## Fixing individual signatures
 

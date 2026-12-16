@@ -14,7 +14,7 @@ declare class ShapeCast3D extends Node3D {
   /**
    * Returns the complete collision information from the collision sweep. The data returned is the same as in the {@link PhysicsDirectSpaceState3D.get_rest_info} method.
    */
-  collision_result: Array<unknown>;
+  readonly collision_result: Array<unknown>;
   /**
    * The custom color to use to draw the shape in the editor and at run-time if **Visible Collision Shapes** is enabled in the **Debug** menu. This color will be highlighted at run-time if the {@link ShapeCast3D} is colliding with something.
    * If set to `Color(0.0, 0.0, 0.0)` (by default), the color set in {@link ProjectSettings.debug/shapes/collision/shape_color} is used.
@@ -113,4 +113,16 @@ declare class ShapeCast3D extends Node3D {
    * Based on `value`, enables or disables the specified layer in the {@link collision_mask}, given a `layer_number` between 1 and 32.
    */
   set_collision_mask_value(layer_number: int, value: boolean): void;
+}
+
+declare namespace ShapeCast3D {
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

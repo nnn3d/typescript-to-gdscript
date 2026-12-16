@@ -55,3 +55,8 @@ declare class ResourceImporterWAV extends ResourceImporter {
    */
   'force/mono': boolean;
 }
+
+declare namespace ResourceImporterWAV {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

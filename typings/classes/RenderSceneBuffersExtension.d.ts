@@ -14,3 +14,7 @@ declare class RenderSceneBuffersExtension extends RenderSceneBuffers {
   /** Implement this in GDExtension to react to the debanding flag changing. */
   _set_use_debanding(use_debanding: boolean): void;
 }
+
+declare namespace RenderSceneBuffersExtension {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

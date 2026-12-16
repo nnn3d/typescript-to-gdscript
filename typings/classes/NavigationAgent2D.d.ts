@@ -56,7 +56,7 @@ declare class NavigationAgent2D extends Node {
   /**
    * The path postprocessing applied to the raw path corridor found by the {@link pathfinding_algorithm}.
    */
-  path_postprocessing: int;
+  path_postprocessing: _GDNativeEnums.NavigationPathQueryParameters2D.PathPostProcessing;
   /**
    * The maximum allowed length of the returned path in world units. A path will be clipped when going over this length.
    */
@@ -75,13 +75,13 @@ declare class NavigationAgent2D extends Node {
    */
   path_search_max_polygons: int;
   /** The pathfinding algorithm used in the path query. */
-  pathfinding_algorithm: int;
+  pathfinding_algorithm: _GDNativeEnums.NavigationPathQueryParameters2D.PathfindingAlgorithm;
   /**
    * The radius of the avoidance agent. This is the "body" of the avoidance agent and not the avoidance maneuver starting radius (which is controlled by {@link neighbor_distance}).
    * Does not affect normal pathfinding. To change an actor's pathfinding radius bake {@link NavigationPolygon} resources with a different {@link NavigationPolygon.agent_radius} property and use different navigation maps for each actor size.
    */
   radius: float;
-  /** The path simplification amount in worlds units. */
+  /** The path simplification amount in world units. */
   simplify_epsilon: float;
   /**
    * If `true` a simplified version of the path will be returned with less critical path points removed. The simplification amount is controlled by {@link simplify_epsilon}. The simplification uses a variant of Ramer-Douglas-Peucker algorithm for curve point decimation.
@@ -99,11 +99,11 @@ declare class NavigationAgent2D extends Node {
    */
   target_position: Vector2;
   /**
-   * The minimal amount of time for which this agent's velocities, that are computed with the collision avoidance algorithm, are safe with respect to other agents. The larger the number, the sooner the agent will respond to other agents, but less freedom in choosing its velocities. A too high value will slow down agents movement considerably. Must be positive.
+   * The minimal amount of time for which this agent's velocities, that are computed with the collision avoidance algorithm, are safe with respect to other agents. The larger the number, the sooner the agent will respond to other agents, but less freedom in choosing its velocities. A too high value will slow down agent movement considerably. Must be positive.
    */
   time_horizon_agents: float;
   /**
-   * The minimal amount of time for which this agent's velocities, that are computed with the collision avoidance algorithm, are safe with respect to static avoidance obstacles. The larger the number, the sooner the agent will respond to static avoidance obstacles, but less freedom in choosing its velocities. A too high value will slow down agents movement considerably. Must be positive.
+   * The minimal amount of time for which this agent's velocities, that are computed with the collision avoidance algorithm, are safe with respect to static avoidance obstacles. The larger the number, the sooner the agent will respond to static avoidance obstacles, but less freedom in choosing its velocities. A too high value will slow down agent movement considerably. Must be positive.
    */
   time_horizon_obstacles: float;
   /**
@@ -142,8 +142,8 @@ declare class NavigationAgent2D extends Node {
   get_path_max_distance(): float;
   set_path_metadata_flags(value: int): void;
   get_path_metadata_flags(): int;
-  set_path_postprocessing(value: int): void;
-  get_path_postprocessing(): int;
+  set_path_postprocessing(value: _GDNativeEnums.NavigationPathQueryParameters2D.PathPostProcessing): void;
+  get_path_postprocessing(): _GDNativeEnums.NavigationPathQueryParameters2D.PathPostProcessing;
   set_path_return_max_length(value: float): void;
   get_path_return_max_length(): float;
   set_path_return_max_radius(value: float): void;
@@ -152,8 +152,8 @@ declare class NavigationAgent2D extends Node {
   get_path_search_max_distance(): float;
   set_path_search_max_polygons(value: int): void;
   get_path_search_max_polygons(): int;
-  set_pathfinding_algorithm(value: int): void;
-  get_pathfinding_algorithm(): int;
+  set_pathfinding_algorithm(value: _GDNativeEnums.NavigationPathQueryParameters2D.PathfindingAlgorithm): void;
+  get_pathfinding_algorithm(): _GDNativeEnums.NavigationPathQueryParameters2D.PathfindingAlgorithm;
   set_radius(value: float): void;
   get_radius(): float;
   set_simplify_epsilon(value: float): void;
@@ -184,7 +184,7 @@ declare class NavigationAgent2D extends Node {
    */
   get_avoidance_mask_value(mask_number: int): boolean;
   /**
-   * Returns this agent's current path from start to finish in global coordinates. The path only updates when the target position is changed or the agent requires a repath. The path array is not intended to be used in direct path movement as the agent has its own internal path logic that would get corrupted by changing the path array manually. Use the intended {@link get_next_path_position} once every physics frame to receive the next path point for the agents movement as this function also updates the internal path logic.
+   * Returns this agent's current path from start to finish in global coordinates. The path only updates when the target position is changed or the agent requires a repath. The path array is not intended to be used in direct path movement as the agent has its own internal path logic that would get corrupted by changing the path array manually. Use the intended {@link get_next_path_position} once every physics frame to receive the next path point for the agent's movement as this function also updates the internal path logic.
    */
   get_current_navigation_path(): PackedVector2Array;
   /** Returns which index the agent is currently on in the navigation path's {@link PackedVector2Array}. */
@@ -289,4 +289,15 @@ declare class NavigationAgent2D extends Node {
    * - `owner`: The object which manages the containing navigation primitive (region or link).
    */
   waypoint_reached: Signal<[Dictionary]>;
+}
+
+declare namespace NavigationAgent2D {
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

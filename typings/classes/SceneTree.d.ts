@@ -15,7 +15,6 @@ declare class SceneTree extends MainLoop {
   current_scene: Node | null;
   /**
    * If `true`, collision shapes will be visible when running the game from the editor for debugging purposes.
-   * **Note:** This property is not designed to be changed at run-time. Changing the value of {@link debug_collisions_hint} while the project is running will not have the desired effect.
    */
   debug_collisions_hint: boolean;
   /**
@@ -59,7 +58,7 @@ declare class SceneTree extends MainLoop {
    * The tree's root {@link Window}. This is top-most {@link Node} of the scene tree, and is always present. An absolute {@link NodePath} always starts from this node. Children of the root node may include the loaded {@link current_scene}, as well as any AutoLoad ($DOCS_URL/tutorials/scripting/singletons_autoload.html) configured in the Project Settings.
    * **Warning:** Do not delete this node. This will result in unstable behavior, followed by a crash.
    */
-  root: Window;
+  readonly root: Window;
   set_auto_accept_quit(value: boolean): void;
   is_auto_accept_quit(): boolean;
   set_current_scene(value: Node | null): void;
@@ -110,8 +109,8 @@ declare class SceneTree extends MainLoop {
    * Returns {@link OK} on success, {@link ERR_CANT_OPEN} if the `path` cannot be loaded into a {@link PackedScene}, or {@link ERR_CANT_CREATE} if that scene cannot be instantiated.
    * **Note:** See {@link change_scene_to_node} for details on the order of operations.
    */
-  change_scene_to_file(path: GodotScenePaths): int;
-  change_scene_to_file(path: string): int;
+  change_scene_to_file(path: GodotScenePaths): Error;
+  change_scene_to_file(path: string): Error;
   /**
    * Changes the running scene to the provided {@link Node}. Useful when you want to set up the new scene before changing.
    * Returns {@link OK} on success, {@link ERR_INVALID_PARAMETER} if the `node` is `null`, or {@link ERR_UNCONFIGURED} if the `node` is already inside the scene tree.
@@ -122,13 +121,13 @@ declare class SceneTree extends MainLoop {
    * If you want to reliably access the new scene, await the {@link scene_changed} signal.
    * **Warning:** After using this method, the {@link SceneTree} will take ownership of the node and will free it automatically when changing scene again. Any references you had to that node will become invalid.
    */
-  change_scene_to_node(node: Node): int;
+  change_scene_to_node(node: Node): Error;
   /**
    * Changes the running scene to a new instance of the given {@link PackedScene} (which must be valid).
    * Returns {@link OK} on success, {@link ERR_CANT_CREATE} if the scene cannot be instantiated, or {@link ERR_INVALID_PARAMETER} if the scene is invalid.
    * **Note:** See {@link change_scene_to_node} for details on the order of operations.
    */
-  change_scene_to_packed(packed_scene: PackedScene): int;
+  change_scene_to_packed(packed_scene: PackedScene): Error;
   /**
    * Returns a new {@link SceneTreeTimer}. After `time_sec` in seconds have passed, the timer will emit {@link SceneTreeTimer.timeout} and will be automatically freed.
    * If `process_always` is `false`, the timer will be paused when setting {@link SceneTree.paused} to `true`.
@@ -206,7 +205,7 @@ declare class SceneTree extends MainLoop {
    * Reloads the currently active scene, replacing {@link current_scene} with a new instance of its original {@link PackedScene}.
    * Returns {@link OK} on success, {@link ERR_UNCONFIGURED} if no {@link current_scene} is defined, {@link ERR_CANT_OPEN} if {@link current_scene} cannot be loaded into a {@link PackedScene}, or {@link ERR_CANT_CREATE} if the scene cannot be instantiated.
    */
-  reload_current_scene(): int;
+  reload_current_scene(): Error;
   /**
    * Sets the given `property` to `value` on all nodes inside this tree added to the given `group`. Nodes that do not have the `property` are ignored. See also {@link call_group} and {@link notify_group}.
    * **Note:** This method acts immediately on all selected nodes at once, which may cause stuttering in some performance-intensive situations.
@@ -266,18 +265,36 @@ declare class SceneTree extends MainLoop {
 
   // enum GroupCallFlags
   /** Call nodes within a group with no special behavior (default). */
-  static readonly GROUP_CALL_DEFAULT: int;
+  static readonly GROUP_CALL_DEFAULT: _GDNativeEnums.SceneTree.GroupCallFlags;
   /**
    * Call nodes within a group in reverse tree hierarchy order (all nested children are called before their respective parent nodes).
    */
-  static readonly GROUP_CALL_REVERSE: int;
+  static readonly GROUP_CALL_REVERSE: _GDNativeEnums.SceneTree.GroupCallFlags;
   /**
    * Call nodes within a group at the end of the current frame (can be either process or physics frame), similar to {@link Object.call_deferred}.
    */
-  static readonly GROUP_CALL_DEFERRED: int;
+  static readonly GROUP_CALL_DEFERRED: _GDNativeEnums.SceneTree.GroupCallFlags;
   /**
    * Call nodes within a group only once, even if the call is executed many times in the same frame. Must be combined with {@link GROUP_CALL_DEFERRED} to work.
    * **Note:** Different arguments are not taken into account. Therefore, when the same call is executed with different arguments, only the first call will be performed.
    */
-  static readonly GROUP_CALL_UNIQUE: int;
+  static readonly GROUP_CALL_UNIQUE: _GDNativeEnums.SceneTree.GroupCallFlags;
+  static readonly GroupCallFlags: typeof _GDNativeEnums.SceneTree.GroupCallFlags;
+  static readonly [__native_enum_qualifiers]: Record<"GroupCallFlags" | "ConnectFlags", true>;
+}
+
+declare interface SceneTree extends _GDGetClassStaticProps<typeof SceneTree> {}
+
+declare namespace SceneTree {
+  export type GroupCallFlags = _GDNativeEnums.SceneTree.GroupCallFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.SceneTree {
+  const enum GroupCallFlags {
+    GROUP_CALL_DEFAULT = 0,
+    GROUP_CALL_REVERSE = 1,
+    GROUP_CALL_DEFERRED = 2,
+    GROUP_CALL_UNIQUE = 4,
+  }
 }

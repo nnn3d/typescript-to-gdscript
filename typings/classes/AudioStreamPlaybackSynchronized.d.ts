@@ -4,3 +4,7 @@
 /** Playback class used for {@link AudioStreamSynchronized}. */
 declare class AudioStreamPlaybackSynchronized extends AudioStreamPlayback {
 }
+
+declare namespace AudioStreamPlaybackSynchronized {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

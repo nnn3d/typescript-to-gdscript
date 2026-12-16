@@ -23,7 +23,7 @@ declare class FileAccess extends RefCounted {
    * If `keep` is `true`, the file is not deleted when the returned {@link FileAccess} is freed.
    * Returns `null` if opening the file failed. You can use {@link get_open_error} to check the error that occurred.
    */
-  static create_temp(mode_flags: int, prefix?: string | NodePath, extension?: string | NodePath, keep?: boolean): FileAccess | null;
+  static create_temp(mode_flags: _GDNativeEnums.FileAccess.ModeFlags, prefix?: string | NodePath, extension?: string | NodePath, keep?: boolean): FileAccess | null;
   /**
    * Returns `true` if the file cursor has already read past the end of the file.
    * **Note:** `eof_reached() == false` cannot be used to check whether there is more data available. To loop while there is more data available, use:
@@ -72,11 +72,6 @@ declare class FileAccess extends RefCounted {
    * Returns the next value of the file in CSV (Comma-Separated Values) format. You can pass a different delimiter `delim` to use other than the default `","` (comma). This delimiter must be one-character long, and cannot be a double quotation mark.
    * Text is interpreted as being UTF-8 encoded. Text values must be enclosed in double quotes if they include the delimiter character. Double quotes within a text value can be escaped by doubling their occurrence. This advances the file cursor to after the newline character at the end of the line.
    * For example, the following CSV lines are valid and will be properly parsed as two strings each:
-   * [codeblock lang=text]
-   * Alice,"Hello, Bob!"
-   * Bob,Alice! What a surprise!
-   * Alice,"I thought you'd reply with ""Hello, world""."
-   * [/codeblock]
    * Note how the second line can omit the enclosing quotes as it does not include the delimiter. However it *could* very well use quotes, it was only written without for demonstration purposes. The third line must use `""` for each quotation mark that needs to be interpreted as such instead of the end of a text value.
    */
   get_csv_line(delim?: string | NodePath): PackedStringArray;
@@ -87,7 +82,7 @@ declare class FileAccess extends RefCounted {
   /**
    * Returns the last error that happened when trying to perform operations. Compare with the `ERR_FILE_*` constants from {@link Error}.
    */
-  get_error(): int;
+  get_error(): Error;
   /**
    * Reads the file extended attribute with name `attribute_name` as a byte array.
    * **Note:** This method is implemented on Linux, macOS, and Windows.
@@ -153,7 +148,7 @@ declare class FileAccess extends RefCounted {
    */
   static get_modified_time(file: string | NodePath): int;
   /** Returns the result of the last {@link open} call in the current thread. */
-  static get_open_error(): int;
+  static get_open_error(): Error;
   /**
    * Returns a {@link String} saved in Pascal format from the file, meaning that the length of the string is explicitly stored at the start. See {@link store_pascal_string}. This may include newline characters. The file cursor is advanced after the bytes read.
    * Text is interpreted as being UTF-8 encoded.
@@ -200,24 +195,24 @@ declare class FileAccess extends RefCounted {
    * Creates a new {@link FileAccess} object and opens the file for writing or reading, depending on the flags.
    * Returns `null` if opening the file failed. You can use {@link get_open_error} to check the error that occurred.
    */
-  static open(path: string | NodePath, flags: int): FileAccess | null;
+  static open(path: string | NodePath, flags: _GDNativeEnums.FileAccess.ModeFlags): FileAccess | null;
   /**
    * Creates a new {@link FileAccess} object and opens a compressed file for reading or writing.
    * **Note:** {@link open_compressed} can only read files that were saved by Godot, not third-party compression formats. See GitHub issue #28999 (https://github.com/godotengine/godot/issues/28999) for a workaround.
    * Returns `null` if opening the file failed. You can use {@link get_open_error} to check the error that occurred.
    */
-  static open_compressed(path: string | NodePath, mode_flags: int, compression_mode: int): FileAccess | null;
+  static open_compressed(path: string | NodePath, mode_flags: _GDNativeEnums.FileAccess.ModeFlags, compression_mode?: _GDNativeEnums.FileAccess.CompressionMode): FileAccess | null;
   /**
    * Creates a new {@link FileAccess} object and opens an encrypted file in write or read mode. You need to pass a binary key to encrypt/decrypt it.
    * **Note:** The provided key must be 32 bytes long.
    * Returns `null` if opening the file failed. You can use {@link get_open_error} to check the error that occurred.
    */
-  static open_encrypted(path: string | NodePath, mode_flags: int, key: PackedByteArray | Array<unknown>, iv?: PackedByteArray | Array<unknown>): FileAccess | null;
+  static open_encrypted(path: string | NodePath, mode_flags: _GDNativeEnums.FileAccess.ModeFlags, key: PackedByteArray | Array<unknown>, iv?: PackedByteArray | Array<unknown>): FileAccess | null;
   /**
    * Creates a new {@link FileAccess} object and opens an encrypted file in write or read mode. You need to pass a password to encrypt/decrypt it.
    * Returns `null` if opening the file failed. You can use {@link get_open_error} to check the error that occurred.
    */
-  static open_encrypted_with_pass(path: string | NodePath, mode_flags: int, pass: string | NodePath): FileAccess | null;
+  static open_encrypted_with_pass(path: string | NodePath, mode_flags: _GDNativeEnums.FileAccess.ModeFlags, pass: string | NodePath): FileAccess | null;
   /**
    * Removes file extended attribute with name `attribute_name`.
    * **Note:** This method is implemented on Linux, macOS, and Windows.
@@ -225,11 +220,11 @@ declare class FileAccess extends RefCounted {
    * **Note:** On Linux, only "user" namespace attributes are accessible, namespace prefix should not be included.
    * **Note:** On Windows, alternate data streams are used to store extended attributes.
    */
-  static remove_extended_attribute(file: string | NodePath, attribute_name: string | NodePath): int;
+  static remove_extended_attribute(file: string | NodePath, attribute_name: string | NodePath): Error;
   /**
    * Resizes the file to a specified length. The file must be open in a mode that permits writing. If the file is extended, NUL characters are appended. If the file is truncated, all data from the end file to the original length of the file is lost.
    */
-  resize(length: int): int;
+  resize(length: int): Error;
   /**
    * Sets the file cursor to the specified position in bytes, from the beginning of the file. This changes the value returned by {@link get_position}.
    */
@@ -246,7 +241,7 @@ declare class FileAccess extends RefCounted {
    * **Note:** On Linux, only "user" namespace attributes are accessible, namespace prefix should not be included.
    * **Note:** On Windows, alternate data streams are used to store extended attributes.
    */
-  static set_extended_attribute(file: string | NodePath, attribute_name: string | NodePath, data: PackedByteArray | Array<unknown>): int;
+  static set_extended_attribute(file: string | NodePath, attribute_name: string | NodePath, data: PackedByteArray | Array<unknown>): Error;
   /**
    * Writes file extended attribute with name `attribute_name` as a UTF-8 encoded string.
    * **Note:** This method is implemented on Linux, macOS, and Windows.
@@ -254,22 +249,22 @@ declare class FileAccess extends RefCounted {
    * **Note:** On Linux, only "user" namespace attributes are accessible, namespace prefix should not be included.
    * **Note:** On Windows, alternate data streams are used to store extended attributes.
    */
-  static set_extended_attribute_string(file: string | NodePath, attribute_name: string | NodePath, data: string | NodePath): int;
+  static set_extended_attribute_string(file: string | NodePath, attribute_name: string | NodePath, data: string | NodePath): Error;
   /**
    * Sets file **hidden** attribute.
    * **Note:** This method is implemented on iOS, BSD, macOS, and Windows.
    */
-  static set_hidden_attribute(file: string | NodePath, hidden: boolean): int;
+  static set_hidden_attribute(file: string | NodePath, hidden: boolean): Error;
   /**
    * Sets file **read only** attribute.
    * **Note:** This method is implemented on iOS, BSD, macOS, and Windows.
    */
-  static set_read_only_attribute(file: string | NodePath, ro: boolean): int;
+  static set_read_only_attribute(file: string | NodePath, ro: boolean): Error;
   /**
    * Sets file UNIX permissions.
    * **Note:** This method is implemented on iOS, Linux/BSD, and macOS.
    */
-  static set_unix_permissions(file: string | NodePath, permissions: int): int;
+  static set_unix_permissions(file: string | NodePath, permissions: int): Error;
   /**
    * Stores an integer as 8 bits in the file. This advances the file cursor by 1 byte. Returns `true` if the operation is successful.
    * **Note:** The `value` should lie in the interval `[0, 255]`. Any other value will overflow and wrap around.
@@ -355,34 +350,34 @@ declare class FileAccess extends RefCounted {
 
   // enum ModeFlags
   /** Opens the file for read operations. The file cursor is positioned at the beginning of the file. */
-  static readonly READ: int;
+  static readonly READ: _GDNativeEnums.FileAccess.ModeFlags;
   /**
    * Opens the file for write operations. If the file exists, it is truncated to zero length and its contents are cleared. Otherwise, it is created.
    * **Note:** When creating a file it must be in an already existing directory. To recursively create directories for a file path, see {@link DirAccess.make_dir_recursive}.
    */
-  static readonly WRITE: int;
+  static readonly WRITE: _GDNativeEnums.FileAccess.ModeFlags;
   /**
    * Opens the file for read and write operations. Does not truncate the file. The file cursor is positioned at the beginning of the file.
    */
-  static readonly READ_WRITE: int;
+  static readonly READ_WRITE: _GDNativeEnums.FileAccess.ModeFlags;
   /**
    * Opens the file for read and write operations. If the file exists, it is truncated to zero length and its contents are cleared. Otherwise, it is created. The file cursor is positioned at the beginning of the file.
    * **Note:** When creating a file it must be in an already existing directory. To recursively create directories for a file path, see {@link DirAccess.make_dir_recursive}.
    */
-  static readonly WRITE_READ: int;
+  static readonly WRITE_READ: _GDNativeEnums.FileAccess.ModeFlags;
   // enum CompressionMode
   /** Uses the FastLZ (https://fastlz.org/) compression method. */
-  static readonly COMPRESSION_FASTLZ: int;
+  static readonly COMPRESSION_FASTLZ: _GDNativeEnums.FileAccess.CompressionMode;
   /** Uses the DEFLATE (https://en.wikipedia.org/wiki/DEFLATE) compression method. */
-  static readonly COMPRESSION_DEFLATE: int;
+  static readonly COMPRESSION_DEFLATE: _GDNativeEnums.FileAccess.CompressionMode;
   /** Uses the Zstandard (https://facebook.github.io/zstd/) compression method. */
-  static readonly COMPRESSION_ZSTD: int;
+  static readonly COMPRESSION_ZSTD: _GDNativeEnums.FileAccess.CompressionMode;
   /** Uses the gzip (https://www.gzip.org/) compression method. */
-  static readonly COMPRESSION_GZIP: int;
+  static readonly COMPRESSION_GZIP: _GDNativeEnums.FileAccess.CompressionMode;
   /**
    * Uses the brotli (https://github.com/google/brotli) compression method (only decompression is supported).
    */
-  static readonly COMPRESSION_BROTLI: int;
+  static readonly COMPRESSION_BROTLI: _GDNativeEnums.FileAccess.CompressionMode;
   // enum UnixPermissionFlags
   /** Read for owner bit. */
   static readonly UNIX_READ_OWNER: int;
@@ -408,4 +403,47 @@ declare class FileAccess extends RefCounted {
   static readonly UNIX_SET_GROUP_ID: int;
   /** Restricted deletion (sticky) bit. */
   static readonly UNIX_RESTRICTED_DELETE: int;
+  static readonly ModeFlags: typeof _GDNativeEnums.FileAccess.ModeFlags;
+  static readonly CompressionMode: typeof _GDNativeEnums.FileAccess.CompressionMode;
+  static readonly UnixPermissionFlags: typeof _GDNativeEnums.FileAccess.UnixPermissionFlags;
+  static readonly [__native_enum_qualifiers]: Record<"ModeFlags" | "CompressionMode" | "UnixPermissionFlags" | "ConnectFlags", true>;
+}
+
+declare interface FileAccess extends _GDGetClassStaticProps<typeof FileAccess> {}
+
+declare namespace FileAccess {
+  export type ModeFlags = _GDNativeEnums.FileAccess.ModeFlags;
+  export type CompressionMode = _GDNativeEnums.FileAccess.CompressionMode;
+  export type UnixPermissionFlags = _GDNativeEnums.FileAccess.UnixPermissionFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.FileAccess {
+  const enum ModeFlags {
+    READ = 1,
+    WRITE = 2,
+    READ_WRITE = 3,
+    WRITE_READ = 7,
+  }
+  const enum CompressionMode {
+    COMPRESSION_FASTLZ = 0,
+    COMPRESSION_DEFLATE = 1,
+    COMPRESSION_ZSTD = 2,
+    COMPRESSION_GZIP = 3,
+    COMPRESSION_BROTLI = 4,
+  }
+  const enum UnixPermissionFlags {
+    UNIX_READ_OWNER = 256,
+    UNIX_WRITE_OWNER = 128,
+    UNIX_EXECUTE_OWNER = 64,
+    UNIX_READ_GROUP = 32,
+    UNIX_WRITE_GROUP = 16,
+    UNIX_EXECUTE_GROUP = 8,
+    UNIX_READ_OTHER = 4,
+    UNIX_WRITE_OTHER = 2,
+    UNIX_EXECUTE_OTHER = 1,
+    UNIX_SET_USER_ID = 2048,
+    UNIX_SET_GROUP_ID = 1024,
+    UNIX_RESTRICTED_DELETE = 512,
+  }
 }

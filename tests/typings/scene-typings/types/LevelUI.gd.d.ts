@@ -2,7 +2,7 @@
 
 import type { LevelUI as ScriptClass } from "../LevelUI";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 type ScriptTree = _GDGetInterfaceTree<__LevelUIGd__Trees>;
 type ScriptPaths = _GDGetTreePaths<ScriptTree>;

@@ -28,7 +28,7 @@ declare class SkeletonIK3D extends SkeletonModifier3D {
   /** The name of the current root bone, the first bone in the IK chain. */
   root_bone: string;
   /**
-   * First target of the IK chain where the tip bone is placed and, if {@link override_tip_basis} is `true`, how the tip bone is rotated. If a {@link target_node} path is available the nodes transform is used instead and this property is ignored.
+   * The first target of the IK chain where the tip bone is placed and, if {@link override_tip_basis} is `true`, how the tip bone is rotated. If {@link target_node} points to a valid node, that node's transform is used instead and this property is ignored.
    */
   target: Transform3D;
   /**
@@ -80,4 +80,20 @@ declare class SkeletonIK3D extends SkeletonModifier3D {
    * Stops applying IK effects on each frame to the {@link Skeleton3D} bones and also calls {@link Skeleton3D.clear_bones_global_pose_override} to remove existing overrides on all bones.
    */
   stop(): void;
+}
+
+declare namespace SkeletonIK3D {
+  export type BoneAxis = _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  export type BoneDirection = _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  export type SecondaryDirection = _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  export type RotationAxis = _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

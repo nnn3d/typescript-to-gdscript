@@ -11,7 +11,11 @@ declare class TCPServer extends SocketServer {
    * If `bind_address` is set as `"0.0.0.0"` (for IPv4) or `"::"` (for IPv6), the server will listen on all available addresses matching that IP type.
    * If `bind_address` is set to any valid address (e.g. `"192.168.1.101"`, `"::1"`, etc.), the server will only listen on the interface with that address (or fail if no interface with the given address exists).
    */
-  listen(port: int, bind_address?: string | NodePath): int;
+  listen(port: int, bind_address?: string | NodePath): Error;
   /** If a connection is available, returns a StreamPeerTCP with the connection. */
   take_connection(): StreamPeerTCP | null;
+}
+
+declare namespace TCPServer {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

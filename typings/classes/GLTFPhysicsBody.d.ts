@@ -69,3 +69,10 @@ declare class GLTFPhysicsBody extends Resource {
   /** Converts this GLTFPhysicsBody instance into a Godot {@link CollisionObject3D} node. */
   to_node(): CollisionObject3D | null;
 }
+
+declare interface GLTFPhysicsBody extends _GDGetClassStaticProps<typeof GLTFPhysicsBody> {}
+
+declare namespace GLTFPhysicsBody {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

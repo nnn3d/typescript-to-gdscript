@@ -14,3 +14,7 @@ declare class AudioStreamPlaybackResampled extends AudioStreamPlayback {
    */
   begin_resample(): void;
 }
+
+declare namespace AudioStreamPlaybackResampled {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

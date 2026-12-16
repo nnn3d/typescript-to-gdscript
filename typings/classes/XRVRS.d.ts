@@ -26,3 +26,7 @@ declare class XRVRS extends GodotObject {
    */
   make_vrs_texture(target_size: Vector2 | Vector2i, eye_foci: PackedVector2Array | Array<unknown>): RID;
 }
+
+declare namespace XRVRS {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

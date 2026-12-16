@@ -2,7 +2,7 @@
 
 import type { _$CLASS$_ as ScriptClass } from "./addon_helper";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 declare module "./addon_helper" {
   interface _$CLASS$_ extends StaticProps {}

@@ -10,7 +10,7 @@ declare class ChainIK3D extends IKModifier3D {
   /**
    * Returns the tail direction of the end bone of the bone chain when {@link is_end_bone_extended} is `true`.
    */
-  get_end_bone_direction(index: int): int;
+  get_end_bone_direction(index: int): _GDNativeEnums.SkeletonModifier3D.BoneDirection;
   /** Returns the end bone tail length of the bone chain when {@link is_end_bone_extended} is `true`. */
   get_end_bone_length(index: int): float;
   /** Returns the end bone name of the bone chain. */
@@ -30,7 +30,7 @@ declare class ChainIK3D extends IKModifier3D {
   /** Sets the end bone index of the bone chain. */
   set_end_bone(index: int, bone: int): void;
   /** Sets the end bone tail direction of the bone chain when {@link is_end_bone_extended} is `true`. */
-  set_end_bone_direction(index: int, bone_direction: int): void;
+  set_end_bone_direction(index: int, bone_direction: _GDNativeEnums.SkeletonModifier3D.BoneDirection): void;
   /** Sets the end bone tail length of the bone chain when {@link is_end_bone_extended} is `true`. */
   set_end_bone_length(index: int, length: float): void;
   /**
@@ -47,4 +47,20 @@ declare class ChainIK3D extends IKModifier3D {
   set_root_bone(index: int, bone: int): void;
   /** Sets the root bone name of the bone chain. */
   set_root_bone_name(index: int, bone_name: string | NodePath): void;
+}
+
+declare namespace ChainIK3D {
+  export type BoneAxis = _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  export type BoneDirection = _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  export type SecondaryDirection = _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  export type RotationAxis = _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

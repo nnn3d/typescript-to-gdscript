@@ -150,11 +150,26 @@ export class Probe extends Node {
     );
   });
 
-  it('omits dotted type references (correctness over completeness)', () => {
-    // `Node.ProcessMode` is a valid Godot inner enum, but the converter can't
-    // verify dotted refs are real GD types (the checker returns no declaration
-    // for them), so it drops the annotation rather than risk emitting an
-    // invalid one. GD types are optional — dropping is always safe.
+  it('keeps a qualified inner class with a null default and drops an optional enum', () => {
+    const code = convert(
+      `import { Unit } from './helper.ts';
+export class Probe extends Node {
+  use(x: Unit.Loot | null = null, mode?: Unit.Mode): void {}
+}
+`,
+      `export class Unit extends Node {}
+export namespace Unit {
+  export class Loot extends RefCounted {}
+  export enum Mode { IDLE, BUSY }
+}
+`,
+    );
+    expect(code).toBe(
+      'class_name Probe\nextends Node\n\nfunc use(x: Unit.Loot = null, mode = null) -> void:\n\tpass\n',
+    );
+  });
+
+  it('omits dotted enum references without the engine typings', () => {
     const code = convert(
       `export class Probe extends Node {
   a: Node.ProcessMode;

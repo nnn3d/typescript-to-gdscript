@@ -1,6 +1,8 @@
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
 import type { GodotClassXml } from './godot-registry.ts';
+import type { GodotEnumRef } from './xml-parser.ts';
+import type { ClassEnumType } from './class-enums.ts';
 
 // ─── Type Context ────────────────────────────────────────────────
 
@@ -18,6 +20,8 @@ export interface TypeContext {
    * namespaced `const enum` and so is nameable from TypeScript.
    */
   globalEnumNames: Set<string>;
+  /** Fully qualified Godot class enum name to its generated declaration. */
+  classEnumTypes: Map<string, ClassEnumType>;
   /**
    * Fundamental value types constructed as function calls in GDScript (not `new`).
    * Derived set — classes with a copy constructor (single parameter of own type).
@@ -41,6 +45,7 @@ export function emptyTypeContext(): TypeContext {
   return {
     knownClasses: new Set(),
     globalEnumNames: new Set(),
+    classEnumTypes: new Map(),
     valueTypes: new Set(),
     nonNullableMembers: new Map(),
     variantParamConverts: new Map(),
@@ -95,7 +100,10 @@ export function godotClassName(tsName: string): string {
 /**
  * Maps a Godot type string to a TypeScript type string.
  */
-export function godotTypeToTs(type: string, ctx: TypeContext): string {
+export function godotTypeToTs(type: string, ctx: TypeContext, ref?: GodotEnumRef): string {
+  const enumType = resolveEnumType(ref, ctx);
+  if (enumType) return enumType;
+
   // Strip C++ pointer/reference markers (handle "type*", "type **", "const type*")
   const cleaned = type
     .replace(/[\s*]*\*+\s*$/, '')
@@ -161,9 +169,8 @@ export function godotTypeToTs(type: string, ctx: TypeContext): string {
       // `const enum` and keeps its spelling — matched on the whole name,
       // because the prefix alone does not distinguish the two kinds
       // (`Variant` is itself a documented class). A CLASS enum
-      // (`Node.ProcessMode`) has no TS declaration of its own — its
-      // members are emitted as `static readonly ...: int` — so `int` is
-      // what it is. Anything else is a name nothing declares, and a
+      // (`Node.ProcessMode`) without XML enum metadata falls back to
+      // `int`. Anything else is a name nothing declares, and a
       // dangling reference is worse than `unknown`.
       if (cleaned.includes('.')) {
         if (ctx.globalEnumNames.has(cleaned)) return cleaned;
@@ -214,7 +221,10 @@ export function isNullableGodotType(gdType: string, ctx: TypeContext): boolean {
  * that can be variant-converted to it.
  * Returns the TS type string, potentially as a union (e.g. `Vector2 | Vector2i`).
  */
-export function widenParamType(gdType: string, ctx: TypeContext): string {
+export function widenParamType(gdType: string, ctx: TypeContext, ref?: GodotEnumRef): string {
+  const enumType = resolveEnumType(ref, ctx);
+  if (enumType) return enumType;
+
   const tsType = godotTypeToTs(gdType, ctx);
   const converts = ctx.variantParamConverts.get(gdType);
   if (!converts || converts.length === 0) return tsType;
@@ -229,6 +239,13 @@ export function widenParamType(gdType: string, ctx: TypeContext): string {
     });
   if (tsConverts.length === 0) return tsType;
   return `${tsType} | ${tsConverts.join(' | ')}`;
+}
+
+function resolveEnumType(ref: GodotEnumRef | undefined, ctx: TypeContext): string | undefined {
+  if (!ref?.enumName || ref.isBitfield) return undefined;
+  if (ctx.globalEnumNames.has(ref.enumName)) return ref.enumName;
+  const group = ctx.classEnumTypes.get(ref.enumName);
+  return group && !group.isBitfield ? group.name : undefined;
 }
 
 /**

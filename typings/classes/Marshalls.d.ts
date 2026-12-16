@@ -23,5 +23,10 @@ declare interface Marshalls extends GodotObject {
    */
   variant_to_base64(variant: unknown, full_objects?: boolean): string;
 }
-declare const Marshalls: Marshalls;
+declare const Marshalls: Marshalls & {
+  readonly [__native_enum_qualifiers]: Record<"ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace Marshalls {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

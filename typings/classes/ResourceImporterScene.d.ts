@@ -50,6 +50,10 @@ declare class ResourceImporterScene extends ResourceImporter {
   /** Path extracted materials are saved to. If empty, source scene path is used. */
   'materials/extract_path': string;
   /**
+   * If `true`, categories will be automatically set according to the node hierarchy, using the names of the parent nodes.
+   */
+  'mesh_library/create_categories_from_hierarchy': boolean;
+  /**
    * If `true`, the mesh names will be set to the names of the nodes in the 3D model file. If `false`, the mesh names will be set to the names of the meshes in the 3D model file. Enabling this is a common work-around when the author of the 3D model file did not properly set the mesh names in Blender or other 3D modeling apps. For example, a file may have a node named "Turret" with a mesh named "Cube.002", so enabling this option will set the mesh name to "Turret" instead of "Cube_002".
    */
   'mesh_library/use_node_names_as_mesh_names': boolean;
@@ -119,4 +123,9 @@ declare class ResourceImporterScene extends ResourceImporter {
    * Together, this information is enough to tell Godot how to use the bone poses in the {@link Skeleton3D} node to render the mesh from each {@link MeshInstance3D}. Note that each {@link MeshInstance3D} may share binds, as is common in models exported from Blender, or each {@link MeshInstance3D} may use a separate {@link Skin} object, as is common in models exported from other tools such as Maya.
    */
   'skins/use_named_skins': boolean;
+}
+
+declare namespace ResourceImporterScene {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

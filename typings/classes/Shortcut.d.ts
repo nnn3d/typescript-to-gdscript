@@ -20,3 +20,8 @@ declare class Shortcut extends Resource {
    */
   matches_event(event: InputEvent): boolean;
 }
+
+declare namespace Shortcut {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

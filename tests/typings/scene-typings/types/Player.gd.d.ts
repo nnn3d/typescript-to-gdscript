@@ -2,7 +2,7 @@
 
 import type { Player as ScriptClass } from "../Player";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 type ScriptTree = _GDGetInterfaceTree<__PlayerGd__Trees>;
 type ScriptPaths = _GDGetTreePaths<ScriptTree>;

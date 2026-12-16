@@ -43,3 +43,10 @@ declare class GLTFCamera extends Resource {
   /** Converts this GLTFCamera instance into a Godot {@link Camera3D} node. */
   to_node(): Camera3D | null;
 }
+
+declare interface GLTFCamera extends _GDGetClassStaticProps<typeof GLTFCamera> {}
+
+declare namespace GLTFCamera {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

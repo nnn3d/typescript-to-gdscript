@@ -3,3 +3,8 @@
 
 declare class GLTFDocumentExtensionConvertImporterMesh extends GLTFDocumentExtension {
 }
+
+declare namespace GLTFDocumentExtensionConvertImporterMesh {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

@@ -51,3 +51,11 @@ declare class AnimationNodeBlendTree extends AnimationRootNode {
   /** The specified connection already exists. */
   static readonly CONNECTION_ERROR_CONNECTION_EXISTS: int;
 }
+
+declare interface AnimationNodeBlendTree extends _GDGetClassStaticProps<typeof AnimationNodeBlendTree> {}
+
+declare namespace AnimationNodeBlendTree {
+  export type FilterAction = _GDNativeEnums.AnimationNode.FilterAction;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

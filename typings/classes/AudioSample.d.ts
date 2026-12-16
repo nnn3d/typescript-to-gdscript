@@ -4,3 +4,7 @@
 /** Base class for audio samples. */
 declare class AudioSample extends RefCounted {
 }
+
+declare namespace AudioSample {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

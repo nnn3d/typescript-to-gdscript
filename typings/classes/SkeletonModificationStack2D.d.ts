@@ -4,7 +4,7 @@
 /** A resource that holds a stack of {@link SkeletonModification2D}s. */
 declare class SkeletonModificationStack2D extends Resource {
   /**
-   * If `true`, the modification's in the stack will be called. This is handled automatically through the {@link Skeleton2D} node.
+   * If `true`, the modifications in the stack will be called. This is handled automatically through the {@link Skeleton2D} node.
    */
   enabled: boolean;
   /** The number of modifications in the stack. */
@@ -43,4 +43,9 @@ declare class SkeletonModificationStack2D extends Resource {
    * Sets up the modification stack so it can execute. This function should be called by {@link Skeleton2D} and shouldn't be manually called unless you know what you are doing.
    */
   setup(): void;
+}
+
+declare namespace SkeletonModificationStack2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

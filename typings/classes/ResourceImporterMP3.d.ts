@@ -30,3 +30,8 @@ declare class ResourceImporterMP3 extends ResourceImporter {
    */
   loop_offset: float;
 }
+
+declare namespace ResourceImporterMP3 {
+  export type ImportOrder = _GDNativeEnums.ResourceImporter.ImportOrder;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

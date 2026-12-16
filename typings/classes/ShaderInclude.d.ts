@@ -10,3 +10,8 @@ declare class ShaderInclude extends Resource {
   set_code(value: string | NodePath): void;
   get_code(): string;
 }
+
+declare namespace ShaderInclude {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

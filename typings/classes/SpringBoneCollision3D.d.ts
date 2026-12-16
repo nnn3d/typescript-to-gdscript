@@ -7,6 +7,7 @@ declare class SpringBoneCollision3D extends Node3D {
   bone: int;
   /** The name of the attached bone. */
   bone_name: string;
+  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
   /** The offset of the position from {@link Skeleton3D}'s {@link bone} pose position. */
   position_offset: Vector3;
   /** The offset of the rotation from {@link Skeleton3D}'s {@link bone} pose rotation. */
@@ -22,4 +23,16 @@ declare class SpringBoneCollision3D extends Node3D {
 
   /** Get parent {@link Skeleton3D} node of the parent {@link SpringBoneSimulator3D} if found. */
   get_skeleton(): Skeleton3D | null;
+}
+
+declare namespace SpringBoneCollision3D {
+  export type RotationEditMode = _GDNativeEnums.Node3D.RotationEditMode;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

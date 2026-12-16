@@ -50,3 +50,8 @@ declare class NavigationMeshSourceGeometryData2D extends Resource {
   /** Sets all the traversable area outlines arrays. */
   set_traversable_outlines(traversable_outlines: Array<PackedVector2Array>): void;
 }
+
+declare namespace NavigationMeshSourceGeometryData2D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

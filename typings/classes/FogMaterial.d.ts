@@ -41,3 +41,8 @@ declare class FogMaterial extends Material {
   set_height_falloff(value: float): void;
   get_height_falloff(): float;
 }
+
+declare namespace FogMaterial {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

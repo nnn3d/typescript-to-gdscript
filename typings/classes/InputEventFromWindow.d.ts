@@ -8,3 +8,8 @@ declare class InputEventFromWindow extends InputEvent {
   set_window_id(value: int): void;
   get_window_id(): int;
 }
+
+declare namespace InputEventFromWindow {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

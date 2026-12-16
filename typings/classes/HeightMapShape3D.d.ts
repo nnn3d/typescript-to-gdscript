@@ -34,3 +34,8 @@ declare class HeightMapShape3D extends Shape3D {
    */
   update_map_data_from_image(image: Image, height_min: float, height_max: float): void;
 }
+
+declare namespace HeightMapShape3D {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

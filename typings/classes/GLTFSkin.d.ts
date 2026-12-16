@@ -31,3 +31,8 @@ declare class GLTFSkin extends Resource {
   set_joint_i_to_bone_i(joint_i_to_bone_i: Dictionary): void;
   set_joint_i_to_name(joint_i_to_name: Dictionary): void;
 }
+
+declare namespace GLTFSkin {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

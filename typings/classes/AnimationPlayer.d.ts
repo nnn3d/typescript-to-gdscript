@@ -10,14 +10,18 @@ declare class AnimationPlayer extends AnimationMixer {
   /** The key of the animation to play when the scene loads. */
   autoplay: string;
   /**
+   * If `true`, the animation track cache is cleared when the animation is stopped or the playback queue becomes empty. If `false`, the track cache is preserved, which can improve performance when animations are frequently started and stopped.
+   */
+  clear_cache_on_stop: boolean;
+  /**
    * The key of the currently playing animation. If no animation is playing, the property's value is an empty string. Changing this value does not restart the animation. See {@link play} for more information on playing animations.
    * **Note:** While this property appears in the Inspector, it's not meant to be edited, and it's not saved in the scene. This property is mainly used to get the currently playing animation, and internally for animation playback tracks. For more information, see {@link Animation}.
    */
   current_animation: string;
   /** The length (in seconds) of the currently playing animation. */
-  current_animation_length: float;
+  readonly current_animation_length: float;
   /** The position (in seconds) of the currently playing animation. */
-  current_animation_position: float;
+  readonly current_animation_position: float;
   /**
    * If `true` and the engine is running in Movie Maker mode (see {@link MovieWriter}), exits the engine with {@link SceneTree.quit} as soon as an animation is done playing in this {@link AnimationPlayer}. A message is printed when the engine quits for this reason.
    * **Note:** This obeys the same logic as the {@link AnimationMixer.animation_finished} signal, so it will not quit the engine if the animation is set to be looping.
@@ -34,9 +38,9 @@ declare class AnimationPlayer extends AnimationMixer {
    */
   playback_auto_capture_duration: float;
   /** The ease type of the capture interpolation. See also {@link Tween.EaseType}. */
-  playback_auto_capture_ease_type: int;
+  playback_auto_capture_ease_type: _GDNativeEnums.Tween.EaseType;
   /** The transition type of the capture interpolation. See also {@link Tween.TransitionType}. */
-  playback_auto_capture_transition_type: int;
+  playback_auto_capture_transition_type: _GDNativeEnums.Tween.TransitionType;
   /** The default time in which to blend animations. Ranges from 0 to 4096 with 0.01 precision. */
   playback_default_blend_time: float;
   /**
@@ -48,6 +52,8 @@ declare class AnimationPlayer extends AnimationMixer {
   get_assigned_animation(): string;
   set_autoplay(value: string): void;
   get_autoplay(): string;
+  set_clear_cache_on_stop_enabled(value: boolean): void;
+  is_clear_cache_on_stop_enabled(): boolean;
   set_current_animation(value: string): void;
   get_current_animation(): string;
   get_current_animation_length(): float;
@@ -58,10 +64,10 @@ declare class AnimationPlayer extends AnimationMixer {
   is_auto_capture(): boolean;
   set_auto_capture_duration(value: float): void;
   get_auto_capture_duration(): float;
-  set_auto_capture_ease_type(value: int): void;
-  get_auto_capture_ease_type(): int;
-  set_auto_capture_transition_type(value: int): void;
-  get_auto_capture_transition_type(): int;
+  set_auto_capture_ease_type(value: _GDNativeEnums.Tween.EaseType): void;
+  get_auto_capture_ease_type(): _GDNativeEnums.Tween.EaseType;
+  set_auto_capture_transition_type(value: _GDNativeEnums.Tween.TransitionType): void;
+  get_auto_capture_transition_type(): _GDNativeEnums.Tween.TransitionType;
   set_default_blend_time(value: float): void;
   get_default_blend_time(): float;
   set_speed_scale(value: float): void;
@@ -76,14 +82,14 @@ declare class AnimationPlayer extends AnimationMixer {
   /** Returns the blend time (in seconds) between two animations, referenced by their keys. */
   get_blend_time(animation_from: string, animation_to: string): float;
   /** Returns the call mode used for "Call Method" tracks. */
-  get_method_call_mode(): int;
+  get_method_call_mode(): _GDNativeEnums.AnimationPlayer.AnimationMethodCallMode;
   /**
    * Returns the actual playing speed of current animation or `0` if not playing. This speed is the {@link speed_scale} property multiplied by `custom_speed` argument specified when calling the {@link play} method.
    * Returns a negative value if the current animation is playing backwards.
    */
   get_playing_speed(): float;
   /** Returns the process notification in which to update animations. */
-  get_process_callback(): int;
+  get_process_callback(): _GDNativeEnums.AnimationPlayer.AnimationProcessCallback;
   /** Returns a list of the animation keys that are currently queued to play. */
   get_queue(): Array<string>;
   /** Returns the node which node path references will travel from. */
@@ -118,6 +124,7 @@ declare class AnimationPlayer extends AnimationMixer {
   /**
    * Plays the animation with key `name` in reverse.
    * This method is a shorthand for {@link play} with `custom_speed = -1.0` and `from_end = true`, so see its description for more information.
+   * **Note:** Continuous tracks, including value tracks with {@link Animation.UPDATE_CONTINUOUS}, are simply interpolated on the reversed timeline, while value tracks with {@link Animation.UPDATE_DISCRETE} apply a key only in the frame it is passed, so the value held between two keys can differ from forward playback.
    */
   play_backwards(name?: string, custom_blend?: float): void;
   /**
@@ -147,7 +154,7 @@ declare class AnimationPlayer extends AnimationMixer {
    * If `duration` is a negative value, the duration is set to the interval between the current position and the first key, when `from_end` is `true`, uses the interval between the current position and the last key instead.
    * **Note:** The `duration` takes {@link speed_scale} into account, but `custom_speed` does not, because the capture cache is interpolated with the blend result and the result may contain multiple animations.
    */
-  play_with_capture(name?: string, duration?: float, custom_blend?: float, custom_speed?: float, from_end?: boolean, trans_type?: int, ease_type?: int): void;
+  play_with_capture(name?: string, duration?: float, custom_blend?: float, custom_speed?: float, from_end?: boolean, trans_type?: _GDNativeEnums.Tween.TransitionType, ease_type?: _GDNativeEnums.Tween.EaseType): void;
   /**
    * Queues an animation for playback once the current animation and all previously queued animations are done.
    * **Note:** If a looped animation is currently playing, the queued animation will never play unless the looped animation is stopped somehow.
@@ -164,9 +171,9 @@ declare class AnimationPlayer extends AnimationMixer {
   /** Specifies a blend time (in seconds) between two animations, referenced by their keys. */
   set_blend_time(animation_from: string, animation_to: string, sec: float): void;
   /** Sets the call mode used for "Call Method" tracks. */
-  set_method_call_mode(mode: int): void;
+  set_method_call_mode(mode: _GDNativeEnums.AnimationPlayer.AnimationMethodCallMode): void;
   /** Sets the process notification in which to update animations. */
-  set_process_callback(mode: int): void;
+  set_process_callback(mode: _GDNativeEnums.AnimationPlayer.AnimationProcessCallback): void;
   /** Sets the node which node path references will travel from. */
   set_root(path: NodePath | string): void;
   /**
@@ -194,10 +201,43 @@ declare class AnimationPlayer extends AnimationMixer {
   current_animation_changed: Signal<[string]>;
 
   // enum AnimationProcessCallback
-  static readonly ANIMATION_PROCESS_PHYSICS: int;
-  static readonly ANIMATION_PROCESS_IDLE: int;
-  static readonly ANIMATION_PROCESS_MANUAL: int;
+  static readonly ANIMATION_PROCESS_PHYSICS: _GDNativeEnums.AnimationPlayer.AnimationProcessCallback;
+  static readonly ANIMATION_PROCESS_IDLE: _GDNativeEnums.AnimationPlayer.AnimationProcessCallback;
+  static readonly ANIMATION_PROCESS_MANUAL: _GDNativeEnums.AnimationPlayer.AnimationProcessCallback;
   // enum AnimationMethodCallMode
-  static readonly ANIMATION_METHOD_CALL_DEFERRED: int;
-  static readonly ANIMATION_METHOD_CALL_IMMEDIATE: int;
+  static readonly ANIMATION_METHOD_CALL_DEFERRED: _GDNativeEnums.AnimationPlayer.AnimationMethodCallMode;
+  static readonly ANIMATION_METHOD_CALL_IMMEDIATE: _GDNativeEnums.AnimationPlayer.AnimationMethodCallMode;
+  static readonly AnimationProcessCallback: typeof _GDNativeEnums.AnimationPlayer.AnimationProcessCallback;
+  static readonly AnimationMethodCallMode: typeof _GDNativeEnums.AnimationPlayer.AnimationMethodCallMode;
+  static readonly [__native_enum_qualifiers]: Record<"AnimationProcessCallback" | "AnimationMethodCallMode" | "AnimationCallbackModeProcess" | "AnimationCallbackModeMethod" | "AnimationCallbackModeDiscrete" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface AnimationPlayer extends _GDGetClassStaticProps<typeof AnimationPlayer> {}
+
+declare namespace AnimationPlayer {
+  export type AnimationProcessCallback = _GDNativeEnums.AnimationPlayer.AnimationProcessCallback;
+  export type AnimationMethodCallMode = _GDNativeEnums.AnimationPlayer.AnimationMethodCallMode;
+  export type AnimationCallbackModeProcess = _GDNativeEnums.AnimationMixer.AnimationCallbackModeProcess;
+  export type AnimationCallbackModeMethod = _GDNativeEnums.AnimationMixer.AnimationCallbackModeMethod;
+  export type AnimationCallbackModeDiscrete = _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.AnimationPlayer {
+  const enum AnimationProcessCallback {
+    ANIMATION_PROCESS_PHYSICS = 0,
+    ANIMATION_PROCESS_IDLE = 1,
+    ANIMATION_PROCESS_MANUAL = 2,
+  }
+  const enum AnimationMethodCallMode {
+    ANIMATION_METHOD_CALL_DEFERRED = 0,
+    ANIMATION_METHOD_CALL_IMMEDIATE = 1,
+  }
 }

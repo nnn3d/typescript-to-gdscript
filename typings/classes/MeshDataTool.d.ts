@@ -6,12 +6,12 @@ declare class MeshDataTool extends RefCounted {
   /** Clears all data currently in MeshDataTool. */
   clear(): void;
   /** Adds a new surface to specified {@link Mesh} with edited data. */
-  commit_to_surface(mesh: ArrayMesh, compression_flags?: int): int;
+  commit_to_surface(mesh: ArrayMesh, compression_flags?: int): Error;
   /**
    * Uses specified surface of given {@link Mesh} to populate data for MeshDataTool.
    * Requires {@link Mesh} with primitive type {@link Mesh.PRIMITIVE_TRIANGLES}.
    */
-  create_from_surface(mesh: ArrayMesh, surface: int): int;
+  create_from_surface(mesh: ArrayMesh, surface: int): Error;
   /** Returns the number of edges in this {@link Mesh}. */
   get_edge_count(): int;
   /** Returns array of faces that touch given edge. */
@@ -96,4 +96,8 @@ declare class MeshDataTool extends RefCounted {
   set_vertex_uv2(idx: int, uv2: Vector2 | Vector2i): void;
   /** Sets the bone weights of the given vertex. */
   set_vertex_weights(idx: int, weights: PackedFloat32Array | Array<unknown>): void;
+}
+
+declare namespace MeshDataTool {
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

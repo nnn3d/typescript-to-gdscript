@@ -5,23 +5,23 @@
 declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbedded {
   /**
    * Additional data added to the root `<dict>` section of the Info.plist (https://developer.apple.com/documentation/bundleresources/information_property_list) file. The value should be an XML section with pairs of key-value elements, e.g.:
-   * [codeblock lang=text]
-   * <key>key_name</key>
-   * <string>value</string>
-   * [/codeblock]
    */
   'application/additional_plist_content': string;
   /**
-   * Apple Team ID, unique 10-character string. To locate your Team ID check "Membership details" section in your Apple developer account dashboard, or "Organizational Unit" of your code signing certificate. See Locate your Team ID (https://developer.apple.com/help/account/manage-your-team/locate-your-team-id).
+   * The application role on the visionOS platform. It can be `Window` for running a 3D game on a 2D window, or `Immersive` for an XR experience.
+   */
+  'application/app_role': int;
+  /**
+   * Apple Team ID, unique 10-character string. To locate your Team ID check the "Membership details" section in your Apple developer account dashboard, or "Organizational Unit" of your code signing certificate. See Locate your Team ID (https://developer.apple.com/help/account/manage-your-team/locate-your-team-id).
    */
   'application/app_store_team_id': string;
   /**
    * Unique application identifier in a reverse-DNS format, can only contain alphanumeric characters (`A-Z`, `a-z`, and `0-9`), hyphens (`-`), and periods (`.`).
    */
   'application/bundle_identifier': string;
-  /** The "Full Name", "Common Name" or SHA-1 hash of the signing identity used for debug export. */
+  /** The "Full Name", "Common Name", or SHA-1 hash of the signing identity used for debug export. */
   'application/code_sign_identity_debug': string;
-  /** The "Full Name", "Common Name" or SHA-1 hash of the signing identity used for release export. */
+  /** The "Full Name", "Common Name", or SHA-1 hash of the signing identity used for release export. */
   'application/code_sign_identity_release': string;
   /**
    * If `true`, existing "project name" and "project name.xcodeproj" in the export destination directory will be unconditionally deleted during export.
@@ -37,14 +37,18 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
   'application/export_project_only': boolean;
   /** Interpolation method used to resize application icon. */
   'application/icon_interpolation': int;
+  /**
+   * Initial immersion style, only applicable if you have chosen the `Immersive` app role. It can be `Full` for a VR experience; `Mixed` for a mixed reality experience where the rendered content is displayed along with the real environment; or `Progressive` for a portal style experience where the user controls the immersion level. Change it at runtime with {@link VisionOSXRInterface.immersion_style}.
+   */
+  'application/immersion_style': int;
   'application/min_visionos_version': string;
   /**
-   * Name of the provisioning profile. Sets XCode PROVISIONING_PROFILE_SPECIFIER for debug. Used for manual provisioning (https://developer.apple.com/documentation/xcode/build-settings-reference#Provisioning-Profile).
+   * Name of the provisioning profile. Sets Xcode `PROVISIONING_PROFILE_SPECIFIER` for debug. Used for manual provisioning (https://developer.apple.com/documentation/xcode/build-settings-reference#Provisioning-Profile).
    * Can be overridden with the environment variable `GODOT_APPLE_PLATFORM_PROFILE_SPECIFIER_DEBUG`.
    */
   'application/provisioning_profile_specifier_debug': string;
   /**
-   * Name of the provisioning profile. Sets XCode PROVISIONING_PROFILE_SPECIFIER for release. Used for manual provisioning (https://developer.apple.com/documentation/xcode/build-settings-reference#Provisioning-Profile).
+   * Name of the provisioning profile. Sets Xcode `PROVISIONING_PROFILE_SPECIFIER` for release. Used for manual provisioning (https://developer.apple.com/documentation/xcode/build-settings-reference#Provisioning-Profile).
    * Can be overridden with the environment variable `GODOT_APPLE_PLATFORM_PROFILE_SPECIFIER_RELEASE`.
    */
   'application/provisioning_profile_specifier_release': string;
@@ -70,7 +74,7 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
    * **Note:** This value is used for the *Identity > Build* value in the generated Xcode project.
    */
   'application/version': string;
-  /** If `true`, `arm64` binaries are included into exported project. */
+  /** If `true`, `arm64` binaries are included in the exported project. */
   'architectures/arm64': boolean;
   /**
    * If `true`, networking features related to Wi-Fi access are enabled. See Required Device Capabilities (https://developer.apple.com/support/required-device-capabilities/).
@@ -78,26 +82,12 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
   'capabilities/access_wifi': boolean;
   /** Additional data added to the `UIRequiredDeviceCapabilities` array of the `Info.plist` file. */
   'capabilities/additional': PackedStringArray;
-  /**
-   * Requires the graphics performance and features of the A12 Bionic and later chips (devices supporting all Vulkan renderer features).
-   * Enabling this option limits supported devices to: iPhone XS, iPhone XR, iPad Mini (5th gen.), iPad Air (3rd gen.), iPad (8th gen) and newer.
-   */
-  'capabilities/performance_a12': boolean;
-  /**
-   * Requires the graphics performance and features of the A17 Pro and later chips.
-   * Enabling this option limits supported devices to: iPhone 15 Pro and newer.
-   */
-  'capabilities/performance_gaming_tier': boolean;
   /** Path to the custom export template. If left empty, default template is used. */
   'custom_template/debug': string;
   /** Path to the custom export template. If left empty, default template is used. */
   'custom_template/release': string;
   /**
    * Additional data added to the root `<dict>` section of the .entitlements (https://developer.apple.com/documentation/bundleresources/entitlements) file. The value should be an XML section with pairs of key-value elements, for example:
-   * [codeblock lang=text]
-   * <key>key_name</key>
-   * <string>value</string>
-   * [/codeblock]
    */
   'entitlements/additional': string;
   /**
@@ -113,7 +103,7 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
    */
   'entitlements/push_notifications': string;
   /**
-   * Base application icon used to generate other icons. If left empty, it will fallback to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
+   * Base application icon used to generate other icons. If left empty, it will fall back to {@link ProjectSettings.application/config/icon}. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/icon_1024x1024': string;
   /**
@@ -124,10 +114,26 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
    * Base application icon used to generate other icons, tinted version. See App icons (https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons).
    */
   'icons/icon_1024x1024_tinted': string;
+  /**
+   * Back layer of the visionOS app icon. visionOS app icons are composed of three stacked layers (front/middle/back) rendered with parallax. Should be a 1024x1024 image. See App icons (https://developer.apple.com/design/human-interface-guidelines/app-icons).
+   */
+  'icons/icon_back_layer_1024x1024': string;
+  /**
+   * Front layer of the visionOS app icon. Should be a 1024x1024 image. Falls back to {@link icons/icon_1024x1024}, then {@link ProjectSettings.application/config/icon} when empty. See App icons (https://developer.apple.com/design/human-interface-guidelines/app-icons).
+   */
+  'icons/icon_front_layer_1024x1024': string;
+  /**
+   * Middle layer of the visionOS app icon. Should be a 1024x1024 image. See App icons (https://developer.apple.com/design/human-interface-guidelines/app-icons).
+   */
+  'icons/icon_middle_layer_1024x1024': string;
   /** If `true`, {@link CameraServer} module is added to the exported project. */
   'modules/camera': boolean;
+  /** A message displayed when requesting access to controller tracking on visionOS (in English). */
+  'privacy/accessory_tracking_usage_description': string;
+  /** A message displayed when requesting access to controller tracking on visionOS (localized). */
+  'privacy/accessory_tracking_usage_description_localized': Dictionary;
   /**
-   * The reasons your app use active keyboard API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
+   * The reasons your app uses active keyboard API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
    */
   'privacy/active_keyboard_access_reasons': int;
   /** A message displayed when requesting access to the device's camera (in English). */
@@ -224,15 +230,15 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
   'privacy/collected_data/device_id/linked_to_user': boolean;
   /** Indicates whether your app uses device IDs for tracking. */
   'privacy/collected_data/device_id/used_for_tracking': boolean;
-  /** Indicates whether your app collects email address. */
+  /** Indicates whether your app collects email addresses. */
   'privacy/collected_data/email_address/collected': boolean;
   /**
-   * The reasons your app collects email address. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+   * The reasons your app collects email addresses. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
    */
   'privacy/collected_data/email_address/collection_purposes': int;
-  /** Indicates whether your app links email address to the user's identity. */
+  /** Indicates whether your app links email addresses to the user's identity. */
   'privacy/collected_data/email_address/linked_to_user': boolean;
-  /** Indicates whether your app uses email address for tracking. */
+  /** Indicates whether your app uses email addresses for tracking. */
   'privacy/collected_data/email_address/used_for_tracking': boolean;
   /** Indicates whether your app collects emails or text messages. */
   'privacy/collected_data/emails_or_text_messages/collected': boolean;
@@ -394,15 +400,15 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
   'privacy/collected_data/performance_data/linked_to_user': boolean;
   /** Indicates whether your app uses performance data for tracking. */
   'privacy/collected_data/performance_data/used_for_tracking': boolean;
-  /** Indicates whether your app collects phone number. */
+  /** Indicates whether your app collects phone numbers. */
   'privacy/collected_data/phone_number/collected': boolean;
   /**
-   * The reasons your app collects phone number. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+   * The reasons your app collects phone numbers. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
    */
   'privacy/collected_data/phone_number/collection_purposes': int;
-  /** Indicates whether your app links phone number to the user's identity. */
+  /** Indicates whether your app links phone numbers to the user's identity. */
   'privacy/collected_data/phone_number/linked_to_user': boolean;
-  /** Indicates whether your app uses phone number for tracking. */
+  /** Indicates whether your app uses phone numbers for tracking. */
   'privacy/collected_data/phone_number/used_for_tracking': boolean;
   /** Indicates whether your app collects photos or videos. */
   'privacy/collected_data/photos_or_videos/collected': boolean;
@@ -414,15 +420,15 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
   'privacy/collected_data/photos_or_videos/linked_to_user': boolean;
   /** Indicates whether your app uses photos or videos for tracking. */
   'privacy/collected_data/photos_or_videos/used_for_tracking': boolean;
-  /** Indicates whether your app collects physical address. */
+  /** Indicates whether your app collects physical addresses. */
   'privacy/collected_data/physical_address/collected': boolean;
   /**
-   * The reasons your app collects physical address. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
+   * The reasons your app collects physical addresses. See Describing data use in privacy manifests (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests).
    */
   'privacy/collected_data/physical_address/collection_purposes': int;
-  /** Indicates whether your app links physical address to the user's identity. */
+  /** Indicates whether your app links physical addresses to the user's identity. */
   'privacy/collected_data/physical_address/linked_to_user': boolean;
-  /** Indicates whether your app uses physical address for tracking. */
+  /** Indicates whether your app uses physical addresses for tracking. */
   'privacy/collected_data/physical_address/used_for_tracking': boolean;
   /** Indicates whether your app collects precise location data. */
   'privacy/collected_data/precise_location/collected': boolean;
@@ -485,13 +491,17 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
   /** Indicates whether your app uses user IDs for tracking. */
   'privacy/collected_data/user_id/used_for_tracking': boolean;
   /**
-   * The reasons your app use free disk space API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
+   * The reasons your app uses free disk space API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
    */
   'privacy/disk_space_access_reasons': int;
   /**
-   * The reasons your app use file timestamp/metadata API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
+   * The reasons your app uses file timestamp/metadata API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
    */
   'privacy/file_timestamp_access_reasons': int;
+  /** A message displayed when requesting access to hand tracking on visionOS (in English). */
+  'privacy/hand_tracking_usage_description': string;
+  /** A message displayed when requesting access to hand tracking on visionOS (localized). */
+  'privacy/hand_tracking_usage_description_localized': Dictionary;
   /** A message displayed when requesting access to the device's microphone (in English). */
   'privacy/microphone_usage_description': string;
   /** A message displayed when requesting access to the device's microphone (localized). */
@@ -501,7 +511,7 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
   /** A message displayed when requesting access to the user's photo library (localized). */
   'privacy/photolibrary_usage_description_localized': Dictionary;
   /**
-   * The reasons your app use system boot time / absolute time API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
+   * The reasons your app uses system boot time / absolute time API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
    */
   'privacy/system_boot_time_access_reasons': int;
   /**
@@ -513,7 +523,7 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
    */
   'privacy/tracking_enabled': boolean;
   /**
-   * The reasons your app use user defaults API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
+   * The reasons your app uses user defaults API. See Describing use of required reason API (https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api).
    */
   'privacy/user_defaults_access_reasons': int;
   /**
@@ -529,4 +539,10 @@ declare class EditorExportPlatformVisionOS extends EditorExportPlatformAppleEmbe
    * If `true`, the app "Documents" folder can be accessed via iTunes file sharing. See UIFileSharingEnabled (https://developer.apple.com/documentation/bundleresources/information_property_list/uifilesharingenabled).
    */
   'user_data/accessible_from_itunes_sharing': boolean;
+}
+
+declare namespace EditorExportPlatformVisionOS {
+  export type ExportMessageType = _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  export type DebugFlags = _GDNativeEnums.EditorExportPlatform.DebugFlags;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

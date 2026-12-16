@@ -40,13 +40,23 @@ declare interface XRServer extends GodotObject {
    * For this method to produce usable results, tracking information must be available. This often takes a few frames after starting your game.
    * You should call this method after a few seconds have passed. For example, when the user requests a realignment of the display holding a designated button on a controller for a short period of time, or when implementing a teleport mechanism.
    */
-  center_on_hmd(rotation_mode: int, keep_height: boolean): void;
+  center_on_hmd(rotation_mode: _GDNativeEnums.XRServer.RotationMode, keep_height: boolean): void;
   /** Clears the reference frame that was set by previous calls to {@link center_on_hmd}. */
   clear_reference_frame(): void;
   /**
    * Finds an interface by its `name`. For example, if your project uses capabilities of an AR/VR platform, you can find the interface for that platform by name and initialize it.
    */
   find_interface(name: string | NodePath): XRInterface | null;
+  /**
+   * Gets an array of offset transforms for each view for tracker `tracker_name`. `tracker_name` must refer to an {@link XRPositionalTracker} used as a camera.
+   * Will check our primary interface first, then check each active interface. Returns empty if no interfaces manage this tracker.
+   */
+  get_camera_offsets(tracker_name: string): Array<Transform3D>;
+  /**
+   * Gets an array of projection matrices for each view for tracker `tracker_name`. `tracker_name` must refer to an {@link XRPositionalTracker} used as a camera.
+   * Will check our primary interface first, then check each active interface. Returns empty if no interfaces manage this tracker.
+   */
+  get_camera_projections(tracker_name: string, aspect: float, near: float, far: float): Array<Projection>;
   /** Returns the primary interface's transformation. */
   get_hmd_transform(): Transform3D;
   /** Returns the interface registered at the given `idx` index in the list of interfaces. */
@@ -93,38 +103,72 @@ declare interface XRServer extends GodotObject {
 
   // enum TrackerType
   /**
+   * The tracker tracks the position of an XR camera (HMD, external camera, phone camera for phone based AR).
+   */
+  readonly TRACKER_CAMERA: _GDNativeEnums.XRServer.TrackerType;
+  /** The tracker tracks the location of a controller. */
+  readonly TRACKER_CONTROLLER: _GDNativeEnums.XRServer.TrackerType;
+  /** The tracker tracks the location of a base station. */
+  readonly TRACKER_BASESTATION: _GDNativeEnums.XRServer.TrackerType;
+  /** The tracker tracks the location and size of an AR anchor. */
+  readonly TRACKER_ANCHOR: _GDNativeEnums.XRServer.TrackerType;
+  /** The tracker tracks the location and joints of a hand. */
+  readonly TRACKER_HAND: _GDNativeEnums.XRServer.TrackerType;
+  /** The tracker tracks the location and joints of a body. */
+  readonly TRACKER_BODY: _GDNativeEnums.XRServer.TrackerType;
+  /** The tracker tracks the expressions of a face. */
+  readonly TRACKER_FACE: _GDNativeEnums.XRServer.TrackerType;
+  /** Used internally to filter trackers of any known type. */
+  readonly TRACKER_ANY_KNOWN: _GDNativeEnums.XRServer.TrackerType;
+  /** Used internally if we haven't set the tracker type yet. */
+  readonly TRACKER_UNKNOWN: _GDNativeEnums.XRServer.TrackerType;
+  /** Used internally to select all trackers. */
+  readonly TRACKER_ANY: _GDNativeEnums.XRServer.TrackerType;
+  /**
    * The tracker tracks the location of the player's head. This is usually a location centered between the player's eyes. Note that for handheld AR devices this can be the current location of the device.
    */
-  readonly TRACKER_HEAD: int;
-  /** The tracker tracks the location of a controller. */
-  readonly TRACKER_CONTROLLER: int;
-  /** The tracker tracks the location of a base station. */
-  readonly TRACKER_BASESTATION: int;
-  /** The tracker tracks the location and size of an AR anchor. */
-  readonly TRACKER_ANCHOR: int;
-  /** The tracker tracks the location and joints of a hand. */
-  readonly TRACKER_HAND: int;
-  /** The tracker tracks the location and joints of a body. */
-  readonly TRACKER_BODY: int;
-  /** The tracker tracks the expressions of a face. */
-  readonly TRACKER_FACE: int;
-  /** Used internally to filter trackers of any known type. */
-  readonly TRACKER_ANY_KNOWN: int;
-  /** Used internally if we haven't set the tracker type yet. */
-  readonly TRACKER_UNKNOWN: int;
-  /** Used internally to select all trackers. */
-  readonly TRACKER_ANY: int;
+  readonly TRACKER_HEAD: _GDNativeEnums.XRServer.TrackerType;
   // enum RotationMode
   /**
    * Fully reset the orientation of the HMD. Regardless of what direction the user is looking to in the real world. The user will look dead ahead in the virtual world.
    */
-  readonly RESET_FULL_ROTATION: int;
+  readonly RESET_FULL_ROTATION: _GDNativeEnums.XRServer.RotationMode;
   /**
    * Resets the orientation but keeps the tilt of the device. So if we're looking down, we keep looking down but heading will be reset.
    */
-  readonly RESET_BUT_KEEP_TILT: int;
+  readonly RESET_BUT_KEEP_TILT: _GDNativeEnums.XRServer.RotationMode;
   /** Does not reset the orientation of the HMD, only the position of the player gets centered. */
-  readonly DONT_RESET_ROTATION: int;
+  readonly DONT_RESET_ROTATION: _GDNativeEnums.XRServer.RotationMode;
 }
-declare const XRServer: XRServer;
+declare const XRServer: XRServer & {
+  readonly TrackerType: typeof _GDNativeEnums.XRServer.TrackerType;
+  readonly RotationMode: typeof _GDNativeEnums.XRServer.RotationMode;
+  readonly [__native_enum_qualifiers]: Record<"TrackerType" | "RotationMode" | "ConnectFlags", true>;
+} & Pick<typeof GodotObject, "ConnectFlags">;
 
+declare namespace XRServer {
+  export type TrackerType = _GDNativeEnums.XRServer.TrackerType;
+  export type RotationMode = _GDNativeEnums.XRServer.RotationMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.XRServer {
+  const enum TrackerType {
+    TRACKER_CAMERA = 1,
+    TRACKER_CONTROLLER = 2,
+    TRACKER_BASESTATION = 4,
+    TRACKER_ANCHOR = 8,
+    TRACKER_HAND = 16,
+    TRACKER_BODY = 32,
+    TRACKER_FACE = 64,
+    TRACKER_ANY_KNOWN = 127,
+    TRACKER_UNKNOWN = 128,
+    TRACKER_ANY = 255,
+    TRACKER_HEAD = 1,
+  }
+  const enum RotationMode {
+    RESET_FULL_ROTATION = 0,
+    RESET_BUT_KEEP_TILT = 1,
+    DONT_RESET_ROTATION = 2,
+  }
+}

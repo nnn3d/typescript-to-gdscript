@@ -21,6 +21,7 @@ declare class SyntaxHighlighter extends Resource {
    * Returns the syntax highlighting data for the line at index `line`. If the line is not cached, calls {@link _get_line_syntax_highlighting} first to calculate the data.
    * Each entry is a column number containing a nested {@link Dictionary}. The column number denotes the start of a region, the region will end if another region is found, or at the end of the line. The nested {@link Dictionary} contains the data for that region. Currently only the key `"color"` is supported.
    * **Example:** Possible return value. This means columns `0` to `4` should be red, and columns `5` to the end of the line should be green:
+   * **Example:** Sample implementation. Colors the word `Godot` blue.
    */
   get_line_syntax_highlighting(line: int): Dictionary;
   /** Returns the associated {@link TextEdit} node. */
@@ -30,4 +31,9 @@ declare class SyntaxHighlighter extends Resource {
    * **Note:** This is called automatically when the associated {@link TextEdit} node, updates its own cache.
    */
   update_cache(): void;
+}
+
+declare namespace SyntaxHighlighter {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
 }

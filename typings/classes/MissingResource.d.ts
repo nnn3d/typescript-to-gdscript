@@ -14,3 +14,8 @@ declare class MissingResource extends Resource {
   set_recording_properties(value: boolean): void;
   is_recording_properties(): boolean;
 }
+
+declare namespace MissingResource {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}

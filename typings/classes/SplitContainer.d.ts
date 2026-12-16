@@ -28,7 +28,7 @@ declare class SplitContainer extends Container {
   /**
    * Determines the dragger's visibility. This property does not determine whether dragging is enabled or not. Use {@link dragging_enabled} for that.
    */
-  dragger_visibility: int;
+  dragger_visibility: _GDNativeEnums.SplitContainer.DraggerVisibility;
   /** Enables or disables split dragging. */
   dragging_enabled: boolean;
   /** The first element of {@link split_offsets}. */
@@ -60,8 +60,8 @@ declare class SplitContainer extends Container {
   get_drag_area_offset(): int;
   set_drag_nested_intersections(value: boolean): void;
   is_dragging_nested_intersections(): boolean;
-  set_dragger_visibility(value: int): void;
-  get_dragger_visibility(): int;
+  set_dragger_visibility(value: _GDNativeEnums.SplitContainer.DraggerVisibility): void;
+  get_dragger_visibility(): _GDNativeEnums.SplitContainer.DraggerVisibility;
   set_dragging_enabled(value: boolean): void;
   is_dragging_enabled(): boolean;
   set_split_offset(value: int): void;
@@ -103,12 +103,52 @@ declare class SplitContainer extends Container {
    * The size of the grabber icon determines the minimum .
    * The dragger icon is automatically hidden if the length of the grabber icon is longer than the split bar.
    */
-  static readonly DRAGGER_VISIBLE: int;
+  static readonly DRAGGER_VISIBLE: _GDNativeEnums.SplitContainer.DraggerVisibility;
   /**
    * The split dragger icon is never visible regardless of the value of .
    * The size of the grabber icon determines the minimum .
    */
-  static readonly DRAGGER_HIDDEN: int;
+  static readonly DRAGGER_HIDDEN: _GDNativeEnums.SplitContainer.DraggerVisibility;
   /** The split dragger icon is not visible, and the split bar is collapsed to zero thickness. */
-  static readonly DRAGGER_HIDDEN_COLLAPSED: int;
+  static readonly DRAGGER_HIDDEN_COLLAPSED: _GDNativeEnums.SplitContainer.DraggerVisibility;
+  static readonly DraggerVisibility: typeof _GDNativeEnums.SplitContainer.DraggerVisibility;
+  static readonly [__native_enum_qualifiers]: Record<"DraggerVisibility" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
+}
+
+declare interface SplitContainer extends _GDGetClassStaticProps<typeof SplitContainer> {}
+
+declare namespace SplitContainer {
+  export type DraggerVisibility = _GDNativeEnums.SplitContainer.DraggerVisibility;
+  export type FocusMode = _GDNativeEnums.Control.FocusMode;
+  export type FocusBehaviorRecursive = _GDNativeEnums.Control.FocusBehaviorRecursive;
+  export type MouseBehaviorRecursive = _GDNativeEnums.Control.MouseBehaviorRecursive;
+  export type CursorShape = _GDNativeEnums.Control.CursorShape;
+  export type LayoutPreset = _GDNativeEnums.Control.LayoutPreset;
+  export type LayoutPresetMode = _GDNativeEnums.Control.LayoutPresetMode;
+  export type SizeFlags = _GDNativeEnums.Control.SizeFlags;
+  export type MouseFilter = _GDNativeEnums.Control.MouseFilter;
+  export type GrowDirection = _GDNativeEnums.Control.GrowDirection;
+  export type Anchor = _GDNativeEnums.Control.Anchor;
+  export type LayoutDirection = _GDNativeEnums.Control.LayoutDirection;
+  export type TextDirection = _GDNativeEnums.Control.TextDirection;
+  export type TextureFilter = _GDNativeEnums.CanvasItem.TextureFilter;
+  export type TextureRepeat = _GDNativeEnums.CanvasItem.TextureRepeat;
+  export type ClipChildrenMode = _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  export type OversamplingWithScale = _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  export type ProcessMode = _GDNativeEnums.Node.ProcessMode;
+  export type ProcessThreadGroup = _GDNativeEnums.Node.ProcessThreadGroup;
+  export type ProcessThreadMessages = _GDNativeEnums.Node.ProcessThreadMessages;
+  export type PhysicsInterpolationMode = _GDNativeEnums.Node.PhysicsInterpolationMode;
+  export type DuplicateFlags = _GDNativeEnums.Node.DuplicateFlags;
+  export type InternalMode = _GDNativeEnums.Node.InternalMode;
+  export type AutoTranslateMode = _GDNativeEnums.Node.AutoTranslateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.SplitContainer {
+  const enum DraggerVisibility {
+    DRAGGER_VISIBLE = 0,
+    DRAGGER_HIDDEN = 1,
+    DRAGGER_HIDDEN_COLLAPSED = 2,
+  }
 }

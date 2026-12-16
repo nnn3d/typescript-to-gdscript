@@ -2,7 +2,7 @@
 
 import type { Weapon as ScriptClass } from "../Weapon";
 
-type StaticProps = Omit<typeof ScriptClass, 'prototype' | keyof Function>;
+type StaticProps = _GDGetClassStaticProps<typeof ScriptClass>;
 
 declare module "../Weapon" {
   interface Weapon extends StaticProps {}

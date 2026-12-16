@@ -45,15 +45,34 @@ declare class JSONRPC extends GodotObject {
 
   // enum ErrorCode
   /** The request could not be parsed as it was not valid by JSON standard ({@link JSON.parse} failed). */
-  static readonly PARSE_ERROR: int;
+  static readonly PARSE_ERROR: _GDNativeEnums.JSONRPC.ErrorCode;
   /** A method call was requested but the request's format is not valid. */
-  static readonly INVALID_REQUEST: int;
+  static readonly INVALID_REQUEST: _GDNativeEnums.JSONRPC.ErrorCode;
   /** A method call was requested but no function of that name existed in the JSONRPC subclass. */
-  static readonly METHOD_NOT_FOUND: int;
+  static readonly METHOD_NOT_FOUND: _GDNativeEnums.JSONRPC.ErrorCode;
   /**
    * A method call was requested but the given method parameters are not valid. Not used by the built-in JSONRPC.
    */
-  static readonly INVALID_PARAMS: int;
+  static readonly INVALID_PARAMS: _GDNativeEnums.JSONRPC.ErrorCode;
   /** An internal error occurred while processing the request. Not used by the built-in JSONRPC. */
-  static readonly INTERNAL_ERROR: int;
+  static readonly INTERNAL_ERROR: _GDNativeEnums.JSONRPC.ErrorCode;
+  static readonly ErrorCode: typeof _GDNativeEnums.JSONRPC.ErrorCode;
+  static readonly [__native_enum_qualifiers]: Record<"ErrorCode" | "ConnectFlags", true>;
+}
+
+declare interface JSONRPC extends _GDGetClassStaticProps<typeof JSONRPC> {}
+
+declare namespace JSONRPC {
+  export type ErrorCode = _GDNativeEnums.JSONRPC.ErrorCode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.JSONRPC {
+  const enum ErrorCode {
+    PARSE_ERROR = -32700,
+    INVALID_REQUEST = -32600,
+    METHOD_NOT_FOUND = -32601,
+    INVALID_PARAMS = -32602,
+    INTERNAL_ERROR = -32603,
+  }
 }

@@ -38,13 +38,31 @@ declare class LightmapGIData extends Resource {
   /**
    * Shadowmasking is disabled. No shadowmask texture will be created when baking lightmaps. Existing shadowmask textures will be removed during baking.
    */
-  static readonly SHADOWMASK_MODE_NONE: int;
+  static readonly SHADOWMASK_MODE_NONE: _GDNativeEnums.LightmapGIData.ShadowmaskMode;
   /**
    * Shadowmasking is enabled. Directional shadows that are outside the {@link DirectionalLight3D.directional_shadow_max_distance} will be rendered using the shadowmask texture. Shadows that are inside the range will be rendered using real-time shadows exclusively. This mode allows for more precise real-time shadows up close, without the potential "smearing" effect that can occur when using lightmaps with a high texel size. The downside is that when the camera moves fast, the transition between the real-time light and shadowmask can be obvious. Also, objects that only have shadows baked in the shadowmask (and no real-time shadows) won't display any shadows up close.
    */
-  static readonly SHADOWMASK_MODE_REPLACE: int;
+  static readonly SHADOWMASK_MODE_REPLACE: _GDNativeEnums.LightmapGIData.ShadowmaskMode;
   /**
    * Shadowmasking is enabled. Directional shadows will be rendered with real-time shadows overlaid on top of the shadowmask texture. This mode makes for smoother shadow transitions when the camera moves fast, at the cost of a potential smearing effect for directional shadows that are up close (due to the real-time shadow being mixed with a low-resolution shadowmask). Objects that only have shadows baked in the shadowmask (and no real-time shadows) will keep their shadows up close.
    */
-  static readonly SHADOWMASK_MODE_OVERLAY: int;
+  static readonly SHADOWMASK_MODE_OVERLAY: _GDNativeEnums.LightmapGIData.ShadowmaskMode;
+  static readonly ShadowmaskMode: typeof _GDNativeEnums.LightmapGIData.ShadowmaskMode;
+  static readonly [__native_enum_qualifiers]: Record<"ShadowmaskMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
+}
+
+declare interface LightmapGIData extends _GDGetClassStaticProps<typeof LightmapGIData> {}
+
+declare namespace LightmapGIData {
+  export type ShadowmaskMode = _GDNativeEnums.LightmapGIData.ShadowmaskMode;
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
+
+declare namespace _GDNativeEnums.LightmapGIData {
+  const enum ShadowmaskMode {
+    SHADOWMASK_MODE_NONE = 0,
+    SHADOWMASK_MODE_REPLACE = 1,
+    SHADOWMASK_MODE_OVERLAY = 2,
+  }
 }

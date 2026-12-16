@@ -34,3 +34,10 @@ declare class AudioStreamPlaylist extends AudioStream {
   /** Maximum amount of streams supported in the playlist. */
   static readonly MAX_STREAMS: int;
 }
+
+declare interface AudioStreamPlaylist extends _GDGetClassStaticProps<typeof AudioStreamPlaylist> {}
+
+declare namespace AudioStreamPlaylist {
+  export type DeepDuplicateMode = _GDNativeEnums.Resource.DeepDuplicateMode;
+  export type ConnectFlags = _GDNativeEnums.Object.ConnectFlags;
+}
