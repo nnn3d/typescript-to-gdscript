@@ -1,3 +1,20 @@
+## [0.2.0](https://github.com/nnn3d/typescript-to-gdscript/compare/v0.1.15...v0.2.0) (2026-12-18)
+
+### ⚠ BREAKING CHANGES
+
+* **typings:** native engine APIs now preserve enum types. Regenerate
+custom Godot typings to use the new enum declarations and instance statics.
+
+### Features
+
+* **config:** add gdSubdir layout to write each .gd next to its script ([f83c699](https://github.com/nnn3d/typescript-to-gdscript/commit/f83c69961c09e255ec7f023041f49484b8ac43a5))
+* **typings:** make WeakRef generic over the object it references ([3d3a880](https://github.com/nnn3d/typescript-to-gdscript/commit/3d3a88080e97491bf930d894c9624c238e51ff86))
+* **typings:** target godot 4.8 and expose native enum types ([4da7c32](https://github.com/nnn3d/typescript-to-gdscript/commit/4da7c32a8bb1b08d0b825068c9119d5632db6fd5))
+
+### Bug Fixes
+
+* **ts-to-gd:** reject optional element access instead of dropping it silently ([01fefe6](https://github.com/nnn3d/typescript-to-gdscript/commit/01fefe6b67fbdde58217fd1a0bdb8742ceab73e9))
+* **typings:** type element reads that may find nothing as nullable ([bad86ca](https://github.com/nnn3d/typescript-to-gdscript/commit/bad86ca238619e3bc4423303caf6af36e3ef0dd3))
 ## [0.1.15](https://github.com/nnn3d/typescript-to-gdscript/compare/v0.1.14...v0.1.15) (2026-11-29)
 
 ### Features
