@@ -4,27 +4,27 @@
 /** A node that controls how the object faces the camera to be used within the visual shader graph. */
 declare class VisualShaderNodeBillboard extends VisualShaderNode {
   /** Controls how the object faces the camera. */
-  billboard_type: _GDNativeEnums.VisualShaderNodeBillboard.BillboardType;
+  billboard_type: VisualShaderNodeBillboard.BillboardType;
   /**
    * If `true`, the shader will keep the scale set for the mesh. Otherwise, the scale is lost when billboarding.
    */
   keep_scale: boolean;
-  set_billboard_type(value: _GDNativeEnums.VisualShaderNodeBillboard.BillboardType): void;
-  get_billboard_type(): _GDNativeEnums.VisualShaderNodeBillboard.BillboardType;
+  set_billboard_type(value: VisualShaderNodeBillboard.BillboardType): void;
+  get_billboard_type(): VisualShaderNodeBillboard.BillboardType;
   set_keep_scale_enabled(value: boolean): void;
   is_keep_scale_enabled(): boolean;
 
   // enum BillboardType
   /** Billboarding is disabled and the node does nothing. */
-  static readonly BILLBOARD_TYPE_DISABLED: _GDNativeEnums.VisualShaderNodeBillboard.BillboardType;
+  static readonly BILLBOARD_TYPE_DISABLED: VisualShaderNodeBillboard.BillboardType;
   /** A standard billboarding algorithm is enabled. */
-  static readonly BILLBOARD_TYPE_ENABLED: _GDNativeEnums.VisualShaderNodeBillboard.BillboardType;
+  static readonly BILLBOARD_TYPE_ENABLED: VisualShaderNodeBillboard.BillboardType;
   /** A billboarding algorithm to rotate around Y-axis is enabled. */
-  static readonly BILLBOARD_TYPE_FIXED_Y: _GDNativeEnums.VisualShaderNodeBillboard.BillboardType;
+  static readonly BILLBOARD_TYPE_FIXED_Y: VisualShaderNodeBillboard.BillboardType;
   /** A billboarding algorithm designed to use on particles is enabled. */
-  static readonly BILLBOARD_TYPE_PARTICLES: _GDNativeEnums.VisualShaderNodeBillboard.BillboardType;
+  static readonly BILLBOARD_TYPE_PARTICLES: VisualShaderNodeBillboard.BillboardType;
   /** Represents the size of the {@link BillboardType} enum. */
-  static readonly BILLBOARD_TYPE_MAX: _GDNativeEnums.VisualShaderNodeBillboard.BillboardType;
+  static readonly BILLBOARD_TYPE_MAX: VisualShaderNodeBillboard.BillboardType;
   static readonly BillboardType: typeof _GDNativeEnums.VisualShaderNodeBillboard.BillboardType;
   static readonly [__native_enum_qualifiers]: Record<"BillboardType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

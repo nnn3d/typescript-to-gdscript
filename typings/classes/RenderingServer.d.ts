@@ -42,11 +42,11 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the shape of the DOF bokeh pattern to `shape`. Different shapes may be used to achieve artistic effect, or to meet performance targets.
    */
-  camera_attributes_set_dof_blur_bokeh_shape(shape: _GDNativeEnums.RenderingServer.DOFBokehShape): void;
+  camera_attributes_set_dof_blur_bokeh_shape(shape: RenderingServer.DOFBokehShape): void;
   /**
    * Sets the quality level of the DOF blur effect to `quality`. `use_jitter` can be used to jitter samples taken during the blur pass to hide artifacts at the cost of looking more fuzzy.
    */
-  camera_attributes_set_dof_blur_quality(quality: _GDNativeEnums.RenderingServer.DOFBlurQuality, use_jitter: boolean): void;
+  camera_attributes_set_dof_blur_quality(quality: RenderingServer.DOFBlurQuality, use_jitter: boolean): void;
   /**
    * Sets the exposure values that will be used by the renderers. The normalization amount is used to bake a given Exposure Value (EV) into rendering calculations to reduce the dynamic range of the scene.
    * The normalization factor can be calculated from exposure value (EV100) as follows:
@@ -134,7 +134,7 @@ declare interface RenderingServer extends GodotObject {
    */
   canvas_item_add_multimesh(item: RID, mesh: RID, texture?: RID): void;
   /** Draws a nine-patch rectangle on the {@link CanvasItem} pointed to by the `item` {@link RID}. */
-  canvas_item_add_nine_patch(item: RID, rect: Rect2 | Rect2i, source: Rect2 | Rect2i, texture: RID, topleft: Vector2 | Vector2i, bottomright: Vector2 | Vector2i, x_axis_mode?: _GDNativeEnums.RenderingServer.NinePatchAxisMode, y_axis_mode?: _GDNativeEnums.RenderingServer.NinePatchAxisMode, draw_center?: boolean, modulate?: Color): void;
+  canvas_item_add_nine_patch(item: RID, rect: Rect2 | Rect2i, source: Rect2 | Rect2i, texture: RID, topleft: Vector2 | Vector2i, bottomright: Vector2 | Vector2i, x_axis_mode?: RenderingServer.NinePatchAxisMode, y_axis_mode?: RenderingServer.NinePatchAxisMode, draw_center?: boolean, modulate?: Color): void;
   /** Draws particles on the {@link CanvasItem} pointed to by the `item` {@link RID}. */
   canvas_item_add_particles(item: RID, particles: RID, texture: RID): void;
   /**
@@ -201,7 +201,7 @@ declare interface RenderingServer extends GodotObject {
    * Sets the canvas group mode used during 2D rendering for the canvas item specified by the `item` RID. For faster but more limited clipping, use {@link canvas_item_set_clip} instead.
    * **Note:** The equivalent node functionality is found in {@link CanvasGroup} and {@link CanvasItem.clip_children}.
    */
-  canvas_item_set_canvas_group_mode(item: RID, mode: _GDNativeEnums.RenderingServer.CanvasGroupMode, clear_margin?: float, fit_empty?: boolean, fit_margin?: float, blur_mipmaps?: boolean): void;
+  canvas_item_set_canvas_group_mode(item: RID, mode: RenderingServer.CanvasGroupMode, clear_margin?: float, fit_empty?: boolean, fit_margin?: float, blur_mipmaps?: boolean): void;
   /**
    * If `clip` is `true`, makes the canvas item specified by the `item` RID not draw anything outside of its rect's coordinates. This clipping is fast, but works only with axis-aligned rectangles. This means that rotation is ignored by the clipping rectangle. For more advanced clipping shapes, use {@link canvas_item_set_canvas_group_mode} instead.
    * **Note:** The equivalent node functionality is found in {@link Label.clip_text}, {@link RichTextLabel} (always enabled) and more.
@@ -216,11 +216,11 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the default texture filter mode for the canvas item specified by the `item` RID. Equivalent to {@link CanvasItem.texture_filter}.
    */
-  canvas_item_set_default_texture_filter(item: RID, filter: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter): void;
+  canvas_item_set_default_texture_filter(item: RID, filter: RenderingServer.CanvasItemTextureFilter): void;
   /**
    * Sets the default texture repeat mode for the canvas item specified by the `item` RID. Equivalent to {@link CanvasItem.texture_repeat}.
    */
-  canvas_item_set_default_texture_repeat(item: RID, repeat: _GDNativeEnums.RenderingServer.CanvasItemTextureRepeat): void;
+  canvas_item_set_default_texture_repeat(item: RID, repeat: RenderingServer.CanvasItemTextureRepeat): void;
   /**
    * If `enabled` is `true`, enables multichannel signed distance field rendering mode for the canvas item specified by the `item` RID. This is meant to be used for font rendering, or with specially generated images using msdfgen (https://github.com/Chlumsky/msdfgen).
    */
@@ -331,7 +331,7 @@ declare interface RenderingServer extends GodotObject {
    */
   canvas_light_reset_physics_interpolation(light: RID): void;
   /** Sets the blend mode for the given canvas light to `mode`. Equivalent to {@link Light2D.blend_mode}. */
-  canvas_light_set_blend_mode(light: RID, mode: _GDNativeEnums.RenderingServer.CanvasLightBlendMode): void;
+  canvas_light_set_blend_mode(light: RID, mode: RenderingServer.CanvasLightBlendMode): void;
   /** Sets the color for a light. */
   canvas_light_set_color(light: RID, color: Color): void;
   /** Enables or disables a canvas light. */
@@ -351,13 +351,13 @@ declare interface RenderingServer extends GodotObject {
   /** The layer range that gets rendered with this light. */
   canvas_light_set_layer_range(light: RID, min_layer: int, max_layer: int): void;
   /** Sets the mode of the canvas light. */
-  canvas_light_set_mode(light: RID, mode: _GDNativeEnums.RenderingServer.CanvasLightMode): void;
+  canvas_light_set_mode(light: RID, mode: RenderingServer.CanvasLightMode): void;
   /** Sets the color of the canvas light's shadow. */
   canvas_light_set_shadow_color(light: RID, color: Color): void;
   /** Enables or disables the canvas light's shadow. */
   canvas_light_set_shadow_enabled(light: RID, enabled: boolean): void;
   /** Sets the canvas light's shadow's filter. */
-  canvas_light_set_shadow_filter(light: RID, filter: _GDNativeEnums.RenderingServer.CanvasLightShadowFilter): void;
+  canvas_light_set_shadow_filter(light: RID, filter: RenderingServer.CanvasLightShadowFilter): void;
   /** Smoothens the shadow. The lower, the smoother. */
   canvas_light_set_shadow_smooth(light: RID, smooth: float): void;
   /** Sets the texture to be used by a {@link PointLight2D}. Equivalent to {@link PointLight2D.texture}. */
@@ -386,7 +386,7 @@ declare interface RenderingServer extends GodotObject {
    */
   canvas_occluder_polygon_create(): RID;
   /** Sets an occluder polygon's cull mode. */
-  canvas_occluder_polygon_set_cull_mode(occluder_polygon: RID, mode: _GDNativeEnums.RenderingServer.CanvasOccluderPolygonCullMode): void;
+  canvas_occluder_polygon_set_cull_mode(occluder_polygon: RID, mode: RenderingServer.CanvasOccluderPolygonCullMode): void;
   /** Sets the shape of the occluder polygon. */
   canvas_occluder_polygon_set_shape(occluder_polygon: RID, shape: PackedVector2Array | Array<unknown>, closed: boolean): void;
   /**
@@ -419,15 +419,15 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the `channel`'s `texture` for the canvas texture specified by the `canvas_texture` RID. Equivalent to {@link CanvasTexture.diffuse_texture}, {@link CanvasTexture.normal_texture} and {@link CanvasTexture.specular_texture}.
    */
-  canvas_texture_set_channel(canvas_texture: RID, channel: _GDNativeEnums.RenderingServer.CanvasTextureChannel, texture: RID): void;
+  canvas_texture_set_channel(canvas_texture: RID, channel: RenderingServer.CanvasTextureChannel, texture: RID): void;
   /**
    * Sets the `base_color` and `shininess` to use for the canvas texture specified by the `canvas_texture` RID. Equivalent to {@link CanvasTexture.specular_color} and {@link CanvasTexture.specular_shininess}.
    */
   canvas_texture_set_shading_parameters(canvas_texture: RID, base_color: Color, shininess: float): void;
   /** Sets the texture `filter` mode to use for the canvas texture specified by the `canvas_texture` RID. */
-  canvas_texture_set_texture_filter(canvas_texture: RID, filter: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter): void;
+  canvas_texture_set_texture_filter(canvas_texture: RID, filter: RenderingServer.CanvasItemTextureFilter): void;
   /** Sets the texture `repeat` mode to use for the canvas texture specified by the `canvas_texture` RID. */
-  canvas_texture_set_texture_repeat(canvas_texture: RID, repeat: _GDNativeEnums.RenderingServer.CanvasItemTextureRepeat): void;
+  canvas_texture_set_texture_repeat(canvas_texture: RID, repeat: RenderingServer.CanvasItemTextureRepeat): void;
   /**
    * Creates a new compositor and adds it to the RenderingServer. It can be accessed with the RID that is returned.
    * Once finished with your RID, you will want to free the RID using the RenderingServer's {@link free_rid} method.
@@ -439,11 +439,11 @@ declare interface RenderingServer extends GodotObject {
    */
   compositor_effect_create(): RID;
   /** Sets the callback type (`callback_type`) and callback method(`callback`) for this rendering effect. */
-  compositor_effect_set_callback(effect: RID, callback_type: _GDNativeEnums.RenderingServer.CompositorEffectCallbackType, callback: Callable): void;
+  compositor_effect_set_callback(effect: RID, callback_type: RenderingServer.CompositorEffectCallbackType, callback: Callable): void;
   /** Enables/disables this rendering effect. */
   compositor_effect_set_enabled(effect: RID, enabled: boolean): void;
   /** Sets the flag (`flag`) for this rendering effect to `true` or `false` (`set`). */
-  compositor_effect_set_flag(effect: RID, flag: _GDNativeEnums.RenderingServer.CompositorEffectFlags, set_: boolean): void;
+  compositor_effect_set_flag(effect: RID, flag: RenderingServer.CompositorEffectFlags, set_: boolean): void;
   /**
    * Sets the compositor effects for the specified compositor RID. `effects` should be an array containing RIDs created with {@link compositor_effect_create}.
    */
@@ -498,11 +498,11 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the `texture` in the given texture `type` slot for the specified decal. Equivalent to {@link Decal.set_texture}.
    */
-  decal_set_texture(decal: RID, type_: _GDNativeEnums.RenderingServer.DecalTexture, texture: RID): void;
+  decal_set_texture(decal: RID, type_: RenderingServer.DecalTexture, texture: RID): void;
   /**
    * Sets the texture `filter` mode to use when rendering decals. This parameter is global and cannot be set on a per-decal basis.
    */
-  decals_set_filter(filter: _GDNativeEnums.RenderingServer.DecalFilter): void;
+  decals_set_filter(filter: RenderingServer.DecalFilter): void;
   /**
    * Creates a directional light and adds it to the RenderingServer. It can be accessed with the RID that is returned. This RID can be used in most `light_*` RenderingServer functions.
    * Once finished with your RID, you will want to free the RID using the RenderingServer's {@link free_rid} method.
@@ -517,7 +517,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the filter `quality` for directional light shadows in 3D. See also {@link ProjectSettings.rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality}. This parameter is global and cannot be set on a per-viewport basis.
    */
-  directional_soft_shadow_filter_set_quality(quality: _GDNativeEnums.RenderingServer.ShadowQuality): void;
+  directional_soft_shadow_filter_set_quality(quality: RenderingServer.ShadowQuality): void;
   /**
    * Generates and returns an {@link Image} containing the radiance map for the specified `environment` RID's sky. This supports built-in sky material and custom sky shaders. If `bake_irradiance` is `true`, the irradiance map is saved instead of the radiance map. The radiance map is used to render reflected light, while the irradiance map is used to render ambient light. See also {@link sky_bake_panorama}.
    * **Note:** The image is saved using linear encoding without any tonemapping performed, which means it will look too dark if viewed directly in an image editor.
@@ -540,9 +540,9 @@ declare interface RenderingServer extends GodotObject {
    */
   environment_set_adjustment(env: RID, enable: boolean, brightness: float, contrast: float, saturation: float, use_1d_color_correction: boolean, color_correction: RID): void;
   /** Sets the values to be used for ambient light rendering. See {@link Environment} for more details. */
-  environment_set_ambient_light(env: RID, color: Color, ambient?: _GDNativeEnums.RenderingServer.EnvironmentAmbientSource, energy?: float, sky_contribution?: float, reflection_source?: _GDNativeEnums.RenderingServer.EnvironmentReflectionSource): void;
+  environment_set_ambient_light(env: RID, color: Color, ambient?: RenderingServer.EnvironmentAmbientSource, energy?: float, sky_contribution?: float, reflection_source?: RenderingServer.EnvironmentReflectionSource): void;
   /** Sets the environment's background mode. Equivalent to {@link Environment.background_mode}. */
-  environment_set_background(env: RID, bg: _GDNativeEnums.RenderingServer.EnvironmentBG): void;
+  environment_set_background(env: RID, bg: RenderingServer.EnvironmentBG): void;
   /**
    * Color displayed for clear areas of the scene. Only effective if using the {@link ENV_BG_COLOR} background mode.
    */
@@ -556,7 +556,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Configures fog for the specified environment RID. See `fog_*` properties in {@link Environment} for more information.
    */
-  environment_set_fog(env: RID, enable: boolean, light_color: Color, light_energy: float, sun_scatter: float, density: float, height: float, height_density: float, aerial_perspective: float, sky_affect: float, fog_mode?: _GDNativeEnums.RenderingServer.EnvironmentFogMode): void;
+  environment_set_fog(env: RID, enable: boolean, light_color: Color, light_energy: float, sun_scatter: float, density: float, height: float, height_density: float, aerial_perspective: float, sky_affect: float, fog_mode?: RenderingServer.EnvironmentFogMode): void;
   /**
    * Configures fog depth for the specified environment RID. Only has an effect when the fog mode of the environment is {@link ENV_FOG_MODE_DEPTH}. See `fog_depth_*` properties in {@link Environment} for more information.
    */
@@ -564,23 +564,23 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Configures glow for the specified environment RID. See `glow_*` properties in {@link Environment} for more information.
    */
-  environment_set_glow(env: RID, enable: boolean, levels: PackedFloat32Array | Array<unknown>, intensity: float, strength: float, mix: float, bloom_threshold: float, blend_mode: _GDNativeEnums.RenderingServer.EnvironmentGlowBlendMode, hdr_bleed_threshold: float, hdr_bleed_scale: float, hdr_luminance_cap: float, glow_map_strength: float, glow_map: RID): void;
+  environment_set_glow(env: RID, enable: boolean, levels: PackedFloat32Array | Array<unknown>, intensity: float, strength: float, mix: float, bloom_threshold: float, blend_mode: RenderingServer.EnvironmentGlowBlendMode, hdr_bleed_threshold: float, hdr_bleed_scale: float, hdr_luminance_cap: float, glow_map_strength: float, glow_map: RID): void;
   /**
    * Configures signed distance field global illumination for the specified environment RID. See `sdfgi_*` properties in {@link Environment} for more information.
    */
-  environment_set_sdfgi(env: RID, enable: boolean, cascades: int, min_cell_size: float, y_scale: _GDNativeEnums.RenderingServer.EnvironmentSDFGIYScale, use_occlusion: boolean, bounce_feedback: float, read_sky: boolean, energy: float, normal_bias: float, probe_bias: float): void;
+  environment_set_sdfgi(env: RID, enable: boolean, cascades: int, min_cell_size: float, y_scale: RenderingServer.EnvironmentSDFGIYScale, use_occlusion: boolean, bounce_feedback: float, read_sky: boolean, energy: float, normal_bias: float, probe_bias: float): void;
   /**
    * Sets the number of frames to use for converging signed distance field global illumination. Equivalent to {@link ProjectSettings.rendering/global_illumination/sdfgi/frames_to_converge}.
    */
-  environment_set_sdfgi_frames_to_converge(frames: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToConverge): void;
+  environment_set_sdfgi_frames_to_converge(frames: RenderingServer.EnvironmentSDFGIFramesToConverge): void;
   /**
    * Sets the update speed for dynamic lights' indirect lighting when computing signed distance field global illumination. Equivalent to {@link ProjectSettings.rendering/global_illumination/sdfgi/frames_to_update_lights}.
    */
-  environment_set_sdfgi_frames_to_update_light(frames: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToUpdateLight): void;
+  environment_set_sdfgi_frames_to_update_light(frames: RenderingServer.EnvironmentSDFGIFramesToUpdateLight): void;
   /**
    * Sets the number of rays to throw per frame when computing signed distance field global illumination. Equivalent to {@link ProjectSettings.rendering/global_illumination/sdfgi/probe_ray_count}.
    */
-  environment_set_sdfgi_ray_count(ray_count: _GDNativeEnums.RenderingServer.EnvironmentSDFGIRayCount): void;
+  environment_set_sdfgi_ray_count(ray_count: RenderingServer.EnvironmentSDFGIRayCount): void;
   /**
    * Sets the {@link Sky} to be used as the environment's background when using *BGMode* sky. Equivalent to {@link Environment.sky}.
    */
@@ -600,11 +600,11 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the quality level of the screen-space ambient occlusion (SSAO) post-process effect. See {@link Environment} for more details.
    */
-  environment_set_ssao_quality(quality: _GDNativeEnums.RenderingServer.EnvironmentSSAOQuality, half_size: boolean, adaptive_target: float, blur_passes: int, fadeout_from: float, fadeout_to: float): void;
+  environment_set_ssao_quality(quality: RenderingServer.EnvironmentSSAOQuality, half_size: boolean, adaptive_target: float, blur_passes: int, fadeout_from: float, fadeout_to: float): void;
   /**
    * Sets the quality level of the screen-space indirect lighting (SSIL) post-process effect. See {@link Environment} for more details.
    */
-  environment_set_ssil_quality(quality: _GDNativeEnums.RenderingServer.EnvironmentSSILQuality, half_size: boolean, adaptive_target: float, blur_passes: int, fadeout_from: float, fadeout_to: float): void;
+  environment_set_ssil_quality(quality: RenderingServer.EnvironmentSSILQuality, half_size: boolean, adaptive_target: float, blur_passes: int, fadeout_from: float, fadeout_to: float): void;
   /**
    * Sets the variables to be used with the screen-space reflections (SSR) post-process effect. See {@link Environment} for more details.
    */
@@ -613,11 +613,11 @@ declare interface RenderingServer extends GodotObject {
    * Sets whether screen-space reflections will be rendered at full or half size. Half size is faster, but may look pixelated or cause flickering.
    */
   environment_set_ssr_half_size(half_size: boolean): void;
-  environment_set_ssr_roughness_quality(quality: _GDNativeEnums.RenderingServer.EnvironmentSSRRoughnessQuality): void;
+  environment_set_ssr_roughness_quality(quality: RenderingServer.EnvironmentSSRRoughnessQuality): void;
   /**
    * Sets the variables to be used with the "tonemap" post-process effect. See {@link Environment} for more details.
    */
-  environment_set_tonemap(env: RID, tone_mapper: _GDNativeEnums.RenderingServer.EnvironmentToneMapper, exposure: float, white: float): void;
+  environment_set_tonemap(env: RID, tone_mapper: RenderingServer.EnvironmentToneMapper, exposure: float, white: float): void;
   /** See {@link Environment.tonemap_agx_contrast} for more details. */
   environment_set_tonemap_agx_contrast(env: RID, agx_contrast: float): void;
   /**
@@ -645,7 +645,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the shape of the fog volume to either {@link RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID}, {@link RenderingServer.FOG_VOLUME_SHAPE_CONE}, {@link RenderingServer.FOG_VOLUME_SHAPE_CYLINDER}, {@link RenderingServer.FOG_VOLUME_SHAPE_BOX} or {@link RenderingServer.FOG_VOLUME_SHAPE_WORLD}.
    */
-  fog_volume_set_shape(fog_volume: RID, shape: _GDNativeEnums.RenderingServer.FogVolumeShape): void;
+  fog_volume_set_shape(fog_volume: RID, shape: RenderingServer.FogVolumeShape): void;
   /**
    * Sets the size of the fog volume when shape is {@link RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID}, {@link RenderingServer.FOG_VOLUME_SHAPE_CONE}, {@link RenderingServer.FOG_VOLUME_SHAPE_CYLINDER} or {@link RenderingServer.FOG_VOLUME_SHAPE_BOX}.
    */
@@ -690,7 +690,7 @@ declare interface RenderingServer extends GodotObject {
    * **Note:** Only 3D rendering is currently taken into account by some of these values, such as the number of draw calls.
    * **Note:** Rendering information is not available until at least 2 frames have been rendered by the engine. If rendering information is not available, {@link get_rendering_info} returns `0`. To print rendering information in `_ready()` successfully, use the following:
    */
-  get_rendering_info(info: _GDNativeEnums.RenderingServer.RenderingInfo): int;
+  get_rendering_info(info: RenderingServer.RenderingInfo): int;
   /** Returns the parameters of a shader. */
   get_shader_parameter_list(shader: RID): Array<Dictionary>;
   /**
@@ -717,7 +717,7 @@ declare interface RenderingServer extends GodotObject {
    * Returns the type of the video adapter. Since dedicated graphics cards from a given generation will *usually* be significantly faster than integrated graphics made in the same generation, the device type can be used as a basis for automatic graphics settings adjustment. However, this is not always true, so make sure to provide users with a way to manually override graphics settings.
    * **Note:** When using the OpenGL rendering driver or when running in headless mode, this function always returns {@link RenderingDevice.DEVICE_TYPE_OTHER}.
    */
-  get_video_adapter_type(): _GDNativeEnums.RenderingDevice.DeviceType;
+  get_video_adapter_type(): RenderingDevice.DeviceType;
   /**
    * Returns the vendor of the video adapter (e.g. "NVIDIA Corporation").
    * **Note:** When running a headless or server binary, this function returns an empty string.
@@ -736,7 +736,7 @@ declare interface RenderingServer extends GodotObject {
    * Creates a new global shader uniform.
    * **Note:** Global shader parameter names are case-sensitive.
    */
-  global_shader_parameter_add(name: string, type_: _GDNativeEnums.RenderingServer.GlobalShaderParameterType, default_value: unknown): void;
+  global_shader_parameter_add(name: string, type_: RenderingServer.GlobalShaderParameterType, default_value: unknown): void;
   /**
    * Returns the value of the global shader uniform specified by `name`.
    * **Note:** {@link global_shader_parameter_get} has a large performance penalty as the rendering thread needs to synchronize with the calling thread, which is slow. Do not use this method during gameplay to avoid stuttering. If you need to read values in a script after setting them, consider creating an autoload where you store the values you need to query at the same time you're setting them as global parameters.
@@ -751,7 +751,7 @@ declare interface RenderingServer extends GodotObject {
    * Returns the type associated to the global shader uniform specified by `name`.
    * **Note:** {@link global_shader_parameter_get} has a large performance penalty as the rendering thread needs to synchronize with the calling thread, which is slow. Do not use this method during gameplay to avoid stuttering. If you need to read values in a script after setting them, consider creating an autoload where you store the values you need to query at the same time you're setting them as global parameters.
    */
-  global_shader_parameter_get_type(name: string): _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  global_shader_parameter_get_type(name: string): RenderingServer.GlobalShaderParameterType;
   /** Removes the global shader uniform specified by `name`. */
   global_shader_parameter_remove(name: string): void;
   /** Sets the global shader uniform `name` to `value`. */
@@ -765,7 +765,7 @@ declare interface RenderingServer extends GodotObject {
    */
   has_changed(): boolean;
   /** This method does nothing and always returns `false`. */
-  has_feature(feature: _GDNativeEnums.RenderingServer.Features): boolean;
+  has_feature(feature: RenderingServer.Features): boolean;
   /**
    * Returns `true` if the OS supports a certain `feature`. Features might be `s3tc`, `rgtc`, `bptc`, `etc`, `etc2`, `astc`, and `astc_hdr`.
    */
@@ -802,9 +802,9 @@ declare interface RenderingServer extends GodotObject {
    */
   instance_geometry_get_shader_parameter_list(instance: RID): Array<Dictionary>;
   /** Sets the shadow casting setting. Equivalent to {@link GeometryInstance3D.cast_shadow}. */
-  instance_geometry_set_cast_shadows_setting(instance: RID, shadow_casting_setting: _GDNativeEnums.RenderingServer.ShadowCastingSetting): void;
+  instance_geometry_set_cast_shadows_setting(instance: RID, shadow_casting_setting: RenderingServer.ShadowCastingSetting): void;
   /** Sets the `flag` for a given `instance` to `enabled`. */
-  instance_geometry_set_flag(instance: RID, flag: _GDNativeEnums.RenderingServer.InstanceFlags, enabled: boolean): void;
+  instance_geometry_set_flag(instance: RID, flag: RenderingServer.InstanceFlags, enabled: boolean): void;
   /**
    * Sets the lightmap GI instance to use for the specified 3D geometry instance. The lightmap UV scale for the specified instance (equivalent to {@link GeometryInstance3D.gi_lightmap_scale}) and lightmap atlas slice must also be specified.
    */
@@ -835,7 +835,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the visibility range values for the given geometry instance. Equivalent to {@link GeometryInstance3D.visibility_range_begin} and related properties.
    */
-  instance_geometry_set_visibility_range(instance: RID, min: float, max: float, min_margin: float, max_margin: float, fade_mode: _GDNativeEnums.RenderingServer.VisibilityRangeFadeMode): void;
+  instance_geometry_set_visibility_range(instance: RID, min: float, max: float, min_margin: float, max_margin: float, fade_mode: RenderingServer.VisibilityRangeFadeMode): void;
   /**
    * Sets the base of the instance. A base can be any of the 3D objects that are created in the RenderingServer that can be displayed. For example, any of the light types, mesh, multimesh, particle system, reflection probe, decal, lightmap, voxel GI and visibility notifiers are all types that can be set as the base of an instance in order to be displayed in the scenario.
    */
@@ -912,19 +912,19 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the shadow mode for this directional light. Equivalent to {@link DirectionalLight3D.directional_shadow_mode}.
    */
-  light_directional_set_shadow_mode(light: RID, mode: _GDNativeEnums.RenderingServer.LightDirectionalShadowMode): void;
+  light_directional_set_shadow_mode(light: RID, mode: RenderingServer.LightDirectionalShadowMode): void;
   /**
    * If `true`, this light will not be used for anything except sky shaders. Use this for lights that impact your sky shader that you may want to hide from affecting the rest of the scene. For example, you may want to enable this when the sun in your sky shader falls below the horizon.
    */
-  light_directional_set_sky_mode(light: RID, mode: _GDNativeEnums.RenderingServer.LightDirectionalSkyMode): void;
+  light_directional_set_sky_mode(light: RID, mode: RenderingServer.LightDirectionalSkyMode): void;
   /**
    * Sets whether to use a dual paraboloid or a cubemap for the shadow map. Dual paraboloid is faster but may suffer from artifacts. Equivalent to {@link OmniLight3D.omni_shadow_mode}.
    */
-  light_omni_set_shadow_mode(light: RID, mode: _GDNativeEnums.RenderingServer.LightOmniShadowMode): void;
+  light_omni_set_shadow_mode(light: RID, mode: RenderingServer.LightOmniShadowMode): void;
   /**
    * Sets the texture filter mode to use when rendering light projectors. This parameter is global and cannot be set on a per-light basis.
    */
-  light_projectors_set_filter(filter: _GDNativeEnums.RenderingServer.LightProjectorFilter): void;
+  light_projectors_set_filter(filter: RenderingServer.LightProjectorFilter): void;
   /**
    * If `true`, allows screen-space contact shadows for this light. Only used when {@link ProjectSettings.rendering/lights_and_shadows/contact_shadow/enabled} is enabled. Equivalent to {@link Light3D.shadow_contact_shadows_allow}.
    */
@@ -932,7 +932,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the bake mode to use for the specified 3D light. Equivalent to {@link Light3D.light_bake_mode}.
    */
-  light_set_bake_mode(light: RID, bake_mode: _GDNativeEnums.RenderingServer.LightBakeMode): void;
+  light_set_bake_mode(light: RID, bake_mode: RenderingServer.LightBakeMode): void;
   /** Sets the color of the light. Equivalent to {@link Light3D.light_color}. */
   light_set_color(light: RID, color: Color): void;
   /**
@@ -952,7 +952,7 @@ declare interface RenderingServer extends GodotObject {
    */
   light_set_negative(light: RID, enable: boolean): void;
   /** Sets the specified 3D light parameter. Equivalent to {@link Light3D.set_param}. */
-  light_set_param(light: RID, param: _GDNativeEnums.RenderingServer.LightParam, value: float): void;
+  light_set_param(light: RID, param: RenderingServer.LightParam, value: float): void;
   /**
    * Sets the projector texture to use for the specified 3D light. Equivalent to {@link Light3D.light_projector}.
    */
@@ -1058,7 +1058,7 @@ declare interface RenderingServer extends GodotObject {
    * See {@link ArrayMesh.add_surface_from_arrays} and {@link ImporterMesh.add_surface} for higher-level equivalents of this method.
    * **Note:** When using indices, it is recommended to only use points, lines, or triangles.
    */
-  mesh_add_surface_from_arrays(mesh: RID, primitive: _GDNativeEnums.RenderingServer.PrimitiveType, arrays: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, blend_shapes?: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, lods?: Dictionary, compress_format?: int): void;
+  mesh_add_surface_from_arrays(mesh: RID, primitive: RenderingServer.PrimitiveType, arrays: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, blend_shapes?: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, lods?: Dictionary, compress_format?: int): void;
   /** Removes all surfaces from a mesh. */
   mesh_clear(mesh: RID): void;
   /**
@@ -1079,7 +1079,7 @@ declare interface RenderingServer extends GodotObject {
   /** Returns a mesh's blend shape count. */
   mesh_get_blend_shape_count(mesh: RID): int;
   /** Returns a mesh's blend shape mode. */
-  mesh_get_blend_shape_mode(mesh: RID): _GDNativeEnums.RenderingServer.BlendShapeMode;
+  mesh_get_blend_shape_mode(mesh: RID): RenderingServer.BlendShapeMode;
   /** Returns a mesh's custom aabb. */
   mesh_get_custom_aabb(mesh: RID): AABB;
   /**
@@ -1089,7 +1089,7 @@ declare interface RenderingServer extends GodotObject {
   /** Returns a mesh's number of surfaces. */
   mesh_get_surface_count(mesh: RID): int;
   /** Sets a mesh's blend shape mode. */
-  mesh_set_blend_shape_mode(mesh: RID, mode: _GDNativeEnums.RenderingServer.BlendShapeMode): void;
+  mesh_set_blend_shape_mode(mesh: RID, mode: RenderingServer.BlendShapeMode): void;
   /** Sets a mesh's custom aabb. */
   mesh_set_custom_aabb(mesh: RID, aabb: AABB): void;
   /**
@@ -1174,7 +1174,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets up the multimesh using the specified data. The number of instances is set by `instances`. The format of the instance transforms is set by `transform_format`, which should be set according to whether the multimesh is meant to be rendered in 2D or 3D. If `color_format` is `true`, each instance will have a color associated with it. If `custom_data_format` is `true`, each instance will have a custom data vector associated with it. If `use_indirect` is `true`, an indirect command buffer will be created for this multimesh, allowing the instance count to be modified directly on the GPU. See also {@link multimesh_get_command_buffer_rd_rid}.
    */
-  multimesh_allocate_data(multimesh: RID, instances: int, transform_format: _GDNativeEnums.RenderingServer.MultimeshTransformFormat, color_format?: boolean, custom_data_format?: boolean, use_indirect?: boolean): void;
+  multimesh_allocate_data(multimesh: RID, instances: int, transform_format: RenderingServer.MultimeshTransformFormat, color_format?: boolean, custom_data_format?: boolean, use_indirect?: boolean): void;
   /**
    * Creates a new multimesh on the RenderingServer and returns an {@link RID} handle. This RID will be used in all `multimesh_*` RenderingServer functions.
    * Once finished with your RID, you will want to free the RID using the RenderingServer's {@link free_rid} method.
@@ -1268,7 +1268,7 @@ declare interface RenderingServer extends GodotObject {
    * Sets the physics interpolation quality for the {@link MultiMesh}.
    * A value of {@link MULTIMESH_INTERP_QUALITY_FAST} gives fast but low quality interpolation, a value of {@link MULTIMESH_INTERP_QUALITY_HIGH} gives slower but higher quality interpolation.
    */
-  multimesh_set_physics_interpolation_quality(multimesh: RID, quality: _GDNativeEnums.RenderingServer.MultimeshPhysicsInterpolationQuality): void;
+  multimesh_set_physics_interpolation_quality(multimesh: RID, quality: RenderingServer.MultimeshPhysicsInterpolationQuality): void;
   /**
    * Sets the number of instances visible at a given time. If -1, all instances that have been allocated are drawn. Equivalent to {@link MultiMesh.visible_instance_count}.
    */
@@ -1318,7 +1318,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the collision or attractor shape `type` for the 3D GPU particles collision or attractor specified by the `particles_collision` RID.
    */
-  particles_collision_set_collision_type(particles_collision: RID, type_: _GDNativeEnums.RenderingServer.ParticlesCollisionType): void;
+  particles_collision_set_collision_type(particles_collision: RID, type_: RenderingServer.ParticlesCollisionType): void;
   /**
    * Sets the cull `mask` for the 3D GPU particles collision or attractor specified by the `particles_collision` RID. Equivalent to {@link GPUParticlesCollision3D.cull_mask} or {@link GPUParticlesAttractor3D.cull_mask} depending on the `particles_collision` type.
    */
@@ -1334,7 +1334,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the heightmap `resolution` for the 3D GPU particles heightfield collision specified by the `particles_collision` RID. Equivalent to {@link GPUParticlesCollisionHeightField3D.resolution}.
    */
-  particles_collision_set_height_field_resolution(particles_collision: RID, resolution: _GDNativeEnums.RenderingServer.ParticlesCollisionHeightfieldResolution): void;
+  particles_collision_set_height_field_resolution(particles_collision: RID, resolution: RenderingServer.ParticlesCollisionHeightfieldResolution): void;
   /**
    * Sets the `radius` for the 3D GPU particles sphere collision or attractor specified by the `particles_collision` RID. Equivalent to {@link GPUParticlesCollisionSphere3D.radius} or {@link GPUParticlesAttractorSphere3D.radius} depending on the `particles_collision` type.
    */
@@ -1385,7 +1385,7 @@ declare interface RenderingServer extends GodotObject {
    */
   particles_set_custom_aabb(particles: RID, aabb: AABB): void;
   /** Sets the draw order of the particles. Equivalent to {@link GPUParticles3D.draw_order}. */
-  particles_set_draw_order(particles: RID, order: _GDNativeEnums.RenderingServer.ParticlesDrawOrder): void;
+  particles_set_draw_order(particles: RID, order: RenderingServer.ParticlesDrawOrder): void;
   /**
    * Sets the mesh to be used for the specified draw pass. Equivalent to {@link GPUParticles3D.draw_pass_1}, {@link GPUParticles3D.draw_pass_2}, {@link GPUParticles3D.draw_pass_3}, and {@link GPUParticles3D.draw_pass_4}.
    */
@@ -1425,7 +1425,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets whether the GPU particles specified by the `particles` RID should be rendered in 2D or 3D according to `mode`.
    */
-  particles_set_mode(particles: RID, mode: _GDNativeEnums.RenderingServer.ParticlesMode): void;
+  particles_set_mode(particles: RID, mode: RenderingServer.ParticlesMode): void;
   /** If `true`, particles will emit once and then stop. Equivalent to {@link GPUParticles3D.one_shot}. */
   particles_set_one_shot(particles: RID, one_shot: boolean): void;
   /**
@@ -1458,11 +1458,11 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the transform alignment for the particle system. Equivalent to {@link GPUParticles3D.transform_align}.
    */
-  particles_set_transform_align(particles: RID, align: _GDNativeEnums.RenderingServer.ParticlesTransformAlign): void;
+  particles_set_transform_align(particles: RID, align: RenderingServer.ParticlesTransformAlign): void;
   /** Sets which axis to use for transform alignment. */
-  particles_set_transform_align_axis(particles: RID, rotation_axis: _GDNativeEnums.RenderingServer.ParticlesTransformAlignAxis): void;
+  particles_set_transform_align_axis(particles: RID, rotation_axis: RenderingServer.ParticlesTransformAlignAxis): void;
   /** When using Z-Billboarding, which CUSTOM channel to read from. */
-  particles_set_transform_align_channel_filter(particles: RID, channel_filter: _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc): void;
+  particles_set_transform_align_channel_filter(particles: RID, channel_filter: RenderingServer.ParticlesTransformAlignCustomSrc): void;
   /**
    * If `true`, particles use local coordinates. If `false` they use global coordinates. Equivalent to {@link GPUParticles3D.local_coords}.
    */
@@ -1470,7 +1470,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the filter quality for omni and spot light shadows in 3D. See also {@link ProjectSettings.rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality}. This parameter is global and cannot be set on a per-viewport basis.
    */
-  positional_soft_shadow_filter_set_quality(quality: _GDNativeEnums.RenderingServer.ShadowQuality): void;
+  positional_soft_shadow_filter_set_quality(quality: RenderingServer.ShadowQuality): void;
   /**
    * Creates a reflection probe and adds it to the RenderingServer. It can be accessed with the RID that is returned. This RID will be used in all `reflection_probe_*` RenderingServer functions.
    * Once finished with your RID, you will want to free the RID using the RenderingServer's {@link free_rid} method.
@@ -1487,7 +1487,7 @@ declare interface RenderingServer extends GodotObject {
    */
   reflection_probe_set_ambient_energy(probe: RID, energy: float): void;
   /** Sets the reflection probe's ambient light mode. Equivalent to {@link ReflectionProbe.ambient_mode}. */
-  reflection_probe_set_ambient_mode(probe: RID, mode: _GDNativeEnums.RenderingServer.ReflectionProbeAmbientMode): void;
+  reflection_probe_set_ambient_mode(probe: RID, mode: RenderingServer.ReflectionProbeAmbientMode): void;
   /**
    * If `true`, reflections will ignore sky contribution. Equivalent to {@link ReflectionProbe.interior}.
    */
@@ -1533,7 +1533,7 @@ declare interface RenderingServer extends GodotObject {
    */
   reflection_probe_set_size(probe: RID, size: Vector3 | Vector3i): void;
   /** Sets how often the reflection probe updates. Can either be once or every frame. */
-  reflection_probe_set_update_mode(probe: RID, mode: _GDNativeEnums.RenderingServer.ReflectionProbeUpdateMode): void;
+  reflection_probe_set_update_mode(probe: RID, mode: RenderingServer.ReflectionProbeUpdateMode): void;
   /** Schedules a callback to the given callable after a frame has been drawn. */
   request_frame_drawn_callback(callable: Callable): void;
   /**
@@ -1567,7 +1567,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets a boot image. The `color` defines the background color. The value of `stretch_mode` indicates how the image will be stretched (see {@link SplashStretchMode} for possible values). If `use_filter` is `true`, the image will be scaled with linear interpolation. If `use_filter` is `false`, the image will be scaled with nearest-neighbor interpolation.
    */
-  set_boot_image_with_stretch(image: Image, color: Color, stretch_mode: _GDNativeEnums.RenderingServer.SplashStretchMode, use_filter?: boolean): void;
+  set_boot_image_with_stretch(image: Image, color: Color, stretch_mode: RenderingServer.SplashStretchMode, use_filter?: boolean): void;
   /**
    * If `generate` is `true`, generates debug wireframes for all meshes that are loaded when using the Compatibility renderer. By default, the engine does not generate debug wireframes at runtime, since they slow down loading of assets and take up VRAM.
    * **Note:** You must call this method before loading any meshes when using the Compatibility renderer. Otherwise, wireframes will not be used.
@@ -1642,7 +1642,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the process `mode` of the sky specified by the `sky` RID. Equivalent to {@link Sky.process_mode}.
    */
-  sky_set_mode(sky: RID, mode: _GDNativeEnums.RenderingServer.SkyMode): void;
+  sky_set_mode(sky: RID, mode: RenderingServer.SkyMode): void;
   /**
    * Sets the `radiance_size` of the sky specified by the `sky` RID (in pixels). Equivalent to {@link Sky.radiance_size}.
    */
@@ -1656,7 +1656,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets {@link ProjectSettings.rendering/environment/subsurface_scattering/subsurface_scattering_quality} to use when rendering materials that have subsurface scattering enabled.
    */
-  sub_surface_scattering_set_quality(quality: _GDNativeEnums.RenderingServer.SubSurfaceScatteringQuality): void;
+  sub_surface_scattering_set_quality(quality: RenderingServer.SubSurfaceScatteringQuality): void;
   /**
    * Sets the {@link ProjectSettings.rendering/environment/subsurface_scattering/subsurface_scattering_scale} and {@link ProjectSettings.rendering/environment/subsurface_scattering/subsurface_scattering_depth_scale} to use when rendering materials that have subsurface scattering enabled.
    */
@@ -1680,12 +1680,12 @@ declare interface RenderingServer extends GodotObject {
    * Once finished with your RID, you will want to free the RID using the RenderingServer's {@link free_rid} method.
    * **Note:** The equivalent resource is {@link TextureLayered}.
    */
-  texture_2d_layered_create(layers: Array<Image>, layered_type: _GDNativeEnums.RenderingServer.TextureLayeredType): RID;
+  texture_2d_layered_create(layers: Array<Image>, layered_type: RenderingServer.TextureLayeredType): RID;
   /**
    * Creates a placeholder for a 2-dimensional layered texture and adds it to the RenderingServer. It can be accessed with the RID that is returned. This RID will be used in all `texture_2d_layered_*` RenderingServer functions, although it does nothing when used. See also {@link texture_2d_placeholder_create}.
    * **Note:** The equivalent resource is {@link PlaceholderTextureLayered}.
    */
-  texture_2d_layered_placeholder_create(layered_type: _GDNativeEnums.RenderingServer.TextureLayeredType): RID;
+  texture_2d_layered_placeholder_create(layered_type: RenderingServer.TextureLayeredType): RID;
   /**
    * Creates a placeholder for a 2-dimensional layered texture and adds it to the RenderingServer. It can be accessed with the RID that is returned. This RID will be used in all `texture_2d_layered_*` RenderingServer functions, although it does nothing when used. See also {@link texture_2d_layered_placeholder_create}.
    * Once finished with your RID, you will want to free the RID using the RenderingServer's {@link free_rid} method.
@@ -1698,7 +1698,7 @@ declare interface RenderingServer extends GodotObject {
    */
   texture_2d_update(texture: RID, image: Image, layer: int): void;
   /** **Note:** The equivalent resource is {@link Texture3D}. */
-  texture_3d_create(format: _GDNativeEnums.Image.Format, width: int, height: int, depth: int, mipmaps: boolean, data: Array<Image>): RID;
+  texture_3d_create(format: Image.Format, width: int, height: int, depth: int, mipmaps: boolean, data: Array<Image>): RID;
   /** Returns 3D texture data as an array of {@link Image}s for the specified texture {@link RID}. */
   texture_3d_get(texture: RID): Array<Image>;
   /**
@@ -1716,7 +1716,7 @@ declare interface RenderingServer extends GodotObject {
    * Creates a texture based on a native handle that was created outside of Godot's renderer.
    * **Note:** If using only the rendering device renderer, it's recommend to use {@link RenderingDevice.texture_create_from_extension} together with {@link RenderingServer.texture_rd_create}, rather than this method. This way, the texture's format and usage can be controlled more effectively.
    */
-  texture_create_from_native_handle(type_: _GDNativeEnums.RenderingServer.TextureType, format: _GDNativeEnums.Image.Format, native_handle: int, width: int, height: int, depth: int, layers?: int, layered_type?: _GDNativeEnums.RenderingServer.TextureLayeredType): RID;
+  texture_create_from_native_handle(type_: RenderingServer.TextureType, format: Image.Format, native_handle: int, width: int, height: int, depth: int, layers?: int, layered_type?: RenderingServer.TextureLayeredType): RID;
   /**
    * Draws to `rect` on up to 4 given Drawable `textures`, using a TextureBlit Shader from `material`. `modulate` and up to 4 `source_textures` are uniforms for the Shader to process with. `to_mipmap` can specify to perform this draw to a lower mipmap level.
    * **Note:** All `textures` must be the same size and format.
@@ -1727,13 +1727,13 @@ declare interface RenderingServer extends GodotObject {
    * Once finished with your RID, you will want to free the RID using the RenderingServer's {@link free_rid} method.
    * **Note:** The equivalent resource is {@link DrawableTexture2D}.
    */
-  texture_drawable_create(width: int, height: int, format: _GDNativeEnums.RenderingServer.TextureDrawableFormat, color?: Color, with_mipmaps?: boolean): RID;
+  texture_drawable_create(width: int, height: int, format: RenderingServer.TextureDrawableFormat, color?: Color, with_mipmaps?: boolean): RID;
   /** Calculates new MipMaps for the given Drawable `texture`. */
   texture_drawable_generate_mipmaps(texture: RID): void;
   /** Returns a ShaderMaterial with the default texture_blit Shader. */
   texture_drawable_get_default_material(): RID;
   /** Returns the format for the texture. */
-  texture_get_format(texture: RID): _GDNativeEnums.Image.Format;
+  texture_get_format(texture: RID): Image.Format;
   /**
    * Returns the internal graphics handle for this texture object. For use when communicating with third-party APIs mostly with GDExtension.
    * `srgb` should be `true` when the texture uses nonlinear sRGB encoding and `false` when the texture uses linear encoding.
@@ -1758,7 +1758,7 @@ declare interface RenderingServer extends GodotObject {
    * Once finished with your RID, you will want to free the RID using the RenderingServer's {@link free_rid} method.
    * **Note:** The RenderingServer's {@link free_rid} won't free the underlying `rd_texture`, you will want to free the `rd_texture` using {@link RenderingDevice.free_rid}.
    */
-  texture_rd_create(rd_texture: RID, layer_type?: _GDNativeEnums.RenderingServer.TextureLayeredType): RID;
+  texture_rd_create(rd_texture: RID, layer_type?: RenderingServer.TextureLayeredType): RID;
   /**
    * Replaces `texture`'s texture data by the texture specified by the `by_texture` RID, without changing `texture`'s RID.
    */
@@ -1814,7 +1814,7 @@ declare interface RenderingServer extends GodotObject {
    * See also {@link get_rendering_info}, which returns global information across all viewports.
    * **Note:** Viewport rendering information is not available until at least 2 frames have been rendered by the engine. If rendering information is not available, {@link viewport_get_render_info} returns `0`. To print rendering information in `_ready()` successfully, use the following:
    */
-  viewport_get_render_info(viewport: RID, type_: _GDNativeEnums.RenderingServer.ViewportRenderInfoType, info: _GDNativeEnums.RenderingServer.ViewportRenderInfo): int;
+  viewport_get_render_info(viewport: RID, type_: RenderingServer.ViewportRenderInfoType, info: RenderingServer.ViewportRenderInfo): int;
   /** Returns the render target for the viewport. */
   viewport_get_render_target(viewport: RID): RID;
   /** Returns the viewport's last rendered frame. */
@@ -1823,7 +1823,7 @@ declare interface RenderingServer extends GodotObject {
    * Returns the viewport's update mode.
    * **Warning:** Calling this from any thread other than the rendering thread will be detrimental to performance.
    */
-  viewport_get_update_mode(viewport: RID): _GDNativeEnums.RenderingServer.ViewportUpdateMode;
+  viewport_get_update_mode(viewport: RID): RenderingServer.ViewportUpdateMode;
   /** Detaches a viewport from a canvas. */
   viewport_remove_canvas(viewport: RID, canvas: RID): void;
   /** If `true`, sets the viewport active, else sets it inactive. */
@@ -1834,7 +1834,7 @@ declare interface RenderingServer extends GodotObject {
    * **Note:** In 3D, for this setting to have an effect, set {@link BaseMaterial3D.texture_filter} to {@link BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC} or {@link BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC} on materials.
    * **Note:** In 2D, for this setting to have an effect, set {@link CanvasItem.texture_filter} to {@link CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC} or {@link CanvasItem.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC} on the {@link CanvasItem} node displaying the texture (or in {@link CanvasTexture}). However, anisotropic filtering is rarely useful in 2D, so only enable it for textures in 2D if it makes a meaningful visual difference.
    */
-  viewport_set_anisotropic_filtering_level(viewport: RID, anisotropic_filtering_level: _GDNativeEnums.RenderingServer.ViewportAnisotropicFiltering): void;
+  viewport_set_anisotropic_filtering_level(viewport: RID, anisotropic_filtering_level: RenderingServer.ViewportAnisotropicFiltering): void;
   /**
    * Sets the rendering mask associated with this {@link Viewport}. Only {@link CanvasItem} nodes with a matching rendering visibility layer will be rendered by this {@link Viewport}.
    */
@@ -1848,13 +1848,13 @@ declare interface RenderingServer extends GodotObject {
   /** Sets the transformation of a viewport's canvas. */
   viewport_set_canvas_transform(viewport: RID, canvas: RID, offset: Transform2D): void;
   /** Sets the clear mode of a viewport. */
-  viewport_set_clear_mode(viewport: RID, clear_mode: _GDNativeEnums.RenderingServer.ViewportClearMode): void;
+  viewport_set_clear_mode(viewport: RID, clear_mode: RenderingServer.ViewportClearMode): void;
   /** Sets the debug draw mode of a viewport. */
-  viewport_set_debug_draw(viewport: RID, draw: _GDNativeEnums.RenderingServer.ViewportDebugDraw): void;
+  viewport_set_debug_draw(viewport: RID, draw: RenderingServer.ViewportDebugDraw): void;
   /** Sets the default texture filtering mode for the specified `viewport` RID. */
-  viewport_set_default_canvas_item_texture_filter(viewport: RID, filter: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter): void;
+  viewport_set_default_canvas_item_texture_filter(viewport: RID, filter: RenderingServer.CanvasItemTextureFilter): void;
   /** Sets the default texture repeat mode for the specified `viewport` RID. */
-  viewport_set_default_canvas_item_texture_repeat(viewport: RID, repeat: _GDNativeEnums.RenderingServer.CanvasItemTextureRepeat): void;
+  viewport_set_default_canvas_item_texture_repeat(viewport: RID, repeat: RenderingServer.CanvasItemTextureRepeat): void;
   /** If `true`, the viewport's canvas (i.e. 2D and GUI elements) is not rendered. */
   viewport_set_disable_2d(viewport: RID, disable: boolean): void;
   /** If `true`, the viewport's 3D elements are not rendered. */
@@ -1862,7 +1862,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the viewport's environment mode which allows enabling or disabling rendering of 3D environment over 2D canvas. When disabled, 2D will not be affected by the environment. When enabled, 2D will be affected by the environment if the environment background mode is {@link ENV_BG_CANVAS}. The default behavior is to inherit the setting from the viewport's parent. If the topmost parent is also set to {@link VIEWPORT_ENVIRONMENT_INHERIT}, then the behavior will be the same as if it was set to {@link VIEWPORT_ENVIRONMENT_ENABLED}.
    */
-  viewport_set_environment_mode(viewport: RID, mode: _GDNativeEnums.RenderingServer.ViewportEnvironmentMode): void;
+  viewport_set_environment_mode(viewport: RID, mode: RenderingServer.ViewportEnvironmentMode): void;
   /**
    * Determines how sharp the upscaled image will be when using the FSR upscaling mode. Sharpness halves with every whole number. Values go from 0.0 (sharpest) to 2.0. Values above 2.0 won't make a visible difference.
    */
@@ -1876,15 +1876,15 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the multisample antialiasing mode for 2D/Canvas on the specified `viewport` RID. Equivalent to {@link ProjectSettings.rendering/anti_aliasing/quality/msaa_2d} or {@link Viewport.msaa_2d}.
    */
-  viewport_set_msaa_2d(viewport: RID, msaa: _GDNativeEnums.RenderingServer.ViewportMSAA): void;
+  viewport_set_msaa_2d(viewport: RID, msaa: RenderingServer.ViewportMSAA): void;
   /**
    * Sets the multisample antialiasing mode for 3D on the specified `viewport` RID. Equivalent to {@link ProjectSettings.rendering/anti_aliasing/quality/msaa_3d} or {@link Viewport.msaa_3d}.
    */
-  viewport_set_msaa_3d(viewport: RID, msaa: _GDNativeEnums.RenderingServer.ViewportMSAA): void;
+  viewport_set_msaa_3d(viewport: RID, msaa: RenderingServer.ViewportMSAA): void;
   /**
    * Sets the {@link ProjectSettings.rendering/occlusion_culling/bvh_build_quality} to use for occlusion culling. This parameter is global and cannot be set on a per-viewport basis.
    */
-  viewport_set_occlusion_culling_build_quality(quality: _GDNativeEnums.RenderingServer.ViewportOcclusionCullingBuildQuality): void;
+  viewport_set_occlusion_culling_build_quality(quality: RenderingServer.ViewportOcclusionCullingBuildQuality): void;
   /**
    * Sets the {@link ProjectSettings.rendering/occlusion_culling/occlusion_rays_per_thread} to use for occlusion culling. This parameter is global and cannot be set on a per-viewport basis.
    */
@@ -1907,7 +1907,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the 3D resolution scaling mode. Bilinear scaling renders at different resolution to either undersample or supersample the viewport. FidelityFX Super Resolution 1.0, abbreviated to FSR, is an upscaling technology that produces high quality images at fast framerates by using a spatially aware upscaling algorithm. FSR is slightly more expensive than bilinear, but it produces significantly higher image quality. FSR should be used where possible.
    */
-  viewport_set_scaling_3d_mode(viewport: RID, scaling_3d_mode: _GDNativeEnums.RenderingServer.ViewportScaling3DMode): void;
+  viewport_set_scaling_3d_mode(viewport: RID, scaling_3d_mode: RenderingServer.ViewportScaling3DMode): void;
   /**
    * Scales the 3D render buffer based on the viewport size uses an image filter specified in {@link ViewportScaling3DMode} to scale the output image to the full viewport size. Values lower than `1.0` can be used to speed up 3D rendering at the cost of quality (undersampling). Values greater than `1.0` are only valid for bilinear mode and can be used to improve 3D rendering quality at a high performance cost (supersampling). See also {@link ViewportMSAA} for multi-sample antialiasing, which is significantly cheaper but only smoothens the edges of polygons.
    * When using FSR upscaling, AMD recommends exposing the following values as preset options to users "Ultra Quality: 0.77", "Quality: 0.67", "Balanced: 0.59", "Performance: 0.5" instead of exposing the entire scale.
@@ -1920,11 +1920,11 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the viewport's screen-space antialiasing mode. Equivalent to {@link ProjectSettings.rendering/anti_aliasing/quality/screen_space_aa} or {@link Viewport.screen_space_aa}.
    */
-  viewport_set_screen_space_aa(viewport: RID, mode: _GDNativeEnums.RenderingServer.ViewportScreenSpaceAA): void;
+  viewport_set_screen_space_aa(viewport: RID, mode: RenderingServer.ViewportScreenSpaceAA): void;
   /**
    * Sets the viewport's 2D signed distance field {@link ProjectSettings.rendering/2d/sdf/oversize} and {@link ProjectSettings.rendering/2d/sdf/scale}. This is used when sampling the signed distance field in {@link CanvasItem} shaders as well as {@link GPUParticles2D} collision. This is *not* used by SDFGI in 3D rendering.
    */
-  viewport_set_sdf_oversize_and_scale(viewport: RID, oversize: _GDNativeEnums.RenderingServer.ViewportSDFOversize, scale: _GDNativeEnums.RenderingServer.ViewportSDFScale): void;
+  viewport_set_sdf_oversize_and_scale(viewport: RID, oversize: RenderingServer.ViewportSDFOversize, scale: RenderingServer.ViewportSDFScale): void;
   /**
    * Sets the viewport's `width` and `height` in pixels. Optionally the `view_count` can be set to increase the number of view layers for stereo rendering.
    */
@@ -1946,7 +1946,7 @@ declare interface RenderingServer extends GodotObject {
   /** If `true`, the viewport renders its background as transparent. */
   viewport_set_transparent_background(viewport: RID, enabled: boolean): void;
   /** Sets when the viewport should be updated. */
-  viewport_set_update_mode(viewport: RID, update_mode: _GDNativeEnums.RenderingServer.ViewportUpdateMode): void;
+  viewport_set_update_mode(viewport: RID, update_mode: RenderingServer.ViewportUpdateMode): void;
   /**
    * Equivalent to {@link Viewport.use_debanding}. See also {@link ProjectSettings.rendering/anti_aliasing/quality/use_debanding}.
    */
@@ -1969,7 +1969,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the Variable Rate Shading (VRS) mode for the viewport. If the GPU does not support VRS, this property is ignored. Equivalent to {@link ProjectSettings.rendering/vrs/mode}.
    */
-  viewport_set_vrs_mode(viewport: RID, mode: _GDNativeEnums.RenderingServer.ViewportVRSMode): void;
+  viewport_set_vrs_mode(viewport: RID, mode: RenderingServer.ViewportVRSMode): void;
   /**
    * The texture to use when the VRS mode is set to {@link RenderingServer.VIEWPORT_VRS_TEXTURE}. Equivalent to {@link ProjectSettings.rendering/vrs/texture}.
    */
@@ -1978,7 +1978,7 @@ declare interface RenderingServer extends GodotObject {
    * Sets the update mode for Variable Rate Shading (VRS) for the viewport. VRS requires the input texture to be converted to the format usable by the VRS method supported by the hardware. The update mode defines how often this happens. If the GPU does not support VRS, or VRS is not enabled, this property is ignored.
    * If set to {@link RenderingServer.VIEWPORT_VRS_UPDATE_ONCE}, the input texture is copied once and the mode is changed to {@link RenderingServer.VIEWPORT_VRS_UPDATE_DISABLED}.
    */
-  viewport_set_vrs_update_mode(viewport: RID, mode: _GDNativeEnums.RenderingServer.ViewportVRSUpdateMode): void;
+  viewport_set_vrs_update_mode(viewport: RID, mode: RenderingServer.ViewportVRSUpdateMode): void;
   /**
    * Creates a new 3D visibility notifier object and adds it to the RenderingServer. It can be accessed with the RID that is returned. This RID will be used in all `visibility_notifier_*` RenderingServer functions.
    * Once finished with your RID, you will want to free the RID using the RenderingServer's {@link free_rid} method.
@@ -2043,7 +2043,7 @@ declare interface RenderingServer extends GodotObject {
   /**
    * Sets the {@link ProjectSettings.rendering/global_illumination/voxel_gi/quality} value to use when rendering. This parameter is global and cannot be set on a per-VoxelGI basis.
    */
-  voxel_gi_set_quality(quality: _GDNativeEnums.RenderingServer.VoxelGIQuality): void;
+  voxel_gi_set_quality(quality: RenderingServer.VoxelGIQuality): void;
   /**
    * Sets the {@link VoxelGIData.use_two_bounces} value to use on the specified `voxel_gi`'s {@link RID}.
    */
@@ -2056,126 +2056,126 @@ declare interface RenderingServer extends GodotObject {
 
   // enum TextureType
   /** 2D texture. */
-  readonly TEXTURE_TYPE_2D: _GDNativeEnums.RenderingServer.TextureType;
+  readonly TEXTURE_TYPE_2D: RenderingServer.TextureType;
   /** Layered texture. */
-  readonly TEXTURE_TYPE_LAYERED: _GDNativeEnums.RenderingServer.TextureType;
+  readonly TEXTURE_TYPE_LAYERED: RenderingServer.TextureType;
   /** 3D texture. */
-  readonly TEXTURE_TYPE_3D: _GDNativeEnums.RenderingServer.TextureType;
+  readonly TEXTURE_TYPE_3D: RenderingServer.TextureType;
   // enum TextureLayeredType
   /** Array of 2-dimensional textures (see {@link Texture2DArray}). */
-  readonly TEXTURE_LAYERED_2D_ARRAY: _GDNativeEnums.RenderingServer.TextureLayeredType;
+  readonly TEXTURE_LAYERED_2D_ARRAY: RenderingServer.TextureLayeredType;
   /** Cubemap texture (see {@link Cubemap}). */
-  readonly TEXTURE_LAYERED_CUBEMAP: _GDNativeEnums.RenderingServer.TextureLayeredType;
+  readonly TEXTURE_LAYERED_CUBEMAP: RenderingServer.TextureLayeredType;
   /** Array of cubemap textures (see {@link CubemapArray}). */
-  readonly TEXTURE_LAYERED_CUBEMAP_ARRAY: _GDNativeEnums.RenderingServer.TextureLayeredType;
+  readonly TEXTURE_LAYERED_CUBEMAP_ARRAY: RenderingServer.TextureLayeredType;
   // enum CubeMapLayer
   /** Left face of a {@link Cubemap}. */
-  readonly CUBEMAP_LAYER_LEFT: _GDNativeEnums.RenderingServer.CubeMapLayer;
+  readonly CUBEMAP_LAYER_LEFT: RenderingServer.CubeMapLayer;
   /** Right face of a {@link Cubemap}. */
-  readonly CUBEMAP_LAYER_RIGHT: _GDNativeEnums.RenderingServer.CubeMapLayer;
+  readonly CUBEMAP_LAYER_RIGHT: RenderingServer.CubeMapLayer;
   /** Bottom face of a {@link Cubemap}. */
-  readonly CUBEMAP_LAYER_BOTTOM: _GDNativeEnums.RenderingServer.CubeMapLayer;
+  readonly CUBEMAP_LAYER_BOTTOM: RenderingServer.CubeMapLayer;
   /** Top face of a {@link Cubemap}. */
-  readonly CUBEMAP_LAYER_TOP: _GDNativeEnums.RenderingServer.CubeMapLayer;
+  readonly CUBEMAP_LAYER_TOP: RenderingServer.CubeMapLayer;
   /** Front face of a {@link Cubemap}. */
-  readonly CUBEMAP_LAYER_FRONT: _GDNativeEnums.RenderingServer.CubeMapLayer;
+  readonly CUBEMAP_LAYER_FRONT: RenderingServer.CubeMapLayer;
   /** Back face of a {@link Cubemap}. */
-  readonly CUBEMAP_LAYER_BACK: _GDNativeEnums.RenderingServer.CubeMapLayer;
+  readonly CUBEMAP_LAYER_BACK: RenderingServer.CubeMapLayer;
   // enum TextureDrawableFormat
   /** OpenGL texture format RGBA with four components, each with a bitdepth of 8. */
-  readonly TEXTURE_DRAWABLE_FORMAT_RGBA8: _GDNativeEnums.RenderingServer.TextureDrawableFormat;
+  readonly TEXTURE_DRAWABLE_FORMAT_RGBA8: RenderingServer.TextureDrawableFormat;
   /**
    * OpenGL texture format RGBA with four components, each with a bitdepth of 8.
    * When drawn to, a linear to sRGB color encoding conversion is performed.
    */
-  readonly TEXTURE_DRAWABLE_FORMAT_RGBA8_SRGB: _GDNativeEnums.RenderingServer.TextureDrawableFormat;
+  readonly TEXTURE_DRAWABLE_FORMAT_RGBA8_SRGB: RenderingServer.TextureDrawableFormat;
   /**
    * OpenGL texture format GL_RGBA16F where there are four components, each a 16-bit "half-precision" floating-point value.
    */
-  readonly TEXTURE_DRAWABLE_FORMAT_RGBAH: _GDNativeEnums.RenderingServer.TextureDrawableFormat;
+  readonly TEXTURE_DRAWABLE_FORMAT_RGBAH: RenderingServer.TextureDrawableFormat;
   /**
    * OpenGL texture format GL_RGBA32F where there are four components, each a 32-bit floating-point value.
    */
-  readonly TEXTURE_DRAWABLE_FORMAT_RGBAF: _GDNativeEnums.RenderingServer.TextureDrawableFormat;
+  readonly TEXTURE_DRAWABLE_FORMAT_RGBAF: RenderingServer.TextureDrawableFormat;
   // enum ShaderMode
   /** Shader is a 3D shader. */
-  readonly SHADER_SPATIAL: _GDNativeEnums.RenderingServer.ShaderMode;
+  readonly SHADER_SPATIAL: RenderingServer.ShaderMode;
   /** Shader is a 2D shader. */
-  readonly SHADER_CANVAS_ITEM: _GDNativeEnums.RenderingServer.ShaderMode;
+  readonly SHADER_CANVAS_ITEM: RenderingServer.ShaderMode;
   /** Shader is a particle shader (can be used in both 2D and 3D). */
-  readonly SHADER_PARTICLES: _GDNativeEnums.RenderingServer.ShaderMode;
+  readonly SHADER_PARTICLES: RenderingServer.ShaderMode;
   /** Shader is a 3D sky shader. */
-  readonly SHADER_SKY: _GDNativeEnums.RenderingServer.ShaderMode;
+  readonly SHADER_SKY: RenderingServer.ShaderMode;
   /** Shader is a 3D fog shader. */
-  readonly SHADER_FOG: _GDNativeEnums.RenderingServer.ShaderMode;
+  readonly SHADER_FOG: RenderingServer.ShaderMode;
   /** Shader is a texture_blit shader. */
-  readonly SHADER_TEXTURE_BLIT: _GDNativeEnums.RenderingServer.ShaderMode;
+  readonly SHADER_TEXTURE_BLIT: RenderingServer.ShaderMode;
   /** Represents the size of the {@link ShaderMode} enum. */
-  readonly SHADER_MAX: _GDNativeEnums.RenderingServer.ShaderMode;
+  readonly SHADER_MAX: RenderingServer.ShaderMode;
   // enum ArrayType
   /** Array is a vertex position array. */
-  readonly ARRAY_VERTEX: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_VERTEX: RenderingServer.ArrayType;
   /** Array is a normal array. */
-  readonly ARRAY_NORMAL: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_NORMAL: RenderingServer.ArrayType;
   /** Array is a tangent array. */
-  readonly ARRAY_TANGENT: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_TANGENT: RenderingServer.ArrayType;
   /** Array is a vertex color array. */
-  readonly ARRAY_COLOR: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_COLOR: RenderingServer.ArrayType;
   /** Array is a UV coordinates array. */
-  readonly ARRAY_TEX_UV: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_TEX_UV: RenderingServer.ArrayType;
   /** Array is a UV coordinates array for the second set of UV coordinates. */
-  readonly ARRAY_TEX_UV2: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_TEX_UV2: RenderingServer.ArrayType;
   /** Array is a custom data array for the first set of custom data. */
-  readonly ARRAY_CUSTOM0: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_CUSTOM0: RenderingServer.ArrayType;
   /** Array is a custom data array for the second set of custom data. */
-  readonly ARRAY_CUSTOM1: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_CUSTOM1: RenderingServer.ArrayType;
   /** Array is a custom data array for the third set of custom data. */
-  readonly ARRAY_CUSTOM2: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_CUSTOM2: RenderingServer.ArrayType;
   /** Array is a custom data array for the fourth set of custom data. */
-  readonly ARRAY_CUSTOM3: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_CUSTOM3: RenderingServer.ArrayType;
   /** Array contains bone information. */
-  readonly ARRAY_BONES: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_BONES: RenderingServer.ArrayType;
   /** Array is weight information. */
-  readonly ARRAY_WEIGHTS: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_WEIGHTS: RenderingServer.ArrayType;
   /** Array is an index array. */
-  readonly ARRAY_INDEX: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_INDEX: RenderingServer.ArrayType;
   /** Represents the size of the {@link ArrayType} enum. */
-  readonly ARRAY_MAX: _GDNativeEnums.RenderingServer.ArrayType;
+  readonly ARRAY_MAX: RenderingServer.ArrayType;
   // enum ArrayCustomFormat
   /**
    * Custom data array contains 8-bit-per-channel red/green/blue/alpha color data. Values are normalized, unsigned floating-point in the `[0.0, 1.0]` range.
    */
-  readonly ARRAY_CUSTOM_RGBA8_UNORM: _GDNativeEnums.RenderingServer.ArrayCustomFormat;
+  readonly ARRAY_CUSTOM_RGBA8_UNORM: RenderingServer.ArrayCustomFormat;
   /**
    * Custom data array contains 8-bit-per-channel red/green/blue/alpha color data. Values are normalized, signed floating-point in the `[-1.0, 1.0]` range.
    */
-  readonly ARRAY_CUSTOM_RGBA8_SNORM: _GDNativeEnums.RenderingServer.ArrayCustomFormat;
+  readonly ARRAY_CUSTOM_RGBA8_SNORM: RenderingServer.ArrayCustomFormat;
   /**
    * Custom data array contains 16-bit-per-channel red/green color data. Values are floating-point in half precision.
    */
-  readonly ARRAY_CUSTOM_RG_HALF: _GDNativeEnums.RenderingServer.ArrayCustomFormat;
+  readonly ARRAY_CUSTOM_RG_HALF: RenderingServer.ArrayCustomFormat;
   /**
    * Custom data array contains 16-bit-per-channel red/green/blue/alpha color data. Values are floating-point in half precision.
    */
-  readonly ARRAY_CUSTOM_RGBA_HALF: _GDNativeEnums.RenderingServer.ArrayCustomFormat;
+  readonly ARRAY_CUSTOM_RGBA_HALF: RenderingServer.ArrayCustomFormat;
   /**
    * Custom data array contains 32-bit-per-channel red color data. Values are floating-point in single precision.
    */
-  readonly ARRAY_CUSTOM_R_FLOAT: _GDNativeEnums.RenderingServer.ArrayCustomFormat;
+  readonly ARRAY_CUSTOM_R_FLOAT: RenderingServer.ArrayCustomFormat;
   /**
    * Custom data array contains 32-bit-per-channel red/green color data. Values are floating-point in single precision.
    */
-  readonly ARRAY_CUSTOM_RG_FLOAT: _GDNativeEnums.RenderingServer.ArrayCustomFormat;
+  readonly ARRAY_CUSTOM_RG_FLOAT: RenderingServer.ArrayCustomFormat;
   /**
    * Custom data array contains 32-bit-per-channel red/green/blue color data. Values are floating-point in single precision.
    */
-  readonly ARRAY_CUSTOM_RGB_FLOAT: _GDNativeEnums.RenderingServer.ArrayCustomFormat;
+  readonly ARRAY_CUSTOM_RGB_FLOAT: RenderingServer.ArrayCustomFormat;
   /**
    * Custom data array contains 32-bit-per-channel red/green/blue/alpha color data. Values are floating-point in single precision.
    */
-  readonly ARRAY_CUSTOM_RGBA_FLOAT: _GDNativeEnums.RenderingServer.ArrayCustomFormat;
+  readonly ARRAY_CUSTOM_RGBA_FLOAT: RenderingServer.ArrayCustomFormat;
   /** Represents the size of the {@link ArrayCustomFormat} enum. */
-  readonly ARRAY_CUSTOM_MAX: _GDNativeEnums.RenderingServer.ArrayCustomFormat;
+  readonly ARRAY_CUSTOM_MAX: RenderingServer.ArrayCustomFormat;
   // enum ArrayFormat
   /** Flag used to mark a vertex position array. */
   readonly ARRAY_FORMAT_VERTEX: int;
@@ -2263,1271 +2263,1271 @@ declare interface RenderingServer extends GodotObject {
   readonly ARRAY_FLAG_FORMAT_VERSION_MASK: int;
   // enum PrimitiveType
   /** Primitive to draw consists of points. */
-  readonly PRIMITIVE_POINTS: _GDNativeEnums.RenderingServer.PrimitiveType;
+  readonly PRIMITIVE_POINTS: RenderingServer.PrimitiveType;
   /** Primitive to draw consists of lines. */
-  readonly PRIMITIVE_LINES: _GDNativeEnums.RenderingServer.PrimitiveType;
+  readonly PRIMITIVE_LINES: RenderingServer.PrimitiveType;
   /** Primitive to draw consists of a line strip from start to end. */
-  readonly PRIMITIVE_LINE_STRIP: _GDNativeEnums.RenderingServer.PrimitiveType;
+  readonly PRIMITIVE_LINE_STRIP: RenderingServer.PrimitiveType;
   /** Primitive to draw consists of triangles. */
-  readonly PRIMITIVE_TRIANGLES: _GDNativeEnums.RenderingServer.PrimitiveType;
+  readonly PRIMITIVE_TRIANGLES: RenderingServer.PrimitiveType;
   /**
    * Primitive to draw consists of a triangle strip (the last 3 vertices are always combined to make a triangle).
    */
-  readonly PRIMITIVE_TRIANGLE_STRIP: _GDNativeEnums.RenderingServer.PrimitiveType;
+  readonly PRIMITIVE_TRIANGLE_STRIP: RenderingServer.PrimitiveType;
   /** Represents the size of the {@link PrimitiveType} enum. */
-  readonly PRIMITIVE_MAX: _GDNativeEnums.RenderingServer.PrimitiveType;
+  readonly PRIMITIVE_MAX: RenderingServer.PrimitiveType;
   // enum BlendShapeMode
   /** Blend shapes are normalized. */
-  readonly BLEND_SHAPE_MODE_NORMALIZED: _GDNativeEnums.RenderingServer.BlendShapeMode;
+  readonly BLEND_SHAPE_MODE_NORMALIZED: RenderingServer.BlendShapeMode;
   /** Blend shapes are relative to base weight. */
-  readonly BLEND_SHAPE_MODE_RELATIVE: _GDNativeEnums.RenderingServer.BlendShapeMode;
+  readonly BLEND_SHAPE_MODE_RELATIVE: RenderingServer.BlendShapeMode;
   // enum MultimeshTransformFormat
   /** Use {@link Transform2D} to store MultiMesh transform. */
-  readonly MULTIMESH_TRANSFORM_2D: _GDNativeEnums.RenderingServer.MultimeshTransformFormat;
+  readonly MULTIMESH_TRANSFORM_2D: RenderingServer.MultimeshTransformFormat;
   /** Use {@link Transform3D} to store MultiMesh transform. */
-  readonly MULTIMESH_TRANSFORM_3D: _GDNativeEnums.RenderingServer.MultimeshTransformFormat;
+  readonly MULTIMESH_TRANSFORM_3D: RenderingServer.MultimeshTransformFormat;
   // enum MultimeshPhysicsInterpolationQuality
   /** MultiMesh physics interpolation favors speed over quality. */
-  readonly MULTIMESH_INTERP_QUALITY_FAST: _GDNativeEnums.RenderingServer.MultimeshPhysicsInterpolationQuality;
+  readonly MULTIMESH_INTERP_QUALITY_FAST: RenderingServer.MultimeshPhysicsInterpolationQuality;
   /** MultiMesh physics interpolation favors quality over speed. */
-  readonly MULTIMESH_INTERP_QUALITY_HIGH: _GDNativeEnums.RenderingServer.MultimeshPhysicsInterpolationQuality;
+  readonly MULTIMESH_INTERP_QUALITY_HIGH: RenderingServer.MultimeshPhysicsInterpolationQuality;
   // enum LightProjectorFilter
   /**
    * Nearest-neighbor filter for light projectors (use for pixel art light projectors). No mipmaps are used for rendering, which means light projectors at a distance will look sharp but grainy. This has roughly the same performance cost as using mipmaps.
    */
-  readonly LIGHT_PROJECTOR_FILTER_NEAREST: _GDNativeEnums.RenderingServer.LightProjectorFilter;
+  readonly LIGHT_PROJECTOR_FILTER_NEAREST: RenderingServer.LightProjectorFilter;
   /**
    * Linear filter for light projectors (use for non-pixel art light projectors). No mipmaps are used for rendering, which means light projectors at a distance will look smooth but blurry. This has roughly the same performance cost as using mipmaps.
    */
-  readonly LIGHT_PROJECTOR_FILTER_LINEAR: _GDNativeEnums.RenderingServer.LightProjectorFilter;
+  readonly LIGHT_PROJECTOR_FILTER_LINEAR: RenderingServer.LightProjectorFilter;
   /**
    * Nearest-neighbor filter for light projectors (use for pixel art light projectors). Isotropic mipmaps are used for rendering, which means light projectors at a distance will look smooth but blurry. This has roughly the same performance cost as not using mipmaps.
    */
-  readonly LIGHT_PROJECTOR_FILTER_NEAREST_MIPMAPS: _GDNativeEnums.RenderingServer.LightProjectorFilter;
+  readonly LIGHT_PROJECTOR_FILTER_NEAREST_MIPMAPS: RenderingServer.LightProjectorFilter;
   /**
    * Linear filter for light projectors (use for non-pixel art light projectors). Isotropic mipmaps are used for rendering, which means light projectors at a distance will look smooth but blurry. This has roughly the same performance cost as not using mipmaps.
    */
-  readonly LIGHT_PROJECTOR_FILTER_LINEAR_MIPMAPS: _GDNativeEnums.RenderingServer.LightProjectorFilter;
+  readonly LIGHT_PROJECTOR_FILTER_LINEAR_MIPMAPS: RenderingServer.LightProjectorFilter;
   /**
    * Nearest-neighbor filter for light projectors (use for pixel art light projectors). Anisotropic mipmaps are used for rendering, which means light projectors at a distance will look smooth and sharp when viewed from oblique angles. This looks better compared to isotropic mipmaps, but is slower. The level of anisotropic filtering is defined by {@link ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level}.
    */
-  readonly LIGHT_PROJECTOR_FILTER_NEAREST_MIPMAPS_ANISOTROPIC: _GDNativeEnums.RenderingServer.LightProjectorFilter;
+  readonly LIGHT_PROJECTOR_FILTER_NEAREST_MIPMAPS_ANISOTROPIC: RenderingServer.LightProjectorFilter;
   /**
    * Linear filter for light projectors (use for non-pixel art light projectors). Anisotropic mipmaps are used for rendering, which means light projectors at a distance will look smooth and sharp when viewed from oblique angles. This looks better compared to isotropic mipmaps, but is slower. The level of anisotropic filtering is defined by {@link ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level}.
    */
-  readonly LIGHT_PROJECTOR_FILTER_LINEAR_MIPMAPS_ANISOTROPIC: _GDNativeEnums.RenderingServer.LightProjectorFilter;
+  readonly LIGHT_PROJECTOR_FILTER_LINEAR_MIPMAPS_ANISOTROPIC: RenderingServer.LightProjectorFilter;
   // enum LightType
   /** Directional (sun/moon) light (see {@link DirectionalLight3D}). */
-  readonly LIGHT_DIRECTIONAL: _GDNativeEnums.RenderingServer.LightType;
+  readonly LIGHT_DIRECTIONAL: RenderingServer.LightType;
   /** Omni light (see {@link OmniLight3D}). */
-  readonly LIGHT_OMNI: _GDNativeEnums.RenderingServer.LightType;
+  readonly LIGHT_OMNI: RenderingServer.LightType;
   /** Spot light (see {@link SpotLight3D}). */
-  readonly LIGHT_SPOT: _GDNativeEnums.RenderingServer.LightType;
+  readonly LIGHT_SPOT: RenderingServer.LightType;
   /** Area light (see {@link AreaLight3D}). */
-  readonly LIGHT_AREA: _GDNativeEnums.RenderingServer.LightType;
+  readonly LIGHT_AREA: RenderingServer.LightType;
   // enum LightParam
   /** The light's energy multiplier. */
-  readonly LIGHT_PARAM_ENERGY: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_ENERGY: RenderingServer.LightParam;
   /**
    * The light's indirect energy multiplier (final indirect energy is {@link LIGHT_PARAM_ENERGY} * {@link LIGHT_PARAM_INDIRECT_ENERGY}).
    */
-  readonly LIGHT_PARAM_INDIRECT_ENERGY: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_INDIRECT_ENERGY: RenderingServer.LightParam;
   /**
    * The light's volumetric fog energy multiplier (final volumetric fog energy is {@link LIGHT_PARAM_ENERGY} * {@link LIGHT_PARAM_VOLUMETRIC_FOG_ENERGY}).
    */
-  readonly LIGHT_PARAM_VOLUMETRIC_FOG_ENERGY: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_VOLUMETRIC_FOG_ENERGY: RenderingServer.LightParam;
   /** The light's influence on specularity. */
-  readonly LIGHT_PARAM_SPECULAR: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SPECULAR: RenderingServer.LightParam;
   /** The light's range. */
-  readonly LIGHT_PARAM_RANGE: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_RANGE: RenderingServer.LightParam;
   /**
    * The size of the light when using spot light or omni light. The angular size of the light when using directional light.
    */
-  readonly LIGHT_PARAM_SIZE: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SIZE: RenderingServer.LightParam;
   /** The light's attenuation. */
-  readonly LIGHT_PARAM_ATTENUATION: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_ATTENUATION: RenderingServer.LightParam;
   /** The spotlight's angle. */
-  readonly LIGHT_PARAM_SPOT_ANGLE: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SPOT_ANGLE: RenderingServer.LightParam;
   /** The spotlight's attenuation. */
-  readonly LIGHT_PARAM_SPOT_ATTENUATION: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SPOT_ATTENUATION: RenderingServer.LightParam;
   /**
    * The maximum distance for shadow splits. Increasing this value will make directional shadows visible from further away, at the cost of lower overall shadow detail and performance (since more objects need to be included in the directional shadow rendering).
    */
-  readonly LIGHT_PARAM_SHADOW_MAX_DISTANCE: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SHADOW_MAX_DISTANCE: RenderingServer.LightParam;
   /** Proportion of shadow atlas occupied by the first split. */
-  readonly LIGHT_PARAM_SHADOW_SPLIT_1_OFFSET: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SHADOW_SPLIT_1_OFFSET: RenderingServer.LightParam;
   /** Proportion of shadow atlas occupied by the second split. */
-  readonly LIGHT_PARAM_SHADOW_SPLIT_2_OFFSET: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SHADOW_SPLIT_2_OFFSET: RenderingServer.LightParam;
   /** Proportion of shadow atlas occupied by the third split. The fourth split occupies the rest. */
-  readonly LIGHT_PARAM_SHADOW_SPLIT_3_OFFSET: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SHADOW_SPLIT_3_OFFSET: RenderingServer.LightParam;
   /** Proportion of shadow max distance where the shadow will start to fade out. */
-  readonly LIGHT_PARAM_SHADOW_FADE_START: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SHADOW_FADE_START: RenderingServer.LightParam;
   /**
    * Normal bias used to offset shadow lookup by object normal. Can be used to fix self-shadowing artifacts.
    */
-  readonly LIGHT_PARAM_SHADOW_NORMAL_BIAS: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SHADOW_NORMAL_BIAS: RenderingServer.LightParam;
   /** Bias for the shadow lookup to fix self-shadowing artifacts. */
-  readonly LIGHT_PARAM_SHADOW_BIAS: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SHADOW_BIAS: RenderingServer.LightParam;
   /**
    * Sets the size of the directional shadow pancake. The pancake offsets the start of the shadow's camera frustum to provide a higher effective depth resolution for the shadow. However, a high pancake size can cause artifacts in the shadows of large objects that are close to the edge of the frustum. Reducing the pancake size can help. Setting the size to `0` turns off the pancaking effect.
    */
-  readonly LIGHT_PARAM_SHADOW_PANCAKE_SIZE: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SHADOW_PANCAKE_SIZE: RenderingServer.LightParam;
   /**
    * The light's shadow opacity. Values lower than `1.0` make the light appear through shadows. This can be used to fake global illumination at a low performance cost.
    */
-  readonly LIGHT_PARAM_SHADOW_OPACITY: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SHADOW_OPACITY: RenderingServer.LightParam;
   /**
    * Blurs the edges of the shadow. Can be used to hide pixel artifacts in low resolution shadow maps. A high value can make shadows appear grainy and can cause other unwanted artifacts. Try to keep as near default as possible.
    */
-  readonly LIGHT_PARAM_SHADOW_BLUR: _GDNativeEnums.RenderingServer.LightParam;
-  readonly LIGHT_PARAM_TRANSMITTANCE_BIAS: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_SHADOW_BLUR: RenderingServer.LightParam;
+  readonly LIGHT_PARAM_TRANSMITTANCE_BIAS: RenderingServer.LightParam;
   /**
    * Constant representing the intensity of the light, measured in Lumens when dealing with a {@link SpotLight3D} or {@link OmniLight3D}, or measured in Lux with a {@link DirectionalLight3D}. Only used when {@link ProjectSettings.rendering/lights_and_shadows/use_physical_light_units} is `true`.
    */
-  readonly LIGHT_PARAM_INTENSITY: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_INTENSITY: RenderingServer.LightParam;
   /**
    * Blurs the edges of the contact shadow. `0.0` produces sharp shadows; higher values increase the noise magnitude.
    */
-  readonly LIGHT_PARAM_CONTACT_SHADOW_BLUR: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_CONTACT_SHADOW_BLUR: RenderingServer.LightParam;
   /** Represents the size of the {@link LightParam} enum. */
-  readonly LIGHT_PARAM_MAX: _GDNativeEnums.RenderingServer.LightParam;
+  readonly LIGHT_PARAM_MAX: RenderingServer.LightParam;
   // enum LightBakeMode
   /**
    * Light is ignored when baking. This is the fastest mode, but the light will be taken into account when baking global illumination. This mode should generally be used for dynamic lights that change quickly, as the effect of global illumination is less noticeable on those lights.
    */
-  readonly LIGHT_BAKE_DISABLED: _GDNativeEnums.RenderingServer.LightBakeMode;
+  readonly LIGHT_BAKE_DISABLED: RenderingServer.LightBakeMode;
   /**
    * Light is taken into account in static baking ({@link VoxelGI}, {@link LightmapGI}, SDFGI ({@link Environment.sdfgi_enabled})). The light can be moved around or modified, but its global illumination will not update in real-time. This is suitable for subtle changes (such as flickering torches), but generally not large changes such as toggling a light on and off.
    */
-  readonly LIGHT_BAKE_STATIC: _GDNativeEnums.RenderingServer.LightBakeMode;
+  readonly LIGHT_BAKE_STATIC: RenderingServer.LightBakeMode;
   /**
    * Light is taken into account in dynamic baking ({@link VoxelGI} and SDFGI ({@link Environment.sdfgi_enabled}) only). The light can be moved around or modified with global illumination updating in real-time. The light's global illumination appearance will be slightly different compared to {@link LIGHT_BAKE_STATIC}. This has a greater performance cost compared to {@link LIGHT_BAKE_STATIC}. When using SDFGI, the update speed of dynamic lights is affected by {@link ProjectSettings.rendering/global_illumination/sdfgi/frames_to_update_lights}.
    */
-  readonly LIGHT_BAKE_DYNAMIC: _GDNativeEnums.RenderingServer.LightBakeMode;
+  readonly LIGHT_BAKE_DYNAMIC: RenderingServer.LightBakeMode;
   // enum LightOmniShadowMode
   /** Use a dual paraboloid shadow map for omni lights. */
-  readonly LIGHT_OMNI_SHADOW_DUAL_PARABOLOID: _GDNativeEnums.RenderingServer.LightOmniShadowMode;
+  readonly LIGHT_OMNI_SHADOW_DUAL_PARABOLOID: RenderingServer.LightOmniShadowMode;
   /** Use a cubemap shadow map for omni lights. Slower but better quality than dual paraboloid. */
-  readonly LIGHT_OMNI_SHADOW_CUBE: _GDNativeEnums.RenderingServer.LightOmniShadowMode;
+  readonly LIGHT_OMNI_SHADOW_CUBE: RenderingServer.LightOmniShadowMode;
   // enum LightDirectionalShadowMode
   /** Use orthogonal shadow projection for directional light. */
-  readonly LIGHT_DIRECTIONAL_SHADOW_ORTHOGONAL: _GDNativeEnums.RenderingServer.LightDirectionalShadowMode;
+  readonly LIGHT_DIRECTIONAL_SHADOW_ORTHOGONAL: RenderingServer.LightDirectionalShadowMode;
   /** Use 2 splits for shadow projection when using directional light. */
-  readonly LIGHT_DIRECTIONAL_SHADOW_PARALLEL_2_SPLITS: _GDNativeEnums.RenderingServer.LightDirectionalShadowMode;
+  readonly LIGHT_DIRECTIONAL_SHADOW_PARALLEL_2_SPLITS: RenderingServer.LightDirectionalShadowMode;
   /** Use 4 splits for shadow projection when using directional light. */
-  readonly LIGHT_DIRECTIONAL_SHADOW_PARALLEL_4_SPLITS: _GDNativeEnums.RenderingServer.LightDirectionalShadowMode;
+  readonly LIGHT_DIRECTIONAL_SHADOW_PARALLEL_4_SPLITS: RenderingServer.LightDirectionalShadowMode;
   // enum LightDirectionalSkyMode
   /** Use DirectionalLight3D in both sky rendering and scene lighting. */
-  readonly LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_AND_SKY: _GDNativeEnums.RenderingServer.LightDirectionalSkyMode;
+  readonly LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_AND_SKY: RenderingServer.LightDirectionalSkyMode;
   /** Only use DirectionalLight3D in scene lighting. */
-  readonly LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_ONLY: _GDNativeEnums.RenderingServer.LightDirectionalSkyMode;
+  readonly LIGHT_DIRECTIONAL_SKY_MODE_LIGHT_ONLY: RenderingServer.LightDirectionalSkyMode;
   /** Only use DirectionalLight3D in sky rendering. */
-  readonly LIGHT_DIRECTIONAL_SKY_MODE_SKY_ONLY: _GDNativeEnums.RenderingServer.LightDirectionalSkyMode;
+  readonly LIGHT_DIRECTIONAL_SKY_MODE_SKY_ONLY: RenderingServer.LightDirectionalSkyMode;
   // enum ShadowQuality
   /**
    * Lowest shadow filtering quality (fastest). Soft shadows are not available with this quality setting, which means the {@link Light3D.shadow_blur} property is ignored if {@link Light3D.light_size} and {@link Light3D.light_angular_distance} is `0.0`.
    * **Note:** The variable shadow blur performed by {@link Light3D.light_size} and {@link Light3D.light_angular_distance} is still effective when using hard shadow filtering. In this case, {@link Light3D.shadow_blur} *is* taken into account. However, the results will not be blurred, instead the blur amount is treated as a maximum radius for the penumbra.
    */
-  readonly SHADOW_QUALITY_HARD: _GDNativeEnums.RenderingServer.ShadowQuality;
+  readonly SHADOW_QUALITY_HARD: RenderingServer.ShadowQuality;
   /**
    * Very low shadow filtering quality (faster). When using this quality setting, {@link Light3D.shadow_blur} is automatically multiplied by 0.75× to avoid introducing too much noise. This division only applies to lights whose {@link Light3D.light_size} or {@link Light3D.light_angular_distance} is `0.0`).
    */
-  readonly SHADOW_QUALITY_SOFT_VERY_LOW: _GDNativeEnums.RenderingServer.ShadowQuality;
+  readonly SHADOW_QUALITY_SOFT_VERY_LOW: RenderingServer.ShadowQuality;
   /** Low shadow filtering quality (fast). */
-  readonly SHADOW_QUALITY_SOFT_LOW: _GDNativeEnums.RenderingServer.ShadowQuality;
+  readonly SHADOW_QUALITY_SOFT_LOW: RenderingServer.ShadowQuality;
   /** Medium low shadow filtering quality (average). */
-  readonly SHADOW_QUALITY_SOFT_MEDIUM: _GDNativeEnums.RenderingServer.ShadowQuality;
+  readonly SHADOW_QUALITY_SOFT_MEDIUM: RenderingServer.ShadowQuality;
   /**
    * High low shadow filtering quality (slow). When using this quality setting, {@link Light3D.shadow_blur} is automatically multiplied by 1.5× to better make use of the high sample count. This increased blur also improves the stability of dynamic object shadows. This multiplier only applies to lights whose {@link Light3D.light_size} or {@link Light3D.light_angular_distance} is `0.0`).
    */
-  readonly SHADOW_QUALITY_SOFT_HIGH: _GDNativeEnums.RenderingServer.ShadowQuality;
+  readonly SHADOW_QUALITY_SOFT_HIGH: RenderingServer.ShadowQuality;
   /**
    * Highest low shadow filtering quality (slowest). When using this quality setting, {@link Light3D.shadow_blur} is automatically multiplied by 2× to better make use of the high sample count. This increased blur also improves the stability of dynamic object shadows. This multiplier only applies to lights whose {@link Light3D.light_size} or {@link Light3D.light_angular_distance} is `0.0`).
    */
-  readonly SHADOW_QUALITY_SOFT_ULTRA: _GDNativeEnums.RenderingServer.ShadowQuality;
+  readonly SHADOW_QUALITY_SOFT_ULTRA: RenderingServer.ShadowQuality;
   /** Represents the size of the {@link ShadowQuality} enum. */
-  readonly SHADOW_QUALITY_MAX: _GDNativeEnums.RenderingServer.ShadowQuality;
+  readonly SHADOW_QUALITY_MAX: RenderingServer.ShadowQuality;
   // enum ReflectionProbeUpdateMode
   /** Reflection probe will update reflections once and then stop. */
-  readonly REFLECTION_PROBE_UPDATE_ONCE: _GDNativeEnums.RenderingServer.ReflectionProbeUpdateMode;
+  readonly REFLECTION_PROBE_UPDATE_ONCE: RenderingServer.ReflectionProbeUpdateMode;
   /** Reflection probe will update each frame. This mode is necessary to capture moving objects. */
-  readonly REFLECTION_PROBE_UPDATE_ALWAYS: _GDNativeEnums.RenderingServer.ReflectionProbeUpdateMode;
+  readonly REFLECTION_PROBE_UPDATE_ALWAYS: RenderingServer.ReflectionProbeUpdateMode;
   // enum ReflectionProbeAmbientMode
   /** Do not apply any ambient lighting inside the reflection probe's box defined by its size. */
-  readonly REFLECTION_PROBE_AMBIENT_DISABLED: _GDNativeEnums.RenderingServer.ReflectionProbeAmbientMode;
+  readonly REFLECTION_PROBE_AMBIENT_DISABLED: RenderingServer.ReflectionProbeAmbientMode;
   /**
    * Apply automatically-sourced environment lighting inside the reflection probe's box defined by its size.
    */
-  readonly REFLECTION_PROBE_AMBIENT_ENVIRONMENT: _GDNativeEnums.RenderingServer.ReflectionProbeAmbientMode;
+  readonly REFLECTION_PROBE_AMBIENT_ENVIRONMENT: RenderingServer.ReflectionProbeAmbientMode;
   /**
    * Apply custom ambient lighting inside the reflection probe's box defined by its size. See {@link reflection_probe_set_ambient_color} and {@link reflection_probe_set_ambient_energy}.
    */
-  readonly REFLECTION_PROBE_AMBIENT_COLOR: _GDNativeEnums.RenderingServer.ReflectionProbeAmbientMode;
+  readonly REFLECTION_PROBE_AMBIENT_COLOR: RenderingServer.ReflectionProbeAmbientMode;
   // enum DecalTexture
   /** Albedo texture slot in a decal ({@link Decal.texture_albedo}). */
-  readonly DECAL_TEXTURE_ALBEDO: _GDNativeEnums.RenderingServer.DecalTexture;
+  readonly DECAL_TEXTURE_ALBEDO: RenderingServer.DecalTexture;
   /** Normal map texture slot in a decal ({@link Decal.texture_normal}). */
-  readonly DECAL_TEXTURE_NORMAL: _GDNativeEnums.RenderingServer.DecalTexture;
+  readonly DECAL_TEXTURE_NORMAL: RenderingServer.DecalTexture;
   /** Occlusion/Roughness/Metallic texture slot in a decal ({@link Decal.texture_orm}). */
-  readonly DECAL_TEXTURE_ORM: _GDNativeEnums.RenderingServer.DecalTexture;
+  readonly DECAL_TEXTURE_ORM: RenderingServer.DecalTexture;
   /** Emission texture slot in a decal ({@link Decal.texture_emission}). */
-  readonly DECAL_TEXTURE_EMISSION: _GDNativeEnums.RenderingServer.DecalTexture;
+  readonly DECAL_TEXTURE_EMISSION: RenderingServer.DecalTexture;
   /** Represents the size of the {@link DecalTexture} enum. */
-  readonly DECAL_TEXTURE_MAX: _GDNativeEnums.RenderingServer.DecalTexture;
+  readonly DECAL_TEXTURE_MAX: RenderingServer.DecalTexture;
   // enum DecalFilter
   /**
    * Nearest-neighbor filter for decals (use for pixel art decals). No mipmaps are used for rendering, which means decals at a distance will look sharp but grainy. This has roughly the same performance cost as using mipmaps.
    */
-  readonly DECAL_FILTER_NEAREST: _GDNativeEnums.RenderingServer.DecalFilter;
+  readonly DECAL_FILTER_NEAREST: RenderingServer.DecalFilter;
   /**
    * Linear filter for decals (use for non-pixel art decals). No mipmaps are used for rendering, which means decals at a distance will look smooth but blurry. This has roughly the same performance cost as using mipmaps.
    */
-  readonly DECAL_FILTER_LINEAR: _GDNativeEnums.RenderingServer.DecalFilter;
+  readonly DECAL_FILTER_LINEAR: RenderingServer.DecalFilter;
   /**
    * Nearest-neighbor filter for decals (use for pixel art decals). Isotropic mipmaps are used for rendering, which means decals at a distance will look smooth but blurry. This has roughly the same performance cost as not using mipmaps.
    */
-  readonly DECAL_FILTER_NEAREST_MIPMAPS: _GDNativeEnums.RenderingServer.DecalFilter;
+  readonly DECAL_FILTER_NEAREST_MIPMAPS: RenderingServer.DecalFilter;
   /**
    * Linear filter for decals (use for non-pixel art decals). Isotropic mipmaps are used for rendering, which means decals at a distance will look smooth but blurry. This has roughly the same performance cost as not using mipmaps.
    */
-  readonly DECAL_FILTER_LINEAR_MIPMAPS: _GDNativeEnums.RenderingServer.DecalFilter;
+  readonly DECAL_FILTER_LINEAR_MIPMAPS: RenderingServer.DecalFilter;
   /**
    * Nearest-neighbor filter for decals (use for pixel art decals). Anisotropic mipmaps are used for rendering, which means decals at a distance will look smooth and sharp when viewed from oblique angles. This looks better compared to isotropic mipmaps, but is slower. The level of anisotropic filtering is defined by {@link ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level}.
    */
-  readonly DECAL_FILTER_NEAREST_MIPMAPS_ANISOTROPIC: _GDNativeEnums.RenderingServer.DecalFilter;
+  readonly DECAL_FILTER_NEAREST_MIPMAPS_ANISOTROPIC: RenderingServer.DecalFilter;
   /**
    * Linear filter for decals (use for non-pixel art decals). Anisotropic mipmaps are used for rendering, which means decals at a distance will look smooth and sharp when viewed from oblique angles. This looks better compared to isotropic mipmaps, but is slower. The level of anisotropic filtering is defined by {@link ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level}.
    */
-  readonly DECAL_FILTER_LINEAR_MIPMAPS_ANISOTROPIC: _GDNativeEnums.RenderingServer.DecalFilter;
+  readonly DECAL_FILTER_LINEAR_MIPMAPS_ANISOTROPIC: RenderingServer.DecalFilter;
   // enum VoxelGIQuality
   /** Low {@link VoxelGI} rendering quality using 4 cones. */
-  readonly VOXEL_GI_QUALITY_LOW: _GDNativeEnums.RenderingServer.VoxelGIQuality;
+  readonly VOXEL_GI_QUALITY_LOW: RenderingServer.VoxelGIQuality;
   /** High {@link VoxelGI} rendering quality using 6 cones. */
-  readonly VOXEL_GI_QUALITY_HIGH: _GDNativeEnums.RenderingServer.VoxelGIQuality;
+  readonly VOXEL_GI_QUALITY_HIGH: RenderingServer.VoxelGIQuality;
   // enum ParticlesMode
   /** 2D particles. */
-  readonly PARTICLES_MODE_2D: _GDNativeEnums.RenderingServer.ParticlesMode;
+  readonly PARTICLES_MODE_2D: RenderingServer.ParticlesMode;
   /** 3D particles. */
-  readonly PARTICLES_MODE_3D: _GDNativeEnums.RenderingServer.ParticlesMode;
+  readonly PARTICLES_MODE_3D: RenderingServer.ParticlesMode;
   // enum ParticlesTransformAlign
   /** Do not align particle transforms relative to the camera or velocity. */
-  readonly PARTICLES_TRANSFORM_ALIGN_DISABLED: _GDNativeEnums.RenderingServer.ParticlesTransformAlign;
+  readonly PARTICLES_TRANSFORM_ALIGN_DISABLED: RenderingServer.ParticlesTransformAlign;
   /** Align each particle's Z axis to face the camera. */
-  readonly PARTICLES_TRANSFORM_ALIGN_Z_BILLBOARD: _GDNativeEnums.RenderingServer.ParticlesTransformAlign;
+  readonly PARTICLES_TRANSFORM_ALIGN_Z_BILLBOARD: RenderingServer.ParticlesTransformAlign;
   /** Align each particle's Y axis to the velocity vector. */
-  readonly PARTICLES_TRANSFORM_ALIGN_Y_TO_VELOCITY: _GDNativeEnums.RenderingServer.ParticlesTransformAlign;
+  readonly PARTICLES_TRANSFORM_ALIGN_Y_TO_VELOCITY: RenderingServer.ParticlesTransformAlign;
   /** Align each particle's Z axis to face the camera and Y axis to the velocity vector. */
-  readonly PARTICLES_TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY: _GDNativeEnums.RenderingServer.ParticlesTransformAlign;
+  readonly PARTICLES_TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY: RenderingServer.ParticlesTransformAlign;
   /** Billboard each particles around a local axis. */
-  readonly PARTICLES_TRANSFORM_ALIGN_LOCAL_BILLBOARD: _GDNativeEnums.RenderingServer.ParticlesTransformAlign;
+  readonly PARTICLES_TRANSFORM_ALIGN_LOCAL_BILLBOARD: RenderingServer.ParticlesTransformAlign;
   // enum ParticlesTransformAlignCustomSrc
   /** Do not read from CUSTOM when performing billboarding. */
-  readonly PARTICLES_ALIGN_CHANNEL_FILTER_DISABLED: _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc;
+  readonly PARTICLES_ALIGN_CHANNEL_FILTER_DISABLED: RenderingServer.ParticlesTransformAlignCustomSrc;
   /** Read from `CUSTOM.x` when performing billboarding and use it as an angle, in radians. */
-  readonly PARTICLES_ALIGN_CHANNEL_FILTER_X: _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc;
+  readonly PARTICLES_ALIGN_CHANNEL_FILTER_X: RenderingServer.ParticlesTransformAlignCustomSrc;
   /** Read from `CUSTOM.y` when performing billboarding and use it as an angle, in radians. */
-  readonly PARTICLES_ALIGN_CHANNEL_FILTER_Y: _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc;
+  readonly PARTICLES_ALIGN_CHANNEL_FILTER_Y: RenderingServer.ParticlesTransformAlignCustomSrc;
   /** Read from `CUSTOM.z` when performing billboarding and use it as an angle, in radians. */
-  readonly PARTICLES_ALIGN_CHANNEL_FILTER_Z: _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc;
+  readonly PARTICLES_ALIGN_CHANNEL_FILTER_Z: RenderingServer.ParticlesTransformAlignCustomSrc;
   /** Read from `CUSTOM.w` when performing billboarding and use it as an angle, in radians. */
-  readonly PARTICLES_ALIGN_CHANNEL_FILTER_W: _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc;
+  readonly PARTICLES_ALIGN_CHANNEL_FILTER_W: RenderingServer.ParticlesTransformAlignCustomSrc;
   // enum ParticlesTransformAlignAxis
   /** Use the X axis for local billboarding. */
-  readonly PARTICLES_ALIGN_AXIS_X: _GDNativeEnums.RenderingServer.ParticlesTransformAlignAxis;
+  readonly PARTICLES_ALIGN_AXIS_X: RenderingServer.ParticlesTransformAlignAxis;
   /** Use the Y axis for local billboarding. */
-  readonly PARTICLES_ALIGN_AXIS_Y: _GDNativeEnums.RenderingServer.ParticlesTransformAlignAxis;
+  readonly PARTICLES_ALIGN_AXIS_Y: RenderingServer.ParticlesTransformAlignAxis;
   // enum ParticlesDrawOrder
   /** Draw particles in the order that they appear in the particles array. */
-  readonly PARTICLES_DRAW_ORDER_INDEX: _GDNativeEnums.RenderingServer.ParticlesDrawOrder;
+  readonly PARTICLES_DRAW_ORDER_INDEX: RenderingServer.ParticlesDrawOrder;
   /**
    * Sort particles based on their lifetime. In other words, the particle with the highest lifetime is drawn at the front.
    */
-  readonly PARTICLES_DRAW_ORDER_LIFETIME: _GDNativeEnums.RenderingServer.ParticlesDrawOrder;
+  readonly PARTICLES_DRAW_ORDER_LIFETIME: RenderingServer.ParticlesDrawOrder;
   /**
    * Sort particles based on the inverse of their lifetime. In other words, the particle with the lowest lifetime is drawn at the front.
    */
-  readonly PARTICLES_DRAW_ORDER_REVERSE_LIFETIME: _GDNativeEnums.RenderingServer.ParticlesDrawOrder;
+  readonly PARTICLES_DRAW_ORDER_REVERSE_LIFETIME: RenderingServer.ParticlesDrawOrder;
   /** Sort particles based on their distance to the camera. */
-  readonly PARTICLES_DRAW_ORDER_VIEW_DEPTH: _GDNativeEnums.RenderingServer.ParticlesDrawOrder;
+  readonly PARTICLES_DRAW_ORDER_VIEW_DEPTH: RenderingServer.ParticlesDrawOrder;
   // enum ParticlesCollisionType
   /** Sphere attractor type for {@link GPUParticles3D} (see {@link GPUParticlesAttractorSphere3D}). */
-  readonly PARTICLES_COLLISION_TYPE_SPHERE_ATTRACT: _GDNativeEnums.RenderingServer.ParticlesCollisionType;
+  readonly PARTICLES_COLLISION_TYPE_SPHERE_ATTRACT: RenderingServer.ParticlesCollisionType;
   /** Box attractor type for {@link GPUParticles3D} (see {@link GPUParticlesAttractorBox3D}). */
-  readonly PARTICLES_COLLISION_TYPE_BOX_ATTRACT: _GDNativeEnums.RenderingServer.ParticlesCollisionType;
+  readonly PARTICLES_COLLISION_TYPE_BOX_ATTRACT: RenderingServer.ParticlesCollisionType;
   /**
    * Vector field attractor type for {@link GPUParticles3D} (see {@link GPUParticlesAttractorVectorField3D}).
    */
-  readonly PARTICLES_COLLISION_TYPE_VECTOR_FIELD_ATTRACT: _GDNativeEnums.RenderingServer.ParticlesCollisionType;
+  readonly PARTICLES_COLLISION_TYPE_VECTOR_FIELD_ATTRACT: RenderingServer.ParticlesCollisionType;
   /** Sphere collision type for {@link GPUParticles3D} (see {@link GPUParticlesCollisionSphere3D}). */
-  readonly PARTICLES_COLLISION_TYPE_SPHERE_COLLIDE: _GDNativeEnums.RenderingServer.ParticlesCollisionType;
+  readonly PARTICLES_COLLISION_TYPE_SPHERE_COLLIDE: RenderingServer.ParticlesCollisionType;
   /** Box collision type for {@link GPUParticles3D} (see {@link GPUParticlesCollisionBox3D}). */
-  readonly PARTICLES_COLLISION_TYPE_BOX_COLLIDE: _GDNativeEnums.RenderingServer.ParticlesCollisionType;
+  readonly PARTICLES_COLLISION_TYPE_BOX_COLLIDE: RenderingServer.ParticlesCollisionType;
   /**
    * Signed distance field collision type for {@link GPUParticles3D} (see {@link GPUParticlesCollisionSDF3D}).
    */
-  readonly PARTICLES_COLLISION_TYPE_SDF_COLLIDE: _GDNativeEnums.RenderingServer.ParticlesCollisionType;
+  readonly PARTICLES_COLLISION_TYPE_SDF_COLLIDE: RenderingServer.ParticlesCollisionType;
   /**
    * Heightfield collision type for {@link GPUParticles3D} (see {@link GPUParticlesCollisionHeightField3D}).
    */
-  readonly PARTICLES_COLLISION_TYPE_HEIGHTFIELD_COLLIDE: _GDNativeEnums.RenderingServer.ParticlesCollisionType;
+  readonly PARTICLES_COLLISION_TYPE_HEIGHTFIELD_COLLIDE: RenderingServer.ParticlesCollisionType;
   // enum ParticlesCollisionHeightfieldResolution
   /** 256×256 heightfield resolution for {@link GPUParticlesCollisionHeightField3D}. */
-  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_256: _GDNativeEnums.RenderingServer.ParticlesCollisionHeightfieldResolution;
+  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_256: RenderingServer.ParticlesCollisionHeightfieldResolution;
   /** 512×512 heightfield resolution for {@link GPUParticlesCollisionHeightField3D}. */
-  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_512: _GDNativeEnums.RenderingServer.ParticlesCollisionHeightfieldResolution;
+  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_512: RenderingServer.ParticlesCollisionHeightfieldResolution;
   /** 1024×1024 heightfield resolution for {@link GPUParticlesCollisionHeightField3D}. */
-  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_1024: _GDNativeEnums.RenderingServer.ParticlesCollisionHeightfieldResolution;
+  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_1024: RenderingServer.ParticlesCollisionHeightfieldResolution;
   /** 2048×2048 heightfield resolution for {@link GPUParticlesCollisionHeightField3D}. */
-  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_2048: _GDNativeEnums.RenderingServer.ParticlesCollisionHeightfieldResolution;
+  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_2048: RenderingServer.ParticlesCollisionHeightfieldResolution;
   /** 4096×4096 heightfield resolution for {@link GPUParticlesCollisionHeightField3D}. */
-  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_4096: _GDNativeEnums.RenderingServer.ParticlesCollisionHeightfieldResolution;
+  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_4096: RenderingServer.ParticlesCollisionHeightfieldResolution;
   /** 8192×8192 heightfield resolution for {@link GPUParticlesCollisionHeightField3D}. */
-  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_8192: _GDNativeEnums.RenderingServer.ParticlesCollisionHeightfieldResolution;
+  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_8192: RenderingServer.ParticlesCollisionHeightfieldResolution;
   /** Represents the size of the {@link ParticlesCollisionHeightfieldResolution} enum. */
-  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_MAX: _GDNativeEnums.RenderingServer.ParticlesCollisionHeightfieldResolution;
+  readonly PARTICLES_COLLISION_HEIGHTFIELD_RESOLUTION_MAX: RenderingServer.ParticlesCollisionHeightfieldResolution;
   // enum FogVolumeShape
   /** {@link FogVolume} will be shaped like an ellipsoid (stretched sphere). */
-  readonly FOG_VOLUME_SHAPE_ELLIPSOID: _GDNativeEnums.RenderingServer.FogVolumeShape;
+  readonly FOG_VOLUME_SHAPE_ELLIPSOID: RenderingServer.FogVolumeShape;
   /**
    * {@link FogVolume} will be shaped like a cone pointing upwards (in local coordinates). The cone's angle is set automatically to fill the size. The cone will be adjusted to fit within the size. Rotate the {@link FogVolume} node to reorient the cone. Non-uniform scaling via size is not supported (scale the {@link FogVolume} node instead).
    */
-  readonly FOG_VOLUME_SHAPE_CONE: _GDNativeEnums.RenderingServer.FogVolumeShape;
+  readonly FOG_VOLUME_SHAPE_CONE: RenderingServer.FogVolumeShape;
   /**
    * {@link FogVolume} will be shaped like an upright cylinder (in local coordinates). Rotate the {@link FogVolume} node to reorient the cylinder. The cylinder will be adjusted to fit within the size. Non-uniform scaling via size is not supported (scale the {@link FogVolume} node instead).
    */
-  readonly FOG_VOLUME_SHAPE_CYLINDER: _GDNativeEnums.RenderingServer.FogVolumeShape;
+  readonly FOG_VOLUME_SHAPE_CYLINDER: RenderingServer.FogVolumeShape;
   /** {@link FogVolume} will be shaped like a box. */
-  readonly FOG_VOLUME_SHAPE_BOX: _GDNativeEnums.RenderingServer.FogVolumeShape;
+  readonly FOG_VOLUME_SHAPE_BOX: RenderingServer.FogVolumeShape;
   /** {@link FogVolume} will have no shape, will cover the whole world and will not be culled. */
-  readonly FOG_VOLUME_SHAPE_WORLD: _GDNativeEnums.RenderingServer.FogVolumeShape;
+  readonly FOG_VOLUME_SHAPE_WORLD: RenderingServer.FogVolumeShape;
   /** Represents the size of the {@link FogVolumeShape} enum. */
-  readonly FOG_VOLUME_SHAPE_MAX: _GDNativeEnums.RenderingServer.FogVolumeShape;
+  readonly FOG_VOLUME_SHAPE_MAX: RenderingServer.FogVolumeShape;
   // enum ViewportScaling3DMode
   /**
    * Use bilinear scaling for the viewport's 3D buffer. The amount of scaling can be set using {@link Viewport.scaling_3d_scale}. Values less than `1.0` will result in undersampling while values greater than `1.0` will result in supersampling. A value of `1.0` disables scaling.
    */
-  readonly VIEWPORT_SCALING_3D_MODE_BILINEAR: _GDNativeEnums.RenderingServer.ViewportScaling3DMode;
+  readonly VIEWPORT_SCALING_3D_MODE_BILINEAR: RenderingServer.ViewportScaling3DMode;
   /**
    * Use AMD FidelityFX Super Resolution 1.0 upscaling for the viewport's 3D buffer. The amount of scaling can be set using {@link Viewport.scaling_3d_scale}. Values less than `1.0` will result in the viewport being upscaled using FSR. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` disables scaling.
    */
-  readonly VIEWPORT_SCALING_3D_MODE_FSR: _GDNativeEnums.RenderingServer.ViewportScaling3DMode;
+  readonly VIEWPORT_SCALING_3D_MODE_FSR: RenderingServer.ViewportScaling3DMode;
   /**
    * Use AMD FidelityFX Super Resolution 2.2 upscaling for the viewport's 3D buffer. The amount of scaling can be set using {@link Viewport.scaling_3d_scale}. Values less than `1.0` will result in the viewport being upscaled using FSR2. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` will use FSR2 at native resolution as a TAA solution.
    */
-  readonly VIEWPORT_SCALING_3D_MODE_FSR2: _GDNativeEnums.RenderingServer.ViewportScaling3DMode;
+  readonly VIEWPORT_SCALING_3D_MODE_FSR2: RenderingServer.ViewportScaling3DMode;
   /**
    * Use MetalFX spatial upscaling for the viewport's 3D buffer. The amount of scaling can be set using {@link Viewport.scaling_3d_scale}. Values less than `1.0` will result in the viewport being upscaled using MetalFX. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` disables scaling.
    * **Note:** Only supported when the Metal rendering driver is in use, which limits this scaling mode to macOS and iOS.
    */
-  readonly VIEWPORT_SCALING_3D_MODE_METALFX_SPATIAL: _GDNativeEnums.RenderingServer.ViewportScaling3DMode;
+  readonly VIEWPORT_SCALING_3D_MODE_METALFX_SPATIAL: RenderingServer.ViewportScaling3DMode;
   /**
    * Use MetalFX temporal upscaling for the viewport's 3D buffer. The amount of scaling can be set using {@link Viewport.scaling_3d_scale}. Values less than `1.0` will result in the viewport being upscaled using MetalFX. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` will use MetalFX at native resolution as a TAA solution.
    * **Note:** Only supported when the Metal rendering driver is in use, which limits this scaling mode to macOS and iOS.
    */
-  readonly VIEWPORT_SCALING_3D_MODE_METALFX_TEMPORAL: _GDNativeEnums.RenderingServer.ViewportScaling3DMode;
+  readonly VIEWPORT_SCALING_3D_MODE_METALFX_TEMPORAL: RenderingServer.ViewportScaling3DMode;
   /**
    * Use nearest-neighbor filtering for the viewport's 3D buffer. This looks crisper than {@link VIEWPORT_SCALING_3D_MODE_BILINEAR} and has no additional rendering cost. The amount of scaling can be set using {@link Viewport.scaling_3d_scale}. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` disables scaling.
    * **Note:** When using the **Nearest** scaling mode, to avoid uneven pixel scaling, it's highly recommended to use a value equal to an integer divisor with a dividend of `1`. For example, it's best to use a scale of `0.5` (1/2), `0.3333` (1/3), `0.25` (1/4), `0.2` (1/5), and so on.
    */
-  readonly VIEWPORT_SCALING_3D_MODE_NEAREST: _GDNativeEnums.RenderingServer.ViewportScaling3DMode;
+  readonly VIEWPORT_SCALING_3D_MODE_NEAREST: RenderingServer.ViewportScaling3DMode;
   /** Represents the size of the {@link ViewportScaling3DMode} enum. */
-  readonly VIEWPORT_SCALING_3D_MODE_MAX: _GDNativeEnums.RenderingServer.ViewportScaling3DMode;
+  readonly VIEWPORT_SCALING_3D_MODE_MAX: RenderingServer.ViewportScaling3DMode;
   // enum ViewportUpdateMode
   /** Do not update the viewport's render target. */
-  readonly VIEWPORT_UPDATE_DISABLED: _GDNativeEnums.RenderingServer.ViewportUpdateMode;
+  readonly VIEWPORT_UPDATE_DISABLED: RenderingServer.ViewportUpdateMode;
   /** Update the viewport's render target once, then switch to {@link VIEWPORT_UPDATE_DISABLED}. */
-  readonly VIEWPORT_UPDATE_ONCE: _GDNativeEnums.RenderingServer.ViewportUpdateMode;
+  readonly VIEWPORT_UPDATE_ONCE: RenderingServer.ViewportUpdateMode;
   /** Update the viewport's render target only when it is visible. This is the default value. */
-  readonly VIEWPORT_UPDATE_WHEN_VISIBLE: _GDNativeEnums.RenderingServer.ViewportUpdateMode;
+  readonly VIEWPORT_UPDATE_WHEN_VISIBLE: RenderingServer.ViewportUpdateMode;
   /** Update the viewport's render target only when its parent is visible. */
-  readonly VIEWPORT_UPDATE_WHEN_PARENT_VISIBLE: _GDNativeEnums.RenderingServer.ViewportUpdateMode;
+  readonly VIEWPORT_UPDATE_WHEN_PARENT_VISIBLE: RenderingServer.ViewportUpdateMode;
   /** Always update the viewport's render target. */
-  readonly VIEWPORT_UPDATE_ALWAYS: _GDNativeEnums.RenderingServer.ViewportUpdateMode;
+  readonly VIEWPORT_UPDATE_ALWAYS: RenderingServer.ViewportUpdateMode;
   // enum ViewportClearMode
   /** Always clear the viewport's render target before drawing. */
-  readonly VIEWPORT_CLEAR_ALWAYS: _GDNativeEnums.RenderingServer.ViewportClearMode;
+  readonly VIEWPORT_CLEAR_ALWAYS: RenderingServer.ViewportClearMode;
   /** Never clear the viewport's render target. */
-  readonly VIEWPORT_CLEAR_NEVER: _GDNativeEnums.RenderingServer.ViewportClearMode;
+  readonly VIEWPORT_CLEAR_NEVER: RenderingServer.ViewportClearMode;
   /** Clear the viewport's render target on the next frame, then switch to {@link VIEWPORT_CLEAR_NEVER}. */
-  readonly VIEWPORT_CLEAR_ONLY_NEXT_FRAME: _GDNativeEnums.RenderingServer.ViewportClearMode;
+  readonly VIEWPORT_CLEAR_ONLY_NEXT_FRAME: RenderingServer.ViewportClearMode;
   // enum ViewportEnvironmentMode
   /** Disable rendering of 3D environment over 2D canvas. */
-  readonly VIEWPORT_ENVIRONMENT_DISABLED: _GDNativeEnums.RenderingServer.ViewportEnvironmentMode;
+  readonly VIEWPORT_ENVIRONMENT_DISABLED: RenderingServer.ViewportEnvironmentMode;
   /** Enable rendering of 3D environment over 2D canvas. */
-  readonly VIEWPORT_ENVIRONMENT_ENABLED: _GDNativeEnums.RenderingServer.ViewportEnvironmentMode;
+  readonly VIEWPORT_ENVIRONMENT_ENABLED: RenderingServer.ViewportEnvironmentMode;
   /**
    * Inherit enable/disable value from parent. If the topmost parent is also set to {@link VIEWPORT_ENVIRONMENT_INHERIT}, then this has the same behavior as {@link VIEWPORT_ENVIRONMENT_ENABLED}.
    */
-  readonly VIEWPORT_ENVIRONMENT_INHERIT: _GDNativeEnums.RenderingServer.ViewportEnvironmentMode;
+  readonly VIEWPORT_ENVIRONMENT_INHERIT: RenderingServer.ViewportEnvironmentMode;
   /** Represents the size of the {@link ViewportEnvironmentMode} enum. */
-  readonly VIEWPORT_ENVIRONMENT_MAX: _GDNativeEnums.RenderingServer.ViewportEnvironmentMode;
+  readonly VIEWPORT_ENVIRONMENT_MAX: RenderingServer.ViewportEnvironmentMode;
   // enum ViewportSDFOversize
   /**
    * Do not oversize the 2D signed distance field. Occluders may disappear when touching the viewport's edges, and {@link GPUParticles3D} collision may stop working earlier than intended. This has the lowest GPU requirements.
    */
-  readonly VIEWPORT_SDF_OVERSIZE_100_PERCENT: _GDNativeEnums.RenderingServer.ViewportSDFOversize;
+  readonly VIEWPORT_SDF_OVERSIZE_100_PERCENT: RenderingServer.ViewportSDFOversize;
   /**
    * 2D signed distance field covers 20% of the viewport's size outside the viewport on each side (top, right, bottom, left).
    */
-  readonly VIEWPORT_SDF_OVERSIZE_120_PERCENT: _GDNativeEnums.RenderingServer.ViewportSDFOversize;
+  readonly VIEWPORT_SDF_OVERSIZE_120_PERCENT: RenderingServer.ViewportSDFOversize;
   /**
    * 2D signed distance field covers 50% of the viewport's size outside the viewport on each side (top, right, bottom, left).
    */
-  readonly VIEWPORT_SDF_OVERSIZE_150_PERCENT: _GDNativeEnums.RenderingServer.ViewportSDFOversize;
+  readonly VIEWPORT_SDF_OVERSIZE_150_PERCENT: RenderingServer.ViewportSDFOversize;
   /**
    * 2D signed distance field covers 100% of the viewport's size outside the viewport on each side (top, right, bottom, left). This has the highest GPU requirements.
    */
-  readonly VIEWPORT_SDF_OVERSIZE_200_PERCENT: _GDNativeEnums.RenderingServer.ViewportSDFOversize;
+  readonly VIEWPORT_SDF_OVERSIZE_200_PERCENT: RenderingServer.ViewportSDFOversize;
   /** Represents the size of the {@link ViewportSDFOversize} enum. */
-  readonly VIEWPORT_SDF_OVERSIZE_MAX: _GDNativeEnums.RenderingServer.ViewportSDFOversize;
+  readonly VIEWPORT_SDF_OVERSIZE_MAX: RenderingServer.ViewportSDFOversize;
   // enum ViewportSDFScale
   /** Full resolution 2D signed distance field scale. This has the highest GPU requirements. */
-  readonly VIEWPORT_SDF_SCALE_100_PERCENT: _GDNativeEnums.RenderingServer.ViewportSDFScale;
+  readonly VIEWPORT_SDF_SCALE_100_PERCENT: RenderingServer.ViewportSDFScale;
   /** Half resolution 2D signed distance field scale on each axis (25% of the viewport pixel count). */
-  readonly VIEWPORT_SDF_SCALE_50_PERCENT: _GDNativeEnums.RenderingServer.ViewportSDFScale;
+  readonly VIEWPORT_SDF_SCALE_50_PERCENT: RenderingServer.ViewportSDFScale;
   /**
    * Quarter resolution 2D signed distance field scale on each axis (6.25% of the viewport pixel count). This has the lowest GPU requirements.
    */
-  readonly VIEWPORT_SDF_SCALE_25_PERCENT: _GDNativeEnums.RenderingServer.ViewportSDFScale;
+  readonly VIEWPORT_SDF_SCALE_25_PERCENT: RenderingServer.ViewportSDFScale;
   /** Represents the size of the {@link ViewportSDFScale} enum. */
-  readonly VIEWPORT_SDF_SCALE_MAX: _GDNativeEnums.RenderingServer.ViewportSDFScale;
+  readonly VIEWPORT_SDF_SCALE_MAX: RenderingServer.ViewportSDFScale;
   // enum ViewportMSAA
   /**
    * Multisample antialiasing for 3D is disabled. This is the default value, and also the fastest setting.
    */
-  readonly VIEWPORT_MSAA_DISABLED: _GDNativeEnums.RenderingServer.ViewportMSAA;
+  readonly VIEWPORT_MSAA_DISABLED: RenderingServer.ViewportMSAA;
   /**
    * Multisample antialiasing uses 2 samples per pixel for 3D. This has a moderate impact on performance.
    */
-  readonly VIEWPORT_MSAA_2X: _GDNativeEnums.RenderingServer.ViewportMSAA;
+  readonly VIEWPORT_MSAA_2X: RenderingServer.ViewportMSAA;
   /** Multisample antialiasing uses 4 samples per pixel for 3D. This has a high impact on performance. */
-  readonly VIEWPORT_MSAA_4X: _GDNativeEnums.RenderingServer.ViewportMSAA;
+  readonly VIEWPORT_MSAA_4X: RenderingServer.ViewportMSAA;
   /**
    * Multisample antialiasing uses 8 samples per pixel for 3D. This has a very high impact on performance. Likely unsupported on low-end and older hardware.
    */
-  readonly VIEWPORT_MSAA_8X: _GDNativeEnums.RenderingServer.ViewportMSAA;
+  readonly VIEWPORT_MSAA_8X: RenderingServer.ViewportMSAA;
   /** Represents the size of the {@link ViewportMSAA} enum. */
-  readonly VIEWPORT_MSAA_MAX: _GDNativeEnums.RenderingServer.ViewportMSAA;
+  readonly VIEWPORT_MSAA_MAX: RenderingServer.ViewportMSAA;
   // enum ViewportAnisotropicFiltering
   /** Anisotropic filtering is disabled. */
-  readonly VIEWPORT_ANISOTROPY_DISABLED: _GDNativeEnums.RenderingServer.ViewportAnisotropicFiltering;
+  readonly VIEWPORT_ANISOTROPY_DISABLED: RenderingServer.ViewportAnisotropicFiltering;
   /** Use 2× anisotropic filtering. */
-  readonly VIEWPORT_ANISOTROPY_2X: _GDNativeEnums.RenderingServer.ViewportAnisotropicFiltering;
+  readonly VIEWPORT_ANISOTROPY_2X: RenderingServer.ViewportAnisotropicFiltering;
   /** Use 4× anisotropic filtering. This is the default value. */
-  readonly VIEWPORT_ANISOTROPY_4X: _GDNativeEnums.RenderingServer.ViewportAnisotropicFiltering;
+  readonly VIEWPORT_ANISOTROPY_4X: RenderingServer.ViewportAnisotropicFiltering;
   /** Use 8× anisotropic filtering. */
-  readonly VIEWPORT_ANISOTROPY_8X: _GDNativeEnums.RenderingServer.ViewportAnisotropicFiltering;
+  readonly VIEWPORT_ANISOTROPY_8X: RenderingServer.ViewportAnisotropicFiltering;
   /** Use 16× anisotropic filtering. */
-  readonly VIEWPORT_ANISOTROPY_16X: _GDNativeEnums.RenderingServer.ViewportAnisotropicFiltering;
+  readonly VIEWPORT_ANISOTROPY_16X: RenderingServer.ViewportAnisotropicFiltering;
   /** Represents the size of the {@link ViewportAnisotropicFiltering} enum. */
-  readonly VIEWPORT_ANISOTROPY_MAX: _GDNativeEnums.RenderingServer.ViewportAnisotropicFiltering;
+  readonly VIEWPORT_ANISOTROPY_MAX: RenderingServer.ViewportAnisotropicFiltering;
   // enum ViewportScreenSpaceAA
   /** Do not perform any antialiasing in the full screen post-process. */
-  readonly VIEWPORT_SCREEN_SPACE_AA_DISABLED: _GDNativeEnums.RenderingServer.ViewportScreenSpaceAA;
+  readonly VIEWPORT_SCREEN_SPACE_AA_DISABLED: RenderingServer.ViewportScreenSpaceAA;
   /**
    * Use fast approximate antialiasing. FXAA is a popular screen-space antialiasing method, which is fast but will make the image look blurry, especially at lower resolutions. It can still work relatively well at large resolutions such as 1440p and 4K.
    */
-  readonly VIEWPORT_SCREEN_SPACE_AA_FXAA: _GDNativeEnums.RenderingServer.ViewportScreenSpaceAA;
+  readonly VIEWPORT_SCREEN_SPACE_AA_FXAA: RenderingServer.ViewportScreenSpaceAA;
   /**
    * Use subpixel morphological antialiasing. SMAA may produce clearer results than FXAA, but at a slightly higher performance cost.
    */
-  readonly VIEWPORT_SCREEN_SPACE_AA_SMAA: _GDNativeEnums.RenderingServer.ViewportScreenSpaceAA;
+  readonly VIEWPORT_SCREEN_SPACE_AA_SMAA: RenderingServer.ViewportScreenSpaceAA;
   /** Represents the size of the {@link ViewportScreenSpaceAA} enum. */
-  readonly VIEWPORT_SCREEN_SPACE_AA_MAX: _GDNativeEnums.RenderingServer.ViewportScreenSpaceAA;
+  readonly VIEWPORT_SCREEN_SPACE_AA_MAX: RenderingServer.ViewportScreenSpaceAA;
   // enum ViewportOcclusionCullingBuildQuality
   /**
    * Low occlusion culling BVH build quality (as defined by Embree). Results in the lowest CPU usage, but least effective culling.
    */
-  readonly VIEWPORT_OCCLUSION_BUILD_QUALITY_LOW: _GDNativeEnums.RenderingServer.ViewportOcclusionCullingBuildQuality;
+  readonly VIEWPORT_OCCLUSION_BUILD_QUALITY_LOW: RenderingServer.ViewportOcclusionCullingBuildQuality;
   /** Medium occlusion culling BVH build quality (as defined by Embree). */
-  readonly VIEWPORT_OCCLUSION_BUILD_QUALITY_MEDIUM: _GDNativeEnums.RenderingServer.ViewportOcclusionCullingBuildQuality;
+  readonly VIEWPORT_OCCLUSION_BUILD_QUALITY_MEDIUM: RenderingServer.ViewportOcclusionCullingBuildQuality;
   /**
    * High occlusion culling BVH build quality (as defined by Embree). Results in the highest CPU usage, but most effective culling.
    */
-  readonly VIEWPORT_OCCLUSION_BUILD_QUALITY_HIGH: _GDNativeEnums.RenderingServer.ViewportOcclusionCullingBuildQuality;
+  readonly VIEWPORT_OCCLUSION_BUILD_QUALITY_HIGH: RenderingServer.ViewportOcclusionCullingBuildQuality;
   // enum ViewportRenderInfo
   /** Number of objects drawn in a single frame. */
-  readonly VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME: _GDNativeEnums.RenderingServer.ViewportRenderInfo;
+  readonly VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME: RenderingServer.ViewportRenderInfo;
   /** Number of points, lines, or triangles drawn in a single frame. */
-  readonly VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME: _GDNativeEnums.RenderingServer.ViewportRenderInfo;
+  readonly VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME: RenderingServer.ViewportRenderInfo;
   /** Number of draw calls during this frame. */
-  readonly VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME: _GDNativeEnums.RenderingServer.ViewportRenderInfo;
+  readonly VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME: RenderingServer.ViewportRenderInfo;
   /** Represents the size of the {@link ViewportRenderInfo} enum. */
-  readonly VIEWPORT_RENDER_INFO_MAX: _GDNativeEnums.RenderingServer.ViewportRenderInfo;
+  readonly VIEWPORT_RENDER_INFO_MAX: RenderingServer.ViewportRenderInfo;
   // enum ViewportRenderInfoType
   /** Visible render pass (excluding shadows). */
-  readonly VIEWPORT_RENDER_INFO_TYPE_VISIBLE: _GDNativeEnums.RenderingServer.ViewportRenderInfoType;
+  readonly VIEWPORT_RENDER_INFO_TYPE_VISIBLE: RenderingServer.ViewportRenderInfoType;
   /**
    * Shadow render pass. Objects will be rendered several times depending on the number of amounts of lights with shadows and the number of directional shadow splits.
    */
-  readonly VIEWPORT_RENDER_INFO_TYPE_SHADOW: _GDNativeEnums.RenderingServer.ViewportRenderInfoType;
+  readonly VIEWPORT_RENDER_INFO_TYPE_SHADOW: RenderingServer.ViewportRenderInfoType;
   /** Canvas item rendering. This includes all 2D rendering. */
-  readonly VIEWPORT_RENDER_INFO_TYPE_CANVAS: _GDNativeEnums.RenderingServer.ViewportRenderInfoType;
+  readonly VIEWPORT_RENDER_INFO_TYPE_CANVAS: RenderingServer.ViewportRenderInfoType;
   /** Represents the size of the {@link ViewportRenderInfoType} enum. */
-  readonly VIEWPORT_RENDER_INFO_TYPE_MAX: _GDNativeEnums.RenderingServer.ViewportRenderInfoType;
+  readonly VIEWPORT_RENDER_INFO_TYPE_MAX: RenderingServer.ViewportRenderInfoType;
   // enum ViewportDebugDraw
   /** Debug draw is disabled. Default setting. */
-  readonly VIEWPORT_DEBUG_DRAW_DISABLED: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_DISABLED: RenderingServer.ViewportDebugDraw;
   /** Objects are displayed without light information. */
-  readonly VIEWPORT_DEBUG_DRAW_UNSHADED: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_UNSHADED: RenderingServer.ViewportDebugDraw;
   /**
    * Objects are displayed with only light information.
    * **Note:** When using this debug draw mode, custom shaders are ignored since all materials in the scene temporarily use a debug material. This means the result from custom shader functions (such as vertex displacement) won't be visible anymore when using this debug draw mode.
    */
-  readonly VIEWPORT_DEBUG_DRAW_LIGHTING: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_LIGHTING: RenderingServer.ViewportDebugDraw;
   /**
    * Objects are displayed semi-transparent with additive blending so you can see where they are drawing over top of one another. A higher overdraw (represented by brighter colors) means you are wasting performance on drawing pixels that are being hidden behind others.
    * **Note:** When using this debug draw mode, custom shaders are ignored since all materials in the scene temporarily use a debug material. This means the result from custom shader functions (such as vertex displacement) won't be visible anymore when using this debug draw mode.
    */
-  readonly VIEWPORT_DEBUG_DRAW_OVERDRAW: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_OVERDRAW: RenderingServer.ViewportDebugDraw;
   /**
    * Debug draw draws objects in wireframe.
    * **Note:** {@link set_debug_generate_wireframes} must be called before loading any meshes for wireframes to be visible when using the Compatibility renderer.
    * **Note:** In the Compatibility renderer, backfaces are always visible when using wireframe rendering. In the Forward+ and Mobile renderers, wireframes follow the material's backface culling properties instead.
    */
-  readonly VIEWPORT_DEBUG_DRAW_WIREFRAME: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_WIREFRAME: RenderingServer.ViewportDebugDraw;
   /**
    * Normal buffer is drawn instead of regular scene so you can see the per-pixel normals that will be used by post-processing effects.
    */
-  readonly VIEWPORT_DEBUG_DRAW_NORMAL_BUFFER: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_NORMAL_BUFFER: RenderingServer.ViewportDebugDraw;
   /**
    * Objects are displayed with only the albedo value from {@link VoxelGI}s. Requires at least one visible {@link VoxelGI} node that has been baked to have a visible effect.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_VOXEL_GI_ALBEDO: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_VOXEL_GI_ALBEDO: RenderingServer.ViewportDebugDraw;
   /**
    * Objects are displayed with only the lighting value from {@link VoxelGI}s. Requires at least one visible {@link VoxelGI} node that has been baked to have a visible effect.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_VOXEL_GI_LIGHTING: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_VOXEL_GI_LIGHTING: RenderingServer.ViewportDebugDraw;
   /**
    * Objects are displayed with only the emission color from {@link VoxelGI}s. Requires at least one visible {@link VoxelGI} node that has been baked to have a visible effect.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_VOXEL_GI_EMISSION: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_VOXEL_GI_EMISSION: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the shadow atlas that stores shadows from {@link OmniLight3D}s and {@link SpotLight3D}s in the upper left quadrant of the {@link Viewport}.
    */
-  readonly VIEWPORT_DEBUG_DRAW_SHADOW_ATLAS: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_SHADOW_ATLAS: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the shadow atlas that stores shadows from {@link DirectionalLight3D}s in the upper left quadrant of the {@link Viewport}.
    * The slice of the camera frustum related to the shadow map cascade is superimposed to visualize coverage. The color of each slice matches the colors used for {@link VIEWPORT_DEBUG_DRAW_PSSM_SPLITS}. When shadow cascades are blended the overlap is taken into account when drawing the frustum slices.
    * The last cascade shows all frustum slices to illustrate the coverage of all slices.
    */
-  readonly VIEWPORT_DEBUG_DRAW_DIRECTIONAL_SHADOW_ATLAS: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_DIRECTIONAL_SHADOW_ATLAS: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the estimated scene luminance. This is a 1×1 texture that is generated when autoexposure is enabled to control the scene's exposure.
    * **Note:** Only supported when using the Forward+ or Mobile rendering methods.
    */
-  readonly VIEWPORT_DEBUG_DRAW_SCENE_LUMINANCE: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_SCENE_LUMINANCE: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the screen space ambient occlusion texture instead of the scene so that you can clearly see how it is affecting objects. In order for this display mode to work, you must have {@link Environment.ssao_enabled} set in your {@link WorldEnvironment}.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_SSAO: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_SSAO: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the screen space indirect lighting texture instead of the scene so that you can clearly see how it is affecting objects. In order for this display mode to work, you must have {@link Environment.ssil_enabled} set in your {@link WorldEnvironment}.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_SSIL: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_SSIL: RenderingServer.ViewportDebugDraw;
   /**
    * Colors each PSSM split for the {@link DirectionalLight3D}s in the scene a different color so you can see where the splits are. In order (from closest to furthest from the camera), they are colored red, green, blue, and yellow.
    * **Note:** When using this debug draw mode, custom shaders are ignored since all materials in the scene temporarily use a debug material. This means the result from custom shader functions (such as vertex displacement) won't be visible anymore when using this debug draw mode.
    * **Note:** Only supported when using the Forward+ or Mobile rendering methods.
    */
-  readonly VIEWPORT_DEBUG_DRAW_PSSM_SPLITS: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_PSSM_SPLITS: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the decal atlas that stores decal textures from {@link Decal}s.
    * **Note:** Only supported when using the Forward+ or Mobile rendering methods.
    */
-  readonly VIEWPORT_DEBUG_DRAW_DECAL_ATLAS: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_DECAL_ATLAS: RenderingServer.ViewportDebugDraw;
   /**
    * Draws SDFGI cascade data. This is the data structure that is used to bounce lighting against and create reflections.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_SDFGI: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_SDFGI: RenderingServer.ViewportDebugDraw;
   /**
    * Draws SDFGI probe data. This is the data structure that is used to give indirect lighting dynamic objects moving within the scene.
    * When in the editor, left-clicking a probe will display additional bright dots that show its occlusion information. A white dot means the light is not occluded at all at the dot's position, while a red dot means the light is fully occluded. Intermediate values are possible.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_SDFGI_PROBES: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_SDFGI_PROBES: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the global illumination buffer from {@link VoxelGI} or SDFGI. Requires {@link VoxelGI} (at least one visible baked VoxelGI node) or SDFGI ({@link Environment.sdfgi_enabled}) to be enabled to have a visible effect.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_GI_BUFFER: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_GI_BUFFER: RenderingServer.ViewportDebugDraw;
   /** Disable mesh LOD. All meshes are drawn with full detail, which can be used to compare performance. */
-  readonly VIEWPORT_DEBUG_DRAW_DISABLE_LOD: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_DISABLE_LOD: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the {@link OmniLight3D} cluster. Clustering determines where lights are positioned in screen-space, which allows the engine to only process these portions of the screen for lighting.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_CLUSTER_OMNI_LIGHTS: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_CLUSTER_OMNI_LIGHTS: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the {@link SpotLight3D} cluster. Clustering determines where lights are positioned in screen-space, which allows the engine to only process these portions of the screen for lighting.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_CLUSTER_SPOT_LIGHTS: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_CLUSTER_SPOT_LIGHTS: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the {@link Decal} cluster. Clustering determines where decals are positioned in screen-space, which allows the engine to only process these portions of the screen for decals.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_CLUSTER_DECALS: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_CLUSTER_DECALS: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the {@link ReflectionProbe} cluster. Clustering determines where reflection probes are positioned in screen-space, which allows the engine to only process these portions of the screen for reflection probes.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_CLUSTER_REFLECTION_PROBES: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_CLUSTER_REFLECTION_PROBES: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the occlusion culling buffer. This low-resolution occlusion culling buffer is rasterized on the CPU and is used to check whether instances are occluded by other objects.
    * **Note:** Only supported when using the Forward+ or Mobile rendering methods.
    */
-  readonly VIEWPORT_DEBUG_DRAW_OCCLUDERS: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_OCCLUDERS: RenderingServer.ViewportDebugDraw;
   /**
    * Draws the motion vectors buffer. This is used by temporal antialiasing to correct for motion that occurs during gameplay.
    * **Note:** Only supported when using the Forward+ rendering method.
    */
-  readonly VIEWPORT_DEBUG_DRAW_MOTION_VECTORS: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_MOTION_VECTORS: RenderingServer.ViewportDebugDraw;
   /**
    * Internal buffer is drawn instead of regular scene so you can see the per-pixel output that will be used by post-processing effects.
    * **Note:** Only supported when using the Forward+ or Mobile rendering methods.
    */
-  readonly VIEWPORT_DEBUG_DRAW_INTERNAL_BUFFER: _GDNativeEnums.RenderingServer.ViewportDebugDraw;
+  readonly VIEWPORT_DEBUG_DRAW_INTERNAL_BUFFER: RenderingServer.ViewportDebugDraw;
   // enum ViewportVRSMode
   /** Variable rate shading is disabled. */
-  readonly VIEWPORT_VRS_DISABLED: _GDNativeEnums.RenderingServer.ViewportVRSMode;
+  readonly VIEWPORT_VRS_DISABLED: RenderingServer.ViewportVRSMode;
   /**
    * Variable rate shading uses a texture. Note, for stereoscopic use a texture atlas with a texture for each view.
    */
-  readonly VIEWPORT_VRS_TEXTURE: _GDNativeEnums.RenderingServer.ViewportVRSMode;
+  readonly VIEWPORT_VRS_TEXTURE: RenderingServer.ViewportVRSMode;
   /**
    * Variable rate shading texture is supplied by the primary {@link XRInterface}. Note that this may override the update mode.
    */
-  readonly VIEWPORT_VRS_XR: _GDNativeEnums.RenderingServer.ViewportVRSMode;
+  readonly VIEWPORT_VRS_XR: RenderingServer.ViewportVRSMode;
   /** Represents the size of the {@link ViewportVRSMode} enum. */
-  readonly VIEWPORT_VRS_MAX: _GDNativeEnums.RenderingServer.ViewportVRSMode;
+  readonly VIEWPORT_VRS_MAX: RenderingServer.ViewportVRSMode;
   // enum ViewportVRSUpdateMode
   /** The input texture for variable rate shading will not be processed. */
-  readonly VIEWPORT_VRS_UPDATE_DISABLED: _GDNativeEnums.RenderingServer.ViewportVRSUpdateMode;
+  readonly VIEWPORT_VRS_UPDATE_DISABLED: RenderingServer.ViewportVRSUpdateMode;
   /** The input texture for variable rate shading will be processed once. */
-  readonly VIEWPORT_VRS_UPDATE_ONCE: _GDNativeEnums.RenderingServer.ViewportVRSUpdateMode;
+  readonly VIEWPORT_VRS_UPDATE_ONCE: RenderingServer.ViewportVRSUpdateMode;
   /** The input texture for variable rate shading will be processed each frame. */
-  readonly VIEWPORT_VRS_UPDATE_ALWAYS: _GDNativeEnums.RenderingServer.ViewportVRSUpdateMode;
+  readonly VIEWPORT_VRS_UPDATE_ALWAYS: RenderingServer.ViewportVRSUpdateMode;
   /** Represents the size of the {@link ViewportVRSUpdateMode} enum. */
-  readonly VIEWPORT_VRS_UPDATE_MAX: _GDNativeEnums.RenderingServer.ViewportVRSUpdateMode;
+  readonly VIEWPORT_VRS_UPDATE_MAX: RenderingServer.ViewportVRSUpdateMode;
   // enum SkyMode
   /**
    * Automatically selects the appropriate process mode based on your sky shader. If your shader uses `TIME` or `POSITION`, this will use {@link SKY_MODE_REALTIME}. If your shader uses any of the `LIGHT_*` variables or any custom uniforms, this uses {@link SKY_MODE_INCREMENTAL}. Otherwise, this defaults to {@link SKY_MODE_QUALITY}.
    */
-  readonly SKY_MODE_AUTOMATIC: _GDNativeEnums.RenderingServer.SkyMode;
+  readonly SKY_MODE_AUTOMATIC: RenderingServer.SkyMode;
   /**
    * Uses high quality importance sampling to process the radiance map. In general, this results in much higher quality than {@link SKY_MODE_REALTIME} but takes much longer to generate. This should not be used if you plan on changing the sky at runtime. If you are finding that the reflection is not blurry enough and is showing sparkles or fireflies, try increasing {@link ProjectSettings.rendering/reflections/sky_reflections/ggx_samples}.
    */
-  readonly SKY_MODE_QUALITY: _GDNativeEnums.RenderingServer.SkyMode;
+  readonly SKY_MODE_QUALITY: RenderingServer.SkyMode;
   /**
    * Uses the same high quality importance sampling to process the radiance map as {@link SKY_MODE_QUALITY}, but updates over several frames. The number of frames is determined by {@link ProjectSettings.rendering/reflections/sky_reflections/roughness_layers}. Use this when you need highest quality radiance maps, but have a sky that updates slowly.
    */
-  readonly SKY_MODE_INCREMENTAL: _GDNativeEnums.RenderingServer.SkyMode;
+  readonly SKY_MODE_INCREMENTAL: RenderingServer.SkyMode;
   /**
    * Uses the fast filtering algorithm to process the radiance map. In general this results in lower quality, but substantially faster run times. If you need better quality, but still need to update the sky every frame, consider turning on {@link ProjectSettings.rendering/reflections/sky_reflections/fast_filter_high_quality}.
    * **Note:** The fast filtering algorithm is limited to 256×256 cubemaps, so {@link sky_set_radiance_size} must be set to `256`. Otherwise, a warning is printed and the overridden radiance size is ignored.
    */
-  readonly SKY_MODE_REALTIME: _GDNativeEnums.RenderingServer.SkyMode;
+  readonly SKY_MODE_REALTIME: RenderingServer.SkyMode;
   // enum CompositorEffectFlags
   /** The rendering effect requires the color buffer to be resolved if MSAA is enabled. */
-  readonly COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_COLOR: _GDNativeEnums.RenderingServer.CompositorEffectFlags;
+  readonly COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_COLOR: RenderingServer.CompositorEffectFlags;
   /** The rendering effect requires the depth buffer to be resolved if MSAA is enabled. */
-  readonly COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_DEPTH: _GDNativeEnums.RenderingServer.CompositorEffectFlags;
+  readonly COMPOSITOR_EFFECT_FLAG_ACCESS_RESOLVED_DEPTH: RenderingServer.CompositorEffectFlags;
   /** The rendering effect requires motion vectors to be produced. */
-  readonly COMPOSITOR_EFFECT_FLAG_NEEDS_MOTION_VECTORS: _GDNativeEnums.RenderingServer.CompositorEffectFlags;
+  readonly COMPOSITOR_EFFECT_FLAG_NEEDS_MOTION_VECTORS: RenderingServer.CompositorEffectFlags;
   /** The rendering effect requires normals and roughness g-buffer to be produced (Forward+ only). */
-  readonly COMPOSITOR_EFFECT_FLAG_NEEDS_ROUGHNESS: _GDNativeEnums.RenderingServer.CompositorEffectFlags;
+  readonly COMPOSITOR_EFFECT_FLAG_NEEDS_ROUGHNESS: RenderingServer.CompositorEffectFlags;
   /** The rendering effect requires specular data to be separated out (Forward+ only). */
-  readonly COMPOSITOR_EFFECT_FLAG_NEEDS_SEPARATE_SPECULAR: _GDNativeEnums.RenderingServer.CompositorEffectFlags;
+  readonly COMPOSITOR_EFFECT_FLAG_NEEDS_SEPARATE_SPECULAR: RenderingServer.CompositorEffectFlags;
   // enum CompositorEffectCallbackType
   /** The callback is called before our opaque rendering pass, but after depth prepass (if applicable). */
-  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_PRE_OPAQUE: _GDNativeEnums.RenderingServer.CompositorEffectCallbackType;
+  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_PRE_OPAQUE: RenderingServer.CompositorEffectCallbackType;
   /** The callback is called after our opaque rendering pass, but before our sky is rendered. */
-  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_POST_OPAQUE: _GDNativeEnums.RenderingServer.CompositorEffectCallbackType;
+  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_POST_OPAQUE: RenderingServer.CompositorEffectCallbackType;
   /**
    * The callback is called after our sky is rendered, but before our back buffers are created (and if enabled, before subsurface scattering and/or screen space reflections).
    */
-  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_POST_SKY: _GDNativeEnums.RenderingServer.CompositorEffectCallbackType;
+  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_POST_SKY: RenderingServer.CompositorEffectCallbackType;
   /**
    * The callback is called before our transparent rendering pass, but after our sky is rendered and we've created our back buffers.
    */
-  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_PRE_TRANSPARENT: _GDNativeEnums.RenderingServer.CompositorEffectCallbackType;
+  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_PRE_TRANSPARENT: RenderingServer.CompositorEffectCallbackType;
   /**
    * The callback is called after our transparent rendering pass, but before any built-in post-processing effects and output to our render target.
    */
-  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_POST_TRANSPARENT: _GDNativeEnums.RenderingServer.CompositorEffectCallbackType;
-  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_ANY: _GDNativeEnums.RenderingServer.CompositorEffectCallbackType;
+  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_POST_TRANSPARENT: RenderingServer.CompositorEffectCallbackType;
+  readonly COMPOSITOR_EFFECT_CALLBACK_TYPE_ANY: RenderingServer.CompositorEffectCallbackType;
   // enum EnvironmentBG
   /** Use the clear color as background. */
-  readonly ENV_BG_CLEAR_COLOR: _GDNativeEnums.RenderingServer.EnvironmentBG;
+  readonly ENV_BG_CLEAR_COLOR: RenderingServer.EnvironmentBG;
   /** Use a specified color as the background. */
-  readonly ENV_BG_COLOR: _GDNativeEnums.RenderingServer.EnvironmentBG;
+  readonly ENV_BG_COLOR: RenderingServer.EnvironmentBG;
   /** Use a sky resource for the background. */
-  readonly ENV_BG_SKY: _GDNativeEnums.RenderingServer.EnvironmentBG;
+  readonly ENV_BG_SKY: RenderingServer.EnvironmentBG;
   /**
    * Use a specified canvas layer as the background. This can be useful for instantiating a 2D scene in a 3D world.
    */
-  readonly ENV_BG_CANVAS: _GDNativeEnums.RenderingServer.EnvironmentBG;
+  readonly ENV_BG_CANVAS: RenderingServer.EnvironmentBG;
   /** Do not clear the background, use whatever was rendered last frame as the background. */
-  readonly ENV_BG_KEEP: _GDNativeEnums.RenderingServer.EnvironmentBG;
+  readonly ENV_BG_KEEP: RenderingServer.EnvironmentBG;
   /** Displays a camera feed in the background. */
-  readonly ENV_BG_CAMERA_FEED: _GDNativeEnums.RenderingServer.EnvironmentBG;
+  readonly ENV_BG_CAMERA_FEED: RenderingServer.EnvironmentBG;
   /** Represents the size of the {@link EnvironmentBG} enum. */
-  readonly ENV_BG_MAX: _GDNativeEnums.RenderingServer.EnvironmentBG;
+  readonly ENV_BG_MAX: RenderingServer.EnvironmentBG;
   // enum EnvironmentAmbientSource
   /** Gather ambient light from whichever source is specified as the background. */
-  readonly ENV_AMBIENT_SOURCE_BG: _GDNativeEnums.RenderingServer.EnvironmentAmbientSource;
+  readonly ENV_AMBIENT_SOURCE_BG: RenderingServer.EnvironmentAmbientSource;
   /** Disable ambient light. */
-  readonly ENV_AMBIENT_SOURCE_DISABLED: _GDNativeEnums.RenderingServer.EnvironmentAmbientSource;
+  readonly ENV_AMBIENT_SOURCE_DISABLED: RenderingServer.EnvironmentAmbientSource;
   /** Specify a specific {@link Color} for ambient light. */
-  readonly ENV_AMBIENT_SOURCE_COLOR: _GDNativeEnums.RenderingServer.EnvironmentAmbientSource;
+  readonly ENV_AMBIENT_SOURCE_COLOR: RenderingServer.EnvironmentAmbientSource;
   /** Gather ambient light from the {@link Sky} regardless of what the background is. */
-  readonly ENV_AMBIENT_SOURCE_SKY: _GDNativeEnums.RenderingServer.EnvironmentAmbientSource;
+  readonly ENV_AMBIENT_SOURCE_SKY: RenderingServer.EnvironmentAmbientSource;
   // enum EnvironmentReflectionSource
   /** Use the background for reflections. */
-  readonly ENV_REFLECTION_SOURCE_BG: _GDNativeEnums.RenderingServer.EnvironmentReflectionSource;
+  readonly ENV_REFLECTION_SOURCE_BG: RenderingServer.EnvironmentReflectionSource;
   /** Disable reflections. */
-  readonly ENV_REFLECTION_SOURCE_DISABLED: _GDNativeEnums.RenderingServer.EnvironmentReflectionSource;
+  readonly ENV_REFLECTION_SOURCE_DISABLED: RenderingServer.EnvironmentReflectionSource;
   /** Use the {@link Sky} for reflections regardless of what the background is. */
-  readonly ENV_REFLECTION_SOURCE_SKY: _GDNativeEnums.RenderingServer.EnvironmentReflectionSource;
+  readonly ENV_REFLECTION_SOURCE_SKY: RenderingServer.EnvironmentReflectionSource;
   // enum EnvironmentGlowBlendMode
   /** Adds the glow effect to the scene. */
-  readonly ENV_GLOW_BLEND_MODE_ADDITIVE: _GDNativeEnums.RenderingServer.EnvironmentGlowBlendMode;
+  readonly ENV_GLOW_BLEND_MODE_ADDITIVE: RenderingServer.EnvironmentGlowBlendMode;
   /**
    * Adds the glow effect to the scene after modifying the glow influence based on the scene value; dark values will be highly influenced by glow and bright values will not be influenced by glow. This approach avoids bright values becoming overly bright from the glow effect. {@link Environment.tonemap_white} is used to determine the maximum scene value where the glow should have no influence. When {@link Environment.tonemap_mode} is set to {@link Environment.TONE_MAPPER_LINEAR} and {@link Viewport.use_hdr_2d} is `true`, the parent window's {@link Window.get_output_max_linear_value} will be used as the maximum scene value.
    */
-  readonly ENV_GLOW_BLEND_MODE_SCREEN: _GDNativeEnums.RenderingServer.EnvironmentGlowBlendMode;
+  readonly ENV_GLOW_BLEND_MODE_SCREEN: RenderingServer.EnvironmentGlowBlendMode;
   /**
    * Adds the glow effect to the tonemapped image after modifying the glow influence based on the image value; dark values and bright values will not be influenced by glow and mid-range values will be highly influenced by glow. This approach avoids bright values becoming overly bright from the glow effect. The glow will have the largest influence on image values of `0.25` and will have no influence when applied to image values greater than `1.0`.
    * **Note:** This blend mode does not support HDR output because expects a maximum output value of `1.0`. It is recommended to use a different blend mode when rendering to an HDR screen.
    */
-  readonly ENV_GLOW_BLEND_MODE_SOFTLIGHT: _GDNativeEnums.RenderingServer.EnvironmentGlowBlendMode;
+  readonly ENV_GLOW_BLEND_MODE_SOFTLIGHT: RenderingServer.EnvironmentGlowBlendMode;
   /**
    * Replaces all pixels' color by the glow effect. This can be used to simulate a full-screen blur effect by tweaking the glow parameters to match the original image's brightness or to preview glow configuration in the editor.
    */
-  readonly ENV_GLOW_BLEND_MODE_REPLACE: _GDNativeEnums.RenderingServer.EnvironmentGlowBlendMode;
+  readonly ENV_GLOW_BLEND_MODE_REPLACE: RenderingServer.EnvironmentGlowBlendMode;
   /**
    * Mixes the glow image with the scene image. Best used with {@link Environment.glow_bloom} to avoid darkening the scene.
    */
-  readonly ENV_GLOW_BLEND_MODE_MIX: _GDNativeEnums.RenderingServer.EnvironmentGlowBlendMode;
+  readonly ENV_GLOW_BLEND_MODE_MIX: RenderingServer.EnvironmentGlowBlendMode;
   // enum EnvironmentFogMode
   /** Use a physically-based fog model defined primarily by fog density. */
-  readonly ENV_FOG_MODE_EXPONENTIAL: _GDNativeEnums.RenderingServer.EnvironmentFogMode;
+  readonly ENV_FOG_MODE_EXPONENTIAL: RenderingServer.EnvironmentFogMode;
   /**
    * Use a simple fog model defined by start and end positions and a custom curve. While not physically accurate, this model can be useful when you need more artistic control.
    */
-  readonly ENV_FOG_MODE_DEPTH: _GDNativeEnums.RenderingServer.EnvironmentFogMode;
+  readonly ENV_FOG_MODE_DEPTH: RenderingServer.EnvironmentFogMode;
   // enum EnvironmentToneMapper
   /**
    * Does not modify color data, resulting in a linear tonemapping curve which unnaturally clips bright values, causing bright lighting to look blown out. The simplest and fastest tonemapper.
    */
-  readonly ENV_TONE_MAPPER_LINEAR: _GDNativeEnums.RenderingServer.EnvironmentToneMapper;
+  readonly ENV_TONE_MAPPER_LINEAR: RenderingServer.EnvironmentToneMapper;
   /**
    * A simple tonemapping curve that rolls off bright values to prevent clipping. This results in an image that can appear dull and low contrast. Slower than {@link ENV_TONE_MAPPER_LINEAR}.
    * **Note:** When {@link Environment.tonemap_white} is left at the default value of `1.0`, {@link ENV_TONE_MAPPER_REINHARD} produces an identical image to {@link ENV_TONE_MAPPER_LINEAR}.
    */
-  readonly ENV_TONE_MAPPER_REINHARD: _GDNativeEnums.RenderingServer.EnvironmentToneMapper;
+  readonly ENV_TONE_MAPPER_REINHARD: RenderingServer.EnvironmentToneMapper;
   /**
    * Uses a film-like tonemapping curve to prevent clipping of bright values and provide better contrast than {@link ENV_TONE_MAPPER_REINHARD}. Slightly slower than {@link ENV_TONE_MAPPER_REINHARD}.
    * **Note:** This tonemapper does not support HDR output because it produces output in the SDR range. It is recommended to use a different tonemapper when rendering to an HDR screen.
    */
-  readonly ENV_TONE_MAPPER_FILMIC: _GDNativeEnums.RenderingServer.EnvironmentToneMapper;
+  readonly ENV_TONE_MAPPER_FILMIC: RenderingServer.EnvironmentToneMapper;
   /**
    * Uses a high-contrast film-like tonemapping curve and desaturates bright values for a more realistic appearance. Slightly slower than {@link ENV_TONE_MAPPER_FILMIC}.
    * **Note:** This tonemapping operator is called "ACES Fitted" in Godot 3.x.
    * **Note:** This tonemapper does not support HDR output because it produces output in the SDR range. It is recommended to use a different tonemapper when rendering to an HDR screen.
    */
-  readonly ENV_TONE_MAPPER_ACES: _GDNativeEnums.RenderingServer.EnvironmentToneMapper;
+  readonly ENV_TONE_MAPPER_ACES: RenderingServer.EnvironmentToneMapper;
   /**
    * Uses an adjustable film-like tonemapping curve and desaturates bright values for a more realistic appearance. Better than other tonemappers at maintaining the hue of colors as they become brighter. The slowest tonemapping option.
    */
-  readonly ENV_TONE_MAPPER_AGX: _GDNativeEnums.RenderingServer.EnvironmentToneMapper;
+  readonly ENV_TONE_MAPPER_AGX: RenderingServer.EnvironmentToneMapper;
   // enum EnvironmentSSRRoughnessQuality
   /**
    * Lowest quality of roughness filter for screen-space reflections. Rough materials will not have blurrier screen-space reflections compared to smooth (non-rough) materials. This is the fastest option.
    */
-  readonly ENV_SSR_ROUGHNESS_QUALITY_DISABLED: _GDNativeEnums.RenderingServer.EnvironmentSSRRoughnessQuality;
+  readonly ENV_SSR_ROUGHNESS_QUALITY_DISABLED: RenderingServer.EnvironmentSSRRoughnessQuality;
   /** Low quality of roughness filter for screen-space reflections. */
-  readonly ENV_SSR_ROUGHNESS_QUALITY_LOW: _GDNativeEnums.RenderingServer.EnvironmentSSRRoughnessQuality;
+  readonly ENV_SSR_ROUGHNESS_QUALITY_LOW: RenderingServer.EnvironmentSSRRoughnessQuality;
   /** Medium quality of roughness filter for screen-space reflections. */
-  readonly ENV_SSR_ROUGHNESS_QUALITY_MEDIUM: _GDNativeEnums.RenderingServer.EnvironmentSSRRoughnessQuality;
+  readonly ENV_SSR_ROUGHNESS_QUALITY_MEDIUM: RenderingServer.EnvironmentSSRRoughnessQuality;
   /** High quality of roughness filter for screen-space reflections. This is the slowest option. */
-  readonly ENV_SSR_ROUGHNESS_QUALITY_HIGH: _GDNativeEnums.RenderingServer.EnvironmentSSRRoughnessQuality;
+  readonly ENV_SSR_ROUGHNESS_QUALITY_HIGH: RenderingServer.EnvironmentSSRRoughnessQuality;
   // enum EnvironmentSSAOQuality
   /** Lowest quality of screen-space ambient occlusion. */
-  readonly ENV_SSAO_QUALITY_VERY_LOW: _GDNativeEnums.RenderingServer.EnvironmentSSAOQuality;
+  readonly ENV_SSAO_QUALITY_VERY_LOW: RenderingServer.EnvironmentSSAOQuality;
   /** Low quality screen-space ambient occlusion. */
-  readonly ENV_SSAO_QUALITY_LOW: _GDNativeEnums.RenderingServer.EnvironmentSSAOQuality;
+  readonly ENV_SSAO_QUALITY_LOW: RenderingServer.EnvironmentSSAOQuality;
   /** Medium quality screen-space ambient occlusion. */
-  readonly ENV_SSAO_QUALITY_MEDIUM: _GDNativeEnums.RenderingServer.EnvironmentSSAOQuality;
+  readonly ENV_SSAO_QUALITY_MEDIUM: RenderingServer.EnvironmentSSAOQuality;
   /** High quality screen-space ambient occlusion. */
-  readonly ENV_SSAO_QUALITY_HIGH: _GDNativeEnums.RenderingServer.EnvironmentSSAOQuality;
+  readonly ENV_SSAO_QUALITY_HIGH: RenderingServer.EnvironmentSSAOQuality;
   /**
    * Highest quality screen-space ambient occlusion. Uses the adaptive target setting which can be dynamically adjusted to smoothly balance performance and visual quality.
    */
-  readonly ENV_SSAO_QUALITY_ULTRA: _GDNativeEnums.RenderingServer.EnvironmentSSAOQuality;
+  readonly ENV_SSAO_QUALITY_ULTRA: RenderingServer.EnvironmentSSAOQuality;
   // enum EnvironmentSSILQuality
   /** Lowest quality of screen-space indirect lighting. */
-  readonly ENV_SSIL_QUALITY_VERY_LOW: _GDNativeEnums.RenderingServer.EnvironmentSSILQuality;
+  readonly ENV_SSIL_QUALITY_VERY_LOW: RenderingServer.EnvironmentSSILQuality;
   /** Low quality screen-space indirect lighting. */
-  readonly ENV_SSIL_QUALITY_LOW: _GDNativeEnums.RenderingServer.EnvironmentSSILQuality;
+  readonly ENV_SSIL_QUALITY_LOW: RenderingServer.EnvironmentSSILQuality;
   /** High quality screen-space indirect lighting. */
-  readonly ENV_SSIL_QUALITY_MEDIUM: _GDNativeEnums.RenderingServer.EnvironmentSSILQuality;
+  readonly ENV_SSIL_QUALITY_MEDIUM: RenderingServer.EnvironmentSSILQuality;
   /** High quality screen-space indirect lighting. */
-  readonly ENV_SSIL_QUALITY_HIGH: _GDNativeEnums.RenderingServer.EnvironmentSSILQuality;
+  readonly ENV_SSIL_QUALITY_HIGH: RenderingServer.EnvironmentSSILQuality;
   /**
    * Highest quality screen-space indirect lighting. Uses the adaptive target setting which can be dynamically adjusted to smoothly balance performance and visual quality.
    */
-  readonly ENV_SSIL_QUALITY_ULTRA: _GDNativeEnums.RenderingServer.EnvironmentSSILQuality;
+  readonly ENV_SSIL_QUALITY_ULTRA: RenderingServer.EnvironmentSSILQuality;
   // enum EnvironmentSDFGIYScale
   /**
    * Use 50% scale for SDFGI on the Y (vertical) axis. SDFGI cells will be twice as short as they are wide. This allows providing increased GI detail and reduced light leaking with thin floors and ceilings. This is usually the best choice for scenes that don't feature much verticality.
    */
-  readonly ENV_SDFGI_Y_SCALE_50_PERCENT: _GDNativeEnums.RenderingServer.EnvironmentSDFGIYScale;
+  readonly ENV_SDFGI_Y_SCALE_50_PERCENT: RenderingServer.EnvironmentSDFGIYScale;
   /**
    * Use 75% scale for SDFGI on the Y (vertical) axis. This is a balance between the 50% and 100% SDFGI Y scales.
    */
-  readonly ENV_SDFGI_Y_SCALE_75_PERCENT: _GDNativeEnums.RenderingServer.EnvironmentSDFGIYScale;
+  readonly ENV_SDFGI_Y_SCALE_75_PERCENT: RenderingServer.EnvironmentSDFGIYScale;
   /**
    * Use 100% scale for SDFGI on the Y (vertical) axis. SDFGI cells will be as tall as they are wide. This is usually the best choice for highly vertical scenes. The downside is that light leaking may become more noticeable with thin floors and ceilings.
    */
-  readonly ENV_SDFGI_Y_SCALE_100_PERCENT: _GDNativeEnums.RenderingServer.EnvironmentSDFGIYScale;
+  readonly ENV_SDFGI_Y_SCALE_100_PERCENT: RenderingServer.EnvironmentSDFGIYScale;
   // enum EnvironmentSDFGIRayCount
   /**
    * Throw 4 rays per frame when converging SDFGI. This has the lowest GPU requirements, but creates the most noisy result.
    */
-  readonly ENV_SDFGI_RAY_COUNT_4: _GDNativeEnums.RenderingServer.EnvironmentSDFGIRayCount;
+  readonly ENV_SDFGI_RAY_COUNT_4: RenderingServer.EnvironmentSDFGIRayCount;
   /** Throw 8 rays per frame when converging SDFGI. */
-  readonly ENV_SDFGI_RAY_COUNT_8: _GDNativeEnums.RenderingServer.EnvironmentSDFGIRayCount;
+  readonly ENV_SDFGI_RAY_COUNT_8: RenderingServer.EnvironmentSDFGIRayCount;
   /** Throw 16 rays per frame when converging SDFGI. */
-  readonly ENV_SDFGI_RAY_COUNT_16: _GDNativeEnums.RenderingServer.EnvironmentSDFGIRayCount;
+  readonly ENV_SDFGI_RAY_COUNT_16: RenderingServer.EnvironmentSDFGIRayCount;
   /** Throw 32 rays per frame when converging SDFGI. */
-  readonly ENV_SDFGI_RAY_COUNT_32: _GDNativeEnums.RenderingServer.EnvironmentSDFGIRayCount;
+  readonly ENV_SDFGI_RAY_COUNT_32: RenderingServer.EnvironmentSDFGIRayCount;
   /** Throw 64 rays per frame when converging SDFGI. */
-  readonly ENV_SDFGI_RAY_COUNT_64: _GDNativeEnums.RenderingServer.EnvironmentSDFGIRayCount;
+  readonly ENV_SDFGI_RAY_COUNT_64: RenderingServer.EnvironmentSDFGIRayCount;
   /** Throw 96 rays per frame when converging SDFGI. This has high GPU requirements. */
-  readonly ENV_SDFGI_RAY_COUNT_96: _GDNativeEnums.RenderingServer.EnvironmentSDFGIRayCount;
+  readonly ENV_SDFGI_RAY_COUNT_96: RenderingServer.EnvironmentSDFGIRayCount;
   /**
    * Throw 128 rays per frame when converging SDFGI. This has very high GPU requirements, but creates the least noisy result.
    */
-  readonly ENV_SDFGI_RAY_COUNT_128: _GDNativeEnums.RenderingServer.EnvironmentSDFGIRayCount;
+  readonly ENV_SDFGI_RAY_COUNT_128: RenderingServer.EnvironmentSDFGIRayCount;
   /** Represents the size of the {@link EnvironmentSDFGIRayCount} enum. */
-  readonly ENV_SDFGI_RAY_COUNT_MAX: _GDNativeEnums.RenderingServer.EnvironmentSDFGIRayCount;
+  readonly ENV_SDFGI_RAY_COUNT_MAX: RenderingServer.EnvironmentSDFGIRayCount;
   // enum EnvironmentSDFGIFramesToConverge
   /**
    * Converge SDFGI over 5 frames. This is the most responsive, but creates the most noisy result with a given ray count.
    */
-  readonly ENV_SDFGI_CONVERGE_IN_5_FRAMES: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToConverge;
+  readonly ENV_SDFGI_CONVERGE_IN_5_FRAMES: RenderingServer.EnvironmentSDFGIFramesToConverge;
   /** Configure SDFGI to fully converge over 10 frames. */
-  readonly ENV_SDFGI_CONVERGE_IN_10_FRAMES: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToConverge;
+  readonly ENV_SDFGI_CONVERGE_IN_10_FRAMES: RenderingServer.EnvironmentSDFGIFramesToConverge;
   /** Configure SDFGI to fully converge over 15 frames. */
-  readonly ENV_SDFGI_CONVERGE_IN_15_FRAMES: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToConverge;
+  readonly ENV_SDFGI_CONVERGE_IN_15_FRAMES: RenderingServer.EnvironmentSDFGIFramesToConverge;
   /** Configure SDFGI to fully converge over 20 frames. */
-  readonly ENV_SDFGI_CONVERGE_IN_20_FRAMES: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToConverge;
+  readonly ENV_SDFGI_CONVERGE_IN_20_FRAMES: RenderingServer.EnvironmentSDFGIFramesToConverge;
   /** Configure SDFGI to fully converge over 25 frames. */
-  readonly ENV_SDFGI_CONVERGE_IN_25_FRAMES: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToConverge;
+  readonly ENV_SDFGI_CONVERGE_IN_25_FRAMES: RenderingServer.EnvironmentSDFGIFramesToConverge;
   /**
    * Configure SDFGI to fully converge over 30 frames. This is the least responsive, but creates the least noisy result with a given ray count.
    */
-  readonly ENV_SDFGI_CONVERGE_IN_30_FRAMES: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToConverge;
+  readonly ENV_SDFGI_CONVERGE_IN_30_FRAMES: RenderingServer.EnvironmentSDFGIFramesToConverge;
   /** Represents the size of the {@link EnvironmentSDFGIFramesToConverge} enum. */
-  readonly ENV_SDFGI_CONVERGE_MAX: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToConverge;
+  readonly ENV_SDFGI_CONVERGE_MAX: RenderingServer.EnvironmentSDFGIFramesToConverge;
   // enum EnvironmentSDFGIFramesToUpdateLight
   /**
    * Update indirect light from dynamic lights in SDFGI over 1 frame. This is the most responsive, but has the highest GPU requirements.
    */
-  readonly ENV_SDFGI_UPDATE_LIGHT_IN_1_FRAME: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
+  readonly ENV_SDFGI_UPDATE_LIGHT_IN_1_FRAME: RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
   /** Update indirect light from dynamic lights in SDFGI over 2 frames. */
-  readonly ENV_SDFGI_UPDATE_LIGHT_IN_2_FRAMES: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
+  readonly ENV_SDFGI_UPDATE_LIGHT_IN_2_FRAMES: RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
   /** Update indirect light from dynamic lights in SDFGI over 4 frames. */
-  readonly ENV_SDFGI_UPDATE_LIGHT_IN_4_FRAMES: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
+  readonly ENV_SDFGI_UPDATE_LIGHT_IN_4_FRAMES: RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
   /** Update indirect light from dynamic lights in SDFGI over 8 frames. */
-  readonly ENV_SDFGI_UPDATE_LIGHT_IN_8_FRAMES: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
+  readonly ENV_SDFGI_UPDATE_LIGHT_IN_8_FRAMES: RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
   /**
    * Update indirect light from dynamic lights in SDFGI over 16 frames. This is the least responsive, but has the lowest GPU requirements.
    */
-  readonly ENV_SDFGI_UPDATE_LIGHT_IN_16_FRAMES: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
+  readonly ENV_SDFGI_UPDATE_LIGHT_IN_16_FRAMES: RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
   /** Represents the size of the {@link EnvironmentSDFGIFramesToUpdateLight} enum. */
-  readonly ENV_SDFGI_UPDATE_LIGHT_MAX: _GDNativeEnums.RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
+  readonly ENV_SDFGI_UPDATE_LIGHT_MAX: RenderingServer.EnvironmentSDFGIFramesToUpdateLight;
   // enum SubSurfaceScatteringQuality
   /**
    * Disables subsurface scattering entirely, even on materials that have {@link BaseMaterial3D.subsurf_scatter_enabled} set to `true`. This has the lowest GPU requirements.
    */
-  readonly SUB_SURFACE_SCATTERING_QUALITY_DISABLED: _GDNativeEnums.RenderingServer.SubSurfaceScatteringQuality;
+  readonly SUB_SURFACE_SCATTERING_QUALITY_DISABLED: RenderingServer.SubSurfaceScatteringQuality;
   /** Low subsurface scattering quality. */
-  readonly SUB_SURFACE_SCATTERING_QUALITY_LOW: _GDNativeEnums.RenderingServer.SubSurfaceScatteringQuality;
+  readonly SUB_SURFACE_SCATTERING_QUALITY_LOW: RenderingServer.SubSurfaceScatteringQuality;
   /** Medium subsurface scattering quality. */
-  readonly SUB_SURFACE_SCATTERING_QUALITY_MEDIUM: _GDNativeEnums.RenderingServer.SubSurfaceScatteringQuality;
+  readonly SUB_SURFACE_SCATTERING_QUALITY_MEDIUM: RenderingServer.SubSurfaceScatteringQuality;
   /** High subsurface scattering quality. This has the highest GPU requirements. */
-  readonly SUB_SURFACE_SCATTERING_QUALITY_HIGH: _GDNativeEnums.RenderingServer.SubSurfaceScatteringQuality;
+  readonly SUB_SURFACE_SCATTERING_QUALITY_HIGH: RenderingServer.SubSurfaceScatteringQuality;
   // enum DOFBokehShape
   /**
    * Calculate the DOF blur using a box filter. The fastest option, but results in obvious lines in blur pattern.
    */
-  readonly DOF_BOKEH_BOX: _GDNativeEnums.RenderingServer.DOFBokehShape;
+  readonly DOF_BOKEH_BOX: RenderingServer.DOFBokehShape;
   /** Calculates DOF blur using a hexagon shaped filter. */
-  readonly DOF_BOKEH_HEXAGON: _GDNativeEnums.RenderingServer.DOFBokehShape;
+  readonly DOF_BOKEH_HEXAGON: RenderingServer.DOFBokehShape;
   /**
    * Calculates DOF blur using a circle shaped filter. Best quality and most realistic, but slowest. Use only for areas where a lot of performance can be dedicated to post-processing (e.g. cutscenes).
    */
-  readonly DOF_BOKEH_CIRCLE: _GDNativeEnums.RenderingServer.DOFBokehShape;
+  readonly DOF_BOKEH_CIRCLE: RenderingServer.DOFBokehShape;
   // enum DOFBlurQuality
   /**
    * Lowest quality DOF blur. This is the fastest setting, but you may be able to see filtering artifacts.
    */
-  readonly DOF_BLUR_QUALITY_VERY_LOW: _GDNativeEnums.RenderingServer.DOFBlurQuality;
+  readonly DOF_BLUR_QUALITY_VERY_LOW: RenderingServer.DOFBlurQuality;
   /** Low quality DOF blur. */
-  readonly DOF_BLUR_QUALITY_LOW: _GDNativeEnums.RenderingServer.DOFBlurQuality;
+  readonly DOF_BLUR_QUALITY_LOW: RenderingServer.DOFBlurQuality;
   /** Medium quality DOF blur. */
-  readonly DOF_BLUR_QUALITY_MEDIUM: _GDNativeEnums.RenderingServer.DOFBlurQuality;
+  readonly DOF_BLUR_QUALITY_MEDIUM: RenderingServer.DOFBlurQuality;
   /**
    * Highest quality DOF blur. Results in the smoothest looking blur by taking the most samples, but is also significantly slower.
    */
-  readonly DOF_BLUR_QUALITY_HIGH: _GDNativeEnums.RenderingServer.DOFBlurQuality;
+  readonly DOF_BLUR_QUALITY_HIGH: RenderingServer.DOFBlurQuality;
   // enum InstanceType
   /** The instance does not have a type. */
-  readonly INSTANCE_NONE: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_NONE: RenderingServer.InstanceType;
   /** The instance is a mesh. */
-  readonly INSTANCE_MESH: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_MESH: RenderingServer.InstanceType;
   /** The instance is a multimesh. */
-  readonly INSTANCE_MULTIMESH: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_MULTIMESH: RenderingServer.InstanceType;
   /** The instance is a particle emitter. */
-  readonly INSTANCE_PARTICLES: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_PARTICLES: RenderingServer.InstanceType;
   /** The instance is a GPUParticles collision shape. */
-  readonly INSTANCE_PARTICLES_COLLISION: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_PARTICLES_COLLISION: RenderingServer.InstanceType;
   /** The instance is a light. */
-  readonly INSTANCE_LIGHT: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_LIGHT: RenderingServer.InstanceType;
   /** The instance is a reflection probe. */
-  readonly INSTANCE_REFLECTION_PROBE: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_REFLECTION_PROBE: RenderingServer.InstanceType;
   /** The instance is a decal. */
-  readonly INSTANCE_DECAL: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_DECAL: RenderingServer.InstanceType;
   /** The instance is a VoxelGI. */
-  readonly INSTANCE_VOXEL_GI: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_VOXEL_GI: RenderingServer.InstanceType;
   /** The instance is a lightmap. */
-  readonly INSTANCE_LIGHTMAP: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_LIGHTMAP: RenderingServer.InstanceType;
   /** The instance is an occlusion culling occluder. */
-  readonly INSTANCE_OCCLUDER: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_OCCLUDER: RenderingServer.InstanceType;
   /** The instance is a visible on-screen notifier. */
-  readonly INSTANCE_VISIBLITY_NOTIFIER: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_VISIBLITY_NOTIFIER: RenderingServer.InstanceType;
   /** The instance is a fog volume. */
-  readonly INSTANCE_FOG_VOLUME: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_FOG_VOLUME: RenderingServer.InstanceType;
   /** Represents the size of the {@link InstanceType} enum. */
-  readonly INSTANCE_MAX: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_MAX: RenderingServer.InstanceType;
   /** A combination of the flags of geometry instances (mesh, multimesh, immediate and particles). */
-  readonly INSTANCE_GEOMETRY_MASK: _GDNativeEnums.RenderingServer.InstanceType;
+  readonly INSTANCE_GEOMETRY_MASK: RenderingServer.InstanceType;
   // enum InstanceFlags
   /** Allows the instance to be used in baked lighting. */
-  readonly INSTANCE_FLAG_USE_BAKED_LIGHT: _GDNativeEnums.RenderingServer.InstanceFlags;
+  readonly INSTANCE_FLAG_USE_BAKED_LIGHT: RenderingServer.InstanceFlags;
   /** Allows the instance to be used with dynamic global illumination. */
-  readonly INSTANCE_FLAG_USE_DYNAMIC_GI: _GDNativeEnums.RenderingServer.InstanceFlags;
+  readonly INSTANCE_FLAG_USE_DYNAMIC_GI: RenderingServer.InstanceFlags;
   /** When set, manually requests to draw geometry on next frame. */
-  readonly INSTANCE_FLAG_DRAW_NEXT_FRAME_IF_VISIBLE: _GDNativeEnums.RenderingServer.InstanceFlags;
+  readonly INSTANCE_FLAG_DRAW_NEXT_FRAME_IF_VISIBLE: RenderingServer.InstanceFlags;
   /**
    * Always draw, even if the instance would be culled by occlusion culling. Does not affect view frustum culling.
    */
-  readonly INSTANCE_FLAG_IGNORE_OCCLUSION_CULLING: _GDNativeEnums.RenderingServer.InstanceFlags;
+  readonly INSTANCE_FLAG_IGNORE_OCCLUSION_CULLING: RenderingServer.InstanceFlags;
   /** Represents the size of the {@link InstanceFlags} enum. */
-  readonly INSTANCE_FLAG_MAX: _GDNativeEnums.RenderingServer.InstanceFlags;
+  readonly INSTANCE_FLAG_MAX: RenderingServer.InstanceFlags;
   // enum ShadowCastingSetting
   /** Disable shadows from this instance. */
-  readonly SHADOW_CASTING_SETTING_OFF: _GDNativeEnums.RenderingServer.ShadowCastingSetting;
+  readonly SHADOW_CASTING_SETTING_OFF: RenderingServer.ShadowCastingSetting;
   /** Cast shadows from this instance. */
-  readonly SHADOW_CASTING_SETTING_ON: _GDNativeEnums.RenderingServer.ShadowCastingSetting;
+  readonly SHADOW_CASTING_SETTING_ON: RenderingServer.ShadowCastingSetting;
   /**
    * Disable backface culling when rendering the shadow of the object. This is slightly slower but may result in more correct shadows.
    */
-  readonly SHADOW_CASTING_SETTING_DOUBLE_SIDED: _GDNativeEnums.RenderingServer.ShadowCastingSetting;
+  readonly SHADOW_CASTING_SETTING_DOUBLE_SIDED: RenderingServer.ShadowCastingSetting;
   /** Only render the shadows from the object. The object itself will not be drawn. */
-  readonly SHADOW_CASTING_SETTING_SHADOWS_ONLY: _GDNativeEnums.RenderingServer.ShadowCastingSetting;
+  readonly SHADOW_CASTING_SETTING_SHADOWS_ONLY: RenderingServer.ShadowCastingSetting;
   // enum VisibilityRangeFadeMode
   /** Disable visibility range fading for the given instance. */
-  readonly VISIBILITY_RANGE_FADE_DISABLED: _GDNativeEnums.RenderingServer.VisibilityRangeFadeMode;
+  readonly VISIBILITY_RANGE_FADE_DISABLED: RenderingServer.VisibilityRangeFadeMode;
   /** Fade-out the given instance when it approaches its visibility range limits. */
-  readonly VISIBILITY_RANGE_FADE_SELF: _GDNativeEnums.RenderingServer.VisibilityRangeFadeMode;
+  readonly VISIBILITY_RANGE_FADE_SELF: RenderingServer.VisibilityRangeFadeMode;
   /** Fade-in the given instance's dependencies when reaching its visibility range limits. */
-  readonly VISIBILITY_RANGE_FADE_DEPENDENCIES: _GDNativeEnums.RenderingServer.VisibilityRangeFadeMode;
+  readonly VISIBILITY_RANGE_FADE_DEPENDENCIES: RenderingServer.VisibilityRangeFadeMode;
   // enum BakeChannels
   /**
    * Index of {@link Image} in array of {@link Image}s returned by {@link bake_render_uv2}. Image uses {@link Image.FORMAT_RGBA8} and contains albedo color in the `.rgb` channels and alpha in the `.a` channel.
    */
-  readonly BAKE_CHANNEL_ALBEDO_ALPHA: _GDNativeEnums.RenderingServer.BakeChannels;
+  readonly BAKE_CHANNEL_ALBEDO_ALPHA: RenderingServer.BakeChannels;
   /**
    * Index of {@link Image} in array of {@link Image}s returned by {@link bake_render_uv2}. Image uses {@link Image.FORMAT_RGBA8} and contains the per-pixel normal of the object in the `.rgb` channels and nothing in the `.a` channel. The per-pixel normal is encoded as `normal * 0.5 + 0.5`.
    */
-  readonly BAKE_CHANNEL_NORMAL: _GDNativeEnums.RenderingServer.BakeChannels;
+  readonly BAKE_CHANNEL_NORMAL: RenderingServer.BakeChannels;
   /**
    * Index of {@link Image} in array of {@link Image}s returned by {@link bake_render_uv2}. Image uses {@link Image.FORMAT_RGBA8} and contains ambient occlusion (from material and decals only) in the `.r` channel, roughness in the `.g` channel, metallic in the `.b` channel and sub surface scattering amount in the `.a` channel.
    */
-  readonly BAKE_CHANNEL_ORM: _GDNativeEnums.RenderingServer.BakeChannels;
+  readonly BAKE_CHANNEL_ORM: RenderingServer.BakeChannels;
   /**
    * Index of {@link Image} in array of {@link Image}s returned by {@link bake_render_uv2}. Image uses {@link Image.FORMAT_RGBAH} and contains emission color in the `.rgb` channels and nothing in the `.a` channel.
    */
-  readonly BAKE_CHANNEL_EMISSION: _GDNativeEnums.RenderingServer.BakeChannels;
+  readonly BAKE_CHANNEL_EMISSION: RenderingServer.BakeChannels;
   // enum CanvasTextureChannel
   /** Diffuse canvas texture ({@link CanvasTexture.diffuse_texture}). */
-  readonly CANVAS_TEXTURE_CHANNEL_DIFFUSE: _GDNativeEnums.RenderingServer.CanvasTextureChannel;
+  readonly CANVAS_TEXTURE_CHANNEL_DIFFUSE: RenderingServer.CanvasTextureChannel;
   /** Normal map canvas texture ({@link CanvasTexture.normal_texture}). */
-  readonly CANVAS_TEXTURE_CHANNEL_NORMAL: _GDNativeEnums.RenderingServer.CanvasTextureChannel;
+  readonly CANVAS_TEXTURE_CHANNEL_NORMAL: RenderingServer.CanvasTextureChannel;
   /** Specular map canvas texture ({@link CanvasTexture.specular_texture}). */
-  readonly CANVAS_TEXTURE_CHANNEL_SPECULAR: _GDNativeEnums.RenderingServer.CanvasTextureChannel;
+  readonly CANVAS_TEXTURE_CHANNEL_SPECULAR: RenderingServer.CanvasTextureChannel;
   // enum NinePatchAxisMode
   /** The nine patch gets stretched where needed. */
-  readonly NINE_PATCH_STRETCH: _GDNativeEnums.RenderingServer.NinePatchAxisMode;
+  readonly NINE_PATCH_STRETCH: RenderingServer.NinePatchAxisMode;
   /** The nine patch gets filled with tiles where needed. */
-  readonly NINE_PATCH_TILE: _GDNativeEnums.RenderingServer.NinePatchAxisMode;
+  readonly NINE_PATCH_TILE: RenderingServer.NinePatchAxisMode;
   /** The nine patch gets filled with tiles where needed and stretches them a bit if needed. */
-  readonly NINE_PATCH_TILE_FIT: _GDNativeEnums.RenderingServer.NinePatchAxisMode;
+  readonly NINE_PATCH_TILE_FIT: RenderingServer.NinePatchAxisMode;
   // enum CanvasItemTextureFilter
   /** Uses the default filter mode for this {@link Viewport}. */
-  readonly CANVAS_ITEM_TEXTURE_FILTER_DEFAULT: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter;
+  readonly CANVAS_ITEM_TEXTURE_FILTER_DEFAULT: RenderingServer.CanvasItemTextureFilter;
   /**
    * The texture filter reads from the nearest pixel only. This makes the texture look pixelated from up close, and grainy from a distance (due to mipmaps not being sampled).
    */
-  readonly CANVAS_ITEM_TEXTURE_FILTER_NEAREST: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter;
+  readonly CANVAS_ITEM_TEXTURE_FILTER_NEAREST: RenderingServer.CanvasItemTextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels. This makes the texture look smooth from up close, and grainy from a distance (due to mipmaps not being sampled).
    */
-  readonly CANVAS_ITEM_TEXTURE_FILTER_LINEAR: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter;
+  readonly CANVAS_ITEM_TEXTURE_FILTER_LINEAR: RenderingServer.CanvasItemTextureFilter;
   /**
    * The texture filter reads from the nearest pixel and blends between the nearest 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`). This makes the texture look pixelated from up close, and smooth from a distance.
    * Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to {@link Camera2D} zoom or sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen pixels.
    */
-  readonly CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter;
+  readonly CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS: RenderingServer.CanvasItemTextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels and between the nearest 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`). This makes the texture look smooth from up close, and smooth from a distance.
    * Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to {@link Camera2D} zoom or sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen pixels.
    */
-  readonly CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter;
+  readonly CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: RenderingServer.CanvasItemTextureFilter;
   /**
    * The texture filter reads from the nearest pixel and blends between 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`) based on the angle between the surface and the camera view. This makes the texture look pixelated from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting {@link ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level}.
    * **Note:** This texture filter is rarely useful in 2D projects. {@link CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS} is usually more appropriate in this case.
    */
-  readonly CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter;
+  readonly CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC: RenderingServer.CanvasItemTextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels and blends between 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`) based on the angle between the surface and the camera view. This makes the texture look smooth from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting {@link ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level}.
    * **Note:** This texture filter is rarely useful in 2D projects. {@link CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS} is usually more appropriate in this case.
    */
-  readonly CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter;
+  readonly CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC: RenderingServer.CanvasItemTextureFilter;
   /** Max value for {@link CanvasItemTextureFilter} enum. */
-  readonly CANVAS_ITEM_TEXTURE_FILTER_MAX: _GDNativeEnums.RenderingServer.CanvasItemTextureFilter;
+  readonly CANVAS_ITEM_TEXTURE_FILTER_MAX: RenderingServer.CanvasItemTextureFilter;
   // enum CanvasItemTextureRepeat
   /** Uses the default repeat mode for this {@link Viewport}. */
-  readonly CANVAS_ITEM_TEXTURE_REPEAT_DEFAULT: _GDNativeEnums.RenderingServer.CanvasItemTextureRepeat;
+  readonly CANVAS_ITEM_TEXTURE_REPEAT_DEFAULT: RenderingServer.CanvasItemTextureRepeat;
   /**
    * Disables textures repeating. Instead, when reading UVs outside the 0-1 range, the value will be clamped to the edge of the texture, resulting in a stretched out look at the borders of the texture.
    */
-  readonly CANVAS_ITEM_TEXTURE_REPEAT_DISABLED: _GDNativeEnums.RenderingServer.CanvasItemTextureRepeat;
+  readonly CANVAS_ITEM_TEXTURE_REPEAT_DISABLED: RenderingServer.CanvasItemTextureRepeat;
   /**
    * Enables the texture to repeat when UV coordinates are outside the 0-1 range. If using one of the linear filtering modes, this can result in artifacts at the edges of a texture when the sampler filters across the edges of the texture.
    */
-  readonly CANVAS_ITEM_TEXTURE_REPEAT_ENABLED: _GDNativeEnums.RenderingServer.CanvasItemTextureRepeat;
+  readonly CANVAS_ITEM_TEXTURE_REPEAT_ENABLED: RenderingServer.CanvasItemTextureRepeat;
   /** Flip the texture when repeating so that the edge lines up instead of abruptly changing. */
-  readonly CANVAS_ITEM_TEXTURE_REPEAT_MIRROR: _GDNativeEnums.RenderingServer.CanvasItemTextureRepeat;
+  readonly CANVAS_ITEM_TEXTURE_REPEAT_MIRROR: RenderingServer.CanvasItemTextureRepeat;
   /** Max value for {@link CanvasItemTextureRepeat} enum. */
-  readonly CANVAS_ITEM_TEXTURE_REPEAT_MAX: _GDNativeEnums.RenderingServer.CanvasItemTextureRepeat;
+  readonly CANVAS_ITEM_TEXTURE_REPEAT_MAX: RenderingServer.CanvasItemTextureRepeat;
   // enum CanvasGroupMode
   /** Child draws over parent and is not clipped. */
-  readonly CANVAS_GROUP_MODE_DISABLED: _GDNativeEnums.RenderingServer.CanvasGroupMode;
+  readonly CANVAS_GROUP_MODE_DISABLED: RenderingServer.CanvasGroupMode;
   /**
    * Parent is used for the purposes of clipping only. Child is clipped to the parent's visible area, parent is not drawn.
    */
-  readonly CANVAS_GROUP_MODE_CLIP_ONLY: _GDNativeEnums.RenderingServer.CanvasGroupMode;
+  readonly CANVAS_GROUP_MODE_CLIP_ONLY: RenderingServer.CanvasGroupMode;
   /**
    * Parent is used for clipping child, but parent is also drawn underneath child as normal before clipping child to its visible area.
    */
-  readonly CANVAS_GROUP_MODE_CLIP_AND_DRAW: _GDNativeEnums.RenderingServer.CanvasGroupMode;
-  readonly CANVAS_GROUP_MODE_TRANSPARENT: _GDNativeEnums.RenderingServer.CanvasGroupMode;
+  readonly CANVAS_GROUP_MODE_CLIP_AND_DRAW: RenderingServer.CanvasGroupMode;
+  readonly CANVAS_GROUP_MODE_TRANSPARENT: RenderingServer.CanvasGroupMode;
   // enum CanvasLightMode
   /** 2D point light (see {@link PointLight2D}). */
-  readonly CANVAS_LIGHT_MODE_POINT: _GDNativeEnums.RenderingServer.CanvasLightMode;
+  readonly CANVAS_LIGHT_MODE_POINT: RenderingServer.CanvasLightMode;
   /** 2D directional (sun/moon) light (see {@link DirectionalLight2D}). */
-  readonly CANVAS_LIGHT_MODE_DIRECTIONAL: _GDNativeEnums.RenderingServer.CanvasLightMode;
+  readonly CANVAS_LIGHT_MODE_DIRECTIONAL: RenderingServer.CanvasLightMode;
   // enum CanvasLightBlendMode
   /** Adds light color additive to the canvas. */
-  readonly CANVAS_LIGHT_BLEND_MODE_ADD: _GDNativeEnums.RenderingServer.CanvasLightBlendMode;
+  readonly CANVAS_LIGHT_BLEND_MODE_ADD: RenderingServer.CanvasLightBlendMode;
   /** Adds light color subtractive to the canvas. */
-  readonly CANVAS_LIGHT_BLEND_MODE_SUB: _GDNativeEnums.RenderingServer.CanvasLightBlendMode;
+  readonly CANVAS_LIGHT_BLEND_MODE_SUB: RenderingServer.CanvasLightBlendMode;
   /** The light adds color depending on transparency. */
-  readonly CANVAS_LIGHT_BLEND_MODE_MIX: _GDNativeEnums.RenderingServer.CanvasLightBlendMode;
+  readonly CANVAS_LIGHT_BLEND_MODE_MIX: RenderingServer.CanvasLightBlendMode;
   // enum CanvasLightShadowFilter
   /** Do not apply a filter to canvas light shadows. */
-  readonly CANVAS_LIGHT_FILTER_NONE: _GDNativeEnums.RenderingServer.CanvasLightShadowFilter;
+  readonly CANVAS_LIGHT_FILTER_NONE: RenderingServer.CanvasLightShadowFilter;
   /** Use PCF5 filtering to filter canvas light shadows. */
-  readonly CANVAS_LIGHT_FILTER_PCF5: _GDNativeEnums.RenderingServer.CanvasLightShadowFilter;
+  readonly CANVAS_LIGHT_FILTER_PCF5: RenderingServer.CanvasLightShadowFilter;
   /** Use PCF13 filtering to filter canvas light shadows. */
-  readonly CANVAS_LIGHT_FILTER_PCF13: _GDNativeEnums.RenderingServer.CanvasLightShadowFilter;
+  readonly CANVAS_LIGHT_FILTER_PCF13: RenderingServer.CanvasLightShadowFilter;
   /** Max value of the {@link CanvasLightShadowFilter} enum. */
-  readonly CANVAS_LIGHT_FILTER_MAX: _GDNativeEnums.RenderingServer.CanvasLightShadowFilter;
+  readonly CANVAS_LIGHT_FILTER_MAX: RenderingServer.CanvasLightShadowFilter;
   // enum CanvasOccluderPolygonCullMode
   /** Culling of the canvas occluder is disabled. */
-  readonly CANVAS_OCCLUDER_POLYGON_CULL_DISABLED: _GDNativeEnums.RenderingServer.CanvasOccluderPolygonCullMode;
+  readonly CANVAS_OCCLUDER_POLYGON_CULL_DISABLED: RenderingServer.CanvasOccluderPolygonCullMode;
   /** Culling of the canvas occluder is clockwise. */
-  readonly CANVAS_OCCLUDER_POLYGON_CULL_CLOCKWISE: _GDNativeEnums.RenderingServer.CanvasOccluderPolygonCullMode;
+  readonly CANVAS_OCCLUDER_POLYGON_CULL_CLOCKWISE: RenderingServer.CanvasOccluderPolygonCullMode;
   /** Culling of the canvas occluder is counterclockwise. */
-  readonly CANVAS_OCCLUDER_POLYGON_CULL_COUNTER_CLOCKWISE: _GDNativeEnums.RenderingServer.CanvasOccluderPolygonCullMode;
+  readonly CANVAS_OCCLUDER_POLYGON_CULL_COUNTER_CLOCKWISE: RenderingServer.CanvasOccluderPolygonCullMode;
   // enum GlobalShaderParameterType
   /** Boolean global shader parameter (`global uniform bool ...`). */
-  readonly GLOBAL_VAR_TYPE_BOOL: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_BOOL: RenderingServer.GlobalShaderParameterType;
   /** 2-dimensional boolean vector global shader parameter (`global uniform bvec2 ...`). */
-  readonly GLOBAL_VAR_TYPE_BVEC2: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_BVEC2: RenderingServer.GlobalShaderParameterType;
   /** 3-dimensional boolean vector global shader parameter (`global uniform bvec3 ...`). */
-  readonly GLOBAL_VAR_TYPE_BVEC3: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_BVEC3: RenderingServer.GlobalShaderParameterType;
   /** 4-dimensional boolean vector global shader parameter (`global uniform bvec4 ...`). */
-  readonly GLOBAL_VAR_TYPE_BVEC4: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_BVEC4: RenderingServer.GlobalShaderParameterType;
   /** Integer global shader parameter (`global uniform int ...`). */
-  readonly GLOBAL_VAR_TYPE_INT: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_INT: RenderingServer.GlobalShaderParameterType;
   /** 2-dimensional integer vector global shader parameter (`global uniform ivec2 ...`). */
-  readonly GLOBAL_VAR_TYPE_IVEC2: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_IVEC2: RenderingServer.GlobalShaderParameterType;
   /** 3-dimensional integer vector global shader parameter (`global uniform ivec3 ...`). */
-  readonly GLOBAL_VAR_TYPE_IVEC3: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_IVEC3: RenderingServer.GlobalShaderParameterType;
   /** 4-dimensional integer vector global shader parameter (`global uniform ivec4 ...`). */
-  readonly GLOBAL_VAR_TYPE_IVEC4: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_IVEC4: RenderingServer.GlobalShaderParameterType;
   /**
    * 2-dimensional integer rectangle global shader parameter (`global uniform ivec4 ...`). Equivalent to {@link GLOBAL_VAR_TYPE_IVEC4} in shader code, but exposed as a {@link Rect2i} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_RECT2I: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_RECT2I: RenderingServer.GlobalShaderParameterType;
   /** Unsigned integer global shader parameter (`global uniform uint ...`). */
-  readonly GLOBAL_VAR_TYPE_UINT: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_UINT: RenderingServer.GlobalShaderParameterType;
   /** 2-dimensional unsigned integer vector global shader parameter (`global uniform uvec2 ...`). */
-  readonly GLOBAL_VAR_TYPE_UVEC2: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_UVEC2: RenderingServer.GlobalShaderParameterType;
   /** 3-dimensional unsigned integer vector global shader parameter (`global uniform uvec3 ...`). */
-  readonly GLOBAL_VAR_TYPE_UVEC3: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_UVEC3: RenderingServer.GlobalShaderParameterType;
   /** 4-dimensional unsigned integer vector global shader parameter (`global uniform uvec4 ...`). */
-  readonly GLOBAL_VAR_TYPE_UVEC4: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_UVEC4: RenderingServer.GlobalShaderParameterType;
   /** Single-precision floating-point global shader parameter (`global uniform float ...`). */
-  readonly GLOBAL_VAR_TYPE_FLOAT: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_FLOAT: RenderingServer.GlobalShaderParameterType;
   /** 2-dimensional floating-point vector global shader parameter (`global uniform vec2 ...`). */
-  readonly GLOBAL_VAR_TYPE_VEC2: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_VEC2: RenderingServer.GlobalShaderParameterType;
   /** 3-dimensional floating-point vector global shader parameter (`global uniform vec3 ...`). */
-  readonly GLOBAL_VAR_TYPE_VEC3: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_VEC3: RenderingServer.GlobalShaderParameterType;
   /** 4-dimensional floating-point vector global shader parameter (`global uniform vec4 ...`). */
-  readonly GLOBAL_VAR_TYPE_VEC4: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_VEC4: RenderingServer.GlobalShaderParameterType;
   /**
    * Color global shader parameter (`global uniform vec4 ...`). Equivalent to {@link GLOBAL_VAR_TYPE_VEC4} in shader code, but exposed as a {@link Color} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_COLOR: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_COLOR: RenderingServer.GlobalShaderParameterType;
   /**
    * 2-dimensional floating-point rectangle global shader parameter (`global uniform vec4 ...`). Equivalent to {@link GLOBAL_VAR_TYPE_VEC4} in shader code, but exposed as a {@link Rect2} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_RECT2: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_RECT2: RenderingServer.GlobalShaderParameterType;
   /**
    * 2×2 matrix global shader parameter (`global uniform mat2 ...`). Exposed as a {@link PackedInt32Array} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_MAT2: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_MAT2: RenderingServer.GlobalShaderParameterType;
   /**
    * 3×3 matrix global shader parameter (`global uniform mat3 ...`). Exposed as a {@link Basis} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_MAT3: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_MAT3: RenderingServer.GlobalShaderParameterType;
   /**
    * 4×4 matrix global shader parameter (`global uniform mat4 ...`). Exposed as a {@link Projection} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_MAT4: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_MAT4: RenderingServer.GlobalShaderParameterType;
   /**
    * 2-dimensional transform global shader parameter (`global uniform mat2x3 ...`). Exposed as a {@link Transform2D} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_TRANSFORM_2D: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_TRANSFORM_2D: RenderingServer.GlobalShaderParameterType;
   /**
    * 3-dimensional transform global shader parameter (`global uniform mat3x4 ...`). Exposed as a {@link Transform3D} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_TRANSFORM: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_TRANSFORM: RenderingServer.GlobalShaderParameterType;
   /**
    * 2D sampler global shader parameter (`global uniform sampler2D ...`). Exposed as a {@link Texture2D} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_SAMPLER2D: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_SAMPLER2D: RenderingServer.GlobalShaderParameterType;
   /**
    * 2D sampler array global shader parameter (`global uniform sampler2DArray ...`). Exposed as a {@link Texture2DArray} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_SAMPLER2DARRAY: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_SAMPLER2DARRAY: RenderingServer.GlobalShaderParameterType;
   /**
    * 3D sampler global shader parameter (`global uniform sampler3D ...`). Exposed as a {@link Texture3D} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_SAMPLER3D: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_SAMPLER3D: RenderingServer.GlobalShaderParameterType;
   /**
    * Cubemap sampler global shader parameter (`global uniform samplerCube ...`). Exposed as a {@link Cubemap} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_SAMPLERCUBE: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_SAMPLERCUBE: RenderingServer.GlobalShaderParameterType;
   /**
    * External sampler global shader parameter (`global uniform samplerExternalOES ...`). Exposed as an {@link ExternalTexture} in the editor UI.
    */
-  readonly GLOBAL_VAR_TYPE_SAMPLEREXT: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_SAMPLEREXT: RenderingServer.GlobalShaderParameterType;
   /** Represents the size of the {@link GlobalShaderParameterType} enum. */
-  readonly GLOBAL_VAR_TYPE_MAX: _GDNativeEnums.RenderingServer.GlobalShaderParameterType;
+  readonly GLOBAL_VAR_TYPE_MAX: RenderingServer.GlobalShaderParameterType;
   // enum RenderingInfo
   /**
    * Number of objects rendered in the current 3D scene. This varies depending on camera position and rotation.
    */
-  readonly RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME: RenderingServer.RenderingInfo;
   /**
    * Number of points, lines, or triangles rendered in the current 3D scene. This varies depending on camera position and rotation.
    */
-  readonly RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME: RenderingServer.RenderingInfo;
   /**
    * Number of draw calls performed to render in the current 3D scene. This varies depending on camera position and rotation.
    */
-  readonly RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME: RenderingServer.RenderingInfo;
   /** Texture memory used (in bytes). */
-  readonly RENDERING_INFO_TEXTURE_MEM_USED: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_TEXTURE_MEM_USED: RenderingServer.RenderingInfo;
   /**
    * Buffer memory used (in bytes). This includes vertex data, uniform buffers, and many miscellaneous buffer types used internally.
    */
-  readonly RENDERING_INFO_BUFFER_MEM_USED: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_BUFFER_MEM_USED: RenderingServer.RenderingInfo;
   /**
    * Video memory used (in bytes). When using the Forward+ or Mobile renderers, this is always greater than the sum of {@link RENDERING_INFO_TEXTURE_MEM_USED} and {@link RENDERING_INFO_BUFFER_MEM_USED}, since there is miscellaneous data not accounted for by those two metrics. When using the Compatibility renderer, this is equal to the sum of {@link RENDERING_INFO_TEXTURE_MEM_USED} and {@link RENDERING_INFO_BUFFER_MEM_USED}.
    */
-  readonly RENDERING_INFO_VIDEO_MEM_USED: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_VIDEO_MEM_USED: RenderingServer.RenderingInfo;
   /** Number of pipeline compilations that were triggered by the 2D canvas renderer. */
-  readonly RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS: RenderingServer.RenderingInfo;
   /**
    * Number of pipeline compilations that were triggered by loading meshes. These compilations will show up as longer loading times the first time a user runs the game and the pipeline is required.
    */
-  readonly RENDERING_INFO_PIPELINE_COMPILATIONS_MESH: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_PIPELINE_COMPILATIONS_MESH: RenderingServer.RenderingInfo;
   /**
    * Number of pipeline compilations that were triggered by building the surface cache before rendering the scene. These compilations will show up as a stutter when loading a scene the first time a user runs the game and the pipeline is required.
    */
-  readonly RENDERING_INFO_PIPELINE_COMPILATIONS_SURFACE: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_PIPELINE_COMPILATIONS_SURFACE: RenderingServer.RenderingInfo;
   /**
    * Number of pipeline compilations that were triggered while drawing the scene. These compilations will show up as stutters during gameplay the first time a user runs the game and the pipeline is required.
    */
-  readonly RENDERING_INFO_PIPELINE_COMPILATIONS_DRAW: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_PIPELINE_COMPILATIONS_DRAW: RenderingServer.RenderingInfo;
   /**
    * Number of pipeline compilations that were triggered to optimize the current scene. These compilations are done in the background and should not cause any stutters whatsoever.
    */
-  readonly RENDERING_INFO_PIPELINE_COMPILATIONS_SPECIALIZATION: _GDNativeEnums.RenderingServer.RenderingInfo;
+  readonly RENDERING_INFO_PIPELINE_COMPILATIONS_SPECIALIZATION: RenderingServer.RenderingInfo;
   // enum PipelineSource
   /** Pipeline compilation that was triggered by the 2D canvas renderer. */
-  readonly PIPELINE_SOURCE_CANVAS: _GDNativeEnums.RenderingServer.PipelineSource;
+  readonly PIPELINE_SOURCE_CANVAS: RenderingServer.PipelineSource;
   /** Pipeline compilation that was triggered by loading a mesh. */
-  readonly PIPELINE_SOURCE_MESH: _GDNativeEnums.RenderingServer.PipelineSource;
+  readonly PIPELINE_SOURCE_MESH: RenderingServer.PipelineSource;
   /** Pipeline compilation that was triggered by building the surface cache before rendering the scene. */
-  readonly PIPELINE_SOURCE_SURFACE: _GDNativeEnums.RenderingServer.PipelineSource;
+  readonly PIPELINE_SOURCE_SURFACE: RenderingServer.PipelineSource;
   /** Pipeline compilation that was triggered while drawing the scene. */
-  readonly PIPELINE_SOURCE_DRAW: _GDNativeEnums.RenderingServer.PipelineSource;
+  readonly PIPELINE_SOURCE_DRAW: RenderingServer.PipelineSource;
   /** Pipeline compilation that was triggered to optimize the current scene. */
-  readonly PIPELINE_SOURCE_SPECIALIZATION: _GDNativeEnums.RenderingServer.PipelineSource;
+  readonly PIPELINE_SOURCE_SPECIALIZATION: RenderingServer.PipelineSource;
   /** Represents the size of the {@link PipelineSource} enum. */
-  readonly PIPELINE_SOURCE_MAX: _GDNativeEnums.RenderingServer.PipelineSource;
+  readonly PIPELINE_SOURCE_MAX: RenderingServer.PipelineSource;
   // enum SplashStretchMode
   /** No stretching is applied. */
-  readonly SPLASH_STRETCH_MODE_DISABLED: _GDNativeEnums.RenderingServer.SplashStretchMode;
+  readonly SPLASH_STRETCH_MODE_DISABLED: RenderingServer.SplashStretchMode;
   /** Stretches image to fullscreen while preserving aspect ratio. */
-  readonly SPLASH_STRETCH_MODE_KEEP: _GDNativeEnums.RenderingServer.SplashStretchMode;
+  readonly SPLASH_STRETCH_MODE_KEEP: RenderingServer.SplashStretchMode;
   /** Stretches the height of the image based on the width of the screen. */
-  readonly SPLASH_STRETCH_MODE_KEEP_WIDTH: _GDNativeEnums.RenderingServer.SplashStretchMode;
+  readonly SPLASH_STRETCH_MODE_KEEP_WIDTH: RenderingServer.SplashStretchMode;
   /** Stretches the width of the image based on the height of the screen. */
-  readonly SPLASH_STRETCH_MODE_KEEP_HEIGHT: _GDNativeEnums.RenderingServer.SplashStretchMode;
+  readonly SPLASH_STRETCH_MODE_KEEP_HEIGHT: RenderingServer.SplashStretchMode;
   /** Stretches the image to cover the entire screen while preserving aspect ratio. */
-  readonly SPLASH_STRETCH_MODE_COVER: _GDNativeEnums.RenderingServer.SplashStretchMode;
+  readonly SPLASH_STRETCH_MODE_COVER: RenderingServer.SplashStretchMode;
   /** Stretches the image to cover the entire screen but doesn't preserve aspect ratio. */
-  readonly SPLASH_STRETCH_MODE_IGNORE: _GDNativeEnums.RenderingServer.SplashStretchMode;
+  readonly SPLASH_STRETCH_MODE_IGNORE: RenderingServer.SplashStretchMode;
   // enum Features
-  readonly FEATURE_SHADERS: _GDNativeEnums.RenderingServer.Features;
-  readonly FEATURE_MULTITHREADED: _GDNativeEnums.RenderingServer.Features;
+  readonly FEATURE_SHADERS: RenderingServer.Features;
+  readonly FEATURE_MULTITHREADED: RenderingServer.Features;
 
   /** Marks an error that shows that the index array is empty. */
   readonly NO_INDEX_ARRAY: int;

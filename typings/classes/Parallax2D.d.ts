@@ -19,7 +19,7 @@ declare class Parallax2D extends Node2D {
    * Bottom-right limits for scrolling to end. If the camera is outside of this limit, the {@link Parallax2D} will stop scrolling. Must be higher than {@link limit_begin} and the viewport size combined to work.
    */
   limit_end: Vector2;
-  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
+  physics_interpolation_mode: Node.PhysicsInterpolationMode;
   /**
    * Repeats the {@link Texture2D} of each of this node's children and offsets them by this value. When scrolling, the node's position loops, giving the illusion of an infinite scrolling background if the values are larger than the screen size. If an axis is set to `0`, the {@link Texture2D} will not be repeated.
    */

@@ -3,8 +3,8 @@
 
 /** A popup with a panel background. */
 declare class PopupPanel extends Popup {
-  canvas_item_default_texture_filter: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
-  canvas_item_default_texture_repeat: _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
+  canvas_item_default_texture_filter: Viewport.DefaultCanvasItemTextureFilter;
+  canvas_item_default_texture_repeat: Viewport.DefaultCanvasItemTextureRepeat;
   transparent: boolean;
   transparent_bg: boolean;
 }

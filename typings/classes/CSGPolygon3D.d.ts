@@ -10,7 +10,7 @@ declare class CSGPolygon3D extends CSGPrimitive3D {
    */
   material: Material | null;
   /** The {@link mode} used to extrude the {@link polygon}. */
-  mode: _GDNativeEnums.CSGPolygon3D.Mode;
+  mode: CSGPolygon3D.Mode;
   /**
    * When {@link mode} is {@link MODE_PATH}, by default, the top half of the {@link material} is stretched along the entire length of the extruded shape. If `false` the top half of the material is repeated every step of the extrusion.
    */
@@ -20,7 +20,7 @@ declare class CSGPolygon3D extends CSGPrimitive3D {
   /**
    * When {@link mode} is {@link MODE_PATH}, this will determine if the interval should be by distance ({@link PATH_INTERVAL_DISTANCE}) or subdivision fractions ({@link PATH_INTERVAL_SUBDIVIDE}).
    */
-  path_interval_type: _GDNativeEnums.CSGPolygon3D.PathIntervalType;
+  path_interval_type: CSGPolygon3D.PathIntervalType;
   /**
    * When {@link mode} is {@link MODE_PATH}, if `true` the ends of the path are joined, by adding an extrusion between the last and first points of the path.
    */
@@ -36,7 +36,7 @@ declare class CSGPolygon3D extends CSGPrimitive3D {
   /**
    * When {@link mode} is {@link MODE_PATH}, the path rotation method used to rotate the {@link polygon} as it is extruded.
    */
-  path_rotation: _GDNativeEnums.CSGPolygon3D.PathRotation;
+  path_rotation: CSGPolygon3D.PathRotation;
   /**
    * When {@link mode} is {@link MODE_PATH}, if `true` the polygon will be rotated according to the proper tangent of the path at the sampled points. If `false` an approximation is used, which decreases in accuracy as the number of subdivisions decreases.
    */
@@ -66,22 +66,22 @@ declare class CSGPolygon3D extends CSGPrimitive3D {
   get_depth(): float;
   set_material(value: Material | null): void;
   get_material(): Material | null;
-  set_mode(value: _GDNativeEnums.CSGPolygon3D.Mode): void;
-  get_mode(): _GDNativeEnums.CSGPolygon3D.Mode;
+  set_mode(value: CSGPolygon3D.Mode): void;
+  get_mode(): CSGPolygon3D.Mode;
   set_path_continuous_u(value: boolean): void;
   is_path_continuous_u(): boolean;
   set_path_interval(value: float): void;
   get_path_interval(): float;
-  set_path_interval_type(value: _GDNativeEnums.CSGPolygon3D.PathIntervalType): void;
-  get_path_interval_type(): _GDNativeEnums.CSGPolygon3D.PathIntervalType;
+  set_path_interval_type(value: CSGPolygon3D.PathIntervalType): void;
+  get_path_interval_type(): CSGPolygon3D.PathIntervalType;
   set_path_joined(value: boolean): void;
   is_path_joined(): boolean;
   set_path_local(value: boolean): void;
   is_path_local(): boolean;
   set_path_node(value: NodePath | string): void;
   get_path_node(): NodePath;
-  set_path_rotation(value: _GDNativeEnums.CSGPolygon3D.PathRotation): void;
-  get_path_rotation(): _GDNativeEnums.CSGPolygon3D.PathRotation;
+  set_path_rotation(value: CSGPolygon3D.PathRotation): void;
+  get_path_rotation(): CSGPolygon3D.PathRotation;
   set_path_rotation_accurate(value: boolean): void;
   get_path_rotation_accurate(): boolean;
   set_path_simplify_angle(value: float): void;
@@ -99,33 +99,33 @@ declare class CSGPolygon3D extends CSGPrimitive3D {
 
   // enum Mode
   /** The {@link polygon} shape is extruded along the negative Z axis. */
-  static readonly MODE_DEPTH: _GDNativeEnums.CSGPolygon3D.Mode;
+  static readonly MODE_DEPTH: CSGPolygon3D.Mode;
   /** The {@link polygon} shape is extruded by rotating it around the Y axis. */
-  static readonly MODE_SPIN: _GDNativeEnums.CSGPolygon3D.Mode;
+  static readonly MODE_SPIN: CSGPolygon3D.Mode;
   /** The {@link polygon} shape is extruded along the {@link Path3D} specified in {@link path_node}. */
-  static readonly MODE_PATH: _GDNativeEnums.CSGPolygon3D.Mode;
+  static readonly MODE_PATH: CSGPolygon3D.Mode;
   // enum PathRotation
   /**
    * The {@link polygon} shape is not rotated.
    * **Note:** Requires the path Z coordinates to continually decrease to ensure viable shapes.
    */
-  static readonly PATH_ROTATION_POLYGON: _GDNativeEnums.CSGPolygon3D.PathRotation;
+  static readonly PATH_ROTATION_POLYGON: CSGPolygon3D.PathRotation;
   /**
    * The {@link polygon} shape is rotated along the path, but it is not rotated around the path axis.
    * **Note:** Requires the path Z coordinates to continually decrease to ensure viable shapes.
    */
-  static readonly PATH_ROTATION_PATH: _GDNativeEnums.CSGPolygon3D.PathRotation;
+  static readonly PATH_ROTATION_PATH: CSGPolygon3D.PathRotation;
   /** The {@link polygon} shape follows the path and its rotations around the path axis. */
-  static readonly PATH_ROTATION_PATH_FOLLOW: _GDNativeEnums.CSGPolygon3D.PathRotation;
+  static readonly PATH_ROTATION_PATH_FOLLOW: CSGPolygon3D.PathRotation;
   // enum PathIntervalType
   /**
    * When {@link mode} is set to {@link MODE_PATH}, {@link path_interval} will determine the distance, in meters, each interval of the path will extrude.
    */
-  static readonly PATH_INTERVAL_DISTANCE: _GDNativeEnums.CSGPolygon3D.PathIntervalType;
+  static readonly PATH_INTERVAL_DISTANCE: CSGPolygon3D.PathIntervalType;
   /**
    * When {@link mode} is set to {@link MODE_PATH}, {@link path_interval} will subdivide the polygons along the path.
    */
-  static readonly PATH_INTERVAL_SUBDIVIDE: _GDNativeEnums.CSGPolygon3D.PathIntervalType;
+  static readonly PATH_INTERVAL_SUBDIVIDE: CSGPolygon3D.PathIntervalType;
   static readonly Mode: typeof _GDNativeEnums.CSGPolygon3D.Mode;
   static readonly PathRotation: typeof _GDNativeEnums.CSGPolygon3D.PathRotation;
   static readonly PathIntervalType: typeof _GDNativeEnums.CSGPolygon3D.PathIntervalType;

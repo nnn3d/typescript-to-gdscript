@@ -3,9 +3,9 @@
 
 declare class WebRTCDataChannel extends PacketPeer {
   /** The transfer mode to use when sending outgoing packet. Either text or binary. */
-  write_mode: _GDNativeEnums.WebRTCDataChannel.WriteMode;
-  set_write_mode(value: _GDNativeEnums.WebRTCDataChannel.WriteMode): void;
-  get_write_mode(): _GDNativeEnums.WebRTCDataChannel.WriteMode;
+  write_mode: WebRTCDataChannel.WriteMode;
+  set_write_mode(value: WebRTCDataChannel.WriteMode): void;
+  get_write_mode(): WebRTCDataChannel.WriteMode;
 
   /** Closes this data channel, notifying the other peer. */
   close(): void;
@@ -33,7 +33,7 @@ declare class WebRTCDataChannel extends PacketPeer {
    */
   get_protocol(): string;
   /** Returns the current state of this channel. */
-  get_ready_state(): _GDNativeEnums.WebRTCDataChannel.ChannelState;
+  get_ready_state(): WebRTCDataChannel.ChannelState;
   /** Returns `true` if this channel was created with out-of-band configuration. */
   is_negotiated(): boolean;
   /** Returns `true` if this channel was created with ordering enabled (default). */
@@ -47,22 +47,22 @@ declare class WebRTCDataChannel extends PacketPeer {
   /**
    * Tells the channel to send data over this channel as text. An external peer (non-Godot) would receive this as a string.
    */
-  static readonly WRITE_MODE_TEXT: _GDNativeEnums.WebRTCDataChannel.WriteMode;
+  static readonly WRITE_MODE_TEXT: WebRTCDataChannel.WriteMode;
   /**
    * Tells the channel to send data over this channel as binary. An external peer (non-Godot) would receive this as array buffer or blob.
    */
-  static readonly WRITE_MODE_BINARY: _GDNativeEnums.WebRTCDataChannel.WriteMode;
+  static readonly WRITE_MODE_BINARY: WebRTCDataChannel.WriteMode;
   // enum ChannelState
   /** The channel was created, but it's still trying to connect. */
-  static readonly STATE_CONNECTING: _GDNativeEnums.WebRTCDataChannel.ChannelState;
+  static readonly STATE_CONNECTING: WebRTCDataChannel.ChannelState;
   /** The channel is currently open, and data can flow over it. */
-  static readonly STATE_OPEN: _GDNativeEnums.WebRTCDataChannel.ChannelState;
+  static readonly STATE_OPEN: WebRTCDataChannel.ChannelState;
   /**
    * The channel is being closed, no new messages will be accepted, but those already in queue will be flushed.
    */
-  static readonly STATE_CLOSING: _GDNativeEnums.WebRTCDataChannel.ChannelState;
+  static readonly STATE_CLOSING: WebRTCDataChannel.ChannelState;
   /** The channel was closed, or connection failed. */
-  static readonly STATE_CLOSED: _GDNativeEnums.WebRTCDataChannel.ChannelState;
+  static readonly STATE_CLOSED: WebRTCDataChannel.ChannelState;
   static readonly WriteMode: typeof _GDNativeEnums.WebRTCDataChannel.WriteMode;
   static readonly ChannelState: typeof _GDNativeEnums.WebRTCDataChannel.ChannelState;
   static readonly [__native_enum_qualifiers]: Record<"WriteMode" | "ChannelState" | "ConnectFlags", true>;

@@ -64,7 +64,7 @@ declare class NavigationAgent3D extends Node {
   /**
    * The path postprocessing applied to the raw path corridor found by the {@link pathfinding_algorithm}.
    */
-  path_postprocessing: _GDNativeEnums.NavigationPathQueryParameters3D.PathPostProcessing;
+  path_postprocessing: NavigationPathQueryParameters3D.PathPostProcessing;
   /**
    * The maximum allowed length of the returned path in world units. A path will be clipped when going over this length.
    */
@@ -83,7 +83,7 @@ declare class NavigationAgent3D extends Node {
    */
   path_search_max_polygons: int;
   /** The pathfinding algorithm used in the path query. */
-  pathfinding_algorithm: _GDNativeEnums.NavigationPathQueryParameters3D.PathfindingAlgorithm;
+  pathfinding_algorithm: NavigationPathQueryParameters3D.PathfindingAlgorithm;
   /**
    * The radius of the avoidance agent. This is the "body" of the avoidance agent and not the avoidance maneuver starting radius (which is controlled by {@link neighbor_distance}).
    * Does not affect normal pathfinding. To change an actor's pathfinding radius bake {@link NavigationMesh} resources with a different {@link NavigationMesh.agent_radius} property and use different navigation maps for each actor size.
@@ -159,8 +159,8 @@ declare class NavigationAgent3D extends Node {
   get_path_max_distance(): float;
   set_path_metadata_flags(value: int): void;
   get_path_metadata_flags(): int;
-  set_path_postprocessing(value: _GDNativeEnums.NavigationPathQueryParameters3D.PathPostProcessing): void;
-  get_path_postprocessing(): _GDNativeEnums.NavigationPathQueryParameters3D.PathPostProcessing;
+  set_path_postprocessing(value: NavigationPathQueryParameters3D.PathPostProcessing): void;
+  get_path_postprocessing(): NavigationPathQueryParameters3D.PathPostProcessing;
   set_path_return_max_length(value: float): void;
   get_path_return_max_length(): float;
   set_path_return_max_radius(value: float): void;
@@ -169,8 +169,8 @@ declare class NavigationAgent3D extends Node {
   get_path_search_max_distance(): float;
   set_path_search_max_polygons(value: int): void;
   get_path_search_max_polygons(): int;
-  set_pathfinding_algorithm(value: _GDNativeEnums.NavigationPathQueryParameters3D.PathfindingAlgorithm): void;
-  get_pathfinding_algorithm(): _GDNativeEnums.NavigationPathQueryParameters3D.PathfindingAlgorithm;
+  set_pathfinding_algorithm(value: NavigationPathQueryParameters3D.PathfindingAlgorithm): void;
+  get_pathfinding_algorithm(): NavigationPathQueryParameters3D.PathfindingAlgorithm;
   set_radius(value: float): void;
   get_radius(): float;
   set_simplify_epsilon(value: float): void;

@@ -69,19 +69,19 @@ declare class HTTPRequest extends Node {
   /** Returns the number of bytes this HTTPRequest downloaded. */
   get_downloaded_bytes(): int;
   /** Returns the current status of the underlying {@link HTTPClient}. */
-  get_http_client_status(): _GDNativeEnums.HTTPClient.Status;
+  get_http_client_status(): HTTPClient.Status;
   /**
    * Creates request on the underlying {@link HTTPClient}. If there is no configuration errors, it tries to connect using {@link HTTPClient.connect_to_host} and passes parameters onto {@link HTTPClient.request}.
    * Returns {@link OK} if request is successfully created. (Does not imply that the server has responded), {@link ERR_UNCONFIGURED} if not in the tree, {@link ERR_BUSY} if still processing previous request, {@link ERR_INVALID_PARAMETER} if given string is not a valid URL format, or {@link ERR_CANT_CONNECT} if not using thread and the {@link HTTPClient} cannot connect to host.
    * **Note:** When `method` is {@link HTTPClient.METHOD_GET}, the payload sent via `request_data` might be ignored by the server or even cause the server to reject the request (check RFC 7231 section 4.3.1 (https://datatracker.ietf.org/doc/html/rfc7231#section-4.3.1) for more details). As a workaround, you can send data as a query string in the URL (see {@link String.uri_encode} for an example).
    * **Note:** It's recommended to use transport encryption (TLS) and to avoid sending sensitive information (such as login credentials) in HTTP GET URL parameters. Consider using HTTP POST requests or HTTP headers for such information instead.
    */
-  request(url: string | NodePath, custom_headers?: PackedStringArray | Array<unknown>, method?: _GDNativeEnums.HTTPClient.Method, request_data?: string | NodePath): Error;
+  request(url: string | NodePath, custom_headers?: PackedStringArray | Array<unknown>, method?: HTTPClient.Method, request_data?: string | NodePath): Error;
   /**
    * Creates request on the underlying {@link HTTPClient} using a raw array of bytes for the request body. If there is no configuration errors, it tries to connect using {@link HTTPClient.connect_to_host} and passes parameters onto {@link HTTPClient.request}.
    * Returns {@link OK} if request is successfully created. (Does not imply that the server has responded), {@link ERR_UNCONFIGURED} if not in the tree, {@link ERR_BUSY} if still processing previous request, {@link ERR_INVALID_PARAMETER} if given string is not a valid URL format, or {@link ERR_CANT_CONNECT} if not using thread and the {@link HTTPClient} cannot connect to host.
    */
-  request_raw(url: string | NodePath, custom_headers?: PackedStringArray | Array<unknown>, method?: _GDNativeEnums.HTTPClient.Method, request_data_raw?: PackedByteArray | Array<unknown>): Error;
+  request_raw(url: string | NodePath, custom_headers?: PackedStringArray | Array<unknown>, method?: HTTPClient.Method, request_data_raw?: PackedByteArray | Array<unknown>): Error;
   /**
    * Sets the proxy server for HTTP requests.
    * The proxy server is unset if `host` is empty or `port` is -1.
@@ -102,39 +102,39 @@ declare class HTTPRequest extends Node {
 
   // enum Result
   /** Request successful. */
-  static readonly RESULT_SUCCESS: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_SUCCESS: HTTPRequest.Result;
   /**
    * Request failed due to a mismatch between the expected and actual chunked body size during transfer. Possible causes include network errors, server misconfiguration, or issues with chunked encoding.
    */
-  static readonly RESULT_CHUNKED_BODY_SIZE_MISMATCH: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_CHUNKED_BODY_SIZE_MISMATCH: HTTPRequest.Result;
   /** Request failed while connecting. */
-  static readonly RESULT_CANT_CONNECT: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_CANT_CONNECT: HTTPRequest.Result;
   /** Request failed while resolving. */
-  static readonly RESULT_CANT_RESOLVE: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_CANT_RESOLVE: HTTPRequest.Result;
   /** Request failed due to connection (read/write) error. */
-  static readonly RESULT_CONNECTION_ERROR: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_CONNECTION_ERROR: HTTPRequest.Result;
   /** Request failed on TLS handshake. */
-  static readonly RESULT_TLS_HANDSHAKE_ERROR: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_TLS_HANDSHAKE_ERROR: HTTPRequest.Result;
   /** Request does not have a response (yet). */
-  static readonly RESULT_NO_RESPONSE: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_NO_RESPONSE: HTTPRequest.Result;
   /** Request exceeded its maximum size limit, see {@link body_size_limit}. */
-  static readonly RESULT_BODY_SIZE_LIMIT_EXCEEDED: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_BODY_SIZE_LIMIT_EXCEEDED: HTTPRequest.Result;
   /**
    * Request failed due to an error while decompressing the response body. Possible causes include unsupported or incorrect compression format, corrupted data, or incomplete transfer.
    */
-  static readonly RESULT_BODY_DECOMPRESS_FAILED: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_BODY_DECOMPRESS_FAILED: HTTPRequest.Result;
   /** Request failed (currently unused). */
-  static readonly RESULT_REQUEST_FAILED: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_REQUEST_FAILED: HTTPRequest.Result;
   /** HTTPRequest couldn't open the download file. */
-  static readonly RESULT_DOWNLOAD_FILE_CANT_OPEN: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_DOWNLOAD_FILE_CANT_OPEN: HTTPRequest.Result;
   /** HTTPRequest couldn't write to the download file. */
-  static readonly RESULT_DOWNLOAD_FILE_WRITE_ERROR: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_DOWNLOAD_FILE_WRITE_ERROR: HTTPRequest.Result;
   /** Request reached its maximum redirect limit, see {@link max_redirects}. */
-  static readonly RESULT_REDIRECT_LIMIT_REACHED: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_REDIRECT_LIMIT_REACHED: HTTPRequest.Result;
   /**
    * Request failed due to a timeout. If you expect requests to take a long time, try increasing the value of {@link timeout} or setting it to `0.0` to remove the timeout completely.
    */
-  static readonly RESULT_TIMEOUT: _GDNativeEnums.HTTPRequest.Result;
+  static readonly RESULT_TIMEOUT: HTTPRequest.Result;
   static readonly Result: typeof _GDNativeEnums.HTTPRequest.Result;
   static readonly [__native_enum_qualifiers]: Record<"Result" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

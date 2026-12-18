@@ -4,54 +4,54 @@
 /** Node supporting hand and finger tracking in OpenXR. */
 declare class OpenXRHand extends Node3D {
   /** Specify the type of updates to perform on the bone. */
-  bone_update: _GDNativeEnums.OpenXRHand.BoneUpdate;
+  bone_update: OpenXRHand.BoneUpdate;
   /** Specifies whether this node tracks the left or right hand of the player. */
-  hand: _GDNativeEnums.OpenXRHand.Hands;
+  hand: OpenXRHand.Hands;
   /** Set a {@link Skeleton3D} node for which the pose positions will be updated. */
   hand_skeleton: NodePath;
   /** Set the motion range (if supported) limiting the hand motion. */
-  motion_range: _GDNativeEnums.OpenXRHand.MotionRange;
+  motion_range: OpenXRHand.MotionRange;
   /** Set the type of skeleton rig the {@link hand_skeleton} is compliant with. */
-  skeleton_rig: _GDNativeEnums.OpenXRHand.SkeletonRig;
-  set_bone_update(value: _GDNativeEnums.OpenXRHand.BoneUpdate): void;
-  get_bone_update(): _GDNativeEnums.OpenXRHand.BoneUpdate;
-  set_hand(value: _GDNativeEnums.OpenXRHand.Hands): void;
-  get_hand(): _GDNativeEnums.OpenXRHand.Hands;
+  skeleton_rig: OpenXRHand.SkeletonRig;
+  set_bone_update(value: OpenXRHand.BoneUpdate): void;
+  get_bone_update(): OpenXRHand.BoneUpdate;
+  set_hand(value: OpenXRHand.Hands): void;
+  get_hand(): OpenXRHand.Hands;
   set_hand_skeleton(value: NodePath | string): void;
   get_hand_skeleton(): NodePath;
-  set_motion_range(value: _GDNativeEnums.OpenXRHand.MotionRange): void;
-  get_motion_range(): _GDNativeEnums.OpenXRHand.MotionRange;
-  set_skeleton_rig(value: _GDNativeEnums.OpenXRHand.SkeletonRig): void;
-  get_skeleton_rig(): _GDNativeEnums.OpenXRHand.SkeletonRig;
+  set_motion_range(value: OpenXRHand.MotionRange): void;
+  get_motion_range(): OpenXRHand.MotionRange;
+  set_skeleton_rig(value: OpenXRHand.SkeletonRig): void;
+  get_skeleton_rig(): OpenXRHand.SkeletonRig;
 
   // enum Hands
   /** Tracking the player's left hand. */
-  static readonly HAND_LEFT: _GDNativeEnums.OpenXRHand.Hands;
+  static readonly HAND_LEFT: OpenXRHand.Hands;
   /** Tracking the player's right hand. */
-  static readonly HAND_RIGHT: _GDNativeEnums.OpenXRHand.Hands;
+  static readonly HAND_RIGHT: OpenXRHand.Hands;
   /** Maximum supported hands. */
-  static readonly HAND_MAX: _GDNativeEnums.OpenXRHand.Hands;
+  static readonly HAND_MAX: OpenXRHand.Hands;
   // enum MotionRange
   /** When player grips, hand skeleton will form a full fist. */
-  static readonly MOTION_RANGE_UNOBSTRUCTED: _GDNativeEnums.OpenXRHand.MotionRange;
+  static readonly MOTION_RANGE_UNOBSTRUCTED: OpenXRHand.MotionRange;
   /** When player grips, hand skeleton conforms to the controller the player is holding. */
-  static readonly MOTION_RANGE_CONFORM_TO_CONTROLLER: _GDNativeEnums.OpenXRHand.MotionRange;
+  static readonly MOTION_RANGE_CONFORM_TO_CONTROLLER: OpenXRHand.MotionRange;
   /** Maximum supported motion ranges. */
-  static readonly MOTION_RANGE_MAX: _GDNativeEnums.OpenXRHand.MotionRange;
+  static readonly MOTION_RANGE_MAX: OpenXRHand.MotionRange;
   // enum SkeletonRig
   /** An OpenXR compliant skeleton. */
-  static readonly SKELETON_RIG_OPENXR: _GDNativeEnums.OpenXRHand.SkeletonRig;
+  static readonly SKELETON_RIG_OPENXR: OpenXRHand.SkeletonRig;
   /** A {@link SkeletonProfileHumanoid} compliant skeleton. */
-  static readonly SKELETON_RIG_HUMANOID: _GDNativeEnums.OpenXRHand.SkeletonRig;
+  static readonly SKELETON_RIG_HUMANOID: OpenXRHand.SkeletonRig;
   /** Maximum supported hands. */
-  static readonly SKELETON_RIG_MAX: _GDNativeEnums.OpenXRHand.SkeletonRig;
+  static readonly SKELETON_RIG_MAX: OpenXRHand.SkeletonRig;
   // enum BoneUpdate
   /** The skeletons bones are fully updated (both position and rotation) to match the tracked bones. */
-  static readonly BONE_UPDATE_FULL: _GDNativeEnums.OpenXRHand.BoneUpdate;
+  static readonly BONE_UPDATE_FULL: OpenXRHand.BoneUpdate;
   /** The skeletons bones are only rotated to align with the tracked bones, preserving bone length. */
-  static readonly BONE_UPDATE_ROTATION_ONLY: _GDNativeEnums.OpenXRHand.BoneUpdate;
+  static readonly BONE_UPDATE_ROTATION_ONLY: OpenXRHand.BoneUpdate;
   /** Maximum supported bone update mode. */
-  static readonly BONE_UPDATE_MAX: _GDNativeEnums.OpenXRHand.BoneUpdate;
+  static readonly BONE_UPDATE_MAX: OpenXRHand.BoneUpdate;
   static readonly Hands: typeof _GDNativeEnums.OpenXRHand.Hands;
   static readonly MotionRange: typeof _GDNativeEnums.OpenXRHand.MotionRange;
   static readonly SkeletonRig: typeof _GDNativeEnums.OpenXRHand.SkeletonRig;

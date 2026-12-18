@@ -42,7 +42,7 @@ let kind: Variant.Type = gd.typeof(value);
 if (kind === Variant.Type.TYPE_INT) { ... }
 ```
 
-Engine class constants support both `Image.COMPRESS_ASTC` and `Image.CompressMode.COMPRESS_ASTC`. Both spellings refer to the same enum. On an object instance, use the flat spelling (`image.COMPRESS_ASTC`). Properties, getters, setters, method parameters and return values keep their documented enum types. For example, `image.get_format()` returns `Image.Format`, so TypeScript rejects it as a compression profile. Bitfields accept numeric masks. In Godot 4.8, `Image.compress` and `compress_from_channels` take a `COMPRESS_PROFILE_*` constant for the compression profile. To request ASTC 8×8, use `Image.COMPRESS_PROFILE_MAX_COMPRESSION`.
+Engine class constants support both `Image.COMPRESS_ASTC` and `Image.CompressMode.COMPRESS_ASTC`. Both spellings refer to the same enum. On an object instance, use the flat spelling (`image.COMPRESS_ASTC`). Properties, getters, setters, parameters (including signals and `@GDScript` functions/annotations), and return values keep their documented enum types. For example, `image.get_format()` returns `Image.Format`, so TypeScript rejects it as a compression profile. Bitfields accept numeric masks. In Godot 4.8, `Image.compress` and `compress_from_channels` take a `COMPRESS_PROFILE_*` constant for the compression profile. To request ASTC 8×8, use `Image.COMPRESS_PROFILE_MAX_COMPRESSION`.
 
 Each generated class file contains the declarations for the enums that class defines. The files share an internal namespace, so `AnimationPlayer.play_with_capture()` can use the `TransitionType` defined in `Tween.d.ts`.
 

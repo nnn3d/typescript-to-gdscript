@@ -4,7 +4,7 @@
 /** {@link Mesh} type that provides utility for constructing a surface from arrays. */
 declare class ArrayMesh extends Mesh {
   /** The blend shape mode. */
-  blend_shape_mode: _GDNativeEnums.Mesh.BlendShapeMode;
+  blend_shape_mode: Mesh.BlendShapeMode;
   /**
    * Overrides the {@link AABB} with one defined by user for use with frustum culling. Especially useful to avoid unexpected culling when using a shader to offset vertices.
    */
@@ -14,8 +14,8 @@ declare class ArrayMesh extends Mesh {
    * **Note:** This mesh must have exactly the same vertex positions as the source mesh (including the source mesh's LODs, if present). If vertex positions differ, then the mesh will not draw correctly.
    */
   shadow_mesh: ArrayMesh | null;
-  set_blend_shape_mode(value: _GDNativeEnums.Mesh.BlendShapeMode): void;
-  get_blend_shape_mode(): _GDNativeEnums.Mesh.BlendShapeMode;
+  set_blend_shape_mode(value: Mesh.BlendShapeMode): void;
+  get_blend_shape_mode(): Mesh.BlendShapeMode;
   set_custom_aabb(value: AABB): void;
   get_custom_aabb(): AABB;
   set_shadow_mesh(value: ArrayMesh | null): void;
@@ -34,7 +34,7 @@ declare class ArrayMesh extends Mesh {
    * The `flags` argument is the bitwise OR of, as required: One value of {@link Mesh.ArrayCustomFormat} left shifted by `ARRAY_FORMAT_CUSTOMn_SHIFT` for each custom channel in use, {@link Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE}, {@link Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS}, or {@link Mesh.ARRAY_FLAG_USES_EMPTY_VERTEX_ARRAY}.
    * **Note:** When using indices, it is recommended to only use points, lines, or triangles.
    */
-  add_surface_from_arrays(primitive: _GDNativeEnums.Mesh.PrimitiveType, arrays: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, blend_shapes?: Array<Array<unknown>>, lods?: Dictionary, flags?: int): void;
+  add_surface_from_arrays(primitive: Mesh.PrimitiveType, arrays: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, blend_shapes?: Array<Array<unknown>>, lods?: Dictionary, flags?: int): void;
   /** Removes all blend shapes from this {@link ArrayMesh}. */
   clear_blend_shapes(): void;
   /** Removes all surfaces from this {@link ArrayMesh}. */
@@ -66,7 +66,7 @@ declare class ArrayMesh extends Mesh {
   /** Gets the name assigned to this surface. */
   surface_get_name(surf_idx: int): string;
   /** Returns the primitive type of the requested surface (see {@link add_surface_from_arrays}). */
-  surface_get_primitive_type(surf_idx: int): _GDNativeEnums.Mesh.PrimitiveType;
+  surface_get_primitive_type(surf_idx: int): Mesh.PrimitiveType;
   /**
    * Removes the surface at the given index from the Mesh, shifting surfaces with higher index down by one.
    */

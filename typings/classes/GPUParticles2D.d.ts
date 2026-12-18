@@ -19,7 +19,7 @@ declare class GPUParticles2D extends Node2D {
    */
   collision_base_size: float;
   /** Particle draw order. */
-  draw_order: _GDNativeEnums.GPUParticles2D.DrawOrder;
+  draw_order: GPUParticles2D.DrawOrder;
   /**
    * If `true`, particles are being emitted. {@link emitting} can be used to start and stop particles from emitting. However, if {@link one_shot} is `true` setting {@link emitting} to `true` will not restart the emission cycle unless all active particles have finished processing. Use the {@link finished} signal to be notified once all active particles finish processing.
    * **Note:** For {@link one_shot} emitters, due to the particles being computed on the GPU, there may be a short period after receiving the {@link finished} signal during which setting this to `true` will not restart the emission cycle.
@@ -116,8 +116,8 @@ declare class GPUParticles2D extends Node2D {
   get_amount_ratio(): float;
   set_collision_base_size(value: float): void;
   get_collision_base_size(): float;
-  set_draw_order(value: _GDNativeEnums.GPUParticles2D.DrawOrder): void;
-  get_draw_order(): _GDNativeEnums.GPUParticles2D.DrawOrder;
+  set_draw_order(value: GPUParticles2D.DrawOrder): void;
+  get_draw_order(): GPUParticles2D.DrawOrder;
   set_emitting(value: boolean): void;
   is_emitting(): boolean;
   set_explosiveness_ratio(value: float): void;
@@ -198,26 +198,26 @@ declare class GPUParticles2D extends Node2D {
 
   // enum DrawOrder
   /** Particles are drawn in the order emitted. */
-  static readonly DRAW_ORDER_INDEX: _GDNativeEnums.GPUParticles2D.DrawOrder;
+  static readonly DRAW_ORDER_INDEX: GPUParticles2D.DrawOrder;
   /**
    * Particles are drawn in order of remaining lifetime. In other words, the particle with the highest lifetime is drawn at the front.
    */
-  static readonly DRAW_ORDER_LIFETIME: _GDNativeEnums.GPUParticles2D.DrawOrder;
+  static readonly DRAW_ORDER_LIFETIME: GPUParticles2D.DrawOrder;
   /**
    * Particles are drawn in reverse order of remaining lifetime. In other words, the particle with the lowest lifetime is drawn at the front.
    */
-  static readonly DRAW_ORDER_REVERSE_LIFETIME: _GDNativeEnums.GPUParticles2D.DrawOrder;
+  static readonly DRAW_ORDER_REVERSE_LIFETIME: GPUParticles2D.DrawOrder;
   // enum EmitFlags
   /** Particle starts at the specified position. */
-  static readonly EMIT_FLAG_POSITION: _GDNativeEnums.GPUParticles2D.EmitFlags;
+  static readonly EMIT_FLAG_POSITION: GPUParticles2D.EmitFlags;
   /** Particle starts with specified rotation and scale. */
-  static readonly EMIT_FLAG_ROTATION_SCALE: _GDNativeEnums.GPUParticles2D.EmitFlags;
+  static readonly EMIT_FLAG_ROTATION_SCALE: GPUParticles2D.EmitFlags;
   /** Particle starts with the specified velocity vector, which defines the emission direction and speed. */
-  static readonly EMIT_FLAG_VELOCITY: _GDNativeEnums.GPUParticles2D.EmitFlags;
+  static readonly EMIT_FLAG_VELOCITY: GPUParticles2D.EmitFlags;
   /** Particle starts with specified color. */
-  static readonly EMIT_FLAG_COLOR: _GDNativeEnums.GPUParticles2D.EmitFlags;
+  static readonly EMIT_FLAG_COLOR: GPUParticles2D.EmitFlags;
   /** Particle starts with specified `CUSTOM` data. */
-  static readonly EMIT_FLAG_CUSTOM: _GDNativeEnums.GPUParticles2D.EmitFlags;
+  static readonly EMIT_FLAG_CUSTOM: GPUParticles2D.EmitFlags;
   static readonly DrawOrder: typeof _GDNativeEnums.GPUParticles2D.DrawOrder;
   static readonly EmitFlags: typeof _GDNativeEnums.GPUParticles2D.EmitFlags;
   static readonly [__native_enum_qualifiers]: Record<"DrawOrder" | "EmitFlags" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

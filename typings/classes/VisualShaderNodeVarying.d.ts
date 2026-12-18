@@ -6,11 +6,11 @@ declare class VisualShaderNodeVarying extends VisualShaderNode {
   /** Name of the variable. Must be unique. */
   varying_name: string;
   /** Type of the variable. Determines where the variable can be accessed. */
-  varying_type: _GDNativeEnums.VisualShader.VaryingType;
+  varying_type: VisualShader.VaryingType;
   set_varying_name(value: string | NodePath): void;
   get_varying_name(): string;
-  set_varying_type(value: _GDNativeEnums.VisualShader.VaryingType): void;
-  get_varying_type(): _GDNativeEnums.VisualShader.VaryingType;
+  set_varying_type(value: VisualShader.VaryingType): void;
+  get_varying_type(): VisualShader.VaryingType;
 }
 
 declare namespace VisualShaderNodeVarying {

@@ -20,13 +20,13 @@ declare class Window extends Viewport {
   /**
    * Specifies how the content's aspect behaves when the {@link Window} is resized. The base aspect is determined by {@link content_scale_size}.
    */
-  content_scale_aspect: _GDNativeEnums.Window.ContentScaleAspect;
+  content_scale_aspect: Window.ContentScaleAspect;
   /**
    * Specifies the base scale of {@link Window}'s content when its {@link size} is equal to {@link content_scale_size}. See also {@link Viewport.get_stretch_transform}.
    */
   content_scale_factor: float;
   /** Specifies how the content is scaled when the {@link Window} is resized. */
-  content_scale_mode: _GDNativeEnums.Window.ContentScaleMode;
+  content_scale_mode: Window.ContentScaleMode;
   /**
    * The content's base size in "virtual" pixels. Not to be confused with {@link size}, which sets the actual window's physical size in pixels. If set to a value greater than `0` and {@link content_scale_mode} is set to a value other than {@link CONTENT_SCALE_MODE_DISABLED}, the {@link Window}'s content will be scaled when the window is resized to a different size. Higher values will make the content appear *smaller*, as it will be able to fit more of the project in view. On the root {@link Window}, this is set to match {@link ProjectSettings.display/window/size/viewport_width} and {@link ProjectSettings.display/window/size/viewport_height} by default.
    * For example, when using {@link CONTENT_SCALE_MODE_CANVAS_ITEMS} and {@link content_scale_size} set to `Vector2i(1280, 720)`, using a window size of `2560×1440` will make 2D elements appear at double their original size, as the content is scaled by a factor of `2.0` (`2560.0 / 1280.0 = 2.0`, `1440.0 / 720.0 = 2.0`).
@@ -36,7 +36,7 @@ declare class Window extends Viewport {
   /**
    * The policy to use to determine the final scale factor for 2D elements. This affects how {@link content_scale_factor} is applied, in addition to the automatic scale factor determined by {@link content_scale_size}.
    */
-  content_scale_stretch: _GDNativeEnums.Window.ContentScaleStretch;
+  content_scale_stretch: Window.ContentScaleStretch;
   /** The screen the window is currently on. */
   current_screen: int;
   /**
@@ -67,7 +67,7 @@ declare class Window extends Viewport {
    */
   hdr_output_requested: boolean;
   /** Specifies the initial type of position for the {@link Window}. */
-  initial_position: _GDNativeEnums.Window.WindowInitialPosition;
+  initial_position: Window.WindowInitialPosition;
   /** If `true`, the {@link Window} width is expanded to keep the title bar text fully visible. */
   keep_title_visible: boolean;
   /**
@@ -97,7 +97,7 @@ declare class Window extends Viewport {
    * **Note:** Fullscreen mode is not exclusive full screen on Windows and Linux.
    * **Note:** This method only works with native windows, i.e. the main window and {@link Window}-derived nodes when {@link Viewport.gui_embed_subwindows} is disabled in the main viewport.
    */
-  mode: _GDNativeEnums.Window.Mode;
+  mode: Window.Mode;
   /**
    * If `true`, all mouse events will be passed to the underlying window of the same application. See also {@link mouse_passthrough_polygon}.
    * **Note:** This property is implemented on Linux (X11), macOS and Windows.
@@ -185,16 +185,16 @@ declare class Window extends Viewport {
   get_accessibility_name(): string;
   set_auto_translate(value: boolean): void;
   is_auto_translating(): boolean;
-  set_content_scale_aspect(value: _GDNativeEnums.Window.ContentScaleAspect): void;
-  get_content_scale_aspect(): _GDNativeEnums.Window.ContentScaleAspect;
+  set_content_scale_aspect(value: Window.ContentScaleAspect): void;
+  get_content_scale_aspect(): Window.ContentScaleAspect;
   set_content_scale_factor(value: float): void;
   get_content_scale_factor(): float;
-  set_content_scale_mode(value: _GDNativeEnums.Window.ContentScaleMode): void;
-  get_content_scale_mode(): _GDNativeEnums.Window.ContentScaleMode;
+  set_content_scale_mode(value: Window.ContentScaleMode): void;
+  get_content_scale_mode(): Window.ContentScaleMode;
   set_content_scale_size(value: Vector2i | Vector2): void;
   get_content_scale_size(): Vector2i;
-  set_content_scale_stretch(value: _GDNativeEnums.Window.ContentScaleStretch): void;
-  get_content_scale_stretch(): _GDNativeEnums.Window.ContentScaleStretch;
+  set_content_scale_stretch(value: Window.ContentScaleStretch): void;
+  get_content_scale_stretch(): Window.ContentScaleStretch;
   set_current_screen(value: int): void;
   get_current_screen(): int;
   set_exclusive(value: boolean): void;
@@ -205,16 +205,16 @@ declare class Window extends Viewport {
   is_fullscreen_shortcut_enabled(): boolean;
   set_hdr_output_requested(value: boolean): void;
   is_hdr_output_requested(): boolean;
-  set_initial_position(value: _GDNativeEnums.Window.WindowInitialPosition): void;
-  get_initial_position(): _GDNativeEnums.Window.WindowInitialPosition;
+  set_initial_position(value: Window.WindowInitialPosition): void;
+  get_initial_position(): Window.WindowInitialPosition;
   set_keep_title_visible(value: boolean): void;
   get_keep_title_visible(): boolean;
   set_max_size(value: Vector2i | Vector2): void;
   get_max_size(): Vector2i;
   set_min_size(value: Vector2i | Vector2): void;
   get_min_size(): Vector2i;
-  set_mode(value: _GDNativeEnums.Window.Mode): void;
-  get_mode(): _GDNativeEnums.Window.Mode;
+  set_mode(value: Window.Mode): void;
+  get_mode(): Window.Mode;
   set_mouse_passthrough_polygon(value: PackedVector2Array | Array<unknown>): void;
   get_mouse_passthrough_polygon(): PackedVector2Array;
   set_nonclient_area(value: Rect2i | Rect2): void;
@@ -293,11 +293,11 @@ declare class Window extends Viewport {
    */
   get_contents_minimum_size(): Vector2;
   /** Returns `true` if the `flag` is set. */
-  get_flag(flag: _GDNativeEnums.Window.Flags): boolean;
+  get_flag(flag: Window.Flags): boolean;
   /** Returns the focused window. */
   static get_focused_window(): Window | null;
   /** Returns layout direction and text writing direction. */
-  get_layout_direction(): _GDNativeEnums.Window.LayoutDirection;
+  get_layout_direction(): Window.LayoutDirection;
   /**
    * Returns the maximum value for linear color components that can be displayed in this window, regardless of SDR or HDR output. Returns `1.0` if HDR is not enabled or not supported. The {@link output_max_linear_value_changed} signal will be emitted whenever this value changes.
    * This value is used by tonemapping and other {@link Environment} effects to ensure that bright colors are presented in the range that can be displayed by this window. When using this maximum linear value in your project, it should only be used to present colors directly to the screen without tonemapping and without influencing lighting, post-processing effects, or surrounding color. The following is an example that produces the brightest purple color that the screen can produce:
@@ -546,7 +546,7 @@ declare class Window extends Viewport {
    */
   reset_size(): void;
   /** Sets a specified window flag. */
-  set_flag(flag: _GDNativeEnums.Window.Flags, enabled: boolean): void;
+  set_flag(flag: Window.Flags, enabled: boolean): void;
   /** If `active` is `true`, enables system's native IME (Input Method Editor). */
   set_ime_active(active: boolean): void;
   /** Moves IME to the given position. */
@@ -559,12 +559,12 @@ declare class Window extends Viewport {
   /**
    * Sets layout direction and text writing direction. Right-to-left layouts are necessary for certain languages (e.g. Arabic and Hebrew).
    */
-  set_layout_direction(direction: _GDNativeEnums.Window.LayoutDirection): void;
+  set_layout_direction(direction: Window.LayoutDirection): void;
   /**
    * Sets the type and state of the progress bar on the taskbar/dock icon of the {@link Window}. See {@link DisplayServer.ProgressState} for possible values and how each mode behaves.
    * **Note:** This method is implemented only on Windows and macOS.
    */
-  set_taskbar_progress_state(state: _GDNativeEnums.DisplayServer.ProgressState): void;
+  set_taskbar_progress_state(state: DisplayServer.ProgressState): void;
   /**
    * Creates a progress bar on the taskbar/dock icon of the {@link Window} if it does not exist, sets the progress of the icon.
    * `value` acts as a relative percentage value, ranges from `0.0` (lowest) to `1.0` (highest).
@@ -589,7 +589,7 @@ declare class Window extends Viewport {
   /**
    * Starts an interactive resize operation on the window, using the current mouse position. Call this method when handling a mouse button being pressed to simulate a pressed event on the window's edge.
    */
-  start_resize(edge: _GDNativeEnums.DisplayServer.WindowResizeEdge): void;
+  start_resize(edge: DisplayServer.WindowResizeEdge): void;
 
   /** Emitted right after {@link popup} call, before the {@link Window} appears or does anything. */
   about_to_popup: Signal<[]>;
@@ -652,15 +652,15 @@ declare class Window extends Viewport {
   /**
    * Windowed mode, i.e. {@link Window} doesn't occupy the whole screen (unless set to the size of the screen).
    */
-  static readonly MODE_WINDOWED: _GDNativeEnums.Window.Mode;
+  static readonly MODE_WINDOWED: Window.Mode;
   /**
    * Minimized window mode, i.e. {@link Window} is not visible and available on window manager's window list. Normally happens when the minimize button is pressed.
    */
-  static readonly MODE_MINIMIZED: _GDNativeEnums.Window.Mode;
+  static readonly MODE_MINIMIZED: Window.Mode;
   /**
    * Maximized window mode, i.e. {@link Window} will occupy whole screen area except task bar and still display its borders. Normally happens when the maximize button is pressed.
    */
-  static readonly MODE_MAXIMIZED: _GDNativeEnums.Window.Mode;
+  static readonly MODE_MAXIMIZED: Window.Mode;
   /**
    * Full screen mode with full multi-window support.
    * Full screen window covers the entire display area of a screen and has no decorations. The display's video mode is not changed.
@@ -668,7 +668,7 @@ declare class Window extends Viewport {
    * **On macOS:** A new desktop is used to display the running project.
    * **Note:** Regardless of the platform, enabling full screen will change the window size to match the monitor's size. Therefore, make sure your project supports multiple resolutions ($DOCS_URL/tutorials/rendering/multiple_resolutions.html) when enabling full screen mode.
    */
-  static readonly MODE_FULLSCREEN: _GDNativeEnums.Window.Mode;
+  static readonly MODE_FULLSCREEN: Window.Mode;
   /**
    * A single window full screen mode. This mode has less overhead, but only one window can be open on a given screen at a time (opening a child window or application switching will trigger a full screen transition).
    * Full screen window covers the entire display area of a screen and has no border or decorations. The display's video mode is not changed.
@@ -680,152 +680,152 @@ declare class Window extends Viewport {
    * **On Linux (Wayland):** Equivalent to {@link MODE_FULLSCREEN}.
    * **Note:** Regardless of the platform, enabling full screen will change the window size to match the monitor's size. Therefore, make sure your project supports multiple resolutions ($DOCS_URL/tutorials/rendering/multiple_resolutions.html) when enabling full screen mode.
    */
-  static readonly MODE_EXCLUSIVE_FULLSCREEN: _GDNativeEnums.Window.Mode;
+  static readonly MODE_EXCLUSIVE_FULLSCREEN: Window.Mode;
   // enum Flags
   /**
    * The window can't be resized by dragging its resize grip. It's still possible to resize the window using {@link size}. This flag is ignored for full screen windows. Set with {@link unresizable}.
    * **Note:** This flag is implemented on Linux (X11), macOS, Windows, and embedded windows.
    */
-  static readonly FLAG_RESIZE_DISABLED: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_RESIZE_DISABLED: Window.Flags;
   /**
    * The window do not have native title bar and other decorations. This flag is ignored for full-screen windows. Set with {@link borderless}.
    * **Note:** This flag is implemented on Linux (X11/Wayland), macOS, Windows, and embedded windows.
    */
-  static readonly FLAG_BORDERLESS: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_BORDERLESS: Window.Flags;
   /**
    * The window is floating on top of all other windows. This flag is ignored for full-screen windows. Set with {@link always_on_top}.
    * **Note:** This flag is implemented on Linux (X11), macOS, Windows, and embedded windows.
    */
-  static readonly FLAG_ALWAYS_ON_TOP: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_ALWAYS_ON_TOP: Window.Flags;
   /**
    * The window background can be transparent. Set with {@link transparent}.
    * **Note:** This flag has no effect if either {@link ProjectSettings.display/window/per_pixel_transparency/allowed}, or the window's {@link Viewport.transparent_bg} is set to `false`.
    * **Note:** Transparency support is implemented on Linux (X11/Wayland), macOS, Windows, and embedded windows.
    */
-  static readonly FLAG_TRANSPARENT: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_TRANSPARENT: Window.Flags;
   /**
    * The window can't be focused. No-focus window will ignore all input, except mouse clicks. Set with {@link unfocusable}.
    * **Note:** This flag is implemented on Linux (X11), macOS, Windows, and embedded windows.
    */
-  static readonly FLAG_NO_FOCUS: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_NO_FOCUS: Window.Flags;
   /**
    * Window is part of menu or {@link OptionButton} dropdown. This flag can't be changed when the window is visible. An active popup window will exclusively receive all input, without stealing focus from its parent. Popup windows are automatically closed when uses click outside it, or when an application is switched. Popup window must have transient parent set (see {@link transient}).
    * **Note:** This flag is implemented on Linux (X11/Wayland), macOS, Windows, and embedded {@link Popup} windows.
    */
-  static readonly FLAG_POPUP: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_POPUP: Window.Flags;
   /**
    * Window content is expanded to the full size of the window. Unlike borderless window, the frame is left intact and can be used to resize the window, title bar is transparent, but have minimize/maximize/close buttons. Set with {@link extend_to_title}.
    * **Note:** This flag has no effect in embedded windows.
    * **Note:** This flag is implemented only on macOS.
    */
-  static readonly FLAG_EXTEND_TO_TITLE: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_EXTEND_TO_TITLE: Window.Flags;
   /**
    * All mouse events are passed to the underlying window of the same application.
    * **Note:** This flag has no effect in embedded windows.
    * **Note:** This flag is implemented on Linux (X11/Wayland), macOS, Windows.
    */
-  static readonly FLAG_MOUSE_PASSTHROUGH: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_MOUSE_PASSTHROUGH: Window.Flags;
   /**
    * Window style is overridden, forcing sharp corners.
    * **Note:** This flag has no effect in embedded windows.
    * **Note:** This flag is implemented only on Windows (11).
    */
-  static readonly FLAG_SHARP_CORNERS: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_SHARP_CORNERS: Window.Flags;
   /**
    * Windows is excluded from screenshots taken by {@link DisplayServer.screen_get_image}, {@link DisplayServer.screen_get_image_rect}, and {@link DisplayServer.screen_get_pixel}.
    * **Note:** This flag has no effect in embedded windows.
    * **Note:** This flag is implemented on macOS and Windows (10, 20H1).
    * **Note:** Setting this flag will prevent standard screenshot methods from capturing a window image, but does **NOT** guarantee that other apps won't be able to capture an image. It should not be used as a DRM or security measure.
    */
-  static readonly FLAG_EXCLUDE_FROM_CAPTURE: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_EXCLUDE_FROM_CAPTURE: Window.Flags;
   /**
    * Signals the window manager that this window is supposed to be an implementation-defined "popup" (usually a floating, borderless, untileable and immovable child window).
    * **Note:** This flag has no effect in embedded windows.
    * **Note:** This flag is implemented on Linux (Wayland).
    */
-  static readonly FLAG_POPUP_WM_HINT: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_POPUP_WM_HINT: Window.Flags;
   /**
    * Window minimize button is disabled.
    * **Note:** This flag has no effect in embedded windows.
    * **Note:** This flag is implemented on Linux (X11), macOS, and Windows.
    */
-  static readonly FLAG_MINIMIZE_DISABLED: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_MINIMIZE_DISABLED: Window.Flags;
   /**
    * Window maximize button is disabled.
    * **Note:** This flag has no effect in embedded windows.
    * **Note:** This flag is implemented on Linux (X11), macOS, and Windows.
    */
-  static readonly FLAG_MAXIMIZE_DISABLED: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_MAXIMIZE_DISABLED: Window.Flags;
   /** Max value of the {@link Flags}. */
-  static readonly FLAG_MAX: _GDNativeEnums.Window.Flags;
+  static readonly FLAG_MAX: Window.Flags;
   // enum ContentScaleMode
   /**
    * The content will not be scaled to match the {@link Window}'s size ({@link content_scale_size} is ignored).
    */
-  static readonly CONTENT_SCALE_MODE_DISABLED: _GDNativeEnums.Window.ContentScaleMode;
+  static readonly CONTENT_SCALE_MODE_DISABLED: Window.ContentScaleMode;
   /**
    * The content will be rendered at the target size. This is more performance-expensive than {@link CONTENT_SCALE_MODE_VIEWPORT}, but provides better results.
    */
-  static readonly CONTENT_SCALE_MODE_CANVAS_ITEMS: _GDNativeEnums.Window.ContentScaleMode;
+  static readonly CONTENT_SCALE_MODE_CANVAS_ITEMS: Window.ContentScaleMode;
   /**
    * The content will be rendered at the base size and then scaled to the target size. More performant than {@link CONTENT_SCALE_MODE_CANVAS_ITEMS}, but results in pixelated image.
    */
-  static readonly CONTENT_SCALE_MODE_VIEWPORT: _GDNativeEnums.Window.ContentScaleMode;
+  static readonly CONTENT_SCALE_MODE_VIEWPORT: Window.ContentScaleMode;
   // enum ContentScaleAspect
   /** The aspect will be ignored. Scaling will simply stretch the content to fit the target size. */
-  static readonly CONTENT_SCALE_ASPECT_IGNORE: _GDNativeEnums.Window.ContentScaleAspect;
+  static readonly CONTENT_SCALE_ASPECT_IGNORE: Window.ContentScaleAspect;
   /**
    * The content's aspect will be preserved. If the target size has different aspect from the base one, the image will be centered and black bars will appear on left and right sides.
    */
-  static readonly CONTENT_SCALE_ASPECT_KEEP: _GDNativeEnums.Window.ContentScaleAspect;
+  static readonly CONTENT_SCALE_ASPECT_KEEP: Window.ContentScaleAspect;
   /**
    * The content can be expanded vertically. Scaling horizontally will result in keeping the width ratio and then black bars on left and right sides.
    */
-  static readonly CONTENT_SCALE_ASPECT_KEEP_WIDTH: _GDNativeEnums.Window.ContentScaleAspect;
+  static readonly CONTENT_SCALE_ASPECT_KEEP_WIDTH: Window.ContentScaleAspect;
   /**
    * The content can be expanded horizontally. Scaling vertically will result in keeping the height ratio and then black bars on top and bottom sides.
    */
-  static readonly CONTENT_SCALE_ASPECT_KEEP_HEIGHT: _GDNativeEnums.Window.ContentScaleAspect;
+  static readonly CONTENT_SCALE_ASPECT_KEEP_HEIGHT: Window.ContentScaleAspect;
   /**
    * The content's aspect will be preserved. If the target size has different aspect from the base one, the content will stay in the top-left corner and add an extra visible area in the stretched space.
    */
-  static readonly CONTENT_SCALE_ASPECT_EXPAND: _GDNativeEnums.Window.ContentScaleAspect;
+  static readonly CONTENT_SCALE_ASPECT_EXPAND: Window.ContentScaleAspect;
   // enum ContentScaleStretch
   /**
    * The content will be stretched according to a fractional factor. This fills all the space available in the window, but allows "pixel wobble" to occur due to uneven pixel scaling.
    */
-  static readonly CONTENT_SCALE_STRETCH_FRACTIONAL: _GDNativeEnums.Window.ContentScaleStretch;
+  static readonly CONTENT_SCALE_STRETCH_FRACTIONAL: Window.ContentScaleStretch;
   /**
    * The content will be stretched only according to an integer factor, preserving sharp pixels. This may leave a black background visible on the window's edges depending on the window size.
    */
-  static readonly CONTENT_SCALE_STRETCH_INTEGER: _GDNativeEnums.Window.ContentScaleStretch;
+  static readonly CONTENT_SCALE_STRETCH_INTEGER: Window.ContentScaleStretch;
   // enum LayoutDirection
   /** Automatic layout direction, determined from the parent window layout direction. */
-  static readonly LAYOUT_DIRECTION_INHERITED: _GDNativeEnums.Window.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_INHERITED: Window.LayoutDirection;
   /** Automatic layout direction, determined from the current locale. */
-  static readonly LAYOUT_DIRECTION_APPLICATION_LOCALE: _GDNativeEnums.Window.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_APPLICATION_LOCALE: Window.LayoutDirection;
   /** Left-to-right layout direction. */
-  static readonly LAYOUT_DIRECTION_LTR: _GDNativeEnums.Window.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_LTR: Window.LayoutDirection;
   /** Right-to-left layout direction. */
-  static readonly LAYOUT_DIRECTION_RTL: _GDNativeEnums.Window.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_RTL: Window.LayoutDirection;
   /** Automatic layout direction, determined from the system locale. */
-  static readonly LAYOUT_DIRECTION_SYSTEM_LOCALE: _GDNativeEnums.Window.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_SYSTEM_LOCALE: Window.LayoutDirection;
   /** Represents the size of the {@link LayoutDirection} enum. */
-  static readonly LAYOUT_DIRECTION_MAX: _GDNativeEnums.Window.LayoutDirection;
-  static readonly LAYOUT_DIRECTION_LOCALE: _GDNativeEnums.Window.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_MAX: Window.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_LOCALE: Window.LayoutDirection;
   // enum WindowInitialPosition
   /** Initial window position is determined by {@link position}. */
-  static readonly WINDOW_INITIAL_POSITION_ABSOLUTE: _GDNativeEnums.Window.WindowInitialPosition;
+  static readonly WINDOW_INITIAL_POSITION_ABSOLUTE: Window.WindowInitialPosition;
   /** Initial window position is the center of the primary screen. */
-  static readonly WINDOW_INITIAL_POSITION_CENTER_PRIMARY_SCREEN: _GDNativeEnums.Window.WindowInitialPosition;
+  static readonly WINDOW_INITIAL_POSITION_CENTER_PRIMARY_SCREEN: Window.WindowInitialPosition;
   /** Initial window position is the center of the main window screen. */
-  static readonly WINDOW_INITIAL_POSITION_CENTER_MAIN_WINDOW_SCREEN: _GDNativeEnums.Window.WindowInitialPosition;
+  static readonly WINDOW_INITIAL_POSITION_CENTER_MAIN_WINDOW_SCREEN: Window.WindowInitialPosition;
   /** Initial window position is the center of {@link current_screen} screen. */
-  static readonly WINDOW_INITIAL_POSITION_CENTER_OTHER_SCREEN: _GDNativeEnums.Window.WindowInitialPosition;
+  static readonly WINDOW_INITIAL_POSITION_CENTER_OTHER_SCREEN: Window.WindowInitialPosition;
   /** Initial window position is the center of the screen containing the mouse pointer. */
-  static readonly WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_MOUSE_FOCUS: _GDNativeEnums.Window.WindowInitialPosition;
+  static readonly WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_MOUSE_FOCUS: Window.WindowInitialPosition;
   /** Initial window position is the center of the screen containing the window with the keyboard focus. */
-  static readonly WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_KEYBOARD_FOCUS: _GDNativeEnums.Window.WindowInitialPosition;
+  static readonly WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_KEYBOARD_FOCUS: Window.WindowInitialPosition;
   static readonly Mode: typeof _GDNativeEnums.Window.Mode;
   static readonly Flags: typeof _GDNativeEnums.Window.Flags;
   static readonly ContentScaleMode: typeof _GDNativeEnums.Window.ContentScaleMode;

@@ -14,7 +14,7 @@ declare class AnimationNodeStateMachineTransition extends Resource {
   /**
    * Determines whether the transition should be disabled, enabled when using {@link AnimationNodeStateMachinePlayback.travel}, or traversed automatically if the {@link advance_condition} and {@link advance_expression} checks are `true` (if assigned).
    */
-  advance_mode: _GDNativeEnums.AnimationNodeStateMachineTransition.AdvanceMode;
+  advance_mode: AnimationNodeStateMachineTransition.AdvanceMode;
   /**
    * If `true`, breaks the loop at the end of the loop cycle for transition, even if the animation is looping.
    */
@@ -26,7 +26,7 @@ declare class AnimationNodeStateMachineTransition extends Resource {
   /** If `true`, the destination animation is played back from the beginning when switched. */
   reset: boolean;
   /** The transition type. */
-  switch_mode: _GDNativeEnums.AnimationNodeStateMachineTransition.SwitchMode;
+  switch_mode: AnimationNodeStateMachineTransition.SwitchMode;
   /**
    * Ease curve for better control over cross-fade between this state and the next. Should be a unit {@link Curve}.
    */
@@ -40,16 +40,16 @@ declare class AnimationNodeStateMachineTransition extends Resource {
   get_advance_condition(): string;
   set_advance_expression(value: string | NodePath): void;
   get_advance_expression(): string;
-  set_advance_mode(value: _GDNativeEnums.AnimationNodeStateMachineTransition.AdvanceMode): void;
-  get_advance_mode(): _GDNativeEnums.AnimationNodeStateMachineTransition.AdvanceMode;
+  set_advance_mode(value: AnimationNodeStateMachineTransition.AdvanceMode): void;
+  get_advance_mode(): AnimationNodeStateMachineTransition.AdvanceMode;
   set_break_loop_at_end(value: boolean): void;
   is_loop_broken_at_end(): boolean;
   set_priority(value: int): void;
   get_priority(): int;
   set_reset(value: boolean): void;
   is_reset(): boolean;
-  set_switch_mode(value: _GDNativeEnums.AnimationNodeStateMachineTransition.SwitchMode): void;
-  get_switch_mode(): _GDNativeEnums.AnimationNodeStateMachineTransition.SwitchMode;
+  set_switch_mode(value: AnimationNodeStateMachineTransition.SwitchMode): void;
+  get_switch_mode(): AnimationNodeStateMachineTransition.SwitchMode;
   set_xfade_curve(value: Curve | null): void;
   get_xfade_curve(): Curve | null;
   set_xfade_time(value: float): void;
@@ -62,24 +62,24 @@ declare class AnimationNodeStateMachineTransition extends Resource {
   /**
    * Switch to the next state immediately. The current state will end and blend into the beginning of the new one.
    */
-  static readonly SWITCH_MODE_IMMEDIATE: _GDNativeEnums.AnimationNodeStateMachineTransition.SwitchMode;
+  static readonly SWITCH_MODE_IMMEDIATE: AnimationNodeStateMachineTransition.SwitchMode;
   /**
    * Switch to the next state immediately, but will seek the new state to the playback position of the old state.
    */
-  static readonly SWITCH_MODE_SYNC: _GDNativeEnums.AnimationNodeStateMachineTransition.SwitchMode;
+  static readonly SWITCH_MODE_SYNC: AnimationNodeStateMachineTransition.SwitchMode;
   /**
    * Wait for the current state playback to end, then switch to the beginning of the next state animation.
    */
-  static readonly SWITCH_MODE_AT_END: _GDNativeEnums.AnimationNodeStateMachineTransition.SwitchMode;
+  static readonly SWITCH_MODE_AT_END: AnimationNodeStateMachineTransition.SwitchMode;
   // enum AdvanceMode
   /** Don't use this transition. */
-  static readonly ADVANCE_MODE_DISABLED: _GDNativeEnums.AnimationNodeStateMachineTransition.AdvanceMode;
+  static readonly ADVANCE_MODE_DISABLED: AnimationNodeStateMachineTransition.AdvanceMode;
   /** Only use this transition during {@link AnimationNodeStateMachinePlayback.travel}. */
-  static readonly ADVANCE_MODE_ENABLED: _GDNativeEnums.AnimationNodeStateMachineTransition.AdvanceMode;
+  static readonly ADVANCE_MODE_ENABLED: AnimationNodeStateMachineTransition.AdvanceMode;
   /**
    * Automatically use this transition if the {@link advance_condition} and {@link advance_expression} checks are `true` (if assigned).
    */
-  static readonly ADVANCE_MODE_AUTO: _GDNativeEnums.AnimationNodeStateMachineTransition.AdvanceMode;
+  static readonly ADVANCE_MODE_AUTO: AnimationNodeStateMachineTransition.AdvanceMode;
   static readonly SwitchMode: typeof _GDNativeEnums.AnimationNodeStateMachineTransition.SwitchMode;
   static readonly AdvanceMode: typeof _GDNativeEnums.AnimationNodeStateMachineTransition.AdvanceMode;
   static readonly [__native_enum_qualifiers]: Record<"SwitchMode" | "AdvanceMode" | "DeepDuplicateMode" | "ConnectFlags", true>;

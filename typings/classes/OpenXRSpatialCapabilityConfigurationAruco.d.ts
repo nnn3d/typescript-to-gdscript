@@ -7,9 +7,9 @@ declare class OpenXRSpatialCapabilityConfigurationAruco extends OpenXRSpatialCap
    * Dictionary to use to decode ArUco markers.
    * **Note:** Must be set before using this configuration to create a spatial context.
    */
-  aruco_dict: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
-  set_aruco_dict(value: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict): void;
-  get_aruco_dict(): _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  aruco_dict: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  set_aruco_dict(value: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict): void;
+  get_aruco_dict(): OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
 
   /**
    * Returns the components enabled by this configuration.
@@ -19,37 +19,37 @@ declare class OpenXRSpatialCapabilityConfigurationAruco extends OpenXRSpatialCap
 
   // enum ArucoDict
   /** 4 by 4 pixel ArUco marker dictionary with 50 IDs. */
-  static readonly ARUCO_DICT_4X4_50: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_4X4_50: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 4 by 4 pixel ArUco marker dictionary with 100 IDs. */
-  static readonly ARUCO_DICT_4X4_100: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_4X4_100: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 4 by 4 pixel ArUco marker dictionary with 250 IDs. */
-  static readonly ARUCO_DICT_4X4_250: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_4X4_250: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 4 by 4 pixel ArUco marker dictionary with 1000 IDs. */
-  static readonly ARUCO_DICT_4X4_1000: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_4X4_1000: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 5 by 5 pixel ArUco marker dictionary with 50 IDs. */
-  static readonly ARUCO_DICT_5X5_50: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_5X5_50: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 5 by 5 pixel ArUco marker dictionary with 100 IDs. */
-  static readonly ARUCO_DICT_5X5_100: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_5X5_100: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 5 by 5 pixel ArUco marker dictionary with 250 IDs. */
-  static readonly ARUCO_DICT_5X5_250: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_5X5_250: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 5 by 5 pixel ArUco marker dictionary with 1000 IDs. */
-  static readonly ARUCO_DICT_5X5_1000: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_5X5_1000: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 6 by 6 pixel ArUco marker dictionary with 50 IDs. */
-  static readonly ARUCO_DICT_6X6_50: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_6X6_50: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 6 by 6 pixel ArUco marker dictionary with 100 IDs. */
-  static readonly ARUCO_DICT_6X6_100: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_6X6_100: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 6 by 6 pixel ArUco marker dictionary with 250 IDs. */
-  static readonly ARUCO_DICT_6X6_250: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_6X6_250: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 6 by 6 pixel ArUco marker dictionary with 1000 IDs. */
-  static readonly ARUCO_DICT_6X6_1000: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_6X6_1000: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 7 by 7 pixel ArUco marker dictionary with 50 IDs. */
-  static readonly ARUCO_DICT_7X7_50: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_7X7_50: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 7 by 7 pixel ArUco marker dictionary with 100 IDs. */
-  static readonly ARUCO_DICT_7X7_100: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_7X7_100: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 7 by 7 pixel ArUco marker dictionary with 250 IDs. */
-  static readonly ARUCO_DICT_7X7_250: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_7X7_250: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   /** 7 by 7 pixel ArUco marker dictionary with 1000 IDs. */
-  static readonly ARUCO_DICT_7X7_1000: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
+  static readonly ARUCO_DICT_7X7_1000: OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   static readonly ArucoDict: typeof _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAruco.ArucoDict;
   static readonly [__native_enum_qualifiers]: Record<"ArucoDict" | "ConnectFlags", true>;
 }

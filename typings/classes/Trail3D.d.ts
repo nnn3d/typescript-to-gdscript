@@ -23,26 +23,26 @@ declare class Trail3D extends LineBase3D {
   /** The lifetime of the trail when {@link limit_mode} is {@link LIMIT_MODE_LIFETIME}. */
   lifetime: float;
   /** Whether to limit the trail by lifetime or length. */
-  limit_mode: _GDNativeEnums.Trail3D.LimitMode;
+  limit_mode: Trail3D.LimitMode;
   /**
    * The material to assign to the trail mesh when {@link material_mode} is {@link LineBase3D.MATERIAL_MODE_CUSTOM}.
    * **Tip:** To preserve billboarding, use the following shader as a base:
    */
   material: ShaderMaterial | null;
   /** The material mode for the trail. */
-  material_mode: _GDNativeEnums.LineBase3D.MaterialMode;
+  material_mode: LineBase3D.MaterialMode;
   /** The maximum length of the trail when {@link limit_mode} is {@link LIMIT_MODE_MAX_LENGTH}. */
   max_length: float;
   /**
    * Alignment of the trail. Possible options are {@link LineBase3D.MESH_ALIGNMENT_LOCAL} for a 3D line, and {@link LineBase3D.MESH_ALIGNMENT_BILLBOARD} for a billboarded line.
    */
-  mesh_alignment: _GDNativeEnums.LineBase3D.MeshAlignment;
+  mesh_alignment: LineBase3D.MeshAlignment;
   /** Minimum required distance before adding a new section. */
   min_section_length: float;
   /** If `true`, pins the UVs to their positions in space. */
   pin_uv: boolean;
   /** How to tile the UVs across the length of the trail. */
-  tiling_mode: _GDNativeEnums.LineBase3D.TilingMode;
+  tiling_mode: LineBase3D.TilingMode;
   /** UV multiplier across the length of the trail. */
   tiling_multiplier: float;
   /** Width of the trail. */
@@ -57,22 +57,22 @@ declare class Trail3D extends LineBase3D {
   is_emitting(): boolean;
   set_lifetime(value: float): void;
   get_lifetime(): float;
-  set_limit_mode(value: _GDNativeEnums.Trail3D.LimitMode): void;
-  get_limit_mode(): _GDNativeEnums.Trail3D.LimitMode;
+  set_limit_mode(value: Trail3D.LimitMode): void;
+  get_limit_mode(): Trail3D.LimitMode;
   set_material(value: ShaderMaterial | null): void;
   get_material(): ShaderMaterial | null;
-  set_material_mode(value: _GDNativeEnums.LineBase3D.MaterialMode): void;
-  get_material_mode(): _GDNativeEnums.LineBase3D.MaterialMode;
+  set_material_mode(value: LineBase3D.MaterialMode): void;
+  get_material_mode(): LineBase3D.MaterialMode;
   set_max_length(value: float): void;
   get_max_length(): float;
-  set_mesh_alignment(value: _GDNativeEnums.LineBase3D.MeshAlignment): void;
-  get_mesh_alignment(): _GDNativeEnums.LineBase3D.MeshAlignment;
+  set_mesh_alignment(value: LineBase3D.MeshAlignment): void;
+  get_mesh_alignment(): LineBase3D.MeshAlignment;
   set_min_section_length(value: float): void;
   get_min_section_length(): float;
   set_pin_uv(value: boolean): void;
   get_pin_uv(): boolean;
-  set_tiling_mode(value: _GDNativeEnums.LineBase3D.TilingMode): void;
-  get_tiling_mode(): _GDNativeEnums.LineBase3D.TilingMode;
+  set_tiling_mode(value: LineBase3D.TilingMode): void;
+  get_tiling_mode(): LineBase3D.TilingMode;
   set_tiling_multiplier(value: float): void;
   get_tiling_multiplier(): float;
   set_width(value: float): void;
@@ -87,11 +87,11 @@ declare class Trail3D extends LineBase3D {
 
   // enum LimitMode
   /** Limit the trail length in time. */
-  static readonly LIMIT_MODE_LIFETIME: _GDNativeEnums.Trail3D.LimitMode;
+  static readonly LIMIT_MODE_LIFETIME: Trail3D.LimitMode;
   /** Limit the trail length in size. */
-  static readonly LIMIT_MODE_MAX_LENGTH: _GDNativeEnums.Trail3D.LimitMode;
+  static readonly LIMIT_MODE_MAX_LENGTH: Trail3D.LimitMode;
   /** Represents the size of the {@link LimitMode} enum. */
-  static readonly LIMIT_MODE_MAX: _GDNativeEnums.Trail3D.LimitMode;
+  static readonly LIMIT_MODE_MAX: Trail3D.LimitMode;
   static readonly LimitMode: typeof _GDNativeEnums.Trail3D.LimitMode;
   static readonly [__native_enum_qualifiers]: Record<"LimitMode" | "MeshAlignment" | "TilingMode" | "MaterialMode" | "ShadowCastingSetting" | "GIMode" | "LightmapScale" | "VisibilityRangeFadeMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

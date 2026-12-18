@@ -7,9 +7,9 @@ declare class OpenXRSpatialCapabilityConfigurationAprilTag extends OpenXRSpatial
    * Dictionary to use to decode April tags.
    * **Note:** Must be set before using this configuration to create a spatial context.
    */
-  april_dict: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
-  set_april_dict(value: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict): void;
-  get_april_dict(): _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
+  april_dict: OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
+  set_april_dict(value: OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict): void;
+  get_april_dict(): OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
 
   /**
    * Returns the components enabled by this configuration.
@@ -19,13 +19,13 @@ declare class OpenXRSpatialCapabilityConfigurationAprilTag extends OpenXRSpatial
 
   // enum AprilTagDict
   /** 4 by 4 bits, minimum Hamming distance between any two codes = 5, 30 codes. */
-  static readonly APRIL_TAG_DICT_16H5: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
+  static readonly APRIL_TAG_DICT_16H5: OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
   /** 5 by 5 bits, minimum Hamming distance between any two codes = 9, 35 codes. */
-  static readonly APRIL_TAG_DICT_25H9: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
+  static readonly APRIL_TAG_DICT_25H9: OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
   /** 6 by 6 bits, minimum Hamming distance between any two codes = 10, 2320 codes. */
-  static readonly APRIL_TAG_DICT_36H10: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
+  static readonly APRIL_TAG_DICT_36H10: OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
   /** 6 by 6 bits, minimum Hamming distance between any two codes = 11, 587 codes. */
-  static readonly APRIL_TAG_DICT_36H11: _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
+  static readonly APRIL_TAG_DICT_36H11: OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
   static readonly AprilTagDict: typeof _GDNativeEnums.OpenXRSpatialCapabilityConfigurationAprilTag.AprilTagDict;
   static readonly [__native_enum_qualifiers]: Record<"AprilTagDict" | "ConnectFlags", true>;
 }

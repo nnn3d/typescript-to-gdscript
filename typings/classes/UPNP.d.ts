@@ -62,73 +62,73 @@ declare class UPNP extends RefCounted {
 
   // enum UPNPResult
   /** UPNP command or discovery was successful. */
-  static readonly UPNP_RESULT_SUCCESS: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_SUCCESS: UPNP.UPNPResult;
   /**
    * Not authorized to use the command on the {@link UPNPDevice}. May be returned when the user disabled UPNP on their router.
    */
-  static readonly UPNP_RESULT_NOT_AUTHORIZED: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_NOT_AUTHORIZED: UPNP.UPNPResult;
   /** No port mapping was found for the given port, protocol combination on the given {@link UPNPDevice}. */
-  static readonly UPNP_RESULT_PORT_MAPPING_NOT_FOUND: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_PORT_MAPPING_NOT_FOUND: UPNP.UPNPResult;
   /** Inconsistent parameters. */
-  static readonly UPNP_RESULT_INCONSISTENT_PARAMETERS: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_INCONSISTENT_PARAMETERS: UPNP.UPNPResult;
   /**
    * No such entry in array. May be returned if a given port, protocol combination is not found on a {@link UPNPDevice}.
    */
-  static readonly UPNP_RESULT_NO_SUCH_ENTRY_IN_ARRAY: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_NO_SUCH_ENTRY_IN_ARRAY: UPNP.UPNPResult;
   /** The action failed. */
-  static readonly UPNP_RESULT_ACTION_FAILED: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_ACTION_FAILED: UPNP.UPNPResult;
   /** The {@link UPNPDevice} does not allow wildcard values for the source IP address. */
-  static readonly UPNP_RESULT_SRC_IP_WILDCARD_NOT_PERMITTED: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_SRC_IP_WILDCARD_NOT_PERMITTED: UPNP.UPNPResult;
   /** The {@link UPNPDevice} does not allow wildcard values for the external port. */
-  static readonly UPNP_RESULT_EXT_PORT_WILDCARD_NOT_PERMITTED: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_EXT_PORT_WILDCARD_NOT_PERMITTED: UPNP.UPNPResult;
   /** The {@link UPNPDevice} does not allow wildcard values for the internal port. */
-  static readonly UPNP_RESULT_INT_PORT_WILDCARD_NOT_PERMITTED: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_INT_PORT_WILDCARD_NOT_PERMITTED: UPNP.UPNPResult;
   /** The remote host value must be a wildcard. */
-  static readonly UPNP_RESULT_REMOTE_HOST_MUST_BE_WILDCARD: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_REMOTE_HOST_MUST_BE_WILDCARD: UPNP.UPNPResult;
   /** The external port value must be a wildcard. */
-  static readonly UPNP_RESULT_EXT_PORT_MUST_BE_WILDCARD: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_EXT_PORT_MUST_BE_WILDCARD: UPNP.UPNPResult;
   /** No port maps are available. May also be returned if port mapping functionality is not available. */
-  static readonly UPNP_RESULT_NO_PORT_MAPS_AVAILABLE: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_NO_PORT_MAPS_AVAILABLE: UPNP.UPNPResult;
   /**
    * Conflict with other mechanism. May be returned instead of {@link UPNP_RESULT_CONFLICT_WITH_OTHER_MAPPING} if a port mapping conflicts with an existing one.
    */
-  static readonly UPNP_RESULT_CONFLICT_WITH_OTHER_MECHANISM: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_CONFLICT_WITH_OTHER_MECHANISM: UPNP.UPNPResult;
   /** Conflict with an existing port mapping. */
-  static readonly UPNP_RESULT_CONFLICT_WITH_OTHER_MAPPING: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_CONFLICT_WITH_OTHER_MAPPING: UPNP.UPNPResult;
   /** External and internal port values must be the same. */
-  static readonly UPNP_RESULT_SAME_PORT_VALUES_REQUIRED: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_SAME_PORT_VALUES_REQUIRED: UPNP.UPNPResult;
   /** Only permanent leases are supported. Do not use the `duration` parameter when adding port mappings. */
-  static readonly UPNP_RESULT_ONLY_PERMANENT_LEASE_SUPPORTED: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_ONLY_PERMANENT_LEASE_SUPPORTED: UPNP.UPNPResult;
   /** Invalid gateway. */
-  static readonly UPNP_RESULT_INVALID_GATEWAY: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_INVALID_GATEWAY: UPNP.UPNPResult;
   /** Invalid port. */
-  static readonly UPNP_RESULT_INVALID_PORT: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_INVALID_PORT: UPNP.UPNPResult;
   /** Invalid protocol. */
-  static readonly UPNP_RESULT_INVALID_PROTOCOL: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_INVALID_PROTOCOL: UPNP.UPNPResult;
   /** Invalid duration. */
-  static readonly UPNP_RESULT_INVALID_DURATION: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_INVALID_DURATION: UPNP.UPNPResult;
   /** Invalid arguments. */
-  static readonly UPNP_RESULT_INVALID_ARGS: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_INVALID_ARGS: UPNP.UPNPResult;
   /** Invalid response. */
-  static readonly UPNP_RESULT_INVALID_RESPONSE: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_INVALID_RESPONSE: UPNP.UPNPResult;
   /** Invalid parameter. */
-  static readonly UPNP_RESULT_INVALID_PARAM: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_INVALID_PARAM: UPNP.UPNPResult;
   /** HTTP error. */
-  static readonly UPNP_RESULT_HTTP_ERROR: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_HTTP_ERROR: UPNP.UPNPResult;
   /** Socket error. */
-  static readonly UPNP_RESULT_SOCKET_ERROR: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_SOCKET_ERROR: UPNP.UPNPResult;
   /** Error allocating memory. */
-  static readonly UPNP_RESULT_MEM_ALLOC_ERROR: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_MEM_ALLOC_ERROR: UPNP.UPNPResult;
   /**
    * No gateway available. You may need to call {@link discover} first, or discovery didn't detect any valid IGDs (InternetGatewayDevices).
    */
-  static readonly UPNP_RESULT_NO_GATEWAY: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_NO_GATEWAY: UPNP.UPNPResult;
   /**
    * No devices available. You may need to call {@link discover} first, or discovery didn't detect any valid {@link UPNPDevice}s.
    */
-  static readonly UPNP_RESULT_NO_DEVICES: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_NO_DEVICES: UPNP.UPNPResult;
   /** Unknown error. */
-  static readonly UPNP_RESULT_UNKNOWN_ERROR: _GDNativeEnums.UPNP.UPNPResult;
+  static readonly UPNP_RESULT_UNKNOWN_ERROR: UPNP.UPNPResult;
   static readonly UPNPResult: typeof _GDNativeEnums.UPNP.UPNPResult;
   static readonly [__native_enum_qualifiers]: Record<"UPNPResult" | "ConnectFlags", true>;
 }

@@ -4,21 +4,21 @@
 /** Contains functions to modify texture coordinates (`uv`) to be used within the visual shader graph. */
 declare class VisualShaderNodeUVFunc extends VisualShaderNode {
   /** A function to be applied to the texture coordinates. */
-  function: _GDNativeEnums.VisualShaderNodeUVFunc.Function;
-  set_function(value: _GDNativeEnums.VisualShaderNodeUVFunc.Function): void;
-  get_function(): _GDNativeEnums.VisualShaderNodeUVFunc.Function;
+  function: VisualShaderNodeUVFunc.Function;
+  set_function(value: VisualShaderNodeUVFunc.Function): void;
+  get_function(): VisualShaderNodeUVFunc.Function;
 
   // enum Function
   /**
    * Translates `uv` by using `scale` and `offset` values using the following formula: `uv = uv + offset * scale`. `uv` port is connected to `UV` built-in by default.
    */
-  static readonly FUNC_PANNING: _GDNativeEnums.VisualShaderNodeUVFunc.Function;
+  static readonly FUNC_PANNING: VisualShaderNodeUVFunc.Function;
   /**
    * Scales `uv` by using `scale` and `pivot` values using the following formula: `uv = (uv - pivot) * scale + pivot`. `uv` port is connected to `UV` built-in by default.
    */
-  static readonly FUNC_SCALING: _GDNativeEnums.VisualShaderNodeUVFunc.Function;
+  static readonly FUNC_SCALING: VisualShaderNodeUVFunc.Function;
   /** Represents the size of the {@link Function} enum. */
-  static readonly FUNC_MAX: _GDNativeEnums.VisualShaderNodeUVFunc.Function;
+  static readonly FUNC_MAX: VisualShaderNodeUVFunc.Function;
   static readonly Function: typeof _GDNativeEnums.VisualShaderNodeUVFunc.Function;
   static readonly [__native_enum_qualifiers]: Record<"Function" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

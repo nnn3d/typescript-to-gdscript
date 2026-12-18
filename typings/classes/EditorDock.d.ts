@@ -20,7 +20,7 @@ declare class EditorDock extends MarginContainer {
    * The default dock slot used when adding the dock with {@link EditorPlugin.add_dock}.
    * After the dock is added, it can be moved to a different slot and the editor will automatically remember its position between sessions. If you remove and re-add the dock, it will be reset to default.
    */
-  default_slot: _GDNativeEnums.EditorDock.DockSlot;
+  default_slot: EditorDock.DockSlot;
   /** The icon for the dock, as a texture. If specified, it will override {@link icon_name}. */
   dock_icon: Texture2D | null;
   /** The shortcut used to open the dock. */
@@ -57,8 +57,8 @@ declare class EditorDock extends MarginContainer {
   get_available_layouts(): int;
   set_closable(value: boolean): void;
   is_closable(): boolean;
-  set_default_slot(value: _GDNativeEnums.EditorDock.DockSlot): void;
-  get_default_slot(): _GDNativeEnums.EditorDock.DockSlot;
+  set_default_slot(value: EditorDock.DockSlot): void;
+  get_default_slot(): EditorDock.DockSlot;
   set_dock_icon(value: Texture2D | null): void;
   get_dock_icon(): Texture2D | null;
   set_dock_shortcut(value: Shortcut | null): void;
@@ -126,33 +126,33 @@ declare class EditorDock extends MarginContainer {
   static readonly DOCK_LAYOUT_ALL: int;
   // enum DockSlot
   /** The dock is closed. */
-  static readonly DOCK_SLOT_NONE: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_NONE: EditorDock.DockSlot;
   /** Dock slot, left side, upper-left (empty in default layout). */
-  static readonly DOCK_SLOT_LEFT_UL: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_LEFT_UL: EditorDock.DockSlot;
   /** Dock slot, left side, bottom-left (empty in default layout). */
-  static readonly DOCK_SLOT_LEFT_BL: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_LEFT_BL: EditorDock.DockSlot;
   /** Dock slot, left side, upper-right (in default layout includes Scene and Import docks). */
-  static readonly DOCK_SLOT_LEFT_UR: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_LEFT_UR: EditorDock.DockSlot;
   /** Dock slot, left side, bottom-right (in default layout includes FileSystem and History docks). */
-  static readonly DOCK_SLOT_LEFT_BR: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_LEFT_BR: EditorDock.DockSlot;
   /** Dock slot, right side, upper-left (in default layout includes Inspector, Signal, and Group docks). */
-  static readonly DOCK_SLOT_RIGHT_UL: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_RIGHT_UL: EditorDock.DockSlot;
   /** Dock slot, right side, bottom-left (empty in default layout). */
-  static readonly DOCK_SLOT_RIGHT_BL: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_RIGHT_BL: EditorDock.DockSlot;
   /** Dock slot, right side, upper-right (empty in default layout). */
-  static readonly DOCK_SLOT_RIGHT_UR: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_RIGHT_UR: EditorDock.DockSlot;
   /** Dock slot, right side, bottom-right (empty in default layout). */
-  static readonly DOCK_SLOT_RIGHT_BR: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_RIGHT_BR: EditorDock.DockSlot;
   /** Bottom panel. */
-  static readonly DOCK_SLOT_BOTTOM: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_BOTTOM: EditorDock.DockSlot;
   /** Dock slot at the bottom, below bottom panel, on the left side. */
-  static readonly DOCK_SLOT_BOTTOM_L: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_BOTTOM_L: EditorDock.DockSlot;
   /** Dock slot at the bottom, below bottom panel, on the right side. */
-  static readonly DOCK_SLOT_BOTTOM_R: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_BOTTOM_R: EditorDock.DockSlot;
   /** The editor's main screen. */
-  static readonly DOCK_SLOT_MAIN_SCREEN: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_MAIN_SCREEN: EditorDock.DockSlot;
   /** Represents the size of the {@link DockSlot} enum. */
-  static readonly DOCK_SLOT_MAX: _GDNativeEnums.EditorDock.DockSlot;
+  static readonly DOCK_SLOT_MAX: EditorDock.DockSlot;
   static readonly DockLayout: typeof _GDNativeEnums.EditorDock.DockLayout;
   static readonly DockSlot: typeof _GDNativeEnums.EditorDock.DockSlot;
   static readonly [__native_enum_qualifiers]: Record<"DockLayout" | "DockSlot" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

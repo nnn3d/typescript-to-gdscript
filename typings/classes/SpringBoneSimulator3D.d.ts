@@ -41,7 +41,7 @@ declare class SpringBoneSimulator3D extends SkeletonModifier3D {
   /** Returns the center bone name of the bone chain. */
   get_center_bone_name(index: int): string;
   /** Returns what the center originates from in the bone chain. */
-  get_center_from(index: int): _GDNativeEnums.SpringBoneSimulator3D.CenterFrom;
+  get_center_from(index: int): SpringBoneSimulator3D.CenterFrom;
   /** Returns the center node path of the bone chain. */
   get_center_node(index: int): NodePath;
   /**
@@ -61,7 +61,7 @@ declare class SpringBoneSimulator3D extends SkeletonModifier3D {
   /**
    * Returns the tail direction of the end bone of the bone chain when {@link is_end_bone_extended} is `true`.
    */
-  get_end_bone_direction(index: int): _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  get_end_bone_direction(index: int): SkeletonModifier3D.BoneDirection;
   /** Returns the end bone tail length of the bone chain when {@link is_end_bone_extended} is `true`. */
   get_end_bone_length(index: int): float;
   /** Returns the end bone name of the bone chain. */
@@ -95,7 +95,7 @@ declare class SpringBoneSimulator3D extends SkeletonModifier3D {
   /** Returns the radius at `joint` in the bone chain's joint list. */
   get_joint_radius(index: int, joint: int): float;
   /** Returns the rotation axis at `joint` in the bone chain's joint list. */
-  get_joint_rotation_axis(index: int, joint: int): _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  get_joint_rotation_axis(index: int, joint: int): SkeletonModifier3D.RotationAxis;
   /**
    * Returns the rotation axis vector for the specified joint in the bone chain. This vector represents the axis around which the joint can rotate. It is determined based on the rotation axis set for the joint.
    * If {@link get_joint_rotation_axis} is {@link SkeletonModifier3D.ROTATION_AXIS_ALL}, this method returns `Vector3(0, 0, 0)`.
@@ -112,7 +112,7 @@ declare class SpringBoneSimulator3D extends SkeletonModifier3D {
   /** Returns the root bone name of the bone chain. */
   get_root_bone_name(index: int): string;
   /** Returns the rotation axis of the bone chain. */
-  get_rotation_axis(index: int): _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  get_rotation_axis(index: int): SkeletonModifier3D.RotationAxis;
   /**
    * Returns the rotation axis vector of the bone chain. This vector represents the axis around which the bone chain can rotate. It is determined based on the rotation axis set for the bone chain.
    * If {@link get_rotation_axis} is {@link SkeletonModifier3D.ROTATION_AXIS_ALL}, this method returns `Vector3(0, 0, 0)`.
@@ -141,7 +141,7 @@ declare class SpringBoneSimulator3D extends SkeletonModifier3D {
    * For example, if the parent {@link Skeleton3D} is used as the center, the bones are considered to have not moved if the {@link Skeleton3D} moves in the world.
    * In this case, only a change in the bone pose is considered to be a bone movement.
    */
-  set_center_from(index: int, center_from: _GDNativeEnums.SpringBoneSimulator3D.CenterFrom): void;
+  set_center_from(index: int, center_from: SpringBoneSimulator3D.CenterFrom): void;
   /** Sets the center node path of the bone chain. */
   set_center_node(index: int, node_path: NodePath | string): void;
   /**
@@ -167,7 +167,7 @@ declare class SpringBoneSimulator3D extends SkeletonModifier3D {
   /** Sets the end bone index of the bone chain. */
   set_end_bone(index: int, bone: int): void;
   /** Sets the end bone tail direction of the bone chain when {@link is_end_bone_extended} is `true`. */
-  set_end_bone_direction(index: int, bone_direction: _GDNativeEnums.SkeletonModifier3D.BoneDirection): void;
+  set_end_bone_direction(index: int, bone_direction: SkeletonModifier3D.BoneDirection): void;
   /** Sets the end bone tail length of the bone chain when {@link is_end_bone_extended} is `true`. */
   set_end_bone_length(index: int, length: float): void;
   /**
@@ -225,7 +225,7 @@ declare class SpringBoneSimulator3D extends SkeletonModifier3D {
    * In here, the reference pose is the bone pose immediately before the simulation.
    * **Note:** The rotation axis and the forward vector shouldn't be colinear to avoid unintended rotation since {@link SpringBoneSimulator3D} does not factor in twisting forces.
    */
-  set_joint_rotation_axis(index: int, joint: int, axis: _GDNativeEnums.SkeletonModifier3D.RotationAxis): void;
+  set_joint_rotation_axis(index: int, joint: int, axis: SkeletonModifier3D.RotationAxis): void;
   /**
    * Sets the rotation axis vector for the specified joint in the bone chain.
    * This vector is normalized by an internal process and represents the axis around which the bone chain can rotate.
@@ -253,7 +253,7 @@ declare class SpringBoneSimulator3D extends SkeletonModifier3D {
    * In here, the reference pose is the bone pose immediately before the simulation.
    * **Note:** The rotation axis vector and the forward vector shouldn't be colinear to avoid unintended rotation since {@link SpringBoneSimulator3D} does not factor in twisting forces.
    */
-  set_rotation_axis(index: int, axis: _GDNativeEnums.SkeletonModifier3D.RotationAxis): void;
+  set_rotation_axis(index: int, axis: SkeletonModifier3D.RotationAxis): void;
   /**
    * Sets the rotation axis vector of the bone chain. The value is cached in each joint setting in the joint list.
    * This vector is normalized by an internal process and represents the axis around which the bone chain can rotate.
@@ -271,17 +271,17 @@ declare class SpringBoneSimulator3D extends SkeletonModifier3D {
 
   // enum CenterFrom
   /** The world origin is defined as center. */
-  static readonly CENTER_FROM_WORLD_ORIGIN: _GDNativeEnums.SpringBoneSimulator3D.CenterFrom;
+  static readonly CENTER_FROM_WORLD_ORIGIN: SpringBoneSimulator3D.CenterFrom;
   /**
    * The {@link Node3D} specified by {@link set_center_node} is defined as center.
    * If {@link Node3D} is not found, the parent {@link Skeleton3D} is treated as center.
    */
-  static readonly CENTER_FROM_NODE: _GDNativeEnums.SpringBoneSimulator3D.CenterFrom;
+  static readonly CENTER_FROM_NODE: SpringBoneSimulator3D.CenterFrom;
   /**
    * The bone pose origin of the parent {@link Skeleton3D} specified by {@link set_center_bone} is defined as center.
    * If {@link Node3D} is not found, the parent {@link Skeleton3D} is treated as center.
    */
-  static readonly CENTER_FROM_BONE: _GDNativeEnums.SpringBoneSimulator3D.CenterFrom;
+  static readonly CENTER_FROM_BONE: SpringBoneSimulator3D.CenterFrom;
   static readonly CenterFrom: typeof _GDNativeEnums.SpringBoneSimulator3D.CenterFrom;
   static readonly [__native_enum_qualifiers]: Record<"CenterFrom" | "BoneAxis" | "BoneDirection" | "SecondaryDirection" | "RotationAxis" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

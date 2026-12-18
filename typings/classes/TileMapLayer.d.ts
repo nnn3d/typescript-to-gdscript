@@ -8,7 +8,7 @@ declare class TileMapLayer extends Node2D {
   /**
    * Show or hide the {@link TileMapLayer}'s collision shapes. If set to {@link DEBUG_VISIBILITY_MODE_DEFAULT}, this depends on the show collision debug settings.
    */
-  collision_visibility_mode: _GDNativeEnums.TileMapLayer.DebugVisibilityMode;
+  collision_visibility_mode: TileMapLayer.DebugVisibilityMode;
   /**
    * If `false`, disables this {@link TileMapLayer} completely (rendering, collision, navigation, scene tiles, etc.)
    */
@@ -18,7 +18,7 @@ declare class TileMapLayer extends Node2D {
   /**
    * Show or hide the {@link TileMapLayer}'s navigation meshes. If set to {@link DEBUG_VISIBILITY_MODE_DEFAULT}, this depends on the show navigation debug settings.
    */
-  navigation_visibility_mode: _GDNativeEnums.TileMapLayer.DebugVisibilityMode;
+  navigation_visibility_mode: TileMapLayer.DebugVisibilityMode;
   /** Enable or disable light occlusion. */
   occlusion_enabled: boolean;
   /**
@@ -53,14 +53,14 @@ declare class TileMapLayer extends Node2D {
   y_sort_origin: int;
   set_collision_enabled(value: boolean): void;
   is_collision_enabled(): boolean;
-  set_collision_visibility_mode(value: _GDNativeEnums.TileMapLayer.DebugVisibilityMode): void;
-  get_collision_visibility_mode(): _GDNativeEnums.TileMapLayer.DebugVisibilityMode;
+  set_collision_visibility_mode(value: TileMapLayer.DebugVisibilityMode): void;
+  get_collision_visibility_mode(): TileMapLayer.DebugVisibilityMode;
   set_enabled(value: boolean): void;
   is_enabled(): boolean;
   set_navigation_enabled(value: boolean): void;
   is_navigation_enabled(): boolean;
-  set_navigation_visibility_mode(value: _GDNativeEnums.TileMapLayer.DebugVisibilityMode): void;
-  get_navigation_visibility_mode(): _GDNativeEnums.TileMapLayer.DebugVisibilityMode;
+  set_navigation_visibility_mode(value: TileMapLayer.DebugVisibilityMode): void;
+  get_navigation_visibility_mode(): TileMapLayer.DebugVisibilityMode;
   set_occlusion_enabled(value: boolean): void;
   is_occlusion_enabled(): boolean;
   set_physics_quadrant_size(value: int): void;
@@ -135,7 +135,7 @@ declare class TileMapLayer extends Node2D {
   /**
    * Returns the neighboring cell to the one at coordinates `coords`, identified by the `neighbor` direction. This method takes into account the different layouts a TileMap can take.
    */
-  get_neighbor_cell(coords: Vector2i | Vector2, neighbor: _GDNativeEnums.TileSet.CellNeighbor): Vector2i;
+  get_neighbor_cell(coords: Vector2i | Vector2, neighbor: TileSet.CellNeighbor): Vector2i;
   /**
    * Creates and returns a new {@link TileMapPattern} from the given array of cells. See also {@link set_pattern}.
    */
@@ -236,11 +236,11 @@ declare class TileMapLayer extends Node2D {
   /**
    * Hide the collisions or navigation debug shapes in the editor, and use the debug settings to determine their visibility in game (i.e. {@link SceneTree.debug_collisions_hint} or {@link SceneTree.debug_navigation_hint}).
    */
-  static readonly DEBUG_VISIBILITY_MODE_DEFAULT: _GDNativeEnums.TileMapLayer.DebugVisibilityMode;
+  static readonly DEBUG_VISIBILITY_MODE_DEFAULT: TileMapLayer.DebugVisibilityMode;
   /** Always hide the collisions or navigation debug shapes. */
-  static readonly DEBUG_VISIBILITY_MODE_FORCE_HIDE: _GDNativeEnums.TileMapLayer.DebugVisibilityMode;
+  static readonly DEBUG_VISIBILITY_MODE_FORCE_HIDE: TileMapLayer.DebugVisibilityMode;
   /** Always show the collisions or navigation debug shapes. */
-  static readonly DEBUG_VISIBILITY_MODE_FORCE_SHOW: _GDNativeEnums.TileMapLayer.DebugVisibilityMode;
+  static readonly DEBUG_VISIBILITY_MODE_FORCE_SHOW: TileMapLayer.DebugVisibilityMode;
   static readonly DebugVisibilityMode: typeof _GDNativeEnums.TileMapLayer.DebugVisibilityMode;
   static readonly [__native_enum_qualifiers]: Record<"DebugVisibilityMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

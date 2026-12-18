@@ -4,27 +4,27 @@
 /** Calculates a SmoothStep function within the visual shader graph. */
 declare class VisualShaderNodeSmoothStep extends VisualShaderNode {
   /** A type of operands and returned value. */
-  op_type: _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
-  set_op_type(value: _GDNativeEnums.VisualShaderNodeSmoothStep.OpType): void;
-  get_op_type(): _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
+  op_type: VisualShaderNodeSmoothStep.OpType;
+  set_op_type(value: VisualShaderNodeSmoothStep.OpType): void;
+  get_op_type(): VisualShaderNodeSmoothStep.OpType;
 
   // enum OpType
   /** A floating-point scalar type. */
-  static readonly OP_TYPE_SCALAR: _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
+  static readonly OP_TYPE_SCALAR: VisualShaderNodeSmoothStep.OpType;
   /** A 2D vector type. */
-  static readonly OP_TYPE_VECTOR_2D: _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
+  static readonly OP_TYPE_VECTOR_2D: VisualShaderNodeSmoothStep.OpType;
   /** The `x` port uses a 2D vector type. The first two ports use a floating-point scalar type. */
-  static readonly OP_TYPE_VECTOR_2D_SCALAR: _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
+  static readonly OP_TYPE_VECTOR_2D_SCALAR: VisualShaderNodeSmoothStep.OpType;
   /** A 3D vector type. */
-  static readonly OP_TYPE_VECTOR_3D: _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
+  static readonly OP_TYPE_VECTOR_3D: VisualShaderNodeSmoothStep.OpType;
   /** The `x` port uses a 3D vector type. The first two ports use a floating-point scalar type. */
-  static readonly OP_TYPE_VECTOR_3D_SCALAR: _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
+  static readonly OP_TYPE_VECTOR_3D_SCALAR: VisualShaderNodeSmoothStep.OpType;
   /** A 4D vector type. */
-  static readonly OP_TYPE_VECTOR_4D: _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
+  static readonly OP_TYPE_VECTOR_4D: VisualShaderNodeSmoothStep.OpType;
   /** The `a` and `b` ports use a 4D vector type. The `weight` port uses a scalar type. */
-  static readonly OP_TYPE_VECTOR_4D_SCALAR: _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
+  static readonly OP_TYPE_VECTOR_4D_SCALAR: VisualShaderNodeSmoothStep.OpType;
   /** Represents the size of the {@link OpType} enum. */
-  static readonly OP_TYPE_MAX: _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
+  static readonly OP_TYPE_MAX: VisualShaderNodeSmoothStep.OpType;
   static readonly OpType: typeof _GDNativeEnums.VisualShaderNodeSmoothStep.OpType;
   static readonly [__native_enum_qualifiers]: Record<"OpType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

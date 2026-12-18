@@ -98,25 +98,25 @@ declare class Decal extends VisualInstance3D {
    * For example, instead of `albedo_tex = $Decal.get_texture(Decal.TEXTURE_ALBEDO)`, use `albedo_tex = $Decal.texture_albedo`.
    * One case where this is better than accessing the texture directly is when you want to copy one Decal's textures to another. For example:
    */
-  get_texture(type_: _GDNativeEnums.Decal.DecalTexture): Texture2D | null;
+  get_texture(type_: Decal.DecalTexture): Texture2D | null;
   /**
    * Sets the {@link Texture2D} associated with the specified {@link DecalTexture}. This is a convenience method, in most cases you should access the texture directly.
    * For example, instead of `$Decal.set_texture(Decal.TEXTURE_ALBEDO, albedo_tex)`, use `$Decal.texture_albedo = albedo_tex`.
    * One case where this is better than accessing the texture directly is when you want to copy one Decal's textures to another. For example:
    */
-  set_texture(type_: _GDNativeEnums.Decal.DecalTexture, texture: Texture2D): void;
+  set_texture(type_: Decal.DecalTexture, texture: Texture2D): void;
 
   // enum DecalTexture
   /** {@link Texture2D} corresponding to {@link texture_albedo}. */
-  static readonly TEXTURE_ALBEDO: _GDNativeEnums.Decal.DecalTexture;
+  static readonly TEXTURE_ALBEDO: Decal.DecalTexture;
   /** {@link Texture2D} corresponding to {@link texture_normal}. */
-  static readonly TEXTURE_NORMAL: _GDNativeEnums.Decal.DecalTexture;
+  static readonly TEXTURE_NORMAL: Decal.DecalTexture;
   /** {@link Texture2D} corresponding to {@link texture_orm}. */
-  static readonly TEXTURE_ORM: _GDNativeEnums.Decal.DecalTexture;
+  static readonly TEXTURE_ORM: Decal.DecalTexture;
   /** {@link Texture2D} corresponding to {@link texture_emission}. */
-  static readonly TEXTURE_EMISSION: _GDNativeEnums.Decal.DecalTexture;
+  static readonly TEXTURE_EMISSION: Decal.DecalTexture;
   /** Max size of {@link DecalTexture} enum. */
-  static readonly TEXTURE_MAX: _GDNativeEnums.Decal.DecalTexture;
+  static readonly TEXTURE_MAX: Decal.DecalTexture;
   static readonly DecalTexture: typeof _GDNativeEnums.Decal.DecalTexture;
   static readonly [__native_enum_qualifiers]: Record<"DecalTexture" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

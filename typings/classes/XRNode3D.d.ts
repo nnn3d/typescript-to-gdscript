@@ -3,7 +3,7 @@
 
 /** A 3D node that has its position automatically updated by the {@link XRServer}. */
 declare class XRNode3D extends Node3D {
-  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
+  physics_interpolation_mode: Node.PhysicsInterpolationMode;
   /**
    * The name of the pose we're bound to. Which poses a tracker supports is not known during design time.
    * Godot defines number of standard pose names such as `aim` and `grip` but other may be configured within a given {@link XRInterface}.

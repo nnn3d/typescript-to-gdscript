@@ -17,7 +17,7 @@ declare class AudioStreamPlayer extends Node {
   /**
    * The mix target channels. Has no effect when two speakers or less are detected (see {@link AudioServer.SpeakerMode}).
    */
-  mix_target: _GDNativeEnums.AudioStreamPlayer.MixTarget;
+  mix_target: AudioStreamPlayer.MixTarget;
   /**
    * The audio's pitch and tempo, as a multiplier of the {@link stream}'s sample rate. A value of `2.0` doubles the audio's pitch, while a value of `0.5` halves the pitch.
    */
@@ -25,7 +25,7 @@ declare class AudioStreamPlayer extends Node {
   /**
    * The playback type of the stream player. If set other than to the default value, it will force that playback type.
    */
-  playback_type: _GDNativeEnums.AudioServer.PlaybackType;
+  playback_type: AudioServer.PlaybackType;
   /**
    * If `true`, this node is playing sounds. Setting this property has the same effect as {@link play} and {@link stop}.
    */
@@ -55,12 +55,12 @@ declare class AudioStreamPlayer extends Node {
   get_bus(): string;
   set_max_polyphony(value: int): void;
   get_max_polyphony(): int;
-  set_mix_target(value: _GDNativeEnums.AudioStreamPlayer.MixTarget): void;
-  get_mix_target(): _GDNativeEnums.AudioStreamPlayer.MixTarget;
+  set_mix_target(value: AudioStreamPlayer.MixTarget): void;
+  get_mix_target(): AudioStreamPlayer.MixTarget;
   set_pitch_scale(value: float): void;
   get_pitch_scale(): float;
-  set_playback_type(value: _GDNativeEnums.AudioServer.PlaybackType): void;
-  get_playback_type(): _GDNativeEnums.AudioServer.PlaybackType;
+  set_playback_type(value: AudioServer.PlaybackType): void;
+  get_playback_type(): AudioServer.PlaybackType;
   set_playing(value: boolean): void;
   is_playing(): boolean;
   set_stream(value: AudioStream | null): void;
@@ -102,11 +102,11 @@ declare class AudioStreamPlayer extends Node {
 
   // enum MixTarget
   /** The audio will be played only on the first channel. This is the default. */
-  static readonly MIX_TARGET_STEREO: _GDNativeEnums.AudioStreamPlayer.MixTarget;
+  static readonly MIX_TARGET_STEREO: AudioStreamPlayer.MixTarget;
   /** The audio will be played on all surround channels. */
-  static readonly MIX_TARGET_SURROUND: _GDNativeEnums.AudioStreamPlayer.MixTarget;
+  static readonly MIX_TARGET_SURROUND: AudioStreamPlayer.MixTarget;
   /** The audio will be played on the second channel, which is usually the center. */
-  static readonly MIX_TARGET_CENTER: _GDNativeEnums.AudioStreamPlayer.MixTarget;
+  static readonly MIX_TARGET_CENTER: AudioStreamPlayer.MixTarget;
   static readonly MixTarget: typeof _GDNativeEnums.AudioStreamPlayer.MixTarget;
   static readonly [__native_enum_qualifiers]: Record<"MixTarget" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

@@ -4,31 +4,31 @@
 /** A {@link Color} function to be used within the visual shader graph. */
 declare class VisualShaderNodeColorFunc extends VisualShaderNode {
   /** A function to be applied to the input color. */
-  function: _GDNativeEnums.VisualShaderNodeColorFunc.Function;
-  set_function(value: _GDNativeEnums.VisualShaderNodeColorFunc.Function): void;
-  get_function(): _GDNativeEnums.VisualShaderNodeColorFunc.Function;
+  function: VisualShaderNodeColorFunc.Function;
+  set_function(value: VisualShaderNodeColorFunc.Function): void;
+  get_function(): VisualShaderNodeColorFunc.Function;
 
   // enum Function
   /** Converts the color to grayscale using the following formula: */
-  static readonly FUNC_GRAYSCALE: _GDNativeEnums.VisualShaderNodeColorFunc.Function;
+  static readonly FUNC_GRAYSCALE: VisualShaderNodeColorFunc.Function;
   /** Converts HSV vector to RGB equivalent. */
-  static readonly FUNC_HSV2RGB: _GDNativeEnums.VisualShaderNodeColorFunc.Function;
+  static readonly FUNC_HSV2RGB: VisualShaderNodeColorFunc.Function;
   /** Converts RGB vector to HSV equivalent. */
-  static readonly FUNC_RGB2HSV: _GDNativeEnums.VisualShaderNodeColorFunc.Function;
+  static readonly FUNC_RGB2HSV: VisualShaderNodeColorFunc.Function;
   /** Applies sepia tone effect using the following formula: */
-  static readonly FUNC_SEPIA: _GDNativeEnums.VisualShaderNodeColorFunc.Function;
+  static readonly FUNC_SEPIA: VisualShaderNodeColorFunc.Function;
   /**
    * Converts color from linear encoding to nonlinear sRGB encoding using the following formula:
    * The Compatibility renderer uses a simpler formula that may produce undefined behavior with negative input values:
    */
-  static readonly FUNC_LINEAR_TO_SRGB: _GDNativeEnums.VisualShaderNodeColorFunc.Function;
+  static readonly FUNC_LINEAR_TO_SRGB: VisualShaderNodeColorFunc.Function;
   /**
    * Converts color from nonlinear sRGB encoding to linear encoding using the following formula:
    * The Compatibility renderer uses a simpler formula that behaves poorly with negative input values:
    */
-  static readonly FUNC_SRGB_TO_LINEAR: _GDNativeEnums.VisualShaderNodeColorFunc.Function;
+  static readonly FUNC_SRGB_TO_LINEAR: VisualShaderNodeColorFunc.Function;
   /** Represents the size of the {@link Function} enum. */
-  static readonly FUNC_MAX: _GDNativeEnums.VisualShaderNodeColorFunc.Function;
+  static readonly FUNC_MAX: VisualShaderNodeColorFunc.Function;
   static readonly Function: typeof _GDNativeEnums.VisualShaderNodeColorFunc.Function;
   static readonly [__native_enum_qualifiers]: Record<"Function" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

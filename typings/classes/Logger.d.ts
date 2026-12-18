@@ -21,13 +21,13 @@ declare class Logger extends RefCounted {
 
   // enum ErrorType
   /** The message received is an error. */
-  static readonly ERROR_TYPE_ERROR: _GDNativeEnums.Logger.ErrorType;
+  static readonly ERROR_TYPE_ERROR: Logger.ErrorType;
   /** The message received is a warning. */
-  static readonly ERROR_TYPE_WARNING: _GDNativeEnums.Logger.ErrorType;
+  static readonly ERROR_TYPE_WARNING: Logger.ErrorType;
   /** The message received is a script error. */
-  static readonly ERROR_TYPE_SCRIPT: _GDNativeEnums.Logger.ErrorType;
+  static readonly ERROR_TYPE_SCRIPT: Logger.ErrorType;
   /** The message received is a shader error. */
-  static readonly ERROR_TYPE_SHADER: _GDNativeEnums.Logger.ErrorType;
+  static readonly ERROR_TYPE_SHADER: Logger.ErrorType;
   static readonly ErrorType: typeof _GDNativeEnums.Logger.ErrorType;
   static readonly [__native_enum_qualifiers]: Record<"ErrorType" | "ConnectFlags", true>;
 }

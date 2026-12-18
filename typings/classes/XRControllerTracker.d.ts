@@ -3,7 +3,7 @@
 
 /** A tracked controller. */
 declare class XRControllerTracker extends XRPositionalTracker {
-  type: _GDNativeEnums.XRServer.TrackerType;
+  type: XRServer.TrackerType;
 }
 
 declare namespace XRControllerTracker {

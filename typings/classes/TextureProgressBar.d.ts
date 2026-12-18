@@ -5,7 +5,7 @@
 declare class TextureProgressBar extends Range {
   /** The fill direction. See {@link FillMode} for possible values. */
   fill_mode: int;
-  mouse_filter: _GDNativeEnums.Control.MouseFilter;
+  mouse_filter: Control.MouseFilter;
   /**
    * If `true`, Godot treats the bar's textures like in {@link NinePatchRect}. Use the `stretch_margin_*` properties like {@link stretch_margin_bottom} to set up the nine patch's 3×3 grid. When using a radial {@link fill_mode}, this setting will only enable stretching for {@link texture_progress}, while {@link texture_under} and {@link texture_over} will be treated like in {@link NinePatchRect}.
    */
@@ -96,29 +96,29 @@ declare class TextureProgressBar extends Range {
 
   // enum FillMode
   /** The {@link texture_progress} fills from left to right. */
-  static readonly FILL_LEFT_TO_RIGHT: _GDNativeEnums.TextureProgressBar.FillMode;
+  static readonly FILL_LEFT_TO_RIGHT: TextureProgressBar.FillMode;
   /** The {@link texture_progress} fills from right to left. */
-  static readonly FILL_RIGHT_TO_LEFT: _GDNativeEnums.TextureProgressBar.FillMode;
+  static readonly FILL_RIGHT_TO_LEFT: TextureProgressBar.FillMode;
   /** The {@link texture_progress} fills from top to bottom. */
-  static readonly FILL_TOP_TO_BOTTOM: _GDNativeEnums.TextureProgressBar.FillMode;
+  static readonly FILL_TOP_TO_BOTTOM: TextureProgressBar.FillMode;
   /** The {@link texture_progress} fills from bottom to top. */
-  static readonly FILL_BOTTOM_TO_TOP: _GDNativeEnums.TextureProgressBar.FillMode;
+  static readonly FILL_BOTTOM_TO_TOP: TextureProgressBar.FillMode;
   /**
    * Turns the node into a radial bar. The {@link texture_progress} fills clockwise. See {@link radial_center_offset}, {@link radial_initial_angle} and {@link radial_fill_degrees} to control the way the bar fills up.
    */
-  static readonly FILL_CLOCKWISE: _GDNativeEnums.TextureProgressBar.FillMode;
+  static readonly FILL_CLOCKWISE: TextureProgressBar.FillMode;
   /**
    * Turns the node into a radial bar. The {@link texture_progress} fills counterclockwise. See {@link radial_center_offset}, {@link radial_initial_angle} and {@link radial_fill_degrees} to control the way the bar fills up.
    */
-  static readonly FILL_COUNTER_CLOCKWISE: _GDNativeEnums.TextureProgressBar.FillMode;
+  static readonly FILL_COUNTER_CLOCKWISE: TextureProgressBar.FillMode;
   /** The {@link texture_progress} fills from the center, expanding both towards the left and the right. */
-  static readonly FILL_BILINEAR_LEFT_AND_RIGHT: _GDNativeEnums.TextureProgressBar.FillMode;
+  static readonly FILL_BILINEAR_LEFT_AND_RIGHT: TextureProgressBar.FillMode;
   /** The {@link texture_progress} fills from the center, expanding both towards the top and the bottom. */
-  static readonly FILL_BILINEAR_TOP_AND_BOTTOM: _GDNativeEnums.TextureProgressBar.FillMode;
+  static readonly FILL_BILINEAR_TOP_AND_BOTTOM: TextureProgressBar.FillMode;
   /**
    * Turns the node into a radial bar. The {@link texture_progress} fills radially from the center, expanding both clockwise and counterclockwise. See {@link radial_center_offset}, {@link radial_initial_angle} and {@link radial_fill_degrees} to control the way the bar fills up.
    */
-  static readonly FILL_CLOCKWISE_AND_COUNTER_CLOCKWISE: _GDNativeEnums.TextureProgressBar.FillMode;
+  static readonly FILL_CLOCKWISE_AND_COUNTER_CLOCKWISE: TextureProgressBar.FillMode;
   static readonly FillMode: typeof _GDNativeEnums.TextureProgressBar.FillMode;
   static readonly [__native_enum_qualifiers]: Record<"FillMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

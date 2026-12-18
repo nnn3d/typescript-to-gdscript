@@ -20,7 +20,7 @@ declare class SpriteFrames extends Resource {
   /** Returns `true` if `get_animation_loop_mode(anim) == LOOP_LINEAR`. Otherwise, returns `false`. */
   get_animation_loop(anim: string): boolean;
   /** Returns the loop mode for the `anim` animation. */
-  get_animation_loop_mode(anim: string): _GDNativeEnums.SpriteFrames.LoopMode;
+  get_animation_loop_mode(anim: string): SpriteFrames.LoopMode;
   /**
    * Returns an array containing the names associated to each animation. Values are placed in alphabetical order.
    */
@@ -50,7 +50,7 @@ declare class SpriteFrames extends Resource {
    */
   set_animation_loop(anim: string, loop: boolean): void;
   /** Sets the `loop_mode` for the `anim` animation. */
-  set_animation_loop_mode(anim: string, loop_mode: _GDNativeEnums.SpriteFrames.LoopMode): void;
+  set_animation_loop_mode(anim: string, loop_mode: SpriteFrames.LoopMode): void;
   /** Sets the speed for the `anim` animation in frames per second. */
   set_animation_speed(anim: string, fps: float): void;
   /**
@@ -60,16 +60,16 @@ declare class SpriteFrames extends Resource {
 
   // enum LoopMode
   /** The animation plays once and stops when it reaches the end, or the start if played in reverse. */
-  static readonly LOOP_NONE: _GDNativeEnums.SpriteFrames.LoopMode;
+  static readonly LOOP_NONE: SpriteFrames.LoopMode;
   /**
    * The animation restarts from the beginning when it reaches the end, or from the end if played in reverse, repeating continuously.
    */
-  static readonly LOOP_LINEAR: _GDNativeEnums.SpriteFrames.LoopMode;
+  static readonly LOOP_LINEAR: SpriteFrames.LoopMode;
   /**
    * The animation alternates direction each time it reaches the end or start, playing forward and then in reverse repeatedly.
    * **Note:** Both {@link AnimatedSprite2D} and {@link AnimatedSprite3D} play the first/last frame for its duration only once at each end of the animation loop (instead of twice, once per forward/backward animation direction).
    */
-  static readonly LOOP_PINGPONG: _GDNativeEnums.SpriteFrames.LoopMode;
+  static readonly LOOP_PINGPONG: SpriteFrames.LoopMode;
   static readonly LoopMode: typeof _GDNativeEnums.SpriteFrames.LoopMode;
   static readonly [__native_enum_qualifiers]: Record<"LoopMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

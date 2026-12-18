@@ -20,7 +20,7 @@ declare class CollisionObject3D extends Node3D {
   /**
    * Defines the behavior in physics when {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}.
    */
-  disable_mode: _GDNativeEnums.CollisionObject3D.DisableMode;
+  disable_mode: CollisionObject3D.DisableMode;
   /**
    * If `true`, the {@link CollisionObject3D} will continue to receive input events as the mouse is dragged across its shapes.
    */
@@ -35,8 +35,8 @@ declare class CollisionObject3D extends Node3D {
   get_collision_mask(): int;
   set_collision_priority(value: float): void;
   get_collision_priority(): float;
-  set_disable_mode(value: _GDNativeEnums.CollisionObject3D.DisableMode): void;
-  get_disable_mode(): _GDNativeEnums.CollisionObject3D.DisableMode;
+  set_disable_mode(value: CollisionObject3D.DisableMode): void;
+  get_disable_mode(): CollisionObject3D.DisableMode;
   set_capture_input_on_drag(value: boolean): void;
   get_capture_input_on_drag(): boolean;
   set_ray_pickable(value: boolean): void;
@@ -130,16 +130,16 @@ declare class CollisionObject3D extends Node3D {
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, remove from the physics simulation to stop all physics interactions with this {@link CollisionObject3D}.
    * Automatically re-added to the physics simulation when the {@link Node} is processed again.
    */
-  static readonly DISABLE_MODE_REMOVE: _GDNativeEnums.CollisionObject3D.DisableMode;
+  static readonly DISABLE_MODE_REMOVE: CollisionObject3D.DisableMode;
   /**
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, make the body static. Doesn't affect {@link Area3D}. {@link PhysicsBody3D} can't be affected by forces or other bodies while static.
    * Automatically set {@link PhysicsBody3D} back to its original mode when the {@link Node} is processed again.
    */
-  static readonly DISABLE_MODE_MAKE_STATIC: _GDNativeEnums.CollisionObject3D.DisableMode;
+  static readonly DISABLE_MODE_MAKE_STATIC: CollisionObject3D.DisableMode;
   /**
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, do not affect the physics simulation.
    */
-  static readonly DISABLE_MODE_KEEP_ACTIVE: _GDNativeEnums.CollisionObject3D.DisableMode;
+  static readonly DISABLE_MODE_KEEP_ACTIVE: CollisionObject3D.DisableMode;
   static readonly DisableMode: typeof _GDNativeEnums.CollisionObject3D.DisableMode;
   static readonly [__native_enum_qualifiers]: Record<"DisableMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

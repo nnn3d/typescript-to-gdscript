@@ -13,7 +13,7 @@ declare class AESContext extends RefCounted {
   /**
    * Start the AES context in the given `mode`. A `key` of either 16 or 32 bytes must always be provided, while an `iv` (initialization vector) of exactly 16 bytes, is only needed when `mode` is either {@link MODE_CBC_ENCRYPT} or {@link MODE_CBC_DECRYPT}.
    */
-  start(mode: _GDNativeEnums.AESContext.Mode, key: PackedByteArray | Array<unknown>, iv?: PackedByteArray | Array<unknown>): Error;
+  start(mode: AESContext.Mode, key: PackedByteArray | Array<unknown>, iv?: PackedByteArray | Array<unknown>): Error;
   /**
    * Run the desired operation for this AES context. Will return a {@link PackedByteArray} containing the result of encrypting (or decrypting) the given `src`. See {@link start} for mode of operation.
    * **Note:** The size of `src` must be a multiple of 16. Apply some padding if needed.
@@ -22,15 +22,15 @@ declare class AESContext extends RefCounted {
 
   // enum Mode
   /** AES electronic codebook encryption mode. */
-  static readonly MODE_ECB_ENCRYPT: _GDNativeEnums.AESContext.Mode;
+  static readonly MODE_ECB_ENCRYPT: AESContext.Mode;
   /** AES electronic codebook decryption mode. */
-  static readonly MODE_ECB_DECRYPT: _GDNativeEnums.AESContext.Mode;
+  static readonly MODE_ECB_DECRYPT: AESContext.Mode;
   /** AES cipher block chaining encryption mode. */
-  static readonly MODE_CBC_ENCRYPT: _GDNativeEnums.AESContext.Mode;
+  static readonly MODE_CBC_ENCRYPT: AESContext.Mode;
   /** AES cipher block chaining decryption mode. */
-  static readonly MODE_CBC_DECRYPT: _GDNativeEnums.AESContext.Mode;
+  static readonly MODE_CBC_DECRYPT: AESContext.Mode;
   /** Maximum value for the mode enum. */
-  static readonly MODE_MAX: _GDNativeEnums.AESContext.Mode;
+  static readonly MODE_MAX: AESContext.Mode;
   static readonly Mode: typeof _GDNativeEnums.AESContext.Mode;
   static readonly [__native_enum_qualifiers]: Record<"Mode" | "ConnectFlags", true>;
 }

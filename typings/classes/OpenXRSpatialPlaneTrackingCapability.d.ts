@@ -4,7 +4,7 @@
 /** Implementation for handling spatial entity plane tracking logic. */
 declare class OpenXRSpatialPlaneTrackingCapability extends OpenXRExtensionWrapper {
   /** Returns the state of the built-in tracking system. */
-  get_built_in_tracking_state(): _GDNativeEnums.OpenXRSpatialEntityExtension.TrackingState;
+  get_built_in_tracking_state(): OpenXRSpatialEntityExtension.TrackingState;
   /** Returns `true` if plane tracking is supported by the current device. */
   is_supported(): boolean;
   /** Starts the built-in plane tracking logic. This will fail if built-in tracking is already enabled. */

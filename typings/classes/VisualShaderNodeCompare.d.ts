@@ -4,67 +4,67 @@
 /** A comparison function for common types within the visual shader graph. */
 declare class VisualShaderNodeCompare extends VisualShaderNode {
   /** Extra condition which is applied if {@link type} is set to {@link CTYPE_VECTOR_3D}. */
-  condition: _GDNativeEnums.VisualShaderNodeCompare.Condition;
+  condition: VisualShaderNodeCompare.Condition;
   /** A comparison function. */
-  function: _GDNativeEnums.VisualShaderNodeCompare.Function;
+  function: VisualShaderNodeCompare.Function;
   /** The type to be used in the comparison. */
-  type: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
-  set_condition(value: _GDNativeEnums.VisualShaderNodeCompare.Condition): void;
-  get_condition(): _GDNativeEnums.VisualShaderNodeCompare.Condition;
-  set_function(value: _GDNativeEnums.VisualShaderNodeCompare.Function): void;
-  get_function(): _GDNativeEnums.VisualShaderNodeCompare.Function;
-  set_comparison_type(value: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType): void;
-  get_comparison_type(): _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
+  type: VisualShaderNodeCompare.ComparisonType;
+  set_condition(value: VisualShaderNodeCompare.Condition): void;
+  get_condition(): VisualShaderNodeCompare.Condition;
+  set_function(value: VisualShaderNodeCompare.Function): void;
+  get_function(): VisualShaderNodeCompare.Function;
+  set_comparison_type(value: VisualShaderNodeCompare.ComparisonType): void;
+  get_comparison_type(): VisualShaderNodeCompare.ComparisonType;
 
   // enum ComparisonType
   /** A floating-point scalar. */
-  static readonly CTYPE_SCALAR: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
+  static readonly CTYPE_SCALAR: VisualShaderNodeCompare.ComparisonType;
   /** An integer scalar. */
-  static readonly CTYPE_SCALAR_INT: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
+  static readonly CTYPE_SCALAR_INT: VisualShaderNodeCompare.ComparisonType;
   /** An unsigned integer scalar. */
-  static readonly CTYPE_SCALAR_UINT: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
+  static readonly CTYPE_SCALAR_UINT: VisualShaderNodeCompare.ComparisonType;
   /** A 2D vector type. */
-  static readonly CTYPE_VECTOR_2D: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
+  static readonly CTYPE_VECTOR_2D: VisualShaderNodeCompare.ComparisonType;
   /** A 3D vector type. */
-  static readonly CTYPE_VECTOR_3D: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
+  static readonly CTYPE_VECTOR_3D: VisualShaderNodeCompare.ComparisonType;
   /** A 4D vector type. */
-  static readonly CTYPE_VECTOR_4D: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
+  static readonly CTYPE_VECTOR_4D: VisualShaderNodeCompare.ComparisonType;
   /** A boolean type. */
-  static readonly CTYPE_BOOLEAN: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
+  static readonly CTYPE_BOOLEAN: VisualShaderNodeCompare.ComparisonType;
   /** A transform (`mat4`) type. */
-  static readonly CTYPE_TRANSFORM: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
+  static readonly CTYPE_TRANSFORM: VisualShaderNodeCompare.ComparisonType;
   /** Represents the size of the {@link ComparisonType} enum. */
-  static readonly CTYPE_MAX: _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
+  static readonly CTYPE_MAX: VisualShaderNodeCompare.ComparisonType;
   // enum Function
   /** Comparison for equality (`a == b`). */
-  static readonly FUNC_EQUAL: _GDNativeEnums.VisualShaderNodeCompare.Function;
+  static readonly FUNC_EQUAL: VisualShaderNodeCompare.Function;
   /** Comparison for inequality (`a != b`). */
-  static readonly FUNC_NOT_EQUAL: _GDNativeEnums.VisualShaderNodeCompare.Function;
+  static readonly FUNC_NOT_EQUAL: VisualShaderNodeCompare.Function;
   /**
    * Comparison for greater than (`a > b`). Cannot be used if {@link type} set to {@link CTYPE_BOOLEAN} or {@link CTYPE_TRANSFORM}.
    */
-  static readonly FUNC_GREATER_THAN: _GDNativeEnums.VisualShaderNodeCompare.Function;
+  static readonly FUNC_GREATER_THAN: VisualShaderNodeCompare.Function;
   /**
    * Comparison for greater than or equal (`a >= b`). Cannot be used if {@link type} set to {@link CTYPE_BOOLEAN} or {@link CTYPE_TRANSFORM}.
    */
-  static readonly FUNC_GREATER_THAN_EQUAL: _GDNativeEnums.VisualShaderNodeCompare.Function;
+  static readonly FUNC_GREATER_THAN_EQUAL: VisualShaderNodeCompare.Function;
   /**
    * Comparison for less than (`a < b`). Cannot be used if {@link type} set to {@link CTYPE_BOOLEAN} or {@link CTYPE_TRANSFORM}.
    */
-  static readonly FUNC_LESS_THAN: _GDNativeEnums.VisualShaderNodeCompare.Function;
+  static readonly FUNC_LESS_THAN: VisualShaderNodeCompare.Function;
   /**
    * Comparison for less than or equal (`a <= b`). Cannot be used if {@link type} set to {@link CTYPE_BOOLEAN} or {@link CTYPE_TRANSFORM}.
    */
-  static readonly FUNC_LESS_THAN_EQUAL: _GDNativeEnums.VisualShaderNodeCompare.Function;
+  static readonly FUNC_LESS_THAN_EQUAL: VisualShaderNodeCompare.Function;
   /** Represents the size of the {@link Function} enum. */
-  static readonly FUNC_MAX: _GDNativeEnums.VisualShaderNodeCompare.Function;
+  static readonly FUNC_MAX: VisualShaderNodeCompare.Function;
   // enum Condition
   /** The result will be `true` if all components in the vector satisfy the comparison condition. */
-  static readonly COND_ALL: _GDNativeEnums.VisualShaderNodeCompare.Condition;
+  static readonly COND_ALL: VisualShaderNodeCompare.Condition;
   /** The result will be `true` if any component in the vector satisfies the comparison condition. */
-  static readonly COND_ANY: _GDNativeEnums.VisualShaderNodeCompare.Condition;
+  static readonly COND_ANY: VisualShaderNodeCompare.Condition;
   /** Represents the size of the {@link Condition} enum. */
-  static readonly COND_MAX: _GDNativeEnums.VisualShaderNodeCompare.Condition;
+  static readonly COND_MAX: VisualShaderNodeCompare.Condition;
   static readonly ComparisonType: typeof _GDNativeEnums.VisualShaderNodeCompare.ComparisonType;
   static readonly Function: typeof _GDNativeEnums.VisualShaderNodeCompare.Function;
   static readonly Condition: typeof _GDNativeEnums.VisualShaderNodeCompare.Condition;

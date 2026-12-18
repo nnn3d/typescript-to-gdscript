@@ -8,17 +8,17 @@ declare class XRInterface extends RefCounted {
   /**
    * Specify how XR should blend in the environment. This is specific to certain AR and passthrough devices where camera images are blended in by the XR compositor.
    */
-  environment_blend_mode: _GDNativeEnums.XRInterface.EnvironmentBlendMode;
+  environment_blend_mode: XRInterface.EnvironmentBlendMode;
   /** `true` if this is the primary interface. */
   interface_is_primary: boolean;
   /** The play area mode for this interface. */
-  xr_play_area_mode: _GDNativeEnums.XRInterface.PlayAreaMode;
+  xr_play_area_mode: XRInterface.PlayAreaMode;
   set_anchor_detection_is_enabled(value: boolean): void;
   get_anchor_detection_is_enabled(): boolean;
-  get_environment_blend_mode(): _GDNativeEnums.XRInterface.EnvironmentBlendMode;
+  get_environment_blend_mode(): XRInterface.EnvironmentBlendMode;
   set_primary(value: boolean): void;
   is_primary(): boolean;
-  get_play_area_mode(): _GDNativeEnums.XRInterface.PlayAreaMode;
+  get_play_area_mode(): XRInterface.PlayAreaMode;
 
   /**
    * If this is an AR interface that requires displaying a camera feed as the background, this method returns the feed ID in the {@link CameraServer} for this interface.
@@ -60,7 +60,7 @@ declare class XRInterface extends RefCounted {
   /**
    * If supported, returns the status of our tracking. This will allow you to provide feedback to the user whether there are issues with positional tracking.
    */
-  get_tracking_status(): _GDNativeEnums.XRInterface.TrackingStatus;
+  get_tracking_status(): XRInterface.TrackingStatus;
   /**
    * Returns the transform for a view/eye.
    * `view` is the view/eye index.
@@ -90,12 +90,12 @@ declare class XRInterface extends RefCounted {
    * `mode` is the environment blend mode starting with the next frame.
    * **Note:** Not all runtimes support all environment blend modes, so it is important to check this at startup. For example:
    */
-  set_environment_blend_mode(mode: _GDNativeEnums.XRInterface.EnvironmentBlendMode): boolean;
+  set_environment_blend_mode(mode: XRInterface.EnvironmentBlendMode): boolean;
   /**
    * Sets the active play area mode, will return `false` if the mode can't be used with this interface.
    * **Note:** Changing this after the interface has already been initialized can be jarring for the player, so it's recommended to recenter on the HMD with {@link XRServer.center_on_hmd} (if switching to {@link XRInterface.XR_PLAY_AREA_STAGE}) or make the switch during a scene change.
    */
-  set_play_area_mode(mode: _GDNativeEnums.XRInterface.PlayAreaMode): boolean;
+  set_play_area_mode(mode: XRInterface.PlayAreaMode): boolean;
   /**
    * Starts passthrough, will return `false` if passthrough couldn't be started.
    * **Note:** The viewport used for XR must have a transparent background, otherwise passthrough may not properly render.
@@ -104,7 +104,7 @@ declare class XRInterface extends RefCounted {
   /** Stops passthrough. */
   stop_passthrough(): void;
   /** Call this to find out if a given play area mode is supported by this interface. */
-  supports_play_area_mode(mode: _GDNativeEnums.XRInterface.PlayAreaMode): boolean;
+  supports_play_area_mode(mode: XRInterface.PlayAreaMode): boolean;
   /**
    * Triggers a haptic pulse on a device associated with this interface.
    * `action_name` is the name of the action for this pulse.
@@ -125,71 +125,71 @@ declare class XRInterface extends RefCounted {
 
   // enum Capabilities
   /** No XR capabilities. */
-  static readonly XR_NONE: _GDNativeEnums.XRInterface.Capabilities;
+  static readonly XR_NONE: XRInterface.Capabilities;
   /** This interface can work with normal rendering output (non-HMD based AR). */
-  static readonly XR_MONO: _GDNativeEnums.XRInterface.Capabilities;
+  static readonly XR_MONO: XRInterface.Capabilities;
   /** This interface supports stereoscopic rendering. */
-  static readonly XR_STEREO: _GDNativeEnums.XRInterface.Capabilities;
+  static readonly XR_STEREO: XRInterface.Capabilities;
   /** This interface supports quad rendering (not yet supported by Godot). */
-  static readonly XR_QUAD: _GDNativeEnums.XRInterface.Capabilities;
+  static readonly XR_QUAD: XRInterface.Capabilities;
   /** This interface supports VR. */
-  static readonly XR_VR: _GDNativeEnums.XRInterface.Capabilities;
+  static readonly XR_VR: XRInterface.Capabilities;
   /** This interface supports AR (video background and real world tracking). */
-  static readonly XR_AR: _GDNativeEnums.XRInterface.Capabilities;
+  static readonly XR_AR: XRInterface.Capabilities;
   /**
    * This interface outputs to an external device. If the main viewport is used, the on screen output is an unmodified buffer of either the left or right eye (stretched if the viewport size is not changed to the same aspect ratio of {@link get_render_target_size}). Using a separate viewport node frees up the main viewport for other purposes.
    */
-  static readonly XR_EXTERNAL: _GDNativeEnums.XRInterface.Capabilities;
+  static readonly XR_EXTERNAL: XRInterface.Capabilities;
   // enum TrackingStatus
   /** Tracking is behaving as expected. */
-  static readonly XR_NORMAL_TRACKING: _GDNativeEnums.XRInterface.TrackingStatus;
+  static readonly XR_NORMAL_TRACKING: XRInterface.TrackingStatus;
   /** Tracking is hindered by excessive motion (the player is moving faster than tracking can keep up). */
-  static readonly XR_EXCESSIVE_MOTION: _GDNativeEnums.XRInterface.TrackingStatus;
+  static readonly XR_EXCESSIVE_MOTION: XRInterface.TrackingStatus;
   /**
    * Tracking is hindered by insufficient features, it's too dark (for camera-based tracking), player is blocked, etc.
    */
-  static readonly XR_INSUFFICIENT_FEATURES: _GDNativeEnums.XRInterface.TrackingStatus;
+  static readonly XR_INSUFFICIENT_FEATURES: XRInterface.TrackingStatus;
   /** We don't know the status of the tracking or this interface does not provide feedback. */
-  static readonly XR_UNKNOWN_TRACKING: _GDNativeEnums.XRInterface.TrackingStatus;
+  static readonly XR_UNKNOWN_TRACKING: XRInterface.TrackingStatus;
   /** Tracking is not functional (camera not plugged in or obscured, lighthouses turned off, etc.). */
-  static readonly XR_NOT_TRACKING: _GDNativeEnums.XRInterface.TrackingStatus;
+  static readonly XR_NOT_TRACKING: XRInterface.TrackingStatus;
   // enum PlayAreaMode
   /** Play area mode not set or not available. */
-  static readonly XR_PLAY_AREA_UNKNOWN: _GDNativeEnums.XRInterface.PlayAreaMode;
+  static readonly XR_PLAY_AREA_UNKNOWN: XRInterface.PlayAreaMode;
   /**
    * Play area only supports orientation tracking, no positional tracking, area will center around player.
    */
-  static readonly XR_PLAY_AREA_3DOF: _GDNativeEnums.XRInterface.PlayAreaMode;
+  static readonly XR_PLAY_AREA_3DOF: XRInterface.PlayAreaMode;
   /** Player is in seated position, limited positional tracking, fixed guardian around player. */
-  static readonly XR_PLAY_AREA_SITTING: _GDNativeEnums.XRInterface.PlayAreaMode;
+  static readonly XR_PLAY_AREA_SITTING: XRInterface.PlayAreaMode;
   /** Player is free to move around, full positional tracking. */
-  static readonly XR_PLAY_AREA_ROOMSCALE: _GDNativeEnums.XRInterface.PlayAreaMode;
+  static readonly XR_PLAY_AREA_ROOMSCALE: XRInterface.PlayAreaMode;
   /**
    * Same as {@link XR_PLAY_AREA_ROOMSCALE} but origin point is fixed to the center of the physical space. In this mode, system-level recentering may be disabled, requiring the use of {@link XRServer.center_on_hmd}.
    */
-  static readonly XR_PLAY_AREA_STAGE: _GDNativeEnums.XRInterface.PlayAreaMode;
+  static readonly XR_PLAY_AREA_STAGE: XRInterface.PlayAreaMode;
   /** Custom play area set by a GDExtension. */
-  static readonly XR_PLAY_AREA_CUSTOM: _GDNativeEnums.XRInterface.PlayAreaMode;
+  static readonly XR_PLAY_AREA_CUSTOM: XRInterface.PlayAreaMode;
   // enum EnvironmentBlendMode
   /** Opaque blend mode. This is typically used for VR devices. */
-  static readonly XR_ENV_BLEND_MODE_OPAQUE: _GDNativeEnums.XRInterface.EnvironmentBlendMode;
+  static readonly XR_ENV_BLEND_MODE_OPAQUE: XRInterface.EnvironmentBlendMode;
   /** Additive blend mode. This is typically used for AR devices or VR devices with passthrough. */
-  static readonly XR_ENV_BLEND_MODE_ADDITIVE: _GDNativeEnums.XRInterface.EnvironmentBlendMode;
+  static readonly XR_ENV_BLEND_MODE_ADDITIVE: XRInterface.EnvironmentBlendMode;
   /**
    * Alpha blend mode. This is typically used for AR or VR devices with passthrough capabilities. The alpha channel controls how much of the passthrough is visible. Alpha of 0.0 means the passthrough is visible and this pixel works in ADDITIVE mode. Alpha of 1.0 means that the passthrough is not visible and this pixel works in OPAQUE mode.
    */
-  static readonly XR_ENV_BLEND_MODE_ALPHA_BLEND: _GDNativeEnums.XRInterface.EnvironmentBlendMode;
+  static readonly XR_ENV_BLEND_MODE_ALPHA_BLEND: XRInterface.EnvironmentBlendMode;
   // enum VRSTextureFormat
   /** The texture format is the same as returned by {@link XRVRS.make_vrs_texture}. */
-  static readonly XR_VRS_TEXTURE_FORMAT_UNIFIED: _GDNativeEnums.XRInterface.VRSTextureFormat;
+  static readonly XR_VRS_TEXTURE_FORMAT_UNIFIED: XRInterface.VRSTextureFormat;
   /** The texture format is the same as expected by the Vulkan `VK_KHR_fragment_shading_rate` extension. */
-  static readonly XR_VRS_TEXTURE_FORMAT_FRAGMENT_SHADING_RATE: _GDNativeEnums.XRInterface.VRSTextureFormat;
+  static readonly XR_VRS_TEXTURE_FORMAT_FRAGMENT_SHADING_RATE: XRInterface.VRSTextureFormat;
   /** The texture format is the same as expected by the Vulkan `VK_EXT_fragment_density_map` extension. */
-  static readonly XR_VRS_TEXTURE_FORMAT_FRAGMENT_DENSITY_MAP: _GDNativeEnums.XRInterface.VRSTextureFormat;
+  static readonly XR_VRS_TEXTURE_FORMAT_FRAGMENT_DENSITY_MAP: XRInterface.VRSTextureFormat;
   /**
    * The texture contains a Metal `rasterizationRateMap`, used for foveated rendering on Apple platforms. It's not a real texture, but instead an opaque wrapper for an `MTLRasterizationRateMap` object.
    */
-  static readonly XR_VRS_TEXTURE_FORMAT_RASTERIZATION_RATE_MAP: _GDNativeEnums.XRInterface.VRSTextureFormat;
+  static readonly XR_VRS_TEXTURE_FORMAT_RASTERIZATION_RATE_MAP: XRInterface.VRSTextureFormat;
   static readonly Capabilities: typeof _GDNativeEnums.XRInterface.Capabilities;
   static readonly TrackingStatus: typeof _GDNativeEnums.XRInterface.TrackingStatus;
   static readonly PlayAreaMode: typeof _GDNativeEnums.XRInterface.PlayAreaMode;

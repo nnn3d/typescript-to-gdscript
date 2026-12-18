@@ -10,13 +10,13 @@ declare class OpenXRMarkerTracker extends OpenXRSpatialEntityTracker {
    */
   marker_id: int;
   /** The type of marker. */
-  marker_type: _GDNativeEnums.OpenXRSpatialComponentMarkerList.MarkerType;
+  marker_type: OpenXRSpatialComponentMarkerList.MarkerType;
   set_bounds_size(value: Vector2 | Vector2i): void;
   get_bounds_size(): Vector2;
   set_marker_id(value: int): void;
   get_marker_id(): int;
-  set_marker_type(value: _GDNativeEnums.OpenXRSpatialComponentMarkerList.MarkerType): void;
-  get_marker_type(): _GDNativeEnums.OpenXRSpatialComponentMarkerList.MarkerType;
+  set_marker_type(value: OpenXRSpatialComponentMarkerList.MarkerType): void;
+  get_marker_type(): OpenXRSpatialComponentMarkerList.MarkerType;
 
   /**
    * Returns the marker data for this marker. This can return a {@link String} or {@link PackedByteArray}. Only applicable to QR Code based markers.

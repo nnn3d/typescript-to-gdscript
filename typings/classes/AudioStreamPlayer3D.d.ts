@@ -16,7 +16,7 @@ declare class AudioStreamPlayer3D extends Node3D {
   /**
    * Decides if audio should get quieter with distance linearly, quadratically, logarithmically, or not be affected by distance, effectively disabling attenuation.
    */
-  attenuation_model: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
+  attenuation_model: AudioStreamPlayer3D.AttenuationModel;
   /** If `true`, audio plays when the AudioStreamPlayer3D node is added to scene tree. */
   autoplay: boolean;
   /**
@@ -28,7 +28,7 @@ declare class AudioStreamPlayer3D extends Node3D {
    * Decides in which step the Doppler effect should be calculated.
    * **Note:** If {@link doppler_tracking} is not {@link DOPPLER_TRACKING_DISABLED} but the current {@link Camera3D}/{@link AudioListener3D} has doppler tracking disabled, the Doppler effect will be heard but will not take the movement of the current listener into account. If accurate Doppler effect is desired, doppler tracking should be enabled on both the {@link AudioStreamPlayer3D} and the current {@link Camera3D}/{@link AudioListener3D}.
    */
-  doppler_tracking: _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
+  doppler_tracking: AudioStreamPlayer3D.DopplerTracking;
   /** The angle in which the audio reaches a listener unattenuated. */
   emission_angle_degrees: float;
   /** If `true`, the audio should be attenuated according to the direction of the sound. */
@@ -58,7 +58,7 @@ declare class AudioStreamPlayer3D extends Node3D {
   /**
    * The playback type of the stream player. If set other than to the default value, it will force that playback type.
    */
-  playback_type: _GDNativeEnums.AudioServer.PlaybackType;
+  playback_type: AudioServer.PlaybackType;
   /** If `true`, audio is playing or is queued to be played (see {@link play}). */
   playing: boolean;
   /** The {@link AudioStream} resource to be played. */
@@ -80,14 +80,14 @@ declare class AudioStreamPlayer3D extends Node3D {
   get_attenuation_filter_cutoff_hz(): float;
   set_attenuation_filter_db(value: float): void;
   get_attenuation_filter_db(): float;
-  set_attenuation_model(value: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel): void;
-  get_attenuation_model(): _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
+  set_attenuation_model(value: AudioStreamPlayer3D.AttenuationModel): void;
+  get_attenuation_model(): AudioStreamPlayer3D.AttenuationModel;
   set_autoplay(value: boolean): void;
   is_autoplay_enabled(): boolean;
   set_bus(value: string): void;
   get_bus(): string;
-  set_doppler_tracking(value: _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking): void;
-  get_doppler_tracking(): _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
+  set_doppler_tracking(value: AudioStreamPlayer3D.DopplerTracking): void;
+  get_doppler_tracking(): AudioStreamPlayer3D.DopplerTracking;
   set_emission_angle(value: float): void;
   get_emission_angle(): float;
   set_emission_angle_enabled(value: boolean): void;
@@ -104,8 +104,8 @@ declare class AudioStreamPlayer3D extends Node3D {
   get_panning_strength(): float;
   set_pitch_scale(value: float): void;
   get_pitch_scale(): float;
-  set_playback_type(value: _GDNativeEnums.AudioServer.PlaybackType): void;
-  get_playback_type(): _GDNativeEnums.AudioServer.PlaybackType;
+  set_playback_type(value: AudioServer.PlaybackType): void;
+  get_playback_type(): AudioServer.PlaybackType;
   set_playing(value: boolean): void;
   is_playing(): boolean;
   set_stream(value: AudioStream | null): void;
@@ -141,24 +141,24 @@ declare class AudioStreamPlayer3D extends Node3D {
 
   // enum AttenuationModel
   /** Attenuation of loudness according to linear distance. */
-  static readonly ATTENUATION_INVERSE_DISTANCE: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
+  static readonly ATTENUATION_INVERSE_DISTANCE: AudioStreamPlayer3D.AttenuationModel;
   /** Attenuation of loudness according to squared distance. */
-  static readonly ATTENUATION_INVERSE_SQUARE_DISTANCE: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
+  static readonly ATTENUATION_INVERSE_SQUARE_DISTANCE: AudioStreamPlayer3D.AttenuationModel;
   /** Attenuation of loudness according to logarithmic distance. */
-  static readonly ATTENUATION_LOGARITHMIC: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
+  static readonly ATTENUATION_LOGARITHMIC: AudioStreamPlayer3D.AttenuationModel;
   /**
    * No attenuation of loudness according to distance. The sound will still be heard positionally, unlike an {@link AudioStreamPlayer}. {@link ATTENUATION_DISABLED} can be combined with a {@link max_distance} value greater than `0.0` to achieve linear attenuation clamped to a sphere of a defined size.
    */
-  static readonly ATTENUATION_DISABLED: _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
+  static readonly ATTENUATION_DISABLED: AudioStreamPlayer3D.AttenuationModel;
   // enum DopplerTracking
   /** Disables doppler tracking. */
-  static readonly DOPPLER_TRACKING_DISABLED: _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
+  static readonly DOPPLER_TRACKING_DISABLED: AudioStreamPlayer3D.DopplerTracking;
   /** Executes doppler tracking during process frames (see {@link Node.NOTIFICATION_INTERNAL_PROCESS}). */
-  static readonly DOPPLER_TRACKING_IDLE_STEP: _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
+  static readonly DOPPLER_TRACKING_IDLE_STEP: AudioStreamPlayer3D.DopplerTracking;
   /**
    * Executes doppler tracking during physics frames (see {@link Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS}).
    */
-  static readonly DOPPLER_TRACKING_PHYSICS_STEP: _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
+  static readonly DOPPLER_TRACKING_PHYSICS_STEP: AudioStreamPlayer3D.DopplerTracking;
   static readonly AttenuationModel: typeof _GDNativeEnums.AudioStreamPlayer3D.AttenuationModel;
   static readonly DopplerTracking: typeof _GDNativeEnums.AudioStreamPlayer3D.DopplerTracking;
   static readonly [__native_enum_qualifiers]: Record<"AttenuationModel" | "DopplerTracking" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

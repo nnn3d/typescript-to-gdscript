@@ -66,7 +66,7 @@ declare class TileSetAtlasSource extends TileSetSource {
   /**
    * Returns the tile animation mode of the tile at `atlas_coords`. See also {@link set_tile_animation_mode}.
    */
-  get_tile_animation_mode(atlas_coords: Vector2i | Vector2): _GDNativeEnums.TileSetAtlasSource.TileAnimationMode;
+  get_tile_animation_mode(atlas_coords: Vector2i | Vector2): TileSetAtlasSource.TileAnimationMode;
   /**
    * Returns the separation (as in the atlas grid) between each frame of an animated tile at coordinates `atlas_coords`.
    */
@@ -132,7 +132,7 @@ declare class TileSetAtlasSource extends TileSetSource {
   /**
    * Sets the tile animation mode of the tile at `atlas_coords` to `mode`. See also {@link get_tile_animation_mode}.
    */
-  set_tile_animation_mode(atlas_coords: Vector2i | Vector2, mode: _GDNativeEnums.TileSetAtlasSource.TileAnimationMode): void;
+  set_tile_animation_mode(atlas_coords: Vector2i | Vector2, mode: TileSetAtlasSource.TileAnimationMode): void;
   /**
    * Sets the margin (in grid tiles) between each tile in the animation layout of the tile at coordinates `atlas_coords` has.
    */
@@ -142,11 +142,11 @@ declare class TileSetAtlasSource extends TileSetSource {
 
   // enum TileAnimationMode
   /** Tile animations start at same time, looking identical. */
-  static readonly TILE_ANIMATION_MODE_DEFAULT: _GDNativeEnums.TileSetAtlasSource.TileAnimationMode;
+  static readonly TILE_ANIMATION_MODE_DEFAULT: TileSetAtlasSource.TileAnimationMode;
   /** Tile animations start at random times, looking varied. */
-  static readonly TILE_ANIMATION_MODE_RANDOM_START_TIMES: _GDNativeEnums.TileSetAtlasSource.TileAnimationMode;
+  static readonly TILE_ANIMATION_MODE_RANDOM_START_TIMES: TileSetAtlasSource.TileAnimationMode;
   /** Represents the size of the {@link TileAnimationMode} enum. */
-  static readonly TILE_ANIMATION_MODE_MAX: _GDNativeEnums.TileSetAtlasSource.TileAnimationMode;
+  static readonly TILE_ANIMATION_MODE_MAX: TileSetAtlasSource.TileAnimationMode;
   static readonly TileAnimationMode: typeof _GDNativeEnums.TileSetAtlasSource.TileAnimationMode;
   static readonly [__native_enum_qualifiers]: Record<"TileAnimationMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 

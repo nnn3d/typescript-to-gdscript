@@ -27,38 +27,38 @@ declare interface IP extends GodotObject {
    */
   get_resolve_item_addresses(id: int): Array<unknown>;
   /** Returns a queued hostname's status as a {@link ResolverStatus} constant, given its queue `id`. */
-  get_resolve_item_status(id: int): _GDNativeEnums.IP.ResolverStatus;
+  get_resolve_item_status(id: int): IP.ResolverStatus;
   /**
    * Returns a given hostname's IPv4 or IPv6 address when resolved (blocking-type method). The address type returned depends on the {@link Type} constant given as `ip_type`.
    */
-  resolve_hostname(host: string | NodePath, ip_type?: _GDNativeEnums.IP.Type): string;
+  resolve_hostname(host: string | NodePath, ip_type?: IP.Type): string;
   /**
    * Resolves a given hostname in a blocking way. Addresses are returned as an {@link Array} of IPv4 or IPv6 addresses depending on `ip_type`.
    */
-  resolve_hostname_addresses(host: string | NodePath, ip_type?: _GDNativeEnums.IP.Type): PackedStringArray;
+  resolve_hostname_addresses(host: string | NodePath, ip_type?: IP.Type): PackedStringArray;
   /**
    * Creates a queue item to resolve a hostname to an IPv4 or IPv6 address depending on the {@link Type} constant given as `ip_type`. Returns the queue ID if successful, or {@link RESOLVER_INVALID_ID} on error.
    */
-  resolve_hostname_queue_item(host: string | NodePath, ip_type?: _GDNativeEnums.IP.Type): int;
+  resolve_hostname_queue_item(host: string | NodePath, ip_type?: IP.Type): int;
 
   // enum ResolverStatus
   /** DNS hostname resolver status: No status. */
-  readonly RESOLVER_STATUS_NONE: _GDNativeEnums.IP.ResolverStatus;
+  readonly RESOLVER_STATUS_NONE: IP.ResolverStatus;
   /** DNS hostname resolver status: Waiting. */
-  readonly RESOLVER_STATUS_WAITING: _GDNativeEnums.IP.ResolverStatus;
+  readonly RESOLVER_STATUS_WAITING: IP.ResolverStatus;
   /** DNS hostname resolver status: Done. */
-  readonly RESOLVER_STATUS_DONE: _GDNativeEnums.IP.ResolverStatus;
+  readonly RESOLVER_STATUS_DONE: IP.ResolverStatus;
   /** DNS hostname resolver status: Error. */
-  readonly RESOLVER_STATUS_ERROR: _GDNativeEnums.IP.ResolverStatus;
+  readonly RESOLVER_STATUS_ERROR: IP.ResolverStatus;
   // enum Type
   /** Address type: None. */
-  readonly TYPE_NONE: _GDNativeEnums.IP.Type;
+  readonly TYPE_NONE: IP.Type;
   /** Address type: Internet protocol version 4 (IPv4). */
-  readonly TYPE_IPV4: _GDNativeEnums.IP.Type;
+  readonly TYPE_IPV4: IP.Type;
   /** Address type: Internet protocol version 6 (IPv6). */
-  readonly TYPE_IPV6: _GDNativeEnums.IP.Type;
+  readonly TYPE_IPV6: IP.Type;
   /** Address type: Any. */
-  readonly TYPE_ANY: _GDNativeEnums.IP.Type;
+  readonly TYPE_ANY: IP.Type;
 
   /**
    * Maximum number of concurrent DNS resolver queries allowed, {@link RESOLVER_INVALID_ID} is returned if exceeded.

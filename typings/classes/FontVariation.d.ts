@@ -62,7 +62,7 @@ declare class FontVariation extends Font {
   get_variation_transform(): Transform2D;
 
   /** Sets the spacing for `spacing` to `value` in pixels (not relative to the font size). */
-  set_spacing(spacing: _GDNativeEnums.TextServer.SpacingType, value: int): void;
+  set_spacing(spacing: TextServer.SpacingType, value: int): void;
 }
 
 declare namespace FontVariation {

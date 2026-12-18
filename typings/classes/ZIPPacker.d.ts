@@ -26,7 +26,7 @@ declare class ZIPPacker extends RefCounted {
    * Opens a zip file for writing at the given path using the specified write mode.
    * This must be called before everything else.
    */
-  open(path: string | NodePath, append?: _GDNativeEnums.ZIPPacker.ZipAppend): Error;
+  open(path: string | NodePath, append?: ZIPPacker.ZipAppend): Error;
   /**
    * Starts writing to a file within the archive. Only one file can be written at the same time. If `modified_time` is set to `0`, current system time is used.
    * Must be called after {@link open}.
@@ -40,28 +40,28 @@ declare class ZIPPacker extends RefCounted {
 
   // enum ZipAppend
   /** Create a new zip archive at the given path. */
-  static readonly APPEND_CREATE: _GDNativeEnums.ZIPPacker.ZipAppend;
+  static readonly APPEND_CREATE: ZIPPacker.ZipAppend;
   /** Append a new zip archive to the end of the already existing file at the given path. */
-  static readonly APPEND_CREATEAFTER: _GDNativeEnums.ZIPPacker.ZipAppend;
+  static readonly APPEND_CREATEAFTER: ZIPPacker.ZipAppend;
   /** Add new files to the existing zip archive at the given path. */
-  static readonly APPEND_ADDINZIP: _GDNativeEnums.ZIPPacker.ZipAppend;
+  static readonly APPEND_ADDINZIP: ZIPPacker.ZipAppend;
   // enum CompressionLevel
   /**
    * Start a file with the default Deflate compression level (`6`). This is a good compromise between speed and file size.
    */
-  static readonly COMPRESSION_DEFAULT: _GDNativeEnums.ZIPPacker.CompressionLevel;
+  static readonly COMPRESSION_DEFAULT: ZIPPacker.CompressionLevel;
   /**
    * Start a file with no compression. This is also known as the "Store" compression mode and is the fastest method of packing files inside a ZIP archive. Consider using this mode for files that are already compressed (such as JPEG, PNG, MP3, or Ogg Vorbis files).
    */
-  static readonly COMPRESSION_NONE: _GDNativeEnums.ZIPPacker.CompressionLevel;
+  static readonly COMPRESSION_NONE: ZIPPacker.CompressionLevel;
   /**
    * Start a file with the fastest Deflate compression level (`1`). This is fast to compress, but results in larger file sizes than {@link COMPRESSION_DEFAULT}. Decompression speed is generally unaffected by the chosen compression level.
    */
-  static readonly COMPRESSION_FAST: _GDNativeEnums.ZIPPacker.CompressionLevel;
+  static readonly COMPRESSION_FAST: ZIPPacker.CompressionLevel;
   /**
    * Start a file with the best Deflate compression level (`9`). This is slow to compress, but results in smaller file sizes than {@link COMPRESSION_DEFAULT}. Decompression speed is generally unaffected by the chosen compression level.
    */
-  static readonly COMPRESSION_BEST: _GDNativeEnums.ZIPPacker.CompressionLevel;
+  static readonly COMPRESSION_BEST: ZIPPacker.CompressionLevel;
   static readonly ZipAppend: typeof _GDNativeEnums.ZIPPacker.ZipAppend;
   static readonly CompressionLevel: typeof _GDNativeEnums.ZIPPacker.CompressionLevel;
   static readonly [__native_enum_qualifiers]: Record<"ZipAppend" | "CompressionLevel" | "ConnectFlags", true>;

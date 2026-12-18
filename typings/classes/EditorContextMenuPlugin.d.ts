@@ -34,48 +34,48 @@ declare class EditorContextMenuPlugin extends RefCounted {
    * Context menu of Scene dock. The data {@link Dictionary} contains:
    * `&"selected_nodes": Array[Node]` - The list of currently selected nodes (same as {@link EditorSelection.get_top_selected_nodes}).
    */
-  static readonly CONTEXT_SLOT_SCENE_TREE: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  static readonly CONTEXT_SLOT_SCENE_TREE: EditorContextMenuPlugin.ContextMenuSlot;
   /**
    * Context menu of FileSystem dock. The data {@link Dictionary} contains:
    * `&"selected_files": PackedStringArray` - The list of selected files.
    */
-  static readonly CONTEXT_SLOT_FILESYSTEM: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  static readonly CONTEXT_SLOT_FILESYSTEM: EditorContextMenuPlugin.ContextMenuSlot;
   /**
    * Context menu of Script editor's script tabs and Shader editor's shader tabs. The data {@link Dictionary} contains:
    * `&"selected_resource": Resource` - The currently selected resource. Can be a {@link Script}, a {@link Shader}, a text file, or `null` in case of help pages.
    * `&"path": String` - The path of the selected file. If a help page is selected, the path will be the name of the opened class, prefixed with `help:`.
    */
-  static readonly CONTEXT_SLOT_SCRIPT_EDITOR: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  static readonly CONTEXT_SLOT_SCRIPT_EDITOR: EditorContextMenuPlugin.ContextMenuSlot;
   /**
    * The "Create..." submenu of FileSystem dock's context menu, or the "New" section of the main context menu when empty space is clicked. The data {@link Dictionary} contains:
    * `&"base_directory": String` - Path to the base directory where a file should be created.
    * `&"needs_prefix": bool` - Whether the option needs a "New" prefix (for consistency with native options).
    */
-  static readonly CONTEXT_SLOT_FILESYSTEM_CREATE: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  static readonly CONTEXT_SLOT_FILESYSTEM_CREATE: EditorContextMenuPlugin.ContextMenuSlot;
   /**
    * Context menu of Script editor's code editor. The data {@link Dictionary} contains:
    * `&"code_edit": CodeEdit` - The code editor instance.
    * `&"file_path": String` - Path to the currently edited file.
    */
-  static readonly CONTEXT_SLOT_SCRIPT_EDITOR_CODE: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  static readonly CONTEXT_SLOT_SCRIPT_EDITOR_CODE: EditorContextMenuPlugin.ContextMenuSlot;
   /**
    * Context menu of scene tabs. The data {@link Dictionary} contains:
    * `&"selected_scene": String` - Scene path of the selected/clicked scene tab. Empty if empty space was clicked.
    */
-  static readonly CONTEXT_SLOT_SCENE_TABS: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  static readonly CONTEXT_SLOT_SCENE_TABS: EditorContextMenuPlugin.ContextMenuSlot;
   /**
    * Context menu of the 2D editor's viewport. The data {@link Dictionary} contains:
    * `&"hovered_nodes": Array[CanvasItem]` - The {@link CanvasItem} nodes under the cursor.
    * `&"mouse_position": Vector2` - The local mouse position in the 2D scene.
    */
-  static readonly CONTEXT_SLOT_2D_EDITOR: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  static readonly CONTEXT_SLOT_2D_EDITOR: EditorContextMenuPlugin.ContextMenuSlot;
   /**
    * Context menu of an editor property in the inspector. The data {@link Dictionary} contains:
    * `&"property": EditorProperty` - The clicked {@link EditorProperty} object.
    * `&"object": Object` - The object edited by the inspector.
    * `&"property_name": StringName` - The name of the object's property that was clicked.
    */
-  static readonly CONTEXT_SLOT_INSPECTOR_PROPERTY: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
+  static readonly CONTEXT_SLOT_INSPECTOR_PROPERTY: EditorContextMenuPlugin.ContextMenuSlot;
   static readonly ContextMenuSlot: typeof _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot;
   static readonly [__native_enum_qualifiers]: Record<"ContextMenuSlot" | "ConnectFlags", true>;
 }

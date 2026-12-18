@@ -16,7 +16,7 @@ declare class BoneAttachment3D extends Node3D {
    * **Note:** This override performs interruptively in the skeleton update process using signals due to the old design. It may cause unintended behavior when used at the same time with {@link SkeletonModifier3D}.
    */
   override_pose: boolean;
-  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
+  physics_interpolation_mode: Node.PhysicsInterpolationMode;
   /**
    * Whether the {@link BoneAttachment3D} node will use an external {@link Skeleton3D} node rather than attempting to use its parent node as the {@link Skeleton3D}. When set to `true`, the {@link BoneAttachment3D} node will use the external {@link Skeleton3D} node set in {@link external_skeleton}.
    */

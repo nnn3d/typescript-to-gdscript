@@ -4,7 +4,7 @@
 /** A node that provides a polygon shape to a {@link CollisionObject2D} parent. */
 declare class CollisionPolygon2D extends Node2D {
   /** Collision build mode. */
-  build_mode: _GDNativeEnums.CollisionPolygon2D.BuildMode;
+  build_mode: CollisionPolygon2D.BuildMode;
   /**
    * If `true`, no collisions will be detected. This property should be changed with {@link Object.set_deferred}.
    */
@@ -26,8 +26,8 @@ declare class CollisionPolygon2D extends Node2D {
    * **Note:** The returned vertices are in the local coordinate space of the given {@link CollisionPolygon2D}.
    */
   polygon: PackedVector2Array;
-  set_build_mode(value: _GDNativeEnums.CollisionPolygon2D.BuildMode): void;
-  get_build_mode(): _GDNativeEnums.CollisionPolygon2D.BuildMode;
+  set_build_mode(value: CollisionPolygon2D.BuildMode): void;
+  get_build_mode(): CollisionPolygon2D.BuildMode;
   set_disabled(value: boolean): void;
   is_disabled(): boolean;
   set_one_way_collision(value: boolean): void;
@@ -43,11 +43,11 @@ declare class CollisionPolygon2D extends Node2D {
   /**
    * Collisions will include the polygon and its contained area. In this mode the node has the same effect as several {@link ConvexPolygonShape2D} nodes, one for each convex shape in the convex decomposition of the polygon (but without the overhead of multiple nodes).
    */
-  static readonly BUILD_SOLIDS: _GDNativeEnums.CollisionPolygon2D.BuildMode;
+  static readonly BUILD_SOLIDS: CollisionPolygon2D.BuildMode;
   /**
    * Collisions will only include the polygon edges. In this mode the node has the same effect as a single {@link ConcavePolygonShape2D} made of segments, with the restriction that each segment (after the first one) starts where the previous one ends, and the last one ends where the first one starts (forming a closed but hollow polygon).
    */
-  static readonly BUILD_SEGMENTS: _GDNativeEnums.CollisionPolygon2D.BuildMode;
+  static readonly BUILD_SEGMENTS: CollisionPolygon2D.BuildMode;
   static readonly BuildMode: typeof _GDNativeEnums.CollisionPolygon2D.BuildMode;
   static readonly [__native_enum_qualifiers]: Record<"BuildMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

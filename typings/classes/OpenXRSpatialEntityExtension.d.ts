@@ -83,9 +83,9 @@ declare class OpenXRSpatialEntityExtension extends OpenXRExtensionWrapper {
    */
   query_snapshot(spatial_snapshot: RID, component_data: Array<OpenXRSpatialComponentData>, next?: OpenXRStructureBase): boolean;
   /** Returns `true` if this spatial entity `capability` is supported by the hardware used. */
-  supports_capability(capability: _GDNativeEnums.OpenXRSpatialEntityExtension.Capability): boolean;
+  supports_capability(capability: OpenXRSpatialEntityExtension.Capability): boolean;
   /** Returns `true` if this `capability` supports the `component_type`. */
-  supports_component_type(capability: _GDNativeEnums.OpenXRSpatialEntityExtension.Capability, component_type: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType): boolean;
+  supports_component_type(capability: OpenXRSpatialEntityExtension.Capability, component_type: OpenXRSpatialEntityExtension.ComponentType): boolean;
   /**
    * Performs a snapshot for a limited number of entities. This is NOT an asynchronous method and will return the snapshot immediately.
    */
@@ -98,75 +98,75 @@ declare class OpenXRSpatialEntityExtension extends OpenXRExtensionWrapper {
 
   // enum Capability
   /** Plane tracking capability. */
-  static readonly CAPABILITY_PLANE_TRACKING: _GDNativeEnums.OpenXRSpatialEntityExtension.Capability;
+  static readonly CAPABILITY_PLANE_TRACKING: OpenXRSpatialEntityExtension.Capability;
   /** QR code based marker tracking capability. */
-  static readonly CAPABILITY_MARKER_TRACKING_QR_CODE: _GDNativeEnums.OpenXRSpatialEntityExtension.Capability;
+  static readonly CAPABILITY_MARKER_TRACKING_QR_CODE: OpenXRSpatialEntityExtension.Capability;
   /** Micro QR code based marker tracking capability. */
-  static readonly CAPABILITY_MARKER_TRACKING_MICRO_QR_CODE: _GDNativeEnums.OpenXRSpatialEntityExtension.Capability;
+  static readonly CAPABILITY_MARKER_TRACKING_MICRO_QR_CODE: OpenXRSpatialEntityExtension.Capability;
   /** ArUco marker based marker tracking capability. */
-  static readonly CAPABILITY_MARKER_TRACKING_ARUCO_MARKER: _GDNativeEnums.OpenXRSpatialEntityExtension.Capability;
+  static readonly CAPABILITY_MARKER_TRACKING_ARUCO_MARKER: OpenXRSpatialEntityExtension.Capability;
   /** April tag based marker tracking capability. */
-  static readonly CAPABILITY_MARKER_TRACKING_APRIL_TAG: _GDNativeEnums.OpenXRSpatialEntityExtension.Capability;
+  static readonly CAPABILITY_MARKER_TRACKING_APRIL_TAG: OpenXRSpatialEntityExtension.Capability;
   /** Anchor capability. */
-  static readonly CAPABILITY_ANCHOR: _GDNativeEnums.OpenXRSpatialEntityExtension.Capability;
+  static readonly CAPABILITY_ANCHOR: OpenXRSpatialEntityExtension.Capability;
   // enum ComponentType
   /**
    * Component that provides the 2D bounds for a spatial entity. The corresponding list structure is `XrSpatialComponentBounded2DListEXT`; the corresponding data structure is `XrSpatialBounded2DDataEXT`.
    */
-  static readonly COMPONENT_TYPE_BOUNDED_2D: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_BOUNDED_2D: OpenXRSpatialEntityExtension.ComponentType;
   /**
    * Component that provides the 3D bounds for a spatial entity. The corresponding list structure is `XrSpatialComponentBounded3DListEXT`; the corresponding data structure is `XrBoxf`.
    */
-  static readonly COMPONENT_TYPE_BOUNDED_3D: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_BOUNDED_3D: OpenXRSpatialEntityExtension.ComponentType;
   /**
    * Component that provides the XrSpatialEntityIdEXT of the parent for a spatial entity. The corresponding list structure is `XrSpatialComponentParentListEXT`; the corresponding data structure is `XrSpatialEntityIdEXT`.
    */
-  static readonly COMPONENT_TYPE_PARENT: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_PARENT: OpenXRSpatialEntityExtension.ComponentType;
   /**
    * Component that provides a 3D mesh for a spatial entity. The corresponding list structure is `XrSpatialComponentMesh3DListEXT`; the corresponding data structure is `XrSpatialMeshDataEXT`.
    */
-  static readonly COMPONENT_TYPE_MESH_3D: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_MESH_3D: OpenXRSpatialEntityExtension.ComponentType;
   /**
    * Component that provides the plane alignment enum for a spatial entity. The corresponding list structure is `XrSpatialComponentPlaneAlignmentListEXT`; the corresponding data structure is `XrSpatialPlaneAlignmentEXT` (Added by the `XR_EXT_spatial_plane_tracking` extension).
    */
-  static readonly COMPONENT_TYPE_PLANE_ALIGNMENT: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_PLANE_ALIGNMENT: OpenXRSpatialEntityExtension.ComponentType;
   /**
    * Component that provides a 2D mesh for a spatial entity. The corresponding list structure is `XrSpatialComponentMesh2DListEXT`; the corresponding data structure is `XrSpatialMeshDataEXT` (Added by the `XR_EXT_spatial_plane_tracking` extension).
    */
-  static readonly COMPONENT_TYPE_MESH_2D: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_MESH_2D: OpenXRSpatialEntityExtension.ComponentType;
   /**
    * Component that provides a 2D boundary polygon for a spatial entity. The corresponding list structure is `XrSpatialComponentPolygon2DListEXT`; the corresponding data structure is `XrSpatialPolygon2DDataEXT` (Added by the `XR_EXT_spatial_plane_tracking` extension).
    */
-  static readonly COMPONENT_TYPE_POLYGON_2D: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_POLYGON_2D: OpenXRSpatialEntityExtension.ComponentType;
   /**
    * Component that provides a semantic label for a plane. The corresponding list structure is `XrSpatialComponentPlaneSemanticLabelListEXT`; the corresponding data structure is `XrSpatialPlaneSemanticLabelEXT` (Added by the `XR_EXT_spatial_plane_tracking` extension).
    */
-  static readonly COMPONENT_TYPE_PLANE_SEMANTIC_LABEL: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_PLANE_SEMANTIC_LABEL: OpenXRSpatialEntityExtension.ComponentType;
   /**
    * A component describing the marker type, ID and location. The corresponding list structure is `XrSpatialComponentMarkerListEXT`; the corresponding data structure is `XrSpatialMarkerDataEXT` (Added by the `XR_EXT_spatial_marker_tracking` extension).
    */
-  static readonly COMPONENT_TYPE_MARKER: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_MARKER: OpenXRSpatialEntityExtension.ComponentType;
   /**
    * Component that provides the location for an anchor. The corresponding list structure is `XrSpatialComponentAnchorListEXT`; the corresponding data structure is `XrPosef` (Added by the `XR_EXT_spatial_anchor` extension).
    */
-  static readonly COMPONENT_TYPE_ANCHOR: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_ANCHOR: OpenXRSpatialEntityExtension.ComponentType;
   /**
    * Component that provides the persisted UUID for a spatial entity. The corresponding list structure is `XrSpatialComponentPersistenceListEXT; the corresponding data structure is [code]XrSpatialPersistenceDataEXT` (Added by the `XR_EXT_spatial_persistence` extension).
    */
-  static readonly COMPONENT_TYPE_PERSISTENCE: _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
+  static readonly COMPONENT_TYPE_PERSISTENCE: OpenXRSpatialEntityExtension.ComponentType;
   // enum TrackingState
   /** A capability supplied when creating the spatial context for tracking is unsupported. */
-  static readonly TRACKING_UNSUPPORTED_CAPABILITY: _GDNativeEnums.OpenXRSpatialEntityExtension.TrackingState;
+  static readonly TRACKING_UNSUPPORTED_CAPABILITY: OpenXRSpatialEntityExtension.TrackingState;
   /** A permission required by the tracking logic is missing. */
-  static readonly TRACKING_NO_PERMISSION: _GDNativeEnums.OpenXRSpatialEntityExtension.TrackingState;
+  static readonly TRACKING_NO_PERMISSION: OpenXRSpatialEntityExtension.TrackingState;
   /** Setup of the tracking logic failed, consult the logs for more details. */
-  static readonly TRACKING_SETUP_FAILED: _GDNativeEnums.OpenXRSpatialEntityExtension.TrackingState;
+  static readonly TRACKING_SETUP_FAILED: OpenXRSpatialEntityExtension.TrackingState;
   /** Tracking is currently not active. */
-  static readonly TRACKING_NOT_ACTIVE: _GDNativeEnums.OpenXRSpatialEntityExtension.TrackingState;
+  static readonly TRACKING_NOT_ACTIVE: OpenXRSpatialEntityExtension.TrackingState;
   /** Tracking is being set up. */
-  static readonly TRACKING_SETTING_UP: _GDNativeEnums.OpenXRSpatialEntityExtension.TrackingState;
+  static readonly TRACKING_SETTING_UP: OpenXRSpatialEntityExtension.TrackingState;
   /** Tracking is enabled and running. */
-  static readonly TRACKING_ENABLED: _GDNativeEnums.OpenXRSpatialEntityExtension.TrackingState;
+  static readonly TRACKING_ENABLED: OpenXRSpatialEntityExtension.TrackingState;
   static readonly Capability: typeof _GDNativeEnums.OpenXRSpatialEntityExtension.Capability;
   static readonly ComponentType: typeof _GDNativeEnums.OpenXRSpatialEntityExtension.ComponentType;
   static readonly TrackingState: typeof _GDNativeEnums.OpenXRSpatialEntityExtension.TrackingState;

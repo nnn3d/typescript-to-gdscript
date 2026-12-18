@@ -10,7 +10,7 @@ declare class VisualShaderNodeFloatParameter extends VisualShaderNodeParameter {
   /**
    * A hint applied to the uniform, which controls the values it can take when set through the Inspector.
    */
-  hint: _GDNativeEnums.VisualShaderNodeFloatParameter.Hint;
+  hint: VisualShaderNodeFloatParameter.Hint;
   /**
    * Minimum value for range hints. Used if {@link hint} is set to {@link HINT_RANGE} or {@link HINT_RANGE_STEP}.
    */
@@ -27,8 +27,8 @@ declare class VisualShaderNodeFloatParameter extends VisualShaderNodeParameter {
   get_default_value(): float;
   set_default_value_enabled(value: boolean): void;
   is_default_value_enabled(): boolean;
-  set_hint(value: _GDNativeEnums.VisualShaderNodeFloatParameter.Hint): void;
-  get_hint(): _GDNativeEnums.VisualShaderNodeFloatParameter.Hint;
+  set_hint(value: VisualShaderNodeFloatParameter.Hint): void;
+  get_hint(): VisualShaderNodeFloatParameter.Hint;
   set_max(value: float): void;
   get_max(): float;
   set_min(value: float): void;
@@ -38,17 +38,17 @@ declare class VisualShaderNodeFloatParameter extends VisualShaderNodeParameter {
 
   // enum Hint
   /** No hint used. */
-  static readonly HINT_NONE: _GDNativeEnums.VisualShaderNodeFloatParameter.Hint;
+  static readonly HINT_NONE: VisualShaderNodeFloatParameter.Hint;
   /**
    * A range hint for scalar value, which limits possible input values between {@link min} and {@link max}. Translated to `hint_range(min, max)` in shader code.
    */
-  static readonly HINT_RANGE: _GDNativeEnums.VisualShaderNodeFloatParameter.Hint;
+  static readonly HINT_RANGE: VisualShaderNodeFloatParameter.Hint;
   /**
    * A range hint for scalar value with step, which limits possible input values between {@link min} and {@link max}, with a step (increment) of {@link step}). Translated to `hint_range(min, max, step)` in shader code.
    */
-  static readonly HINT_RANGE_STEP: _GDNativeEnums.VisualShaderNodeFloatParameter.Hint;
+  static readonly HINT_RANGE_STEP: VisualShaderNodeFloatParameter.Hint;
   /** Represents the size of the {@link Hint} enum. */
-  static readonly HINT_MAX: _GDNativeEnums.VisualShaderNodeFloatParameter.Hint;
+  static readonly HINT_MAX: VisualShaderNodeFloatParameter.Hint;
   static readonly Hint: typeof _GDNativeEnums.VisualShaderNodeFloatParameter.Hint;
   static readonly [__native_enum_qualifiers]: Record<"Hint" | "Qualifier" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

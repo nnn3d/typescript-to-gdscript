@@ -96,7 +96,7 @@ declare class EditorVCSInterface extends GodotObject {
    */
   create_diff_line(new_line_no: int, old_line_no: int, content: string | NodePath, status: string | NodePath): Dictionary;
   /** Helper function to create a {@link Dictionary} used by editor to read the status of a file. */
-  create_status_file(file_path: string | NodePath, change_type: _GDNativeEnums.EditorVCSInterface.ChangeType, area: _GDNativeEnums.EditorVCSInterface.TreeArea): Dictionary;
+  create_status_file(file_path: string | NodePath, change_type: EditorVCSInterface.ChangeType, area: EditorVCSInterface.TreeArea): Dictionary;
   /**
    * Pops up an error message in the editor which is shown as coming from the underlying VCS. Use this to show VCS specific error messages.
    */
@@ -104,24 +104,24 @@ declare class EditorVCSInterface extends GodotObject {
 
   // enum ChangeType
   /** A new file has been added. */
-  static readonly CHANGE_TYPE_NEW: _GDNativeEnums.EditorVCSInterface.ChangeType;
+  static readonly CHANGE_TYPE_NEW: EditorVCSInterface.ChangeType;
   /** An earlier added file has been modified. */
-  static readonly CHANGE_TYPE_MODIFIED: _GDNativeEnums.EditorVCSInterface.ChangeType;
+  static readonly CHANGE_TYPE_MODIFIED: EditorVCSInterface.ChangeType;
   /** An earlier added file has been renamed. */
-  static readonly CHANGE_TYPE_RENAMED: _GDNativeEnums.EditorVCSInterface.ChangeType;
+  static readonly CHANGE_TYPE_RENAMED: EditorVCSInterface.ChangeType;
   /** An earlier added file has been deleted. */
-  static readonly CHANGE_TYPE_DELETED: _GDNativeEnums.EditorVCSInterface.ChangeType;
+  static readonly CHANGE_TYPE_DELETED: EditorVCSInterface.ChangeType;
   /** An earlier added file has been typechanged. */
-  static readonly CHANGE_TYPE_TYPECHANGE: _GDNativeEnums.EditorVCSInterface.ChangeType;
+  static readonly CHANGE_TYPE_TYPECHANGE: EditorVCSInterface.ChangeType;
   /** A file is left unmerged. */
-  static readonly CHANGE_TYPE_UNMERGED: _GDNativeEnums.EditorVCSInterface.ChangeType;
+  static readonly CHANGE_TYPE_UNMERGED: EditorVCSInterface.ChangeType;
   // enum TreeArea
   /** A commit is encountered from the commit area. */
-  static readonly TREE_AREA_COMMIT: _GDNativeEnums.EditorVCSInterface.TreeArea;
+  static readonly TREE_AREA_COMMIT: EditorVCSInterface.TreeArea;
   /** A file is encountered from the staged area. */
-  static readonly TREE_AREA_STAGED: _GDNativeEnums.EditorVCSInterface.TreeArea;
+  static readonly TREE_AREA_STAGED: EditorVCSInterface.TreeArea;
   /** A file is encountered from the unstaged area. */
-  static readonly TREE_AREA_UNSTAGED: _GDNativeEnums.EditorVCSInterface.TreeArea;
+  static readonly TREE_AREA_UNSTAGED: EditorVCSInterface.TreeArea;
   static readonly ChangeType: typeof _GDNativeEnums.EditorVCSInterface.ChangeType;
   static readonly TreeArea: typeof _GDNativeEnums.EditorVCSInterface.TreeArea;
   static readonly [__native_enum_qualifiers]: Record<"ChangeType" | "TreeArea" | "ConnectFlags", true>;

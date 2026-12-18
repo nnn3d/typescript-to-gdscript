@@ -50,7 +50,7 @@ declare class MeshLibrary extends Resource {
   /** Returns the item's mesh. */
   get_item_mesh(id: int): Mesh | null;
   /** Returns the item's shadow casting mode. */
-  get_item_mesh_cast_shadow(id: int): _GDNativeEnums.RenderingServer.ShadowCastingSetting;
+  get_item_mesh_cast_shadow(id: int): RenderingServer.ShadowCastingSetting;
   /** Returns the transform applied to the item's mesh. */
   get_item_mesh_transform(id: int): Transform3D;
   /** Returns the item's name. */
@@ -81,7 +81,7 @@ declare class MeshLibrary extends Resource {
   /** Sets the item's mesh. */
   set_item_mesh(id: int, mesh: Mesh): void;
   /** Sets the item's shadow casting mode to `shadow_casting_setting`. */
-  set_item_mesh_cast_shadow(id: int, shadow_casting_setting: _GDNativeEnums.RenderingServer.ShadowCastingSetting): void;
+  set_item_mesh_cast_shadow(id: int, shadow_casting_setting: RenderingServer.ShadowCastingSetting): void;
   /** Sets the transform to apply to the item's mesh. */
   set_item_mesh_transform(id: int, mesh_transform: Transform3D | Projection): void;
   /**

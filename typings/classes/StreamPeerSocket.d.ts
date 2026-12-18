@@ -6,19 +6,19 @@ declare class StreamPeerSocket extends StreamPeer {
   /** Disconnects from host. */
   disconnect_from_host(): void;
   /** Returns the status of the connection. */
-  get_status(): _GDNativeEnums.StreamPeerSocket.Status;
+  get_status(): StreamPeerSocket.Status;
   /** Polls the socket, updating its state. See {@link get_status}. */
   poll(): Error;
 
   // enum Status
   /** The initial status of the {@link StreamPeerSocket}. This is also the status after disconnecting. */
-  static readonly STATUS_NONE: _GDNativeEnums.StreamPeerSocket.Status;
+  static readonly STATUS_NONE: StreamPeerSocket.Status;
   /** A status representing a {@link StreamPeerSocket} that is connecting to a host. */
-  static readonly STATUS_CONNECTING: _GDNativeEnums.StreamPeerSocket.Status;
+  static readonly STATUS_CONNECTING: StreamPeerSocket.Status;
   /** A status representing a {@link StreamPeerSocket} that is connected to a host. */
-  static readonly STATUS_CONNECTED: _GDNativeEnums.StreamPeerSocket.Status;
+  static readonly STATUS_CONNECTED: StreamPeerSocket.Status;
   /** A status representing a {@link StreamPeerSocket} in error state. */
-  static readonly STATUS_ERROR: _GDNativeEnums.StreamPeerSocket.Status;
+  static readonly STATUS_ERROR: StreamPeerSocket.Status;
   static readonly Status: typeof _GDNativeEnums.StreamPeerSocket.Status;
   static readonly [__native_enum_qualifiers]: Record<"Status" | "ConnectFlags", true>;
 }

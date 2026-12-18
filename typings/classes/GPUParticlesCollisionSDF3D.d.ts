@@ -10,7 +10,7 @@ declare class GPUParticlesCollisionSDF3D extends GPUParticlesCollision3D {
   /**
    * The bake resolution to use for the signed distance field {@link texture}. The texture must be baked again for changes to the {@link resolution} property to be effective. Higher resolutions have a greater performance cost and take more time to bake. Higher resolutions also result in larger baked textures, leading to increased VRAM and storage space requirements. To improve performance and reduce bake times, use the lowest resolution possible for the object you're representing the collision of.
    */
-  resolution: _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution;
+  resolution: GPUParticlesCollisionSDF3D.Resolution;
   /**
    * The collision SDF's size in 3D units. To improve SDF quality, the {@link size} should be set as small as possible while covering the parts of the scene you need.
    */
@@ -23,8 +23,8 @@ declare class GPUParticlesCollisionSDF3D extends GPUParticlesCollision3D {
   thickness: float;
   set_bake_mask(value: int): void;
   get_bake_mask(): int;
-  set_resolution(value: _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution): void;
-  get_resolution(): _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution;
+  set_resolution(value: GPUParticlesCollisionSDF3D.Resolution): void;
+  get_resolution(): GPUParticlesCollisionSDF3D.Resolution;
   set_size(value: Vector3 | Vector3i): void;
   get_size(): Vector3;
   set_texture(value: Texture3D | null): void;
@@ -43,19 +43,19 @@ declare class GPUParticlesCollisionSDF3D extends GPUParticlesCollision3D {
 
   // enum Resolution
   /** Bake a 16×16×16 signed distance field. This is the fastest option, but also the least precise. */
-  static readonly RESOLUTION_16: _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution;
+  static readonly RESOLUTION_16: GPUParticlesCollisionSDF3D.Resolution;
   /** Bake a 32×32×32 signed distance field. */
-  static readonly RESOLUTION_32: _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution;
+  static readonly RESOLUTION_32: GPUParticlesCollisionSDF3D.Resolution;
   /** Bake a 64×64×64 signed distance field. */
-  static readonly RESOLUTION_64: _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution;
+  static readonly RESOLUTION_64: GPUParticlesCollisionSDF3D.Resolution;
   /** Bake a 128×128×128 signed distance field. */
-  static readonly RESOLUTION_128: _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution;
+  static readonly RESOLUTION_128: GPUParticlesCollisionSDF3D.Resolution;
   /** Bake a 256×256×256 signed distance field. */
-  static readonly RESOLUTION_256: _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution;
+  static readonly RESOLUTION_256: GPUParticlesCollisionSDF3D.Resolution;
   /** Bake a 512×512×512 signed distance field. This is the slowest option, but also the most precise. */
-  static readonly RESOLUTION_512: _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution;
+  static readonly RESOLUTION_512: GPUParticlesCollisionSDF3D.Resolution;
   /** Represents the size of the {@link Resolution} enum. */
-  static readonly RESOLUTION_MAX: _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution;
+  static readonly RESOLUTION_MAX: GPUParticlesCollisionSDF3D.Resolution;
   static readonly Resolution: typeof _GDNativeEnums.GPUParticlesCollisionSDF3D.Resolution;
   static readonly [__native_enum_qualifiers]: Record<"Resolution" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

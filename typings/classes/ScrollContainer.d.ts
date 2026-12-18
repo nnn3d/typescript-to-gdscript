@@ -11,7 +11,7 @@ declare class ScrollContainer extends Container {
    */
   follow_focus: boolean;
   /** Controls whether horizontal scrollbar can be used and when it should be visible. */
-  horizontal_scroll_mode: _GDNativeEnums.ScrollContainer.ScrollMode;
+  horizontal_scroll_mode: ScrollContainer.ScrollMode;
   propagate_maximum_size: boolean;
   /** Deadzone for touch scrolling. Lower deadzone makes the scrolling more sensitive. */
   scroll_deadzone: int;
@@ -19,7 +19,7 @@ declare class ScrollContainer extends Container {
    * The way which scroll hints (indicators that show that the content can still be scrolled in a certain direction) will be shown.
    * **Note:** Modes with perpendicular hints won't be shown if the content can be scrolled both vertically and horizontally.
    */
-  scroll_hint_mode: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  scroll_hint_mode: ScrollContainer.ScrollHintMode;
   /**
    * The current horizontal scroll value.
    * **Note:** If you are setting this value in the {@link Node._ready} function or earlier, it needs to be wrapped with {@link Object.set_deferred}, since scroll bar's {@link Range.max_value} is not initialized yet.
@@ -48,17 +48,17 @@ declare class ScrollContainer extends Container {
    */
   tile_scroll_hint: boolean;
   /** Controls whether vertical scrollbar can be used and when it should be visible. */
-  vertical_scroll_mode: _GDNativeEnums.ScrollContainer.ScrollMode;
+  vertical_scroll_mode: ScrollContainer.ScrollMode;
   set_draw_focus_border(value: boolean): void;
   get_draw_focus_border(): boolean;
   set_follow_focus(value: boolean): void;
   is_following_focus(): boolean;
-  set_horizontal_scroll_mode(value: _GDNativeEnums.ScrollContainer.ScrollMode): void;
-  get_horizontal_scroll_mode(): _GDNativeEnums.ScrollContainer.ScrollMode;
+  set_horizontal_scroll_mode(value: ScrollContainer.ScrollMode): void;
+  get_horizontal_scroll_mode(): ScrollContainer.ScrollMode;
   set_deadzone(value: int): void;
   get_deadzone(): int;
-  set_scroll_hint_mode(value: _GDNativeEnums.ScrollContainer.ScrollHintMode): void;
-  get_scroll_hint_mode(): _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  set_scroll_hint_mode(value: ScrollContainer.ScrollHintMode): void;
+  get_scroll_hint_mode(): ScrollContainer.ScrollHintMode;
   set_h_scroll(value: int): void;
   get_h_scroll(): int;
   set_scroll_horizontal_by_default(value: boolean): void;
@@ -71,8 +71,8 @@ declare class ScrollContainer extends Container {
   get_vertical_custom_step(): float;
   set_tile_scroll_hint(value: boolean): void;
   is_scroll_hint_tiled(): boolean;
-  set_vertical_scroll_mode(value: _GDNativeEnums.ScrollContainer.ScrollMode): void;
-  get_vertical_scroll_mode(): _GDNativeEnums.ScrollContainer.ScrollMode;
+  set_vertical_scroll_mode(value: ScrollContainer.ScrollMode): void;
+  get_vertical_scroll_mode(): ScrollContainer.ScrollMode;
 
   /**
    * Ensures the given `control` is visible (must be a direct or indirect child of the ScrollContainer). Used by {@link follow_focus}.
@@ -103,44 +103,44 @@ declare class ScrollContainer extends Container {
 
   // enum ScrollMode
   /** Scrolling disabled, scrollbar will be invisible. */
-  static readonly SCROLL_MODE_DISABLED: _GDNativeEnums.ScrollContainer.ScrollMode;
+  static readonly SCROLL_MODE_DISABLED: ScrollContainer.ScrollMode;
   /**
    * Scrolling enabled, scrollbar will be visible only if necessary, i.e. container's content is bigger than the container.
    */
-  static readonly SCROLL_MODE_AUTO: _GDNativeEnums.ScrollContainer.ScrollMode;
+  static readonly SCROLL_MODE_AUTO: ScrollContainer.ScrollMode;
   /** Scrolling enabled, scrollbar will be always visible. */
-  static readonly SCROLL_MODE_SHOW_ALWAYS: _GDNativeEnums.ScrollContainer.ScrollMode;
+  static readonly SCROLL_MODE_SHOW_ALWAYS: ScrollContainer.ScrollMode;
   /** Scrolling enabled, scrollbar will be hidden. */
-  static readonly SCROLL_MODE_SHOW_NEVER: _GDNativeEnums.ScrollContainer.ScrollMode;
+  static readonly SCROLL_MODE_SHOW_NEVER: ScrollContainer.ScrollMode;
   /**
    * Combines {@link SCROLL_MODE_AUTO} and {@link SCROLL_MODE_SHOW_ALWAYS}. The scrollbar is only visible if necessary, but the content size is adjusted as if it was always visible. It's useful for ensuring that content size stays the same regardless if the scrollbar is visible.
    */
-  static readonly SCROLL_MODE_RESERVE: _GDNativeEnums.ScrollContainer.ScrollMode;
+  static readonly SCROLL_MODE_RESERVE: ScrollContainer.ScrollMode;
   /**
    * Behaves like {@link SCROLL_MODE_AUTO}, but makes the {@link ScrollContainer} report a minimum size based on its content (limited by {@link Control.custom_maximum_size} when set on the corresponding axis). This allows it to grow first and only start scrolling once constrained.
    */
-  static readonly SCROLL_MODE_MAXIMIZE_FIRST: _GDNativeEnums.ScrollContainer.ScrollMode;
+  static readonly SCROLL_MODE_MAXIMIZE_FIRST: ScrollContainer.ScrollMode;
   // enum ScrollHintMode
   /** Scroll hints will never be shown. */
-  static readonly SCROLL_HINT_MODE_DISABLED: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  static readonly SCROLL_HINT_MODE_DISABLED: ScrollContainer.ScrollHintMode;
   /** Scroll hints will be shown at the top and bottom (if vertical), or left and right (if horizontal). */
-  static readonly SCROLL_HINT_MODE_ALL: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  static readonly SCROLL_HINT_MODE_ALL: ScrollContainer.ScrollHintMode;
   /** Scroll hints will be shown at the top (if vertical), or the left (if horizontal). */
-  static readonly SCROLL_HINT_MODE_TOP_AND_LEFT: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  static readonly SCROLL_HINT_MODE_TOP_AND_LEFT: ScrollContainer.ScrollHintMode;
   /** Scroll hints will be shown at the bottom (if horizontal), or the right (if horizontal). */
-  static readonly SCROLL_HINT_MODE_BOTTOM_AND_RIGHT: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  static readonly SCROLL_HINT_MODE_BOTTOM_AND_RIGHT: ScrollContainer.ScrollHintMode;
   /** Scroll hints will be shown at the top and bottom. */
-  static readonly SCROLL_HINT_MODE_TOP_AND_BOTTOM: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  static readonly SCROLL_HINT_MODE_TOP_AND_BOTTOM: ScrollContainer.ScrollHintMode;
   /** Scroll hints will be shown on the left and right. */
-  static readonly SCROLL_HINT_MODE_LEFT_AND_RIGHT: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  static readonly SCROLL_HINT_MODE_LEFT_AND_RIGHT: ScrollContainer.ScrollHintMode;
   /** Scroll hint will be shown at the top. */
-  static readonly SCROLL_HINT_MODE_TOP: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  static readonly SCROLL_HINT_MODE_TOP: ScrollContainer.ScrollHintMode;
   /** Scroll hint will be shown at the bottom. */
-  static readonly SCROLL_HINT_MODE_BOTTOM: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  static readonly SCROLL_HINT_MODE_BOTTOM: ScrollContainer.ScrollHintMode;
   /** Scroll hint will be shown on the left. */
-  static readonly SCROLL_HINT_MODE_LEFT: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  static readonly SCROLL_HINT_MODE_LEFT: ScrollContainer.ScrollHintMode;
   /** Scroll hint will be shown on the right. */
-  static readonly SCROLL_HINT_MODE_RIGHT: _GDNativeEnums.ScrollContainer.ScrollHintMode;
+  static readonly SCROLL_HINT_MODE_RIGHT: ScrollContainer.ScrollHintMode;
   static readonly ScrollMode: typeof _GDNativeEnums.ScrollContainer.ScrollMode;
   static readonly ScrollHintMode: typeof _GDNativeEnums.ScrollContainer.ScrollHintMode;
   static readonly [__native_enum_qualifiers]: Record<"ScrollMode" | "ScrollHintMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

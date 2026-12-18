@@ -196,22 +196,22 @@ declare interface NativeMenu extends GodotObject {
    * Returns RID of a special system menu.
    * **Note:** This method is implemented only on macOS.
    */
-  get_system_menu(menu_id: _GDNativeEnums.NativeMenu.SystemMenus): RID;
+  get_system_menu(menu_id: NativeMenu.SystemMenus): RID;
   /**
    * Returns readable name of a special system menu.
    * **Note:** This method is implemented only on macOS.
    */
-  get_system_menu_name(menu_id: _GDNativeEnums.NativeMenu.SystemMenus): string;
+  get_system_menu_name(menu_id: NativeMenu.SystemMenus): string;
   /**
    * Returns the text of the system menu item.
    * **Note:** This method is implemented on macOS.
    */
-  get_system_menu_text(menu_id: _GDNativeEnums.NativeMenu.SystemMenus): string;
+  get_system_menu_text(menu_id: NativeMenu.SystemMenus): string;
   /**
    * Returns `true` if the specified `feature` is supported by the current {@link NativeMenu}, `false` otherwise.
    * **Note:** This method is implemented on macOS and Windows.
    */
-  has_feature(feature: _GDNativeEnums.NativeMenu.Feature): boolean;
+  has_feature(feature: NativeMenu.Feature): boolean;
   /**
    * Returns `true` if `rid` is valid global menu.
    * **Note:** This method is implemented on macOS and Windows.
@@ -221,7 +221,7 @@ declare interface NativeMenu extends GodotObject {
    * Returns `true` if a special system menu is supported.
    * **Note:** This method is implemented only on macOS.
    */
-  has_system_menu(menu_id: _GDNativeEnums.NativeMenu.SystemMenus): boolean;
+  has_system_menu(menu_id: NativeMenu.SystemMenus): boolean;
   /**
    * Returns `true` if the item at index `idx` is checkable in some way, i.e. if it has a checkbox or radio button.
    * **Note:** This method is implemented on macOS and Windows.
@@ -404,36 +404,36 @@ declare interface NativeMenu extends GodotObject {
    * Sets the text of the system menu item.
    * **Note:** This method is implemented on macOS.
    */
-  set_system_menu_text(menu_id: _GDNativeEnums.NativeMenu.SystemMenus, name: string | NodePath): void;
+  set_system_menu_text(menu_id: NativeMenu.SystemMenus, name: string | NodePath): void;
 
   // enum Feature
   /** {@link NativeMenu} supports native global main menu. */
-  readonly FEATURE_GLOBAL_MENU: _GDNativeEnums.NativeMenu.Feature;
+  readonly FEATURE_GLOBAL_MENU: NativeMenu.Feature;
   /** {@link NativeMenu} supports native popup menus. */
-  readonly FEATURE_POPUP_MENU: _GDNativeEnums.NativeMenu.Feature;
+  readonly FEATURE_POPUP_MENU: NativeMenu.Feature;
   /** {@link NativeMenu} supports menu open and close callbacks. */
-  readonly FEATURE_OPEN_CLOSE_CALLBACK: _GDNativeEnums.NativeMenu.Feature;
+  readonly FEATURE_OPEN_CLOSE_CALLBACK: NativeMenu.Feature;
   /** {@link NativeMenu} supports menu item hover callback. */
-  readonly FEATURE_HOVER_CALLBACK: _GDNativeEnums.NativeMenu.Feature;
+  readonly FEATURE_HOVER_CALLBACK: NativeMenu.Feature;
   /** {@link NativeMenu} supports menu item accelerator/key callback. */
-  readonly FEATURE_KEY_CALLBACK: _GDNativeEnums.NativeMenu.Feature;
+  readonly FEATURE_KEY_CALLBACK: NativeMenu.Feature;
   // enum SystemMenus
   /** Invalid special system menu ID. */
-  readonly INVALID_MENU_ID: _GDNativeEnums.NativeMenu.SystemMenus;
+  readonly INVALID_MENU_ID: NativeMenu.SystemMenus;
   /** Global main menu ID. */
-  readonly MAIN_MENU_ID: _GDNativeEnums.NativeMenu.SystemMenus;
+  readonly MAIN_MENU_ID: NativeMenu.SystemMenus;
   /** Application (first menu after "Apple" menu on macOS) menu ID. */
-  readonly APPLICATION_MENU_ID: _GDNativeEnums.NativeMenu.SystemMenus;
+  readonly APPLICATION_MENU_ID: NativeMenu.SystemMenus;
   /**
    * "Window" menu ID (on macOS this menu includes standard window control items and a list of open windows).
    */
-  readonly WINDOW_MENU_ID: _GDNativeEnums.NativeMenu.SystemMenus;
+  readonly WINDOW_MENU_ID: NativeMenu.SystemMenus;
   /** "Help" menu ID (on macOS this menu includes help search bar). */
-  readonly HELP_MENU_ID: _GDNativeEnums.NativeMenu.SystemMenus;
+  readonly HELP_MENU_ID: NativeMenu.SystemMenus;
   /**
    * Dock icon right-click menu ID (on macOS this menu include standard application control items and a list of open windows).
    */
-  readonly DOCK_MENU_ID: _GDNativeEnums.NativeMenu.SystemMenus;
+  readonly DOCK_MENU_ID: NativeMenu.SystemMenus;
 }
 declare const NativeMenu: NativeMenu & {
   readonly Feature: typeof _GDNativeEnums.NativeMenu.Feature;

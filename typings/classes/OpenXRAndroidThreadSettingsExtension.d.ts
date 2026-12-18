@@ -10,17 +10,17 @@ declare class OpenXRAndroidThreadSettingsExtension extends OpenXRExtensionWrappe
    * `thread_id` refers to the OS thread id (ie from `gettid()`). When `thread_id` is `0`, it will set the thread type of the current thread.
    * **NOTE:** The id returned by {@link Thread.get_id} is incompatible with `thread_id`.
    */
-  set_application_thread_type(thread_type: _GDNativeEnums.OpenXRAndroidThreadSettingsExtension.ThreadType, thread_id?: int): boolean;
+  set_application_thread_type(thread_type: OpenXRAndroidThreadSettingsExtension.ThreadType, thread_id?: int): boolean;
 
   // enum ThreadType
   /** Hints to the XR runtime that the thread is doing time critical CPU tasks. */
-  static readonly THREAD_TYPE_APPLICATION_MAIN: _GDNativeEnums.OpenXRAndroidThreadSettingsExtension.ThreadType;
+  static readonly THREAD_TYPE_APPLICATION_MAIN: OpenXRAndroidThreadSettingsExtension.ThreadType;
   /** Hints to the XR runtime that the thread is doing background CPU tasks. */
-  static readonly THREAD_TYPE_APPLICATION_WORKER: _GDNativeEnums.OpenXRAndroidThreadSettingsExtension.ThreadType;
+  static readonly THREAD_TYPE_APPLICATION_WORKER: OpenXRAndroidThreadSettingsExtension.ThreadType;
   /** Hints to the XR runtime that the thread is doing time critical graphics device tasks. */
-  static readonly THREAD_TYPE_RENDERER_MAIN: _GDNativeEnums.OpenXRAndroidThreadSettingsExtension.ThreadType;
+  static readonly THREAD_TYPE_RENDERER_MAIN: OpenXRAndroidThreadSettingsExtension.ThreadType;
   /** Hints to the XR runtime that the thread is doing background graphics device tasks. */
-  static readonly THREAD_TYPE_RENDERER_WORKER: _GDNativeEnums.OpenXRAndroidThreadSettingsExtension.ThreadType;
+  static readonly THREAD_TYPE_RENDERER_WORKER: OpenXRAndroidThreadSettingsExtension.ThreadType;
   static readonly ThreadType: typeof _GDNativeEnums.OpenXRAndroidThreadSettingsExtension.ThreadType;
   static readonly [__native_enum_qualifiers]: Record<"ThreadType" | "ConnectFlags", true>;
 }

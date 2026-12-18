@@ -10,11 +10,11 @@ declare class OpenXRRenderModelManager extends Node3D {
   /**
    * Limits render models to the specified tracker. Include: 0 = All render models, 1 = Render models not related to a tracker, 2 = Render models related to the left hand tracker, 3 = Render models related to the right hand tracker.
    */
-  tracker: _GDNativeEnums.OpenXRRenderModelManager.RenderModelTracker;
+  tracker: OpenXRRenderModelManager.RenderModelTracker;
   set_make_local_to_pose(value: string | NodePath): void;
   get_make_local_to_pose(): string;
-  set_tracker(value: _GDNativeEnums.OpenXRRenderModelManager.RenderModelTracker): void;
-  get_tracker(): _GDNativeEnums.OpenXRRenderModelManager.RenderModelTracker;
+  set_tracker(value: OpenXRRenderModelManager.RenderModelTracker): void;
+  get_tracker(): OpenXRRenderModelManager.RenderModelTracker;
 
   /** Emitted when a render model node is added as a child to this node. */
   render_model_added: Signal<[OpenXRRenderModel]>;
@@ -23,13 +23,13 @@ declare class OpenXRRenderModelManager extends Node3D {
 
   // enum RenderModelTracker
   /** All active render models are shown regardless of what tracker they relate to. */
-  static readonly RENDER_MODEL_TRACKER_ANY: _GDNativeEnums.OpenXRRenderModelManager.RenderModelTracker;
+  static readonly RENDER_MODEL_TRACKER_ANY: OpenXRRenderModelManager.RenderModelTracker;
   /** Only active render models are shown that are not related to any tracker we manage. */
-  static readonly RENDER_MODEL_TRACKER_NONE_SET: _GDNativeEnums.OpenXRRenderModelManager.RenderModelTracker;
+  static readonly RENDER_MODEL_TRACKER_NONE_SET: OpenXRRenderModelManager.RenderModelTracker;
   /** Only active render models are shown that are related to the left hand tracker. */
-  static readonly RENDER_MODEL_TRACKER_LEFT_HAND: _GDNativeEnums.OpenXRRenderModelManager.RenderModelTracker;
+  static readonly RENDER_MODEL_TRACKER_LEFT_HAND: OpenXRRenderModelManager.RenderModelTracker;
   /** Only active render models are shown that are related to the right hand tracker. */
-  static readonly RENDER_MODEL_TRACKER_RIGHT_HAND: _GDNativeEnums.OpenXRRenderModelManager.RenderModelTracker;
+  static readonly RENDER_MODEL_TRACKER_RIGHT_HAND: OpenXRRenderModelManager.RenderModelTracker;
   static readonly RenderModelTracker: typeof _GDNativeEnums.OpenXRRenderModelManager.RenderModelTracker;
   static readonly [__native_enum_qualifiers]: Record<"RenderModelTracker" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

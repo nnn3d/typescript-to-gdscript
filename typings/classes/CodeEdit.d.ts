@@ -63,7 +63,7 @@ declare class CodeEdit extends TextEdit {
   indent_size: int;
   /** Use spaces instead of tabs for indentation. */
   indent_use_spaces: boolean;
-  layout_direction: _GDNativeEnums.Control.LayoutDirection;
+  layout_direction: Control.LayoutDirection;
   /**
    * If `true`, lines can be folded. Otherwise, line folding methods like {@link fold_line} will not work and {@link can_fold_line} will always return `false`. See {@link gutters_draw_fold_gutter}.
    */
@@ -78,7 +78,7 @@ declare class CodeEdit extends TextEdit {
   symbol_lookup_on_click: boolean;
   /** If `true`, the {@link symbol_hovered} signal is emitted when hovering over a word. */
   symbol_tooltip_on_hover: boolean;
-  text_direction: _GDNativeEnums.Control.TextDirection;
+  text_direction: Control.TextDirection;
   set_auto_brace_completion_enabled(value: boolean): void;
   is_auto_brace_completion_enabled(): boolean;
   set_highlight_matching_braces_enabled(value: boolean): void;
@@ -147,7 +147,7 @@ declare class CodeEdit extends TextEdit {
    * `location` indicates location of the option relative to the location of the code completion query. See {@link CodeEdit.CodeCompletionLocation} for how to set this value.
    * **Note:** This list will replace all current candidates.
    */
-  add_code_completion_option(type_: _GDNativeEnums.CodeEdit.CodeCompletionKind, display_text: string | NodePath, insert_text: string | NodePath, text_color?: Color, icon?: Resource, value?: unknown, location?: int): void;
+  add_code_completion_option(type_: CodeEdit.CodeCompletionKind, display_text: string | NodePath, insert_text: string | NodePath, text_color?: Color, icon?: Resource, value?: unknown, location?: int): void;
   /**
    * Adds a comment delimiter from `start_key` to `end_key`. Both keys should be symbols, and `start_key` must not be shared with other delimiters.
    * If `line_only` is `true` or `end_key` is an empty {@link String}, the region does not carry over to the next line.
@@ -365,44 +365,44 @@ declare class CodeEdit extends TextEdit {
 
   // enum CodeCompletionKind
   /** Marks the option as a class. */
-  static readonly KIND_CLASS: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_CLASS: CodeEdit.CodeCompletionKind;
   /** Marks the option as a function. */
-  static readonly KIND_FUNCTION: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_FUNCTION: CodeEdit.CodeCompletionKind;
   /** Marks the option as a Godot signal. */
-  static readonly KIND_SIGNAL: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_SIGNAL: CodeEdit.CodeCompletionKind;
   /** Marks the option as a variable. */
-  static readonly KIND_VARIABLE: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_VARIABLE: CodeEdit.CodeCompletionKind;
   /** Marks the option as a member. */
-  static readonly KIND_MEMBER: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_MEMBER: CodeEdit.CodeCompletionKind;
   /** Marks the option as an enum entry. */
-  static readonly KIND_ENUM: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_ENUM: CodeEdit.CodeCompletionKind;
   /** Marks the option as a constant. */
-  static readonly KIND_CONSTANT: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_CONSTANT: CodeEdit.CodeCompletionKind;
   /** Marks the option as a Godot node path. */
-  static readonly KIND_NODE_PATH: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_NODE_PATH: CodeEdit.CodeCompletionKind;
   /** Marks the option as a file path. */
-  static readonly KIND_FILE_PATH: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_FILE_PATH: CodeEdit.CodeCompletionKind;
   /** Marks the option as unclassified or plain text. */
-  static readonly KIND_PLAIN_TEXT: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_PLAIN_TEXT: CodeEdit.CodeCompletionKind;
   /** Marks the option as a keyword. */
-  static readonly KIND_KEYWORD: _GDNativeEnums.CodeEdit.CodeCompletionKind;
+  static readonly KIND_KEYWORD: CodeEdit.CodeCompletionKind;
   // enum CodeCompletionLocation
   /**
    * The option is local to the location of the code completion query - e.g. a local variable. Subsequent value of location represent options from the outer class, the exact value represent how far they are (in terms of inner classes).
    */
-  static readonly LOCATION_LOCAL: _GDNativeEnums.CodeEdit.CodeCompletionLocation;
+  static readonly LOCATION_LOCAL: CodeEdit.CodeCompletionLocation;
   /**
    * The option is from the containing class or a parent class, relative to the location of the code completion query. Perform a bitwise OR with the class depth (e.g. `0` for the local class, `1` for the parent, `2` for the grandparent, etc.) to store the depth of an option in the class or a parent class.
    */
-  static readonly LOCATION_PARENT_MASK: _GDNativeEnums.CodeEdit.CodeCompletionLocation;
+  static readonly LOCATION_PARENT_MASK: CodeEdit.CodeCompletionLocation;
   /**
    * The option is from user code which is not local and not in a derived class (e.g. Autoload Singletons).
    */
-  static readonly LOCATION_OTHER_USER_CODE: _GDNativeEnums.CodeEdit.CodeCompletionLocation;
+  static readonly LOCATION_OTHER_USER_CODE: CodeEdit.CodeCompletionLocation;
   /**
    * The option is from other engine code, not covered by the other enum constants - e.g. built-in classes.
    */
-  static readonly LOCATION_OTHER: _GDNativeEnums.CodeEdit.CodeCompletionLocation;
+  static readonly LOCATION_OTHER: CodeEdit.CodeCompletionLocation;
   static readonly CodeCompletionKind: typeof _GDNativeEnums.CodeEdit.CodeCompletionKind;
   static readonly CodeCompletionLocation: typeof _GDNativeEnums.CodeEdit.CodeCompletionLocation;
   static readonly [__native_enum_qualifiers]: Record<"CodeCompletionKind" | "CodeCompletionLocation" | "MenuItems" | "EditAction" | "SearchFlags" | "CaretType" | "SelectionMode" | "LineWrappingMode" | "GutterType" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

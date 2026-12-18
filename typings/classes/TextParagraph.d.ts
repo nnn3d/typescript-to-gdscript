@@ -12,7 +12,7 @@ declare class TextParagraph extends RefCounted {
    */
   custom_punctuation: string;
   /** Text writing direction. */
-  direction: _GDNativeEnums.TextServer.Direction;
+  direction: TextServer.Direction;
   /** Ellipsis character used for text clipping. */
   ellipsis_char: string;
   /** Line fill alignment rules. */
@@ -24,13 +24,13 @@ declare class TextParagraph extends RefCounted {
   /** Limits the lines of text shown. */
   max_lines_visible: int;
   /** Text orientation. */
-  orientation: _GDNativeEnums.TextServer.Orientation;
+  orientation: TextServer.Orientation;
   /** If set to `true` text will display control characters. */
   preserve_control: boolean;
   /** If set to `true` text will display invalid characters. */
   preserve_invalid: boolean;
   /** The clipping behavior when the text exceeds the paragraph's set width. */
-  text_overrun_behavior: _GDNativeEnums.TextServer.OverrunBehavior;
+  text_overrun_behavior: TextServer.OverrunBehavior;
   /** Paragraph width. */
   width: float;
   set_alignment(value: HorizontalAlignment): void;
@@ -39,8 +39,8 @@ declare class TextParagraph extends RefCounted {
   get_break_flags(): int;
   set_custom_punctuation(value: string | NodePath): void;
   get_custom_punctuation(): string;
-  set_direction(value: _GDNativeEnums.TextServer.Direction): void;
-  get_direction(): _GDNativeEnums.TextServer.Direction;
+  set_direction(value: TextServer.Direction): void;
+  get_direction(): TextServer.Direction;
   set_ellipsis_char(value: string | NodePath): void;
   get_ellipsis_char(): string;
   set_justification_flags(value: int): void;
@@ -49,14 +49,14 @@ declare class TextParagraph extends RefCounted {
   get_line_spacing(): float;
   set_max_lines_visible(value: int): void;
   get_max_lines_visible(): int;
-  set_orientation(value: _GDNativeEnums.TextServer.Orientation): void;
-  get_orientation(): _GDNativeEnums.TextServer.Orientation;
+  set_orientation(value: TextServer.Orientation): void;
+  get_orientation(): TextServer.Orientation;
   set_preserve_control(value: boolean): void;
   get_preserve_control(): boolean;
   set_preserve_invalid(value: boolean): void;
   get_preserve_invalid(): boolean;
-  set_text_overrun_behavior(value: _GDNativeEnums.TextServer.OverrunBehavior): void;
-  get_text_overrun_behavior(): _GDNativeEnums.TextServer.OverrunBehavior;
+  set_text_overrun_behavior(value: TextServer.OverrunBehavior): void;
+  get_text_overrun_behavior(): TextServer.OverrunBehavior;
   set_width(value: float): void;
   get_width(): float;
 
@@ -103,7 +103,7 @@ declare class TextParagraph extends RefCounted {
   /** Returns drop cap bounding box size. */
   get_dropcap_size(): Vector2;
   /** Returns the text writing direction inferred by the BiDi algorithm. */
-  get_inferred_direction(): _GDNativeEnums.TextServer.Direction;
+  get_inferred_direction(): TextServer.Direction;
   /**
    * Returns the text line ascent (number of pixels above the baseline for horizontal layout or to the left of baseline for vertical).
    */

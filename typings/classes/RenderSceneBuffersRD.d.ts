@@ -8,7 +8,7 @@ declare class RenderSceneBuffersRD extends RenderSceneBuffers {
   /**
    * Create a new texture with the given definition and cache this under the given name. Will return the existing texture if it already exists.
    */
-  create_texture(context: string, name: string, data_format: _GDNativeEnums.RenderingDevice.DataFormat, usage_bits: int, texture_samples: _GDNativeEnums.RenderingDevice.TextureSamples, size: Vector2i | Vector2, layers: int, mipmaps: int, unique: boolean, discardable: boolean): RID;
+  create_texture(context: string, name: string, data_format: RenderingDevice.DataFormat, usage_bits: int, texture_samples: RenderingDevice.TextureSamples, size: Vector2i | Vector2, layers: int, mipmaps: int, unique: boolean, discardable: boolean): RID;
   /**
    * Create a new texture using the given format and view and cache this under the given name. Will return the existing texture if it already exists.
    */
@@ -46,13 +46,13 @@ declare class RenderSceneBuffersRD extends RenderSceneBuffers {
    */
   get_internal_size(): Vector2i;
   /** Returns the applied 3D MSAA mode for this viewport. */
-  get_msaa_3d(): _GDNativeEnums.RenderingServer.ViewportMSAA;
+  get_msaa_3d(): RenderingServer.ViewportMSAA;
   /** Returns the render target associated with this buffers object. */
   get_render_target(): RID;
   /** Returns the scaling mode used for upscaling. */
-  get_scaling_3d_mode(): _GDNativeEnums.RenderingServer.ViewportScaling3DMode;
+  get_scaling_3d_mode(): RenderingServer.ViewportScaling3DMode;
   /** Returns the screen-space antialiasing method applied. */
-  get_screen_space_aa(): _GDNativeEnums.RenderingServer.ViewportScreenSpaceAA;
+  get_screen_space_aa(): RenderingServer.ViewportScreenSpaceAA;
   /** Returns the target size of the render buffer (size after upscaling). */
   get_target_size(): Vector2i;
   /** Returns a cached texture with this name. */
@@ -60,7 +60,7 @@ declare class RenderSceneBuffersRD extends RenderSceneBuffers {
   /** Returns the texture format information with which a cached texture was created. */
   get_texture_format(context: string, name: string): RDTextureFormat | null;
   /** Returns the number of MSAA samples used. */
-  get_texture_samples(): _GDNativeEnums.RenderingDevice.TextureSamples;
+  get_texture_samples(): RenderingDevice.TextureSamples;
   /** Returns a specific slice (layer or mipmap) for a cached texture. */
   get_texture_slice(context: string, name: string, layer: int, mipmap: int, layers: int, mipmaps: int): RID;
   /** Returns the texture size of a given slice of a cached texture. */

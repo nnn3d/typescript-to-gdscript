@@ -7,23 +7,23 @@ declare class ScriptLanguage extends GodotObject {
   /**
    * Used by {@link ProjectSettings.editor/naming/script_name_casing} to set the default script name casing to the script language's preferred casing.
    */
-  static readonly SCRIPT_NAME_CASING_AUTO: _GDNativeEnums.ScriptLanguage.ScriptNameCasing;
+  static readonly SCRIPT_NAME_CASING_AUTO: ScriptLanguage.ScriptNameCasing;
   /**
    * Used by {@link ProjectSettings.editor/naming/script_name_casing} to set the default script name casing to `PascalCase`.
    */
-  static readonly SCRIPT_NAME_CASING_PASCAL_CASE: _GDNativeEnums.ScriptLanguage.ScriptNameCasing;
+  static readonly SCRIPT_NAME_CASING_PASCAL_CASE: ScriptLanguage.ScriptNameCasing;
   /**
    * Used by {@link ProjectSettings.editor/naming/script_name_casing} to set the default script name casing to `snake_case`.
    */
-  static readonly SCRIPT_NAME_CASING_SNAKE_CASE: _GDNativeEnums.ScriptLanguage.ScriptNameCasing;
+  static readonly SCRIPT_NAME_CASING_SNAKE_CASE: ScriptLanguage.ScriptNameCasing;
   /**
    * Used by {@link ProjectSettings.editor/naming/script_name_casing} to set the default script name casing to `kebab-case`.
    */
-  static readonly SCRIPT_NAME_CASING_KEBAB_CASE: _GDNativeEnums.ScriptLanguage.ScriptNameCasing;
+  static readonly SCRIPT_NAME_CASING_KEBAB_CASE: ScriptLanguage.ScriptNameCasing;
   /**
    * Used by {@link ProjectSettings.editor/naming/script_name_casing} to set the default script name casing to `camelCase`.
    */
-  static readonly SCRIPT_NAME_CASING_CAMEL_CASE: _GDNativeEnums.ScriptLanguage.ScriptNameCasing;
+  static readonly SCRIPT_NAME_CASING_CAMEL_CASE: ScriptLanguage.ScriptNameCasing;
   static readonly ScriptNameCasing: typeof _GDNativeEnums.ScriptLanguage.ScriptNameCasing;
   static readonly [__native_enum_qualifiers]: Record<"ScriptNameCasing" | "ConnectFlags", true>;
 }

@@ -17,15 +17,15 @@ declare class VoxelGI extends VisualInstance3D {
   /**
    * Number of times to subdivide the grid that the {@link VoxelGI} operates on. A higher number results in finer detail and thus higher visual quality, while lower numbers result in better performance.
    */
-  subdiv: _GDNativeEnums.VoxelGI.Subdiv;
+  subdiv: VoxelGI.Subdiv;
   set_camera_attributes(value: CameraAttributes | null): void;
   get_camera_attributes(): CameraAttributes | null;
   set_probe_data(value: VoxelGIData | null): void;
   get_probe_data(): VoxelGIData | null;
   set_size(value: Vector3 | Vector3i): void;
   get_size(): Vector3;
-  set_subdiv(value: _GDNativeEnums.VoxelGI.Subdiv): void;
-  get_subdiv(): _GDNativeEnums.VoxelGI.Subdiv;
+  set_subdiv(value: VoxelGI.Subdiv): void;
+  get_subdiv(): VoxelGI.Subdiv;
 
   /**
    * Bakes the effect from all {@link GeometryInstance3D}s marked with {@link GeometryInstance3D.GI_MODE_STATIC} and {@link Light3D}s marked with either {@link Light3D.BAKE_STATIC} or {@link Light3D.BAKE_DYNAMIC}. If `create_visual_debug` is `true`, after baking the light, this will generate a {@link MultiMesh} that has a cube representing each solid cell with each cube colored to the cell's albedo color. This can be used to visualize the {@link VoxelGI}'s data and debug any issues that may be occurring.
@@ -40,17 +40,17 @@ declare class VoxelGI extends VisualInstance3D {
   /**
    * Use 64 subdivisions. This is the lowest quality setting, but the fastest. Use it if you can, but especially use it on lower-end hardware.
    */
-  static readonly SUBDIV_64: _GDNativeEnums.VoxelGI.Subdiv;
+  static readonly SUBDIV_64: VoxelGI.Subdiv;
   /** Use 128 subdivisions. This is the default quality setting. */
-  static readonly SUBDIV_128: _GDNativeEnums.VoxelGI.Subdiv;
+  static readonly SUBDIV_128: VoxelGI.Subdiv;
   /** Use 256 subdivisions. */
-  static readonly SUBDIV_256: _GDNativeEnums.VoxelGI.Subdiv;
+  static readonly SUBDIV_256: VoxelGI.Subdiv;
   /**
    * Use 512 subdivisions. This is the highest quality setting, but the slowest. On lower-end hardware, this could cause the GPU to stall.
    */
-  static readonly SUBDIV_512: _GDNativeEnums.VoxelGI.Subdiv;
+  static readonly SUBDIV_512: VoxelGI.Subdiv;
   /** Represents the size of the {@link Subdiv} enum. */
-  static readonly SUBDIV_MAX: _GDNativeEnums.VoxelGI.Subdiv;
+  static readonly SUBDIV_MAX: VoxelGI.Subdiv;
   static readonly Subdiv: typeof _GDNativeEnums.VoxelGI.Subdiv;
   static readonly [__native_enum_qualifiers]: Record<"Subdiv" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

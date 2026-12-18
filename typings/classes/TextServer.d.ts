@@ -16,7 +16,7 @@ declare class TextServer extends RefCounted {
    * **Note:** Direction is ignored if server does not support {@link FEATURE_BIDI_LAYOUT} feature (supported by {@link TextServerAdvanced}).
    * **Note:** Orientation is ignored if server does not support {@link FEATURE_VERTICAL_LAYOUT} feature (supported by {@link TextServerAdvanced}).
    */
-  create_shaped_text(direction?: _GDNativeEnums.TextServer.Direction, orientation?: _GDNativeEnums.TextServer.Orientation): RID;
+  create_shaped_text(direction?: TextServer.Direction, orientation?: TextServer.Orientation): RID;
   /** Draws box displaying character hexadecimal code. Used for replacing missing characters. */
   draw_hex_code_box(canvas: RID, size: int, pos: Vector2 | Vector2i, index: int, color: Color): void;
   /**
@@ -48,7 +48,7 @@ declare class TextServer extends RefCounted {
    */
   font_draw_glyph_outline(font_rid: RID, canvas: RID, size: int, outline_size: int, pos: Vector2 | Vector2i, index: int, color?: Color, oversampling?: float): void;
   /** Returns font anti-aliasing mode. */
-  font_get_antialiasing(font_rid: RID): _GDNativeEnums.TextServer.FontAntialiasing;
+  font_get_antialiasing(font_rid: RID): TextServer.FontAntialiasing;
   /** Returns the font ascent (number of pixels above the baseline). */
   font_get_ascent(font_rid: RID, size: int): float;
   /** Returns extra baseline offset (as a fraction of font height). */
@@ -70,7 +70,7 @@ declare class TextServer extends RefCounted {
   /** Returns bitmap font fixed size. */
   font_get_fixed_size(font_rid: RID): int;
   /** Returns bitmap font scaling mode. */
-  font_get_fixed_size_scale_mode(font_rid: RID): _GDNativeEnums.TextServer.FixedSizeScaleMode;
+  font_get_fixed_size_scale_mode(font_rid: RID): TextServer.FixedSizeScaleMode;
   /** Returns `true` if font texture mipmap generation is enabled. */
   font_get_generate_mipmaps(font_rid: RID): boolean;
   /** This method does nothing and always returns `1.0`. */
@@ -117,7 +117,7 @@ declare class TextServer extends RefCounted {
   /** Returns rectangle in the cache texture containing the glyph. */
   font_get_glyph_uv_rect(font_rid: RID, size: Vector2i | Vector2, glyph: int): Rect2;
   /** Returns the font hinting mode. Used by dynamic fonts only. */
-  font_get_hinting(font_rid: RID): _GDNativeEnums.TextServer.Hinting;
+  font_get_hinting(font_rid: RID): TextServer.Hinting;
   /**
    * Returns glyph position rounding behavior. If set to `true`, when aligning glyphs to the pixel boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no effect if subpixel positioning is enabled.
    */
@@ -177,7 +177,7 @@ declare class TextServer extends RefCounted {
    */
   font_get_size_cache_list(font_rid: RID): Array<Vector2i>;
   /** Returns the spacing for `spacing` in pixels (not relative to the font size). */
-  font_get_spacing(font_rid: RID, spacing: _GDNativeEnums.TextServer.SpacingType): int;
+  font_get_spacing(font_rid: RID, spacing: TextServer.SpacingType): int;
   /**
    * Returns font stretch amount, compared to a normal width. A percentage value between `50%` and `200%`.
    */
@@ -187,7 +187,7 @@ declare class TextServer extends RefCounted {
   /** Returns font style name. */
   font_get_style_name(font_rid: RID): string;
   /** Returns font subpixel glyph positioning mode. */
-  font_get_subpixel_positioning(font_rid: RID): _GDNativeEnums.TextServer.SubpixelPositioning;
+  font_get_subpixel_positioning(font_rid: RID): TextServer.SubpixelPositioning;
   /** Returns a string containing all the characters available in the font. */
   font_get_supported_chars(font_rid: RID): string;
   /** Returns an array containing all glyph indices in the font. */
@@ -261,7 +261,7 @@ declare class TextServer extends RefCounted {
   /** If set to `true`, system fonts can be automatically used as fallbacks. */
   font_set_allow_system_fallback(font_rid: RID, allow_system_fallback: boolean): void;
   /** Sets font anti-aliasing mode. */
-  font_set_antialiasing(font_rid: RID, antialiasing: _GDNativeEnums.TextServer.FontAntialiasing): void;
+  font_set_antialiasing(font_rid: RID, antialiasing: TextServer.FontAntialiasing): void;
   /** Sets the font ascent (number of pixels above the baseline). */
   font_set_ascent(font_rid: RID, size: int, ascent: float): void;
   /** Sets extra baseline offset (as a fraction of font height). */
@@ -285,7 +285,7 @@ declare class TextServer extends RefCounted {
    */
   font_set_fixed_size(font_rid: RID, fixed_size: int): void;
   /** Sets bitmap font scaling mode. This property is used only if `fixed_size` is greater than zero. */
-  font_set_fixed_size_scale_mode(font_rid: RID, fixed_size_scale_mode: _GDNativeEnums.TextServer.FixedSizeScaleMode): void;
+  font_set_fixed_size_scale_mode(font_rid: RID, fixed_size_scale_mode: TextServer.FixedSizeScaleMode): void;
   /** If set to `true` auto-hinting is preferred over font built-in hinting. */
   font_set_force_autohinter(font_rid: RID, force_autohinter: boolean): void;
   /** If set to `true` font texture mipmap generation is enabled. */
@@ -306,7 +306,7 @@ declare class TextServer extends RefCounted {
   /** Sets rectangle in the cache texture containing the glyph. */
   font_set_glyph_uv_rect(font_rid: RID, size: Vector2i | Vector2, glyph: int, uv_rect: Rect2 | Rect2i): void;
   /** Sets font hinting mode. Used by dynamic fonts only. */
-  font_set_hinting(font_rid: RID, hinting: _GDNativeEnums.TextServer.Hinting): void;
+  font_set_hinting(font_rid: RID, hinting: TextServer.Hinting): void;
   /**
    * Sets glyph position rounding behavior. If set to `true`, when aligning glyphs to the pixel boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no effect if subpixel positioning is enabled.
    */
@@ -347,7 +347,7 @@ declare class TextServer extends RefCounted {
   /** Adds override for {@link font_is_script_supported}. */
   font_set_script_support_override(font_rid: RID, script: string | NodePath, supported: boolean): void;
   /** Sets the spacing for `spacing` to `value` in pixels (not relative to the font size). */
-  font_set_spacing(font_rid: RID, spacing: _GDNativeEnums.TextServer.SpacingType, value: int): void;
+  font_set_spacing(font_rid: RID, spacing: TextServer.SpacingType, value: int): void;
   /**
    * Sets font stretch amount, compared to a normal width. A percentage value between `50%` and `200%`.
    * **Note:** This value is used for font matching only and will not affect font rendering. Use {@link font_set_face_index}, {@link font_set_variation_coordinates}, or {@link font_set_transform} instead.
@@ -361,7 +361,7 @@ declare class TextServer extends RefCounted {
   /** Sets the font style name. */
   font_set_style_name(font_rid: RID, name: string | NodePath): void;
   /** Sets font subpixel glyph positioning mode. */
-  font_set_subpixel_positioning(font_rid: RID, subpixel_positioning: _GDNativeEnums.TextServer.SubpixelPositioning): void;
+  font_set_subpixel_positioning(font_rid: RID, subpixel_positioning: TextServer.SubpixelPositioning): void;
   /** Sets font cache texture image data. */
   font_set_texture_image(font_rid: RID, size: Vector2i | Vector2, texture_index: int, image: Image): void;
   /** Sets array containing glyph packing data. */
@@ -418,7 +418,7 @@ declare class TextServer extends RefCounted {
   /** Returns `true` if `rid` is valid resource owned by this text server. */
   has(rid: RID): boolean;
   /** Returns `true` if the server supports a feature. */
-  has_feature(feature: _GDNativeEnums.TextServer.Feature): boolean;
+  has_feature(feature: TextServer.Feature): boolean;
   /**
    * Returns index of the first string in `dict` which is visually confusable with the `string`, or `-1` if none is found.
    * **Note:** This method doesn't detect invisible characters, for spoof detection use it in combination with {@link spoof_check}.
@@ -458,7 +458,7 @@ declare class TextServer extends RefCounted {
    */
   parse_number(number: string | NodePath, language?: string | NodePath): string;
   /** Default implementation of the BiDi algorithm override function. */
-  parse_structured_text(parser_type: _GDNativeEnums.TextServer.StructuredTextParser, args: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, text: string | NodePath): Array<Vector3i>;
+  parse_structured_text(parser_type: TextServer.StructuredTextParser, args: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, text: string | NodePath): Array<Vector3i>;
   /**
    * Returns the percent sign used in the given `language`.
    * If `language` is an empty string, the active locale will be used.
@@ -472,7 +472,7 @@ declare class TextServer extends RefCounted {
   /** Returns the number of uniform text runs in the buffer. */
   shaped_get_run_count(shaped: RID): int;
   /** Returns the direction of the `index` text run (in visual order). */
-  shaped_get_run_direction(shaped: RID, index: int): _GDNativeEnums.TextServer.Direction;
+  shaped_get_run_direction(shaped: RID, index: int): TextServer.Direction;
   /** Returns the font RID of the `index` text run (in visual order). */
   shaped_get_run_font_rid(shaped: RID, index: int): RID;
   /** Returns the font size of the `index` text run (in visual order). */
@@ -550,9 +550,9 @@ declare class TextServer extends RefCounted {
    */
   shaped_text_get_descent(shaped: RID): float;
   /** Returns direction of the text. */
-  shaped_text_get_direction(shaped: RID): _GDNativeEnums.TextServer.Direction;
+  shaped_text_get_direction(shaped: RID): TextServer.Direction;
   /** Returns dominant direction of in the range of text. */
-  shaped_text_get_dominant_direction_in_range(shaped: RID, start: int, end: int): _GDNativeEnums.TextServer.Direction;
+  shaped_text_get_dominant_direction_in_range(shaped: RID, start: int, end: int): TextServer.Direction;
   /** Returns number of glyphs in the ellipsis. */
   shaped_text_get_ellipsis_glyph_count(shaped: RID): int;
   /** Returns array of the glyphs in the ellipsis. */
@@ -566,7 +566,7 @@ declare class TextServer extends RefCounted {
   /** Returns composite character's bounds as offsets from the start of the line. */
   shaped_text_get_grapheme_bounds(shaped: RID, pos: int): Vector2;
   /** Returns direction of the text, inferred by the BiDi algorithm. */
-  shaped_text_get_inferred_direction(shaped: RID): _GDNativeEnums.TextServer.Direction;
+  shaped_text_get_inferred_direction(shaped: RID): TextServer.Direction;
   /** Breaks text to the lines and returns character ranges for each line. */
   shaped_text_get_line_breaks(shaped: RID, width: float, start?: int, break_flags?: int): PackedInt32Array;
   /** Breaks text to the lines and columns. Returns character ranges for each segment. */
@@ -580,7 +580,7 @@ declare class TextServer extends RefCounted {
   /** Returns array of inline objects. */
   shaped_text_get_objects(shaped: RID): Array<unknown>;
   /** Returns text orientation. */
-  shaped_text_get_orientation(shaped: RID): _GDNativeEnums.TextServer.Orientation;
+  shaped_text_get_orientation(shaped: RID): TextServer.Orientation;
   /** Returns the parent buffer from which the substring originates. */
   shaped_text_get_parent(shaped: RID): RID;
   /** Returns `true` if text buffer is configured to display control characters. */
@@ -597,7 +597,7 @@ declare class TextServer extends RefCounted {
   /** Returns size of the text. */
   shaped_text_get_size(shaped: RID): Vector2;
   /** Returns extra spacing added between glyphs or lines in pixels. */
-  shaped_text_get_spacing(shaped: RID, spacing: _GDNativeEnums.TextServer.SpacingType): int;
+  shaped_text_get_spacing(shaped: RID, spacing: TextServer.SpacingType): int;
   /** Returns the position of the overrun trim. */
   shaped_text_get_trim_pos(shaped: RID): int;
   /** Returns pixel offset of the underline below the baseline. */
@@ -649,12 +649,12 @@ declare class TextServer extends RefCounted {
    * Sets desired text direction. If set to {@link DIRECTION_AUTO}, direction will be detected based on the buffer contents and current locale.
    * **Note:** Direction is ignored if server does not support {@link FEATURE_BIDI_LAYOUT} feature (supported by {@link TextServerAdvanced}).
    */
-  shaped_text_set_direction(shaped: RID, direction?: _GDNativeEnums.TextServer.Direction): void;
+  shaped_text_set_direction(shaped: RID, direction?: TextServer.Direction): void;
   /**
    * Sets desired text orientation.
    * **Note:** Orientation is ignored if server does not support {@link FEATURE_VERTICAL_LAYOUT} feature (supported by {@link TextServerAdvanced}).
    */
-  shaped_text_set_orientation(shaped: RID, orientation?: _GDNativeEnums.TextServer.Orientation): void;
+  shaped_text_set_orientation(shaped: RID, orientation?: TextServer.Orientation): void;
   /** If set to `true` text buffer will display control characters. */
   shaped_text_set_preserve_control(shaped: RID, enabled: boolean): void;
   /**
@@ -662,7 +662,7 @@ declare class TextServer extends RefCounted {
    */
   shaped_text_set_preserve_invalid(shaped: RID, enabled: boolean): void;
   /** Sets extra spacing added between glyphs or lines in pixels. */
-  shaped_text_set_spacing(shaped: RID, spacing: _GDNativeEnums.TextServer.SpacingType, value: int): void;
+  shaped_text_set_spacing(shaped: RID, spacing: TextServer.SpacingType, value: int): void;
   /**
    * Shapes buffer if it's not shaped. Returns `true` if the string is shaped successfully.
    * **Note:** It is not necessary to call this function manually, buffer will be shaped automatically as soon as any of its output data is requested.
@@ -716,45 +716,45 @@ declare class TextServer extends RefCounted {
 
   // enum FontAntialiasing
   /** Font glyphs are rasterized as 1-bit bitmaps. */
-  static readonly FONT_ANTIALIASING_NONE: _GDNativeEnums.TextServer.FontAntialiasing;
+  static readonly FONT_ANTIALIASING_NONE: TextServer.FontAntialiasing;
   /** Font glyphs are rasterized as 8-bit grayscale anti-aliased bitmaps. */
-  static readonly FONT_ANTIALIASING_GRAY: _GDNativeEnums.TextServer.FontAntialiasing;
+  static readonly FONT_ANTIALIASING_GRAY: TextServer.FontAntialiasing;
   /**
    * Font glyphs are rasterized for LCD screens.
    * LCD subpixel layout is determined by the value of the {@link ProjectSettings.gui/theme/lcd_subpixel_layout} setting.
    * LCD subpixel anti-aliasing mode is suitable only for rendering horizontal, unscaled text in 2D.
    */
-  static readonly FONT_ANTIALIASING_LCD: _GDNativeEnums.TextServer.FontAntialiasing;
+  static readonly FONT_ANTIALIASING_LCD: TextServer.FontAntialiasing;
   // enum FontLCDSubpixelLayout
   /** Unknown or unsupported subpixel layout, LCD subpixel antialiasing is disabled. */
-  static readonly FONT_LCD_SUBPIXEL_LAYOUT_NONE: _GDNativeEnums.TextServer.FontLCDSubpixelLayout;
+  static readonly FONT_LCD_SUBPIXEL_LAYOUT_NONE: TextServer.FontLCDSubpixelLayout;
   /** Horizontal RGB subpixel layout. */
-  static readonly FONT_LCD_SUBPIXEL_LAYOUT_HRGB: _GDNativeEnums.TextServer.FontLCDSubpixelLayout;
+  static readonly FONT_LCD_SUBPIXEL_LAYOUT_HRGB: TextServer.FontLCDSubpixelLayout;
   /** Horizontal BGR subpixel layout. */
-  static readonly FONT_LCD_SUBPIXEL_LAYOUT_HBGR: _GDNativeEnums.TextServer.FontLCDSubpixelLayout;
+  static readonly FONT_LCD_SUBPIXEL_LAYOUT_HBGR: TextServer.FontLCDSubpixelLayout;
   /** Vertical RGB subpixel layout. */
-  static readonly FONT_LCD_SUBPIXEL_LAYOUT_VRGB: _GDNativeEnums.TextServer.FontLCDSubpixelLayout;
+  static readonly FONT_LCD_SUBPIXEL_LAYOUT_VRGB: TextServer.FontLCDSubpixelLayout;
   /** Vertical BGR subpixel layout. */
-  static readonly FONT_LCD_SUBPIXEL_LAYOUT_VBGR: _GDNativeEnums.TextServer.FontLCDSubpixelLayout;
+  static readonly FONT_LCD_SUBPIXEL_LAYOUT_VBGR: TextServer.FontLCDSubpixelLayout;
   /** Represents the size of the {@link FontLCDSubpixelLayout} enum. */
-  static readonly FONT_LCD_SUBPIXEL_LAYOUT_MAX: _GDNativeEnums.TextServer.FontLCDSubpixelLayout;
+  static readonly FONT_LCD_SUBPIXEL_LAYOUT_MAX: TextServer.FontLCDSubpixelLayout;
   // enum Direction
   /** Text direction is determined based on contents and current locale. */
-  static readonly DIRECTION_AUTO: _GDNativeEnums.TextServer.Direction;
+  static readonly DIRECTION_AUTO: TextServer.Direction;
   /** Text is written from left to right. */
-  static readonly DIRECTION_LTR: _GDNativeEnums.TextServer.Direction;
+  static readonly DIRECTION_LTR: TextServer.Direction;
   /** Text is written from right to left. */
-  static readonly DIRECTION_RTL: _GDNativeEnums.TextServer.Direction;
+  static readonly DIRECTION_RTL: TextServer.Direction;
   /** Text writing direction is the same as base string writing direction. Used for BiDi override only. */
-  static readonly DIRECTION_INHERITED: _GDNativeEnums.TextServer.Direction;
+  static readonly DIRECTION_INHERITED: TextServer.Direction;
   // enum Orientation
   /** Text is written horizontally. */
-  static readonly ORIENTATION_HORIZONTAL: _GDNativeEnums.TextServer.Orientation;
+  static readonly ORIENTATION_HORIZONTAL: TextServer.Orientation;
   /**
    * Left to right text is written vertically from top to bottom.
    * Right to left text is written vertically from bottom to top.
    */
-  static readonly ORIENTATION_VERTICAL: _GDNativeEnums.TextServer.Orientation;
+  static readonly ORIENTATION_VERTICAL: TextServer.Orientation;
   // enum JustificationFlag
   /** Do not justify text. */
   static readonly JUSTIFICATION_NONE: int;
@@ -780,17 +780,17 @@ declare class TextServer extends RefCounted {
   static readonly JUSTIFICATION_DO_NOT_SKIP_SINGLE_LINE: int;
   // enum AutowrapMode
   /** Autowrap is disabled. */
-  static readonly AUTOWRAP_OFF: _GDNativeEnums.TextServer.AutowrapMode;
+  static readonly AUTOWRAP_OFF: TextServer.AutowrapMode;
   /**
    * Wraps the text inside the node's bounding rectangle by allowing to break lines at arbitrary positions, which is useful when very limited space is available.
    */
-  static readonly AUTOWRAP_ARBITRARY: _GDNativeEnums.TextServer.AutowrapMode;
+  static readonly AUTOWRAP_ARBITRARY: TextServer.AutowrapMode;
   /** Wraps the text inside the node's bounding rectangle by soft-breaking between words. */
-  static readonly AUTOWRAP_WORD: _GDNativeEnums.TextServer.AutowrapMode;
+  static readonly AUTOWRAP_WORD: TextServer.AutowrapMode;
   /**
    * Behaves similarly to {@link AUTOWRAP_WORD}, but force-breaks a word if that single word does not fit in one line.
    */
-  static readonly AUTOWRAP_WORD_SMART: _GDNativeEnums.TextServer.AutowrapMode;
+  static readonly AUTOWRAP_WORD_SMART: TextServer.AutowrapMode;
   // enum LineBreakFlag
   /** Do not break the line. */
   static readonly BREAK_NONE: int;
@@ -823,46 +823,46 @@ declare class TextServer extends RefCounted {
    * Trims text before the shaping. e.g, increasing {@link Label.visible_characters} or {@link RichTextLabel.visible_characters} value is visually identical to typing the text.
    * **Note:** In this mode, trimmed text is not processed at all. It is not accounted for in line breaking and size calculations.
    */
-  static readonly VC_CHARS_BEFORE_SHAPING: _GDNativeEnums.TextServer.VisibleCharactersBehavior;
+  static readonly VC_CHARS_BEFORE_SHAPING: TextServer.VisibleCharactersBehavior;
   /**
    * Displays glyphs that are mapped to the first {@link Label.visible_characters} or {@link RichTextLabel.visible_characters} characters from the beginning of the text.
    */
-  static readonly VC_CHARS_AFTER_SHAPING: _GDNativeEnums.TextServer.VisibleCharactersBehavior;
+  static readonly VC_CHARS_AFTER_SHAPING: TextServer.VisibleCharactersBehavior;
   /**
    * Displays {@link Label.visible_ratio} or {@link RichTextLabel.visible_ratio} glyphs, starting from the left or from the right, depending on {@link Control.layout_direction} value.
    */
-  static readonly VC_GLYPHS_AUTO: _GDNativeEnums.TextServer.VisibleCharactersBehavior;
+  static readonly VC_GLYPHS_AUTO: TextServer.VisibleCharactersBehavior;
   /**
    * Displays {@link Label.visible_ratio} or {@link RichTextLabel.visible_ratio} glyphs, starting from the left.
    */
-  static readonly VC_GLYPHS_LTR: _GDNativeEnums.TextServer.VisibleCharactersBehavior;
+  static readonly VC_GLYPHS_LTR: TextServer.VisibleCharactersBehavior;
   /**
    * Displays {@link Label.visible_ratio} or {@link RichTextLabel.visible_ratio} glyphs, starting from the right.
    */
-  static readonly VC_GLYPHS_RTL: _GDNativeEnums.TextServer.VisibleCharactersBehavior;
+  static readonly VC_GLYPHS_RTL: TextServer.VisibleCharactersBehavior;
   // enum OverrunBehavior
   /** No text trimming is performed. */
-  static readonly OVERRUN_NO_TRIMMING: _GDNativeEnums.TextServer.OverrunBehavior;
+  static readonly OVERRUN_NO_TRIMMING: TextServer.OverrunBehavior;
   /** Trims the text per character. */
-  static readonly OVERRUN_TRIM_CHAR: _GDNativeEnums.TextServer.OverrunBehavior;
+  static readonly OVERRUN_TRIM_CHAR: TextServer.OverrunBehavior;
   /** Trims the text per word. */
-  static readonly OVERRUN_TRIM_WORD: _GDNativeEnums.TextServer.OverrunBehavior;
+  static readonly OVERRUN_TRIM_WORD: TextServer.OverrunBehavior;
   /**
    * Trims the text per character and adds an ellipsis to indicate that parts are hidden if trimmed text is 6 characters or longer.
    */
-  static readonly OVERRUN_TRIM_ELLIPSIS: _GDNativeEnums.TextServer.OverrunBehavior;
+  static readonly OVERRUN_TRIM_ELLIPSIS: TextServer.OverrunBehavior;
   /**
    * Trims the text per word and adds an ellipsis to indicate that parts are hidden if trimmed text is 6 characters or longer.
    */
-  static readonly OVERRUN_TRIM_WORD_ELLIPSIS: _GDNativeEnums.TextServer.OverrunBehavior;
+  static readonly OVERRUN_TRIM_WORD_ELLIPSIS: TextServer.OverrunBehavior;
   /**
    * Trims the text per character and adds an ellipsis to indicate that parts are hidden regardless of trimmed text length.
    */
-  static readonly OVERRUN_TRIM_ELLIPSIS_FORCE: _GDNativeEnums.TextServer.OverrunBehavior;
+  static readonly OVERRUN_TRIM_ELLIPSIS_FORCE: TextServer.OverrunBehavior;
   /**
    * Trims the text per word and adds an ellipsis to indicate that parts are hidden regardless of trimmed text length.
    */
-  static readonly OVERRUN_TRIM_WORD_ELLIPSIS_FORCE: _GDNativeEnums.TextServer.OverrunBehavior;
+  static readonly OVERRUN_TRIM_WORD_ELLIPSIS_FORCE: TextServer.OverrunBehavior;
   // enum TextOverrunFlag
   /** No trimming is performed. */
   static readonly OVERRUN_NO_TRIM: int;
@@ -911,91 +911,91 @@ declare class TextServer extends RefCounted {
   static readonly GRAPHEME_IS_SOFT_HYPHEN: int;
   // enum Hinting
   /** Disables font hinting (smoother but less crisp). */
-  static readonly HINTING_NONE: _GDNativeEnums.TextServer.Hinting;
+  static readonly HINTING_NONE: TextServer.Hinting;
   /** Use the light font hinting mode. */
-  static readonly HINTING_LIGHT: _GDNativeEnums.TextServer.Hinting;
+  static readonly HINTING_LIGHT: TextServer.Hinting;
   /**
    * Use the default font hinting mode (crisper but less smooth).
    * **Note:** This hinting mode changes both horizontal and vertical glyph metrics. If applied to monospace font, some glyphs might have different width.
    */
-  static readonly HINTING_NORMAL: _GDNativeEnums.TextServer.Hinting;
+  static readonly HINTING_NORMAL: TextServer.Hinting;
   // enum SubpixelPositioning
   /** Glyph horizontal position is rounded to the whole pixel size, each glyph is rasterized once. */
-  static readonly SUBPIXEL_POSITIONING_DISABLED: _GDNativeEnums.TextServer.SubpixelPositioning;
+  static readonly SUBPIXEL_POSITIONING_DISABLED: TextServer.SubpixelPositioning;
   /**
    * Glyph horizontal position is rounded based on font size.
    * - To one quarter of the pixel size if font size is smaller or equal to {@link SUBPIXEL_POSITIONING_ONE_QUARTER_MAX_SIZE}.
    * - To one half of the pixel size if font size is smaller or equal to {@link SUBPIXEL_POSITIONING_ONE_HALF_MAX_SIZE}.
    * - To the whole pixel size for larger fonts.
    */
-  static readonly SUBPIXEL_POSITIONING_AUTO: _GDNativeEnums.TextServer.SubpixelPositioning;
+  static readonly SUBPIXEL_POSITIONING_AUTO: TextServer.SubpixelPositioning;
   /**
    * Glyph horizontal position is rounded to one half of the pixel size, each glyph is rasterized up to two times.
    */
-  static readonly SUBPIXEL_POSITIONING_ONE_HALF: _GDNativeEnums.TextServer.SubpixelPositioning;
+  static readonly SUBPIXEL_POSITIONING_ONE_HALF: TextServer.SubpixelPositioning;
   /**
    * Glyph horizontal position is rounded to one quarter of the pixel size, each glyph is rasterized up to four times.
    */
-  static readonly SUBPIXEL_POSITIONING_ONE_QUARTER: _GDNativeEnums.TextServer.SubpixelPositioning;
+  static readonly SUBPIXEL_POSITIONING_ONE_QUARTER: TextServer.SubpixelPositioning;
   /**
    * Maximum font size which will use "one half of the pixel" subpixel positioning in {@link SUBPIXEL_POSITIONING_AUTO} mode.
    */
-  static readonly SUBPIXEL_POSITIONING_ONE_HALF_MAX_SIZE: _GDNativeEnums.TextServer.SubpixelPositioning;
+  static readonly SUBPIXEL_POSITIONING_ONE_HALF_MAX_SIZE: TextServer.SubpixelPositioning;
   /**
    * Maximum font size which will use "one quarter of the pixel" subpixel positioning in {@link SUBPIXEL_POSITIONING_AUTO} mode.
    */
-  static readonly SUBPIXEL_POSITIONING_ONE_QUARTER_MAX_SIZE: _GDNativeEnums.TextServer.SubpixelPositioning;
+  static readonly SUBPIXEL_POSITIONING_ONE_QUARTER_MAX_SIZE: TextServer.SubpixelPositioning;
   // enum Feature
   /** TextServer supports simple text layouts. */
-  static readonly FEATURE_SIMPLE_LAYOUT: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_SIMPLE_LAYOUT: TextServer.Feature;
   /** TextServer supports bidirectional text layouts. */
-  static readonly FEATURE_BIDI_LAYOUT: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_BIDI_LAYOUT: TextServer.Feature;
   /** TextServer supports vertical layouts. */
-  static readonly FEATURE_VERTICAL_LAYOUT: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_VERTICAL_LAYOUT: TextServer.Feature;
   /** TextServer supports complex text shaping. */
-  static readonly FEATURE_SHAPING: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_SHAPING: TextServer.Feature;
   /** TextServer supports justification using kashidas. */
-  static readonly FEATURE_KASHIDA_JUSTIFICATION: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_KASHIDA_JUSTIFICATION: TextServer.Feature;
   /** TextServer supports complex line/word breaking rules (e.g. dictionary based). */
-  static readonly FEATURE_BREAK_ITERATORS: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_BREAK_ITERATORS: TextServer.Feature;
   /** TextServer supports loading bitmap fonts. */
-  static readonly FEATURE_FONT_BITMAP: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_FONT_BITMAP: TextServer.Feature;
   /** TextServer supports loading dynamic (TrueType, OpeType, etc.) fonts. */
-  static readonly FEATURE_FONT_DYNAMIC: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_FONT_DYNAMIC: TextServer.Feature;
   /** TextServer supports multichannel signed distance field dynamic font rendering. */
-  static readonly FEATURE_FONT_MSDF: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_FONT_MSDF: TextServer.Feature;
   /** TextServer supports loading system fonts. */
-  static readonly FEATURE_FONT_SYSTEM: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_FONT_SYSTEM: TextServer.Feature;
   /** TextServer supports variable fonts. */
-  static readonly FEATURE_FONT_VARIABLE: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_FONT_VARIABLE: TextServer.Feature;
   /** TextServer supports locale dependent and context sensitive case conversion. */
-  static readonly FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION: TextServer.Feature;
   /** TextServer require external data file for some features, see {@link load_support_data}. */
-  static readonly FEATURE_USE_SUPPORT_DATA: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_USE_SUPPORT_DATA: TextServer.Feature;
   /** TextServer supports UAX #31 identifier validation, see {@link is_valid_identifier}. */
-  static readonly FEATURE_UNICODE_IDENTIFIERS: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_UNICODE_IDENTIFIERS: TextServer.Feature;
   /**
    * TextServer supports Unicode Technical Report #36 (https://unicode.org/reports/tr36/) and Unicode Technical Standard #39 (https://unicode.org/reports/tr39/) based spoof detection features.
    */
-  static readonly FEATURE_UNICODE_SECURITY: _GDNativeEnums.TextServer.Feature;
+  static readonly FEATURE_UNICODE_SECURITY: TextServer.Feature;
   // enum ContourPointTag
   /** Contour point is on the curve. */
-  static readonly CONTOUR_CURVE_TAG_ON: _GDNativeEnums.TextServer.ContourPointTag;
+  static readonly CONTOUR_CURVE_TAG_ON: TextServer.ContourPointTag;
   /** Contour point isn't on the curve, but serves as a control point for a conic (quadratic) Bézier arc. */
-  static readonly CONTOUR_CURVE_TAG_OFF_CONIC: _GDNativeEnums.TextServer.ContourPointTag;
+  static readonly CONTOUR_CURVE_TAG_OFF_CONIC: TextServer.ContourPointTag;
   /** Contour point isn't on the curve, but serves as a control point for a cubic Bézier arc. */
-  static readonly CONTOUR_CURVE_TAG_OFF_CUBIC: _GDNativeEnums.TextServer.ContourPointTag;
+  static readonly CONTOUR_CURVE_TAG_OFF_CUBIC: TextServer.ContourPointTag;
   // enum SpacingType
   /** Spacing for each glyph. */
-  static readonly SPACING_GLYPH: _GDNativeEnums.TextServer.SpacingType;
+  static readonly SPACING_GLYPH: TextServer.SpacingType;
   /** Spacing for the space character. */
-  static readonly SPACING_SPACE: _GDNativeEnums.TextServer.SpacingType;
+  static readonly SPACING_SPACE: TextServer.SpacingType;
   /** Spacing at the top of the line. */
-  static readonly SPACING_TOP: _GDNativeEnums.TextServer.SpacingType;
+  static readonly SPACING_TOP: TextServer.SpacingType;
   /** Spacing at the bottom of the line. */
-  static readonly SPACING_BOTTOM: _GDNativeEnums.TextServer.SpacingType;
+  static readonly SPACING_BOTTOM: TextServer.SpacingType;
   /** Represents the size of the {@link SpacingType} enum. */
-  static readonly SPACING_MAX: _GDNativeEnums.TextServer.SpacingType;
+  static readonly SPACING_MAX: TextServer.SpacingType;
   // enum FontStyle
   /** Font is bold. */
   static readonly FONT_BOLD: int;
@@ -1005,30 +1005,30 @@ declare class TextServer extends RefCounted {
   static readonly FONT_FIXED_WIDTH: int;
   // enum StructuredTextParser
   /** Use default Unicode BiDi algorithm. */
-  static readonly STRUCTURED_TEXT_DEFAULT: _GDNativeEnums.TextServer.StructuredTextParser;
+  static readonly STRUCTURED_TEXT_DEFAULT: TextServer.StructuredTextParser;
   /** BiDi override for URI. */
-  static readonly STRUCTURED_TEXT_URI: _GDNativeEnums.TextServer.StructuredTextParser;
+  static readonly STRUCTURED_TEXT_URI: TextServer.StructuredTextParser;
   /** BiDi override for file path. */
-  static readonly STRUCTURED_TEXT_FILE: _GDNativeEnums.TextServer.StructuredTextParser;
+  static readonly STRUCTURED_TEXT_FILE: TextServer.StructuredTextParser;
   /** BiDi override for email. */
-  static readonly STRUCTURED_TEXT_EMAIL: _GDNativeEnums.TextServer.StructuredTextParser;
+  static readonly STRUCTURED_TEXT_EMAIL: TextServer.StructuredTextParser;
   /** BiDi override for lists. Structured text options: list separator {@link String}. */
-  static readonly STRUCTURED_TEXT_LIST: _GDNativeEnums.TextServer.StructuredTextParser;
+  static readonly STRUCTURED_TEXT_LIST: TextServer.StructuredTextParser;
   /** BiDi override for GDScript. */
-  static readonly STRUCTURED_TEXT_GDSCRIPT: _GDNativeEnums.TextServer.StructuredTextParser;
+  static readonly STRUCTURED_TEXT_GDSCRIPT: TextServer.StructuredTextParser;
   /** User defined structured text BiDi override function. */
-  static readonly STRUCTURED_TEXT_CUSTOM: _GDNativeEnums.TextServer.StructuredTextParser;
+  static readonly STRUCTURED_TEXT_CUSTOM: TextServer.StructuredTextParser;
   // enum FixedSizeScaleMode
   /** Bitmap font is not scaled. */
-  static readonly FIXED_SIZE_SCALE_DISABLE: _GDNativeEnums.TextServer.FixedSizeScaleMode;
+  static readonly FIXED_SIZE_SCALE_DISABLE: TextServer.FixedSizeScaleMode;
   /**
    * Bitmap font is scaled to the closest integer multiple of the font's fixed size. This is the recommended option for pixel art fonts.
    */
-  static readonly FIXED_SIZE_SCALE_INTEGER_ONLY: _GDNativeEnums.TextServer.FixedSizeScaleMode;
+  static readonly FIXED_SIZE_SCALE_INTEGER_ONLY: TextServer.FixedSizeScaleMode;
   /**
    * Bitmap font is scaled to an arbitrary (fractional) size. This is the recommended option for non-pixel art fonts.
    */
-  static readonly FIXED_SIZE_SCALE_ENABLED: _GDNativeEnums.TextServer.FixedSizeScaleMode;
+  static readonly FIXED_SIZE_SCALE_ENABLED: TextServer.FixedSizeScaleMode;
   static readonly FontAntialiasing: typeof _GDNativeEnums.TextServer.FontAntialiasing;
   static readonly FontLCDSubpixelLayout: typeof _GDNativeEnums.TextServer.FontLCDSubpixelLayout;
   static readonly Direction: typeof _GDNativeEnums.TextServer.Direction;

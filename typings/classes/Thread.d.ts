@@ -37,7 +37,7 @@ declare class Thread extends RefCounted {
    * The `priority` of the {@link Thread} can be changed by passing a value from the {@link Priority} enum.
    * Returns {@link OK} on success, or {@link ERR_CANT_CREATE} on failure.
    */
-  start(callable: Callable, priority?: _GDNativeEnums.Thread.Priority): Error;
+  start(callable: Callable, priority?: Thread.Priority): Error;
   /**
    * Joins the {@link Thread} and waits for it to finish. Returns the output of the {@link Callable} passed to {@link start}.
    * Should either be used when you want to retrieve the value returned from the method called by the {@link Thread} or before freeing the instance that contains the {@link Thread}.
@@ -47,11 +47,11 @@ declare class Thread extends RefCounted {
 
   // enum Priority
   /** A thread running with lower priority than normally. */
-  static readonly PRIORITY_LOW: _GDNativeEnums.Thread.Priority;
+  static readonly PRIORITY_LOW: Thread.Priority;
   /** A thread with a standard priority. */
-  static readonly PRIORITY_NORMAL: _GDNativeEnums.Thread.Priority;
+  static readonly PRIORITY_NORMAL: Thread.Priority;
   /** A thread running with higher priority than normally. */
-  static readonly PRIORITY_HIGH: _GDNativeEnums.Thread.Priority;
+  static readonly PRIORITY_HIGH: Thread.Priority;
   static readonly Priority: typeof _GDNativeEnums.Thread.Priority;
   static readonly [__native_enum_qualifiers]: Record<"Priority" | "ConnectFlags", true>;
 }

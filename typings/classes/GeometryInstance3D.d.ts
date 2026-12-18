@@ -4,7 +4,7 @@
 /** Base node for geometry-based visual instances. */
 declare class GeometryInstance3D extends VisualInstance3D {
   /** The mode used to cast shadows from this instance. */
-  cast_shadow: _GDNativeEnums.GeometryInstance3D.ShadowCastingSetting;
+  cast_shadow: GeometryInstance3D.ShadowCastingSetting;
   /**
    * Overrides the bounding box of this node with a custom one. This can be used to avoid the expensive {@link AABB} recalculation that happens when a skeleton is used with a {@link MeshInstance3D} or to have precise control over the {@link MeshInstance3D}'s bounding box. To use the default AABB, set value to an {@link AABB} with all fields set to `0.0`. To avoid frustum culling, set {@link custom_aabb} to a very large AABB that covers your entire game world such as `AABB(-10000, -10000, -10000, 20000, 20000, 20000)`. To disable all forms of culling (including occlusion and layer culling), call {@link RenderingServer.instance_set_ignore_culling} on the {@link GeometryInstance3D}'s {@link RID}.
    */
@@ -14,7 +14,7 @@ declare class GeometryInstance3D extends VisualInstance3D {
    */
   extra_cull_margin: float;
   /** The texel density to use for lightmapping in {@link LightmapGI}. */
-  gi_lightmap_scale: _GDNativeEnums.GeometryInstance3D.LightmapScale;
+  gi_lightmap_scale: GeometryInstance3D.LightmapScale;
   /**
    * The texel density to use for lightmapping in {@link LightmapGI}. Greater scale values provide higher resolution in the lightmap, which can result in sharper shadows for lights that have both direct and indirect light baked. However, greater scale values will also increase the space taken by the mesh in the lightmap texture, which increases the memory, storage, and bake time requirements. When using a single mesh at different scales, consider adjusting this value to keep the lightmap texel density consistent across meshes.
    * For example, doubling {@link gi_lightmap_texel_scale} doubles the lightmap texture resolution for this object *on each axis*, so it will *quadruple* the texel count.
@@ -24,7 +24,7 @@ declare class GeometryInstance3D extends VisualInstance3D {
    * The global illumination mode to use for the whole geometry. To avoid inconsistent results, use a mode that matches the purpose of the mesh during gameplay (static/dynamic).
    * **Note:** Lights' bake mode will also affect the global illumination rendering. See {@link Light3D.light_bake_mode}.
    */
-  gi_mode: _GDNativeEnums.GeometryInstance3D.GIMode;
+  gi_mode: GeometryInstance3D.GIMode;
   /**
    * If `true`, disables occlusion culling for this instance. Useful for gizmos that must be rendered even when occlusion culling is in use.
    * **Note:** {@link ignore_occlusion_culling} does not affect frustum culling (which is what happens when an object is not visible given the camera's angle). To avoid frustum culling, set {@link custom_aabb} to a very large AABB that covers your entire game world such as `AABB(-10000, -10000, -10000, 20000, 20000, 20000)`.
@@ -71,19 +71,19 @@ declare class GeometryInstance3D extends VisualInstance3D {
    */
   visibility_range_end_margin: float;
   /** Controls which instances will be faded when approaching the limits of the visibility range. */
-  visibility_range_fade_mode: _GDNativeEnums.GeometryInstance3D.VisibilityRangeFadeMode;
-  set_cast_shadows_setting(value: _GDNativeEnums.GeometryInstance3D.ShadowCastingSetting): void;
-  get_cast_shadows_setting(): _GDNativeEnums.GeometryInstance3D.ShadowCastingSetting;
+  visibility_range_fade_mode: GeometryInstance3D.VisibilityRangeFadeMode;
+  set_cast_shadows_setting(value: GeometryInstance3D.ShadowCastingSetting): void;
+  get_cast_shadows_setting(): GeometryInstance3D.ShadowCastingSetting;
   set_custom_aabb(value: AABB): void;
   get_custom_aabb(): AABB;
   set_extra_cull_margin(value: float): void;
   get_extra_cull_margin(): float;
-  set_lightmap_scale(value: _GDNativeEnums.GeometryInstance3D.LightmapScale): void;
-  get_lightmap_scale(): _GDNativeEnums.GeometryInstance3D.LightmapScale;
+  set_lightmap_scale(value: GeometryInstance3D.LightmapScale): void;
+  get_lightmap_scale(): GeometryInstance3D.LightmapScale;
   set_lightmap_texel_scale(value: float): void;
   get_lightmap_texel_scale(): float;
-  set_gi_mode(value: _GDNativeEnums.GeometryInstance3D.GIMode): void;
-  get_gi_mode(): _GDNativeEnums.GeometryInstance3D.GIMode;
+  set_gi_mode(value: GeometryInstance3D.GIMode): void;
+  get_gi_mode(): GeometryInstance3D.GIMode;
   set_ignore_occlusion_culling(value: boolean): void;
   is_ignoring_occlusion_culling(): boolean;
   set_lod_bias(value: float): void;
@@ -102,8 +102,8 @@ declare class GeometryInstance3D extends VisualInstance3D {
   get_visibility_range_end(): float;
   set_visibility_range_end_margin(value: float): void;
   get_visibility_range_end_margin(): float;
-  set_visibility_range_fade_mode(value: _GDNativeEnums.GeometryInstance3D.VisibilityRangeFadeMode): void;
-  get_visibility_range_fade_mode(): _GDNativeEnums.GeometryInstance3D.VisibilityRangeFadeMode;
+  set_visibility_range_fade_mode(value: GeometryInstance3D.VisibilityRangeFadeMode): void;
+  get_visibility_range_fade_mode(): GeometryInstance3D.VisibilityRangeFadeMode;
 
   /** Get the value of a shader parameter as set on this instance. */
   get_instance_shader_parameter(name: string): unknown;
@@ -119,67 +119,67 @@ declare class GeometryInstance3D extends VisualInstance3D {
   /**
    * Will not cast any shadows. Use this to improve performance for small geometry that is unlikely to cast noticeable shadows (such as debris).
    */
-  static readonly SHADOW_CASTING_SETTING_OFF: _GDNativeEnums.GeometryInstance3D.ShadowCastingSetting;
+  static readonly SHADOW_CASTING_SETTING_OFF: GeometryInstance3D.ShadowCastingSetting;
   /**
    * Will cast shadows from all visible faces in the GeometryInstance3D.
    * Will take culling into account, so faces not being rendered will not be taken into account when shadow casting.
    */
-  static readonly SHADOW_CASTING_SETTING_ON: _GDNativeEnums.GeometryInstance3D.ShadowCastingSetting;
+  static readonly SHADOW_CASTING_SETTING_ON: GeometryInstance3D.ShadowCastingSetting;
   /**
    * Will cast shadows from all visible faces in the GeometryInstance3D.
    * Will not take culling into account, so all faces will be taken into account when shadow casting.
    */
-  static readonly SHADOW_CASTING_SETTING_DOUBLE_SIDED: _GDNativeEnums.GeometryInstance3D.ShadowCastingSetting;
+  static readonly SHADOW_CASTING_SETTING_DOUBLE_SIDED: GeometryInstance3D.ShadowCastingSetting;
   /**
    * Will only show the shadows casted from this object.
    * In other words, the actual mesh will not be visible, only the shadows casted from the mesh will be.
    */
-  static readonly SHADOW_CASTING_SETTING_SHADOWS_ONLY: _GDNativeEnums.GeometryInstance3D.ShadowCastingSetting;
+  static readonly SHADOW_CASTING_SETTING_SHADOWS_ONLY: GeometryInstance3D.ShadowCastingSetting;
   // enum GIMode
   /**
    * Disabled global illumination mode. Use for dynamic objects that do not contribute to global illumination (such as characters). When using {@link VoxelGI} and SDFGI, the geometry will *receive* indirect lighting and reflections but the geometry will not be considered in GI baking.
    */
-  static readonly GI_MODE_DISABLED: _GDNativeEnums.GeometryInstance3D.GIMode;
+  static readonly GI_MODE_DISABLED: GeometryInstance3D.GIMode;
   /**
    * Baked global illumination mode. Use for static objects that contribute to global illumination (such as level geometry). This GI mode is effective when using {@link VoxelGI}, SDFGI and {@link LightmapGI}.
    */
-  static readonly GI_MODE_STATIC: _GDNativeEnums.GeometryInstance3D.GIMode;
+  static readonly GI_MODE_STATIC: GeometryInstance3D.GIMode;
   /**
    * Dynamic global illumination mode. Use for dynamic objects that contribute to global illumination. This GI mode is only effective when using {@link VoxelGI}, but it has a higher performance impact than {@link GI_MODE_STATIC}. When using other GI methods, this will act the same as {@link GI_MODE_DISABLED}. When using {@link LightmapGI}, the object will receive indirect lighting using lightmap probes instead of using the baked lightmap texture.
    */
-  static readonly GI_MODE_DYNAMIC: _GDNativeEnums.GeometryInstance3D.GIMode;
+  static readonly GI_MODE_DYNAMIC: GeometryInstance3D.GIMode;
   // enum LightmapScale
   /** The standard texel density for lightmapping with {@link LightmapGI}. */
-  static readonly LIGHTMAP_SCALE_1X: _GDNativeEnums.GeometryInstance3D.LightmapScale;
+  static readonly LIGHTMAP_SCALE_1X: GeometryInstance3D.LightmapScale;
   /**
    * Multiplies texel density by 2× for lightmapping with {@link LightmapGI}. To ensure consistency in texel density, use this when scaling a mesh by a factor between 1.5 and 3.0.
    */
-  static readonly LIGHTMAP_SCALE_2X: _GDNativeEnums.GeometryInstance3D.LightmapScale;
+  static readonly LIGHTMAP_SCALE_2X: GeometryInstance3D.LightmapScale;
   /**
    * Multiplies texel density by 4× for lightmapping with {@link LightmapGI}. To ensure consistency in texel density, use this when scaling a mesh by a factor between 3.0 and 6.0.
    */
-  static readonly LIGHTMAP_SCALE_4X: _GDNativeEnums.GeometryInstance3D.LightmapScale;
+  static readonly LIGHTMAP_SCALE_4X: GeometryInstance3D.LightmapScale;
   /**
    * Multiplies texel density by 8× for lightmapping with {@link LightmapGI}. To ensure consistency in texel density, use this when scaling a mesh by a factor greater than 6.0.
    */
-  static readonly LIGHTMAP_SCALE_8X: _GDNativeEnums.GeometryInstance3D.LightmapScale;
+  static readonly LIGHTMAP_SCALE_8X: GeometryInstance3D.LightmapScale;
   /** Represents the size of the {@link LightmapScale} enum. */
-  static readonly LIGHTMAP_SCALE_MAX: _GDNativeEnums.GeometryInstance3D.LightmapScale;
+  static readonly LIGHTMAP_SCALE_MAX: GeometryInstance3D.LightmapScale;
   // enum VisibilityRangeFadeMode
   /**
    * Will not fade itself nor its visibility dependencies, hysteresis will be used instead. This is the fastest approach to manual LOD, but it can result in noticeable LOD transitions depending on how the LOD meshes are authored. See {@link visibility_range_begin} and {@link Node3D.visibility_parent} for more information.
    */
-  static readonly VISIBILITY_RANGE_FADE_DISABLED: _GDNativeEnums.GeometryInstance3D.VisibilityRangeFadeMode;
+  static readonly VISIBILITY_RANGE_FADE_DISABLED: GeometryInstance3D.VisibilityRangeFadeMode;
   /**
    * Will fade-out itself when reaching the limits of its own visibility range. This is slower than {@link VISIBILITY_RANGE_FADE_DISABLED}, but it can provide smoother transitions. The fading range is determined by {@link visibility_range_begin_margin} and {@link visibility_range_end_margin}.
    * **Note:** Only supported when using the Forward+ rendering method. When using the Mobile or Compatibility rendering method, this mode acts like {@link VISIBILITY_RANGE_FADE_DISABLED} but with hysteresis disabled.
    */
-  static readonly VISIBILITY_RANGE_FADE_SELF: _GDNativeEnums.GeometryInstance3D.VisibilityRangeFadeMode;
+  static readonly VISIBILITY_RANGE_FADE_SELF: GeometryInstance3D.VisibilityRangeFadeMode;
   /**
    * Will fade-in its visibility dependencies (see {@link Node3D.visibility_parent}) when reaching the limits of its own visibility range. This is slower than {@link VISIBILITY_RANGE_FADE_DISABLED}, but it can provide smoother transitions. The fading range is determined by {@link visibility_range_begin_margin} and {@link visibility_range_end_margin}.
    * **Note:** Only supported when using the Forward+ rendering method. When using the Mobile or Compatibility rendering method, this mode acts like {@link VISIBILITY_RANGE_FADE_DISABLED} but with hysteresis disabled.
    */
-  static readonly VISIBILITY_RANGE_FADE_DEPENDENCIES: _GDNativeEnums.GeometryInstance3D.VisibilityRangeFadeMode;
+  static readonly VISIBILITY_RANGE_FADE_DEPENDENCIES: GeometryInstance3D.VisibilityRangeFadeMode;
   static readonly ShadowCastingSetting: typeof _GDNativeEnums.GeometryInstance3D.ShadowCastingSetting;
   static readonly GIMode: typeof _GDNativeEnums.GeometryInstance3D.GIMode;
   static readonly LightmapScale: typeof _GDNativeEnums.GeometryInstance3D.LightmapScale;

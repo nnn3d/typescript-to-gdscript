@@ -21,9 +21,9 @@ declare class PortableCompressedTexture2D extends Texture2D {
    * `normal_map` is recommended to ensure optimum quality if this image will be used as a normal map.
    * If lossy compression is requested, the quality setting can optionally be provided. This maps to Lossy WebP compression quality.
    */
-  create_from_image(image: Image, compression_mode: _GDNativeEnums.PortableCompressedTexture2D.CompressionMode, normal_map?: boolean, lossy_quality?: float): void;
+  create_from_image(image: Image, compression_mode: PortableCompressedTexture2D.CompressionMode, normal_map?: boolean, lossy_quality?: float): void;
   /** Return the compression mode used (valid after initialized). */
-  get_compression_mode(): _GDNativeEnums.PortableCompressedTexture2D.CompressionMode;
+  get_compression_mode(): PortableCompressedTexture2D.CompressionMode;
   /** Returns `true` if the flag is overridden for all textures of this type. */
   static is_keeping_all_compressed_buffers(): boolean;
   /**
@@ -37,13 +37,13 @@ declare class PortableCompressedTexture2D extends Texture2D {
   static set_keep_all_compressed_buffers(keep: boolean): void;
 
   // enum CompressionMode
-  static readonly COMPRESSION_MODE_LOSSLESS: _GDNativeEnums.PortableCompressedTexture2D.CompressionMode;
-  static readonly COMPRESSION_MODE_LOSSY: _GDNativeEnums.PortableCompressedTexture2D.CompressionMode;
-  static readonly COMPRESSION_MODE_BASIS_UNIVERSAL: _GDNativeEnums.PortableCompressedTexture2D.CompressionMode;
-  static readonly COMPRESSION_MODE_S3TC: _GDNativeEnums.PortableCompressedTexture2D.CompressionMode;
-  static readonly COMPRESSION_MODE_ETC2: _GDNativeEnums.PortableCompressedTexture2D.CompressionMode;
-  static readonly COMPRESSION_MODE_BPTC: _GDNativeEnums.PortableCompressedTexture2D.CompressionMode;
-  static readonly COMPRESSION_MODE_ASTC: _GDNativeEnums.PortableCompressedTexture2D.CompressionMode;
+  static readonly COMPRESSION_MODE_LOSSLESS: PortableCompressedTexture2D.CompressionMode;
+  static readonly COMPRESSION_MODE_LOSSY: PortableCompressedTexture2D.CompressionMode;
+  static readonly COMPRESSION_MODE_BASIS_UNIVERSAL: PortableCompressedTexture2D.CompressionMode;
+  static readonly COMPRESSION_MODE_S3TC: PortableCompressedTexture2D.CompressionMode;
+  static readonly COMPRESSION_MODE_ETC2: PortableCompressedTexture2D.CompressionMode;
+  static readonly COMPRESSION_MODE_BPTC: PortableCompressedTexture2D.CompressionMode;
+  static readonly COMPRESSION_MODE_ASTC: PortableCompressedTexture2D.CompressionMode;
   static readonly CompressionMode: typeof _GDNativeEnums.PortableCompressedTexture2D.CompressionMode;
   static readonly [__native_enum_qualifiers]: Record<"CompressionMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

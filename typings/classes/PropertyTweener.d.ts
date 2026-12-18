@@ -30,11 +30,11 @@ declare class PropertyTweener extends Tweener {
   /**
    * Sets the type of used easing from {@link Tween.EaseType}. If not set, the default easing is used from the {@link Tween} that contains this Tweener.
    */
-  set_ease(ease: _GDNativeEnums.Tween.EaseType): PropertyTweener;
+  set_ease(ease: Tween.EaseType): PropertyTweener;
   /**
    * Sets the type of used transition from {@link Tween.TransitionType}. If not set, the default transition is used from the {@link Tween} that contains this Tweener.
    */
-  set_trans(trans: _GDNativeEnums.Tween.TransitionType): PropertyTweener;
+  set_trans(trans: Tween.TransitionType): PropertyTweener;
 }
 
 declare namespace PropertyTweener {

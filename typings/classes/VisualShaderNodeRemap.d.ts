@@ -3,33 +3,33 @@
 
 /** A visual shader node for remap function. */
 declare class VisualShaderNodeRemap extends VisualShaderNode {
-  op_type: _GDNativeEnums.VisualShaderNodeRemap.OpType;
-  set_op_type(value: _GDNativeEnums.VisualShaderNodeRemap.OpType): void;
-  get_op_type(): _GDNativeEnums.VisualShaderNodeRemap.OpType;
+  op_type: VisualShaderNodeRemap.OpType;
+  set_op_type(value: VisualShaderNodeRemap.OpType): void;
+  get_op_type(): VisualShaderNodeRemap.OpType;
 
   // enum OpType
   /** A floating-point scalar type. */
-  static readonly OP_TYPE_SCALAR: _GDNativeEnums.VisualShaderNodeRemap.OpType;
+  static readonly OP_TYPE_SCALAR: VisualShaderNodeRemap.OpType;
   /** A 2D vector type. */
-  static readonly OP_TYPE_VECTOR_2D: _GDNativeEnums.VisualShaderNodeRemap.OpType;
+  static readonly OP_TYPE_VECTOR_2D: VisualShaderNodeRemap.OpType;
   /**
    * The `value` port uses a 2D vector type, while the `input min`, `input max`, `output min`, and `output max` ports use a floating-point scalar type.
    */
-  static readonly OP_TYPE_VECTOR_2D_SCALAR: _GDNativeEnums.VisualShaderNodeRemap.OpType;
+  static readonly OP_TYPE_VECTOR_2D_SCALAR: VisualShaderNodeRemap.OpType;
   /** A 3D vector type. */
-  static readonly OP_TYPE_VECTOR_3D: _GDNativeEnums.VisualShaderNodeRemap.OpType;
+  static readonly OP_TYPE_VECTOR_3D: VisualShaderNodeRemap.OpType;
   /**
    * The `value` port uses a 3D vector type, while the `input min`, `input max`, `output min`, and `output max` ports use a floating-point scalar type.
    */
-  static readonly OP_TYPE_VECTOR_3D_SCALAR: _GDNativeEnums.VisualShaderNodeRemap.OpType;
+  static readonly OP_TYPE_VECTOR_3D_SCALAR: VisualShaderNodeRemap.OpType;
   /** A 4D vector type. */
-  static readonly OP_TYPE_VECTOR_4D: _GDNativeEnums.VisualShaderNodeRemap.OpType;
+  static readonly OP_TYPE_VECTOR_4D: VisualShaderNodeRemap.OpType;
   /**
    * The `value` port uses a 4D vector type, while the `input min`, `input max`, `output min`, and `output max` ports use a floating-point scalar type.
    */
-  static readonly OP_TYPE_VECTOR_4D_SCALAR: _GDNativeEnums.VisualShaderNodeRemap.OpType;
+  static readonly OP_TYPE_VECTOR_4D_SCALAR: VisualShaderNodeRemap.OpType;
   /** Represents the size of the {@link OpType} enum. */
-  static readonly OP_TYPE_MAX: _GDNativeEnums.VisualShaderNodeRemap.OpType;
+  static readonly OP_TYPE_MAX: VisualShaderNodeRemap.OpType;
   static readonly OpType: typeof _GDNativeEnums.VisualShaderNodeRemap.OpType;
   static readonly [__native_enum_qualifiers]: Record<"OpType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

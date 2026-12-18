@@ -57,7 +57,7 @@ declare class CPUParticles3D extends GeometryInstance3D {
   /** Unit vector specifying the particles' emission direction. */
   direction: Vector3;
   /** Particle draw order. */
-  draw_order: _GDNativeEnums.CPUParticles3D.DrawOrder;
+  draw_order: CPUParticles3D.DrawOrder;
   /** The rectangle's extents if {@link emission_shape} is set to {@link EMISSION_SHAPE_BOX}. */
   emission_box_extents: Vector3;
   /**
@@ -87,7 +87,7 @@ declare class CPUParticles3D extends GeometryInstance3D {
   /** The radius of the ring when using the emitter {@link EMISSION_SHAPE_RING}. */
   emission_ring_radius: float;
   /** Particles will be emitted inside this region. */
-  emission_shape: _GDNativeEnums.CPUParticles3D.EmissionShape;
+  emission_shape: CPUParticles3D.EmissionShape;
   /** The sphere's radius if {@link EmissionShape} is set to {@link EMISSION_SHAPE_SPHERE}. */
   emission_sphere_radius: float;
   /**
@@ -217,8 +217,8 @@ declare class CPUParticles3D extends GeometryInstance3D {
   get_color_ramp(): Gradient | null;
   set_direction(value: Vector3 | Vector3i): void;
   get_direction(): Vector3;
-  set_draw_order(value: _GDNativeEnums.CPUParticles3D.DrawOrder): void;
-  get_draw_order(): _GDNativeEnums.CPUParticles3D.DrawOrder;
+  set_draw_order(value: CPUParticles3D.DrawOrder): void;
+  get_draw_order(): CPUParticles3D.DrawOrder;
   set_emission_box_extents(value: Vector3 | Vector3i): void;
   get_emission_box_extents(): Vector3;
   set_emission_colors(value: PackedColorArray | Array<unknown>): void;
@@ -237,8 +237,8 @@ declare class CPUParticles3D extends GeometryInstance3D {
   get_emission_ring_inner_radius(): float;
   set_emission_ring_radius(value: float): void;
   get_emission_ring_radius(): float;
-  set_emission_shape(value: _GDNativeEnums.CPUParticles3D.EmissionShape): void;
-  get_emission_shape(): _GDNativeEnums.CPUParticles3D.EmissionShape;
+  set_emission_shape(value: CPUParticles3D.EmissionShape): void;
+  get_emission_shape(): CPUParticles3D.EmissionShape;
   set_emission_sphere_radius(value: float): void;
   get_emission_sphere_radius(): float;
   set_emitting(value: boolean): void;
@@ -295,13 +295,13 @@ declare class CPUParticles3D extends GeometryInstance3D {
    */
   convert_from_particles(particles: Node): void;
   /** Returns the {@link Curve} of the parameter specified by {@link Parameter}. */
-  get_param_curve(param: _GDNativeEnums.CPUParticles3D.Parameter): Curve | null;
+  get_param_curve(param: CPUParticles3D.Parameter): Curve | null;
   /** Returns the maximum value range for the given parameter. */
-  get_param_max(param: _GDNativeEnums.CPUParticles3D.Parameter): float;
+  get_param_max(param: CPUParticles3D.Parameter): float;
   /** Returns the minimum value range for the given parameter. */
-  get_param_min(param: _GDNativeEnums.CPUParticles3D.Parameter): float;
+  get_param_min(param: CPUParticles3D.Parameter): float;
   /** Returns the enabled state of the given particle flag. */
-  get_particle_flag(particle_flag: _GDNativeEnums.CPUParticles3D.ParticleFlags): boolean;
+  get_particle_flag(particle_flag: CPUParticles3D.ParticleFlags): boolean;
   /**
    * Requests the particles to process for extra process time during a single frame.
    * `process_time` defines the time that the particles will process while emitting is on. `process_time_residual` defines the time that particles will process with emitting turned off for the simulation. When combined with {@link speed_scale} set to `0.0`, this is useful to be able to seek a particle system timeline.
@@ -315,13 +315,13 @@ declare class CPUParticles3D extends GeometryInstance3D {
   /**
    * Sets the {@link Curve} of the parameter specified by {@link Parameter}. Should be a unit {@link Curve}.
    */
-  set_param_curve(param: _GDNativeEnums.CPUParticles3D.Parameter, curve: Curve): void;
+  set_param_curve(param: CPUParticles3D.Parameter, curve: Curve): void;
   /** Sets the maximum value for the given parameter. */
-  set_param_max(param: _GDNativeEnums.CPUParticles3D.Parameter, value: float): void;
+  set_param_max(param: CPUParticles3D.Parameter, value: float): void;
   /** Sets the minimum value for the given parameter. */
-  set_param_min(param: _GDNativeEnums.CPUParticles3D.Parameter, value: float): void;
+  set_param_min(param: CPUParticles3D.Parameter, value: float): void;
   /** Enables or disables the given particle flag. */
-  set_particle_flag(particle_flag: _GDNativeEnums.CPUParticles3D.ParticleFlags, enable: boolean): void;
+  set_particle_flag(particle_flag: CPUParticles3D.ParticleFlags, enable: boolean): void;
 
   /**
    * Emitted when all active particles have finished processing. When {@link one_shot} is disabled, particles will process continuously, so this is never emitted.
@@ -330,94 +330,94 @@ declare class CPUParticles3D extends GeometryInstance3D {
 
   // enum DrawOrder
   /** Particles are drawn in the order emitted. */
-  static readonly DRAW_ORDER_INDEX: _GDNativeEnums.CPUParticles3D.DrawOrder;
+  static readonly DRAW_ORDER_INDEX: CPUParticles3D.DrawOrder;
   /**
    * Particles are drawn in order of remaining lifetime. In other words, the particle with the highest lifetime is drawn at the front.
    */
-  static readonly DRAW_ORDER_LIFETIME: _GDNativeEnums.CPUParticles3D.DrawOrder;
+  static readonly DRAW_ORDER_LIFETIME: CPUParticles3D.DrawOrder;
   /** Particles are drawn in order of depth. */
-  static readonly DRAW_ORDER_VIEW_DEPTH: _GDNativeEnums.CPUParticles3D.DrawOrder;
+  static readonly DRAW_ORDER_VIEW_DEPTH: CPUParticles3D.DrawOrder;
   // enum Parameter
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set initial velocity properties.
    */
-  static readonly PARAM_INITIAL_LINEAR_VELOCITY: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_INITIAL_LINEAR_VELOCITY: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set angular velocity properties.
    */
-  static readonly PARAM_ANGULAR_VELOCITY: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_ANGULAR_VELOCITY: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set orbital velocity properties.
    */
-  static readonly PARAM_ORBIT_VELOCITY: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_ORBIT_VELOCITY: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set linear acceleration properties.
    */
-  static readonly PARAM_LINEAR_ACCEL: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_LINEAR_ACCEL: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set radial acceleration properties.
    */
-  static readonly PARAM_RADIAL_ACCEL: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_RADIAL_ACCEL: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set tangential acceleration properties.
    */
-  static readonly PARAM_TANGENTIAL_ACCEL: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_TANGENTIAL_ACCEL: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set damping properties.
    */
-  static readonly PARAM_DAMPING: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_DAMPING: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set angle properties.
    */
-  static readonly PARAM_ANGLE: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_ANGLE: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set scale properties.
    */
-  static readonly PARAM_SCALE: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_SCALE: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set hue variation properties.
    */
-  static readonly PARAM_HUE_VARIATION: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_HUE_VARIATION: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set animation speed properties.
    */
-  static readonly PARAM_ANIM_SPEED: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_ANIM_SPEED: CPUParticles3D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set animation offset properties.
    */
-  static readonly PARAM_ANIM_OFFSET: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_ANIM_OFFSET: CPUParticles3D.Parameter;
   /** Represents the size of the {@link Parameter} enum. */
-  static readonly PARAM_MAX: _GDNativeEnums.CPUParticles3D.Parameter;
+  static readonly PARAM_MAX: CPUParticles3D.Parameter;
   // enum ParticleFlags
   /** Use with {@link set_particle_flag} to set {@link particle_flag_align_y}. */
-  static readonly PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY: _GDNativeEnums.CPUParticles3D.ParticleFlags;
+  static readonly PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY: CPUParticles3D.ParticleFlags;
   /** Use with {@link set_particle_flag} to set {@link particle_flag_rotate_y}. */
-  static readonly PARTICLE_FLAG_ROTATE_Y: _GDNativeEnums.CPUParticles3D.ParticleFlags;
+  static readonly PARTICLE_FLAG_ROTATE_Y: CPUParticles3D.ParticleFlags;
   /** Use with {@link set_particle_flag} to set {@link particle_flag_disable_z}. */
-  static readonly PARTICLE_FLAG_DISABLE_Z: _GDNativeEnums.CPUParticles3D.ParticleFlags;
+  static readonly PARTICLE_FLAG_DISABLE_Z: CPUParticles3D.ParticleFlags;
   /** Represents the size of the {@link ParticleFlags} enum. */
-  static readonly PARTICLE_FLAG_MAX: _GDNativeEnums.CPUParticles3D.ParticleFlags;
+  static readonly PARTICLE_FLAG_MAX: CPUParticles3D.ParticleFlags;
   // enum EmissionShape
   /** All particles will be emitted from a single point. */
-  static readonly EMISSION_SHAPE_POINT: _GDNativeEnums.CPUParticles3D.EmissionShape;
+  static readonly EMISSION_SHAPE_POINT: CPUParticles3D.EmissionShape;
   /** Particles will be emitted in the volume of a sphere. */
-  static readonly EMISSION_SHAPE_SPHERE: _GDNativeEnums.CPUParticles3D.EmissionShape;
+  static readonly EMISSION_SHAPE_SPHERE: CPUParticles3D.EmissionShape;
   /** Particles will be emitted on the surface of a sphere. */
-  static readonly EMISSION_SHAPE_SPHERE_SURFACE: _GDNativeEnums.CPUParticles3D.EmissionShape;
+  static readonly EMISSION_SHAPE_SPHERE_SURFACE: CPUParticles3D.EmissionShape;
   /** Particles will be emitted in the volume of a box. */
-  static readonly EMISSION_SHAPE_BOX: _GDNativeEnums.CPUParticles3D.EmissionShape;
+  static readonly EMISSION_SHAPE_BOX: CPUParticles3D.EmissionShape;
   /**
    * Particles will be emitted at a position chosen randomly among {@link emission_points}. Particle color will be modulated by {@link emission_colors}.
    */
-  static readonly EMISSION_SHAPE_POINTS: _GDNativeEnums.CPUParticles3D.EmissionShape;
+  static readonly EMISSION_SHAPE_POINTS: CPUParticles3D.EmissionShape;
   /**
    * Particles will be emitted at a position chosen randomly among {@link emission_points}. Particle velocity and rotation will be set based on {@link emission_normals}. Particle color will be modulated by {@link emission_colors}.
    */
-  static readonly EMISSION_SHAPE_DIRECTED_POINTS: _GDNativeEnums.CPUParticles3D.EmissionShape;
+  static readonly EMISSION_SHAPE_DIRECTED_POINTS: CPUParticles3D.EmissionShape;
   /** Particles will be emitted in a ring or cylinder. */
-  static readonly EMISSION_SHAPE_RING: _GDNativeEnums.CPUParticles3D.EmissionShape;
+  static readonly EMISSION_SHAPE_RING: CPUParticles3D.EmissionShape;
   /** Represents the size of the {@link EmissionShape} enum. */
-  static readonly EMISSION_SHAPE_MAX: _GDNativeEnums.CPUParticles3D.EmissionShape;
+  static readonly EMISSION_SHAPE_MAX: CPUParticles3D.EmissionShape;
   static readonly DrawOrder: typeof _GDNativeEnums.CPUParticles3D.DrawOrder;
   static readonly Parameter: typeof _GDNativeEnums.CPUParticles3D.Parameter;
   static readonly ParticleFlags: typeof _GDNativeEnums.CPUParticles3D.ParticleFlags;

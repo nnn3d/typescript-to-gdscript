@@ -29,7 +29,7 @@ declare class CSGShape3D extends GeometryInstance3D {
   /**
    * The operation that is performed on this shape. This is ignored for the first CSG child node as the operation is between this node and the previous child of this nodes parent.
    */
-  operation: _GDNativeEnums.CSGShape3D.Operation;
+  operation: CSGShape3D.Operation;
   /**
    * When autosmooth is enabled, faces with an angle between them greater than this will be smoothed, while faces with a smaller angle will remain sharp.
    * Note: An angle lower than 0.1 will cause all smoothing to be disabled, this can be used to increase performance.
@@ -51,8 +51,8 @@ declare class CSGShape3D extends GeometryInstance3D {
   get_collision_mask(): int;
   set_collision_priority(value: float): void;
   get_collision_priority(): float;
-  set_operation(value: _GDNativeEnums.CSGShape3D.Operation): void;
-  get_operation(): _GDNativeEnums.CSGShape3D.Operation;
+  set_operation(value: CSGShape3D.Operation): void;
+  get_operation(): CSGShape3D.Operation;
   set_smoothing_angle(value: float): void;
   get_smoothing_angle(): float;
   set_snap(value: float): void;
@@ -97,11 +97,11 @@ declare class CSGShape3D extends GeometryInstance3D {
 
   // enum Operation
   /** Geometry of both primitives is merged, intersecting geometry is removed. */
-  static readonly OPERATION_UNION: _GDNativeEnums.CSGShape3D.Operation;
+  static readonly OPERATION_UNION: CSGShape3D.Operation;
   /** Only intersecting geometry remains, the rest is removed. */
-  static readonly OPERATION_INTERSECTION: _GDNativeEnums.CSGShape3D.Operation;
+  static readonly OPERATION_INTERSECTION: CSGShape3D.Operation;
   /** The second shape is subtracted from the first, leaving a dent with its shape. */
-  static readonly OPERATION_SUBTRACTION: _GDNativeEnums.CSGShape3D.Operation;
+  static readonly OPERATION_SUBTRACTION: CSGShape3D.Operation;
   static readonly Operation: typeof _GDNativeEnums.CSGShape3D.Operation;
   static readonly [__native_enum_qualifiers]: Record<"Operation" | "ShadowCastingSetting" | "GIMode" | "LightmapScale" | "VisibilityRangeFadeMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

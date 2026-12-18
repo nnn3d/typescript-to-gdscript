@@ -3,9 +3,9 @@
 
 /** A button that brings up a {@link PopupMenu} when clicked. */
 declare class MenuButton extends Button {
-  action_mode: _GDNativeEnums.BaseButton.ActionMode;
+  action_mode: BaseButton.ActionMode;
   flat: boolean;
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   /** The number of items currently in the list. */
   item_count: int;
   /**

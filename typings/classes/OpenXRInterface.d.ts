@@ -54,7 +54,7 @@ declare class OpenXRInterface extends XRInterface {
    * Gets the active view configuration.
    * **Note:** This will only return a valid value after OpenXR is initialized.
    */
-  get_active_view_configuration(): _GDNativeEnums.OpenXRInterface.ViewConfiguration;
+  get_active_view_configuration(): OpenXRInterface.ViewConfiguration;
   /**
    * Returns a list of display refresh rates supported by the current HMD. Only returned if this feature is supported by the OpenXR runtime and after the interface has been initialized.
    */
@@ -62,40 +62,40 @@ declare class OpenXRInterface extends XRInterface {
   /**
    * If handtracking is enabled, returns the angular velocity of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is relative to {@link XROrigin3D}!
    */
-  get_hand_joint_angular_velocity(hand: _GDNativeEnums.OpenXRInterface.Hand, joint: _GDNativeEnums.OpenXRInterface.HandJoints): Vector3;
+  get_hand_joint_angular_velocity(hand: OpenXRInterface.Hand, joint: OpenXRInterface.HandJoints): Vector3;
   /** If handtracking is enabled, returns flags that inform us of the validity of the tracking data. */
-  get_hand_joint_flags(hand: _GDNativeEnums.OpenXRInterface.Hand, joint: _GDNativeEnums.OpenXRInterface.HandJoints): int;
+  get_hand_joint_flags(hand: OpenXRInterface.Hand, joint: OpenXRInterface.HandJoints): int;
   /**
    * If handtracking is enabled, returns the linear velocity of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is relative to {@link XROrigin3D} without worldscale applied!
    */
-  get_hand_joint_linear_velocity(hand: _GDNativeEnums.OpenXRInterface.Hand, joint: _GDNativeEnums.OpenXRInterface.HandJoints): Vector3;
+  get_hand_joint_linear_velocity(hand: OpenXRInterface.Hand, joint: OpenXRInterface.HandJoints): Vector3;
   /**
    * If handtracking is enabled, returns the position of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is relative to {@link XROrigin3D} without worldscale applied!
    */
-  get_hand_joint_position(hand: _GDNativeEnums.OpenXRInterface.Hand, joint: _GDNativeEnums.OpenXRInterface.HandJoints): Vector3;
+  get_hand_joint_position(hand: OpenXRInterface.Hand, joint: OpenXRInterface.HandJoints): Vector3;
   /**
    * If handtracking is enabled, returns the radius of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is without worldscale applied!
    */
-  get_hand_joint_radius(hand: _GDNativeEnums.OpenXRInterface.Hand, joint: _GDNativeEnums.OpenXRInterface.HandJoints): float;
+  get_hand_joint_radius(hand: OpenXRInterface.Hand, joint: OpenXRInterface.HandJoints): float;
   /**
    * If handtracking is enabled, returns the rotation of a joint (`joint`) of a hand (`hand`) as provided by OpenXR.
    */
-  get_hand_joint_rotation(hand: _GDNativeEnums.OpenXRInterface.Hand, joint: _GDNativeEnums.OpenXRInterface.HandJoints): Quaternion;
+  get_hand_joint_rotation(hand: OpenXRInterface.Hand, joint: OpenXRInterface.HandJoints): Quaternion;
   /**
    * If handtracking is enabled and hand tracking source is supported, gets the source of the hand tracking data for `hand`.
    */
-  get_hand_tracking_source(hand: _GDNativeEnums.OpenXRInterface.Hand): _GDNativeEnums.OpenXRInterface.HandTrackedSource;
+  get_hand_tracking_source(hand: OpenXRInterface.Hand): OpenXRInterface.HandTrackedSource;
   /**
    * If handtracking is enabled and motion range is supported, gets the currently configured motion range for `hand`.
    */
-  get_motion_range(hand: _GDNativeEnums.OpenXRInterface.Hand): _GDNativeEnums.OpenXRInterface.HandMotionRange;
+  get_motion_range(hand: OpenXRInterface.Hand): OpenXRInterface.HandMotionRange;
   /**
    * Returns the recommended render target size from the OpenXR runtime.
    * This may not match the current render target size returned by {@link XRInterface.get_render_target_size}.
    */
   get_recommended_target_size(): Vector2;
   /** Returns the current state of our OpenXR session. */
-  get_session_state(): _GDNativeEnums.OpenXRInterface.SessionState;
+  get_session_state(): OpenXRInterface.SessionState;
   /** Returns `true` if the given action set is active. */
   is_action_set_active(name: string | NodePath): boolean;
   /**
@@ -128,13 +128,13 @@ declare class OpenXRInterface extends XRInterface {
   /** Sets the given action set as active or inactive. */
   set_action_set_active(name: string | NodePath, active: boolean): void;
   /** Sets the CPU performance level of the OpenXR device. */
-  set_cpu_level(level: _GDNativeEnums.OpenXRInterface.PerfSettingsLevel): void;
+  set_cpu_level(level: OpenXRInterface.PerfSettingsLevel): void;
   /** Sets the GPU performance level of the OpenXR device. */
-  set_gpu_level(level: _GDNativeEnums.OpenXRInterface.PerfSettingsLevel): void;
+  set_gpu_level(level: OpenXRInterface.PerfSettingsLevel): void;
   /**
    * If handtracking is enabled and motion range is supported, sets the currently configured motion range for `hand` to `motion_range`.
    */
-  set_motion_range(hand: _GDNativeEnums.OpenXRInterface.Hand, motion_range: _GDNativeEnums.OpenXRInterface.HandMotionRange): void;
+  set_motion_range(hand: OpenXRInterface.Hand, motion_range: OpenXRInterface.HandMotionRange): void;
 
   /** Informs the device CPU performance level has changed in the specified subdomain. */
   cpu_level_changed: Signal<[int, int, int]>;
@@ -173,167 +173,167 @@ declare class OpenXRInterface extends XRInterface {
 
   // enum SessionState
   /** The state of the session is unknown, we haven't tried setting up OpenXR yet. */
-  static readonly SESSION_STATE_UNKNOWN: _GDNativeEnums.OpenXRInterface.SessionState;
+  static readonly SESSION_STATE_UNKNOWN: OpenXRInterface.SessionState;
   /** The initial state after the OpenXR session is created or after the session is destroyed. */
-  static readonly SESSION_STATE_IDLE: _GDNativeEnums.OpenXRInterface.SessionState;
+  static readonly SESSION_STATE_IDLE: OpenXRInterface.SessionState;
   /**
    * OpenXR is ready to begin our session. {@link session_begun} is emitted when we change to this state.
    */
-  static readonly SESSION_STATE_READY: _GDNativeEnums.OpenXRInterface.SessionState;
+  static readonly SESSION_STATE_READY: OpenXRInterface.SessionState;
   /**
    * The application has synched its frame loop with the runtime but we're not rendering anything. {@link session_synchronized} is emitted when we change to this state.
    */
-  static readonly SESSION_STATE_SYNCHRONIZED: _GDNativeEnums.OpenXRInterface.SessionState;
+  static readonly SESSION_STATE_SYNCHRONIZED: OpenXRInterface.SessionState;
   /**
    * The application has synched its frame loop with the runtime and we're rendering output to the user, however we receive no user input. {@link session_visible} is emitted when we change to this state.
    * **Note:** This is the current state just before we get the focused state, whenever the user opens a system menu, switches to another application, or takes off their headset.
    */
-  static readonly SESSION_STATE_VISIBLE: _GDNativeEnums.OpenXRInterface.SessionState;
+  static readonly SESSION_STATE_VISIBLE: OpenXRInterface.SessionState;
   /**
    * The application has synched its frame loop with the runtime, we're rendering output to the user and we're receiving XR input. {@link session_focussed} is emitted when we change to this state.
    * **Note:** This is the state OpenXR will be in when the user can fully interact with your game.
    */
-  static readonly SESSION_STATE_FOCUSED: _GDNativeEnums.OpenXRInterface.SessionState;
+  static readonly SESSION_STATE_FOCUSED: OpenXRInterface.SessionState;
   /** Our session is being stopped. {@link session_stopping} is emitted when we change to this state. */
-  static readonly SESSION_STATE_STOPPING: _GDNativeEnums.OpenXRInterface.SessionState;
+  static readonly SESSION_STATE_STOPPING: OpenXRInterface.SessionState;
   /**
    * The session is about to be lost. {@link session_loss_pending} is emitted when we change to this state.
    */
-  static readonly SESSION_STATE_LOSS_PENDING: _GDNativeEnums.OpenXRInterface.SessionState;
+  static readonly SESSION_STATE_LOSS_PENDING: OpenXRInterface.SessionState;
   /**
    * The OpenXR instance is about to be destroyed and we're exiting. {@link instance_exiting} is emitted when we change to this state.
    */
-  static readonly SESSION_STATE_EXITING: _GDNativeEnums.OpenXRInterface.SessionState;
+  static readonly SESSION_STATE_EXITING: OpenXRInterface.SessionState;
   // enum ViewConfiguration
   /** Our XR output configuration is monoscopic. */
-  static readonly VIEW_CONFIGURATION_MONO: _GDNativeEnums.OpenXRInterface.ViewConfiguration;
+  static readonly VIEW_CONFIGURATION_MONO: OpenXRInterface.ViewConfiguration;
   /** Our XR output configuration is stereoscopic. */
-  static readonly VIEW_CONFIGURATION_STEREO: _GDNativeEnums.OpenXRInterface.ViewConfiguration;
+  static readonly VIEW_CONFIGURATION_STEREO: OpenXRInterface.ViewConfiguration;
   /** Our XR output configuration is stereoscopic with an additional foveated inset render. */
-  static readonly VIEW_CONFIGURATION_STEREO_WITH_INSET: _GDNativeEnums.OpenXRInterface.ViewConfiguration;
+  static readonly VIEW_CONFIGURATION_STEREO_WITH_INSET: OpenXRInterface.ViewConfiguration;
   /** Our XR output configuration has not yet been determined. */
-  static readonly VIEW_CONFIGURATION_UNSET: _GDNativeEnums.OpenXRInterface.ViewConfiguration;
+  static readonly VIEW_CONFIGURATION_UNSET: OpenXRInterface.ViewConfiguration;
   /** Our XR output configuration is unknown. */
-  static readonly VIEW_CONFIGURATION_UNKNOWN: _GDNativeEnums.OpenXRInterface.ViewConfiguration;
+  static readonly VIEW_CONFIGURATION_UNKNOWN: OpenXRInterface.ViewConfiguration;
   // enum Hand
   /** Left hand. */
-  static readonly HAND_LEFT: _GDNativeEnums.OpenXRInterface.Hand;
+  static readonly HAND_LEFT: OpenXRInterface.Hand;
   /** Right hand. */
-  static readonly HAND_RIGHT: _GDNativeEnums.OpenXRInterface.Hand;
+  static readonly HAND_RIGHT: OpenXRInterface.Hand;
   /** Maximum value for the hand enum. */
-  static readonly HAND_MAX: _GDNativeEnums.OpenXRInterface.Hand;
+  static readonly HAND_MAX: OpenXRInterface.Hand;
   // enum HandMotionRange
   /** Full hand range, if user closes their hands, we make a full fist. */
-  static readonly HAND_MOTION_RANGE_UNOBSTRUCTED: _GDNativeEnums.OpenXRInterface.HandMotionRange;
+  static readonly HAND_MOTION_RANGE_UNOBSTRUCTED: OpenXRInterface.HandMotionRange;
   /**
    * Conform to controller, if user closes their hands, the tracked data conforms to the shape of the controller.
    */
-  static readonly HAND_MOTION_RANGE_CONFORM_TO_CONTROLLER: _GDNativeEnums.OpenXRInterface.HandMotionRange;
+  static readonly HAND_MOTION_RANGE_CONFORM_TO_CONTROLLER: OpenXRInterface.HandMotionRange;
   /** Maximum value for the motion range enum. */
-  static readonly HAND_MOTION_RANGE_MAX: _GDNativeEnums.OpenXRInterface.HandMotionRange;
+  static readonly HAND_MOTION_RANGE_MAX: OpenXRInterface.HandMotionRange;
   // enum HandTrackedSource
   /** The source of hand tracking data is unknown (the extension is likely unsupported). */
-  static readonly HAND_TRACKED_SOURCE_UNKNOWN: _GDNativeEnums.OpenXRInterface.HandTrackedSource;
+  static readonly HAND_TRACKED_SOURCE_UNKNOWN: OpenXRInterface.HandTrackedSource;
   /**
    * The source of hand tracking is unobstructed, this means that an accurate method of hand tracking is used, e.g. optical hand tracking, data gloves, etc.
    */
-  static readonly HAND_TRACKED_SOURCE_UNOBSTRUCTED: _GDNativeEnums.OpenXRInterface.HandTrackedSource;
+  static readonly HAND_TRACKED_SOURCE_UNOBSTRUCTED: OpenXRInterface.HandTrackedSource;
   /** The source of hand tracking is a controller, bone positions are inferred from controller inputs. */
-  static readonly HAND_TRACKED_SOURCE_CONTROLLER: _GDNativeEnums.OpenXRInterface.HandTrackedSource;
+  static readonly HAND_TRACKED_SOURCE_CONTROLLER: OpenXRInterface.HandTrackedSource;
   /** Represents the size of the {@link HandTrackedSource} enum. */
-  static readonly HAND_TRACKED_SOURCE_MAX: _GDNativeEnums.OpenXRInterface.HandTrackedSource;
+  static readonly HAND_TRACKED_SOURCE_MAX: OpenXRInterface.HandTrackedSource;
   // enum HandJoints
   /** Palm joint. */
-  static readonly HAND_JOINT_PALM: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_PALM: OpenXRInterface.HandJoints;
   /** Wrist joint. */
-  static readonly HAND_JOINT_WRIST: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_WRIST: OpenXRInterface.HandJoints;
   /** Thumb metacarpal joint. */
-  static readonly HAND_JOINT_THUMB_METACARPAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_THUMB_METACARPAL: OpenXRInterface.HandJoints;
   /** Thumb proximal joint. */
-  static readonly HAND_JOINT_THUMB_PROXIMAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_THUMB_PROXIMAL: OpenXRInterface.HandJoints;
   /** Thumb distal joint. */
-  static readonly HAND_JOINT_THUMB_DISTAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_THUMB_DISTAL: OpenXRInterface.HandJoints;
   /** Thumb tip joint. */
-  static readonly HAND_JOINT_THUMB_TIP: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_THUMB_TIP: OpenXRInterface.HandJoints;
   /** Index finger metacarpal joint. */
-  static readonly HAND_JOINT_INDEX_METACARPAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_INDEX_METACARPAL: OpenXRInterface.HandJoints;
   /** Index finger phalanx proximal joint. */
-  static readonly HAND_JOINT_INDEX_PROXIMAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_INDEX_PROXIMAL: OpenXRInterface.HandJoints;
   /** Index finger phalanx intermediate joint. */
-  static readonly HAND_JOINT_INDEX_INTERMEDIATE: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_INDEX_INTERMEDIATE: OpenXRInterface.HandJoints;
   /** Index finger phalanx distal joint. */
-  static readonly HAND_JOINT_INDEX_DISTAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_INDEX_DISTAL: OpenXRInterface.HandJoints;
   /** Index finger tip joint. */
-  static readonly HAND_JOINT_INDEX_TIP: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_INDEX_TIP: OpenXRInterface.HandJoints;
   /** Middle finger metacarpal joint. */
-  static readonly HAND_JOINT_MIDDLE_METACARPAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_MIDDLE_METACARPAL: OpenXRInterface.HandJoints;
   /** Middle finger phalanx proximal joint. */
-  static readonly HAND_JOINT_MIDDLE_PROXIMAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_MIDDLE_PROXIMAL: OpenXRInterface.HandJoints;
   /** Middle finger phalanx intermediate joint. */
-  static readonly HAND_JOINT_MIDDLE_INTERMEDIATE: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_MIDDLE_INTERMEDIATE: OpenXRInterface.HandJoints;
   /** Middle finger phalanx distal joint. */
-  static readonly HAND_JOINT_MIDDLE_DISTAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_MIDDLE_DISTAL: OpenXRInterface.HandJoints;
   /** Middle finger tip joint. */
-  static readonly HAND_JOINT_MIDDLE_TIP: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_MIDDLE_TIP: OpenXRInterface.HandJoints;
   /** Ring finger metacarpal joint. */
-  static readonly HAND_JOINT_RING_METACARPAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_RING_METACARPAL: OpenXRInterface.HandJoints;
   /** Ring finger phalanx proximal joint. */
-  static readonly HAND_JOINT_RING_PROXIMAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_RING_PROXIMAL: OpenXRInterface.HandJoints;
   /** Ring finger phalanx intermediate joint. */
-  static readonly HAND_JOINT_RING_INTERMEDIATE: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_RING_INTERMEDIATE: OpenXRInterface.HandJoints;
   /** Ring finger phalanx distal joint. */
-  static readonly HAND_JOINT_RING_DISTAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_RING_DISTAL: OpenXRInterface.HandJoints;
   /** Ring finger tip joint. */
-  static readonly HAND_JOINT_RING_TIP: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_RING_TIP: OpenXRInterface.HandJoints;
   /** Pinky finger metacarpal joint. */
-  static readonly HAND_JOINT_LITTLE_METACARPAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_LITTLE_METACARPAL: OpenXRInterface.HandJoints;
   /** Pinky finger phalanx proximal joint. */
-  static readonly HAND_JOINT_LITTLE_PROXIMAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_LITTLE_PROXIMAL: OpenXRInterface.HandJoints;
   /** Pinky finger phalanx intermediate joint. */
-  static readonly HAND_JOINT_LITTLE_INTERMEDIATE: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_LITTLE_INTERMEDIATE: OpenXRInterface.HandJoints;
   /** Pinky finger phalanx distal joint. */
-  static readonly HAND_JOINT_LITTLE_DISTAL: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_LITTLE_DISTAL: OpenXRInterface.HandJoints;
   /** Pinky finger tip joint. */
-  static readonly HAND_JOINT_LITTLE_TIP: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_LITTLE_TIP: OpenXRInterface.HandJoints;
   /** Represents the size of the {@link HandJoints} enum. */
-  static readonly HAND_JOINT_MAX: _GDNativeEnums.OpenXRInterface.HandJoints;
+  static readonly HAND_JOINT_MAX: OpenXRInterface.HandJoints;
   // enum PerfSettingsLevel
   /**
    * The application has entered a non-XR section (head-locked / static screen), during which power savings are to be prioritized.
    */
-  static readonly PERF_SETTINGS_LEVEL_POWER_SAVINGS: _GDNativeEnums.OpenXRInterface.PerfSettingsLevel;
+  static readonly PERF_SETTINGS_LEVEL_POWER_SAVINGS: OpenXRInterface.PerfSettingsLevel;
   /**
    * The application has entered a low and stable complexity section, during which reducing power is more important than occasional late rendering frames.
    */
-  static readonly PERF_SETTINGS_LEVEL_SUSTAINED_LOW: _GDNativeEnums.OpenXRInterface.PerfSettingsLevel;
+  static readonly PERF_SETTINGS_LEVEL_SUSTAINED_LOW: OpenXRInterface.PerfSettingsLevel;
   /**
    * The application has entered a high or dynamic complexity section, during which the XR Runtime strives for consistent XR compositing and frame rendering within a thermally sustainable range.
    */
-  static readonly PERF_SETTINGS_LEVEL_SUSTAINED_HIGH: _GDNativeEnums.OpenXRInterface.PerfSettingsLevel;
+  static readonly PERF_SETTINGS_LEVEL_SUSTAINED_HIGH: OpenXRInterface.PerfSettingsLevel;
   /**
    * The application has entered a section with very high complexity, during which the XR Runtime is allowed to step up beyond the thermally sustainable range.
    */
-  static readonly PERF_SETTINGS_LEVEL_BOOST: _GDNativeEnums.OpenXRInterface.PerfSettingsLevel;
+  static readonly PERF_SETTINGS_LEVEL_BOOST: OpenXRInterface.PerfSettingsLevel;
   // enum PerfSettingsSubDomain
   /** The compositing performance within the runtime has reached a new level. */
-  static readonly PERF_SETTINGS_SUB_DOMAIN_COMPOSITING: _GDNativeEnums.OpenXRInterface.PerfSettingsSubDomain;
+  static readonly PERF_SETTINGS_SUB_DOMAIN_COMPOSITING: OpenXRInterface.PerfSettingsSubDomain;
   /** The application rendering performance has reached a new level. */
-  static readonly PERF_SETTINGS_SUB_DOMAIN_RENDERING: _GDNativeEnums.OpenXRInterface.PerfSettingsSubDomain;
+  static readonly PERF_SETTINGS_SUB_DOMAIN_RENDERING: OpenXRInterface.PerfSettingsSubDomain;
   /** The temperature of the device has reached a new level. */
-  static readonly PERF_SETTINGS_SUB_DOMAIN_THERMAL: _GDNativeEnums.OpenXRInterface.PerfSettingsSubDomain;
+  static readonly PERF_SETTINGS_SUB_DOMAIN_THERMAL: OpenXRInterface.PerfSettingsSubDomain;
   // enum PerfSettingsNotificationLevel
   /**
    * The sub-domain has reached a level where no further actions other than currently applied are necessary.
    */
-  static readonly PERF_SETTINGS_NOTIF_LEVEL_NORMAL: _GDNativeEnums.OpenXRInterface.PerfSettingsNotificationLevel;
+  static readonly PERF_SETTINGS_NOTIF_LEVEL_NORMAL: OpenXRInterface.PerfSettingsNotificationLevel;
   /**
    * The sub-domain has reached an early warning level where the application should start proactive mitigation actions.
    */
-  static readonly PERF_SETTINGS_NOTIF_LEVEL_WARNING: _GDNativeEnums.OpenXRInterface.PerfSettingsNotificationLevel;
+  static readonly PERF_SETTINGS_NOTIF_LEVEL_WARNING: OpenXRInterface.PerfSettingsNotificationLevel;
   /**
    * The sub-domain has reached a critical level where the application should start drastic mitigation actions.
    */
-  static readonly PERF_SETTINGS_NOTIF_LEVEL_IMPAIRED: _GDNativeEnums.OpenXRInterface.PerfSettingsNotificationLevel;
+  static readonly PERF_SETTINGS_NOTIF_LEVEL_IMPAIRED: OpenXRInterface.PerfSettingsNotificationLevel;
   // enum HandJointFlags
   /** No flags are set. */
   static readonly HAND_JOINT_NONE: int;

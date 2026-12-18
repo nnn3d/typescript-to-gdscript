@@ -60,7 +60,7 @@ declare class Node3D extends Node {
    */
   rotation_degrees: Vector3;
   /** How this node's rotation and scale are displayed in the Inspector dock. */
-  rotation_edit_mode: _GDNativeEnums.Node3D.RotationEditMode;
+  rotation_edit_mode: Node3D.RotationEditMode;
   /**
    * The axis rotation order of the {@link rotation} property. In Godot, Euler angles always use intrinsic order, meaning that the final orientation is calculated by rotating around the local axes in this order.
    */
@@ -108,8 +108,8 @@ declare class Node3D extends Node {
   get_rotation(): Vector3;
   set_rotation_degrees(value: Vector3 | Vector3i): void;
   get_rotation_degrees(): Vector3;
-  set_rotation_edit_mode(value: _GDNativeEnums.Node3D.RotationEditMode): void;
-  get_rotation_edit_mode(): _GDNativeEnums.Node3D.RotationEditMode;
+  set_rotation_edit_mode(value: Node3D.RotationEditMode): void;
+  get_rotation_edit_mode(): Node3D.RotationEditMode;
   set_rotation_order(value: EulerOrder): void;
   get_rotation_order(): EulerOrder;
   set_scale(value: Vector3 | Vector3i): void;
@@ -295,15 +295,15 @@ declare class Node3D extends Node {
   /**
    * The rotation is edited using a {@link Vector3} in Euler angles (https://en.wikipedia.org/wiki/Euler_angles). In Godot, Euler angles always use intrinsic order, meaning that rotation happens around the local axes of the object.
    */
-  static readonly ROTATION_EDIT_MODE_EULER: _GDNativeEnums.Node3D.RotationEditMode;
+  static readonly ROTATION_EDIT_MODE_EULER: Node3D.RotationEditMode;
   /**
    * The rotation is edited using a {@link Quaternion}. Quaternions avoid gimbal lock ($DOCS_URL/tutorials/3d/using_transforms.html) and having to choose an order of rotation, but are less intuitive. Quaternion rotation is mostly the same as rotors in 3D geometric algebra, except that the numbers are labeled differently.
    */
-  static readonly ROTATION_EDIT_MODE_QUATERNION: _GDNativeEnums.Node3D.RotationEditMode;
+  static readonly ROTATION_EDIT_MODE_QUATERNION: Node3D.RotationEditMode;
   /**
    * The rotation is edited using a {@link Basis}. In this mode, the raw {@link basis}'s axes can be freely modified, but the {@link scale} property is not available.
    */
-  static readonly ROTATION_EDIT_MODE_BASIS: _GDNativeEnums.Node3D.RotationEditMode;
+  static readonly ROTATION_EDIT_MODE_BASIS: Node3D.RotationEditMode;
   static readonly RotationEditMode: typeof _GDNativeEnums.Node3D.RotationEditMode;
   static readonly [__native_enum_qualifiers]: Record<"RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 

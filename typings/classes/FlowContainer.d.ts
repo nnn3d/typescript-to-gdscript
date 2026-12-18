@@ -8,11 +8,11 @@ declare class FlowContainer extends Container {
   /**
    * The alignment of the container's children (must be one of {@link ALIGNMENT_BEGIN}, {@link ALIGNMENT_CENTER}, or {@link ALIGNMENT_END}).
    */
-  alignment: _GDNativeEnums.FlowContainer.AlignmentMode;
+  alignment: FlowContainer.AlignmentMode;
   /**
    * The wrap behavior of the last, partially filled row or column (must be one of {@link LAST_WRAP_ALIGNMENT_INHERIT}, {@link LAST_WRAP_ALIGNMENT_BEGIN}, {@link LAST_WRAP_ALIGNMENT_CENTER}, or {@link LAST_WRAP_ALIGNMENT_END}).
    */
-  last_wrap_alignment: _GDNativeEnums.FlowContainer.LastWrapAlignmentMode;
+  last_wrap_alignment: FlowContainer.LastWrapAlignmentMode;
   /**
    * If `true`, reverses fill direction. Horizontal {@link FlowContainer}s will fill rows bottom to top, vertical {@link FlowContainer}s will fill columns right to left.
    * When using a vertical {@link FlowContainer} with a right to left {@link Control.layout_direction}, columns will fill left to right instead.
@@ -23,10 +23,10 @@ declare class FlowContainer extends Container {
    * Can't be changed when using {@link HFlowContainer} and {@link VFlowContainer}.
    */
   vertical: boolean;
-  set_alignment(value: _GDNativeEnums.FlowContainer.AlignmentMode): void;
-  get_alignment(): _GDNativeEnums.FlowContainer.AlignmentMode;
-  set_last_wrap_alignment(value: _GDNativeEnums.FlowContainer.LastWrapAlignmentMode): void;
-  get_last_wrap_alignment(): _GDNativeEnums.FlowContainer.LastWrapAlignmentMode;
+  set_alignment(value: FlowContainer.AlignmentMode): void;
+  get_alignment(): FlowContainer.AlignmentMode;
+  set_last_wrap_alignment(value: FlowContainer.LastWrapAlignmentMode): void;
+  get_last_wrap_alignment(): FlowContainer.LastWrapAlignmentMode;
   set_reverse_fill(value: boolean): void;
   is_reverse_fill(): boolean;
   set_vertical(value: boolean): void;
@@ -39,28 +39,28 @@ declare class FlowContainer extends Container {
   /**
    * The child controls will be arranged at the beginning of the container, i.e. top if orientation is vertical, left if orientation is horizontal (right for RTL layout).
    */
-  static readonly ALIGNMENT_BEGIN: _GDNativeEnums.FlowContainer.AlignmentMode;
+  static readonly ALIGNMENT_BEGIN: FlowContainer.AlignmentMode;
   /** The child controls will be centered in the container. */
-  static readonly ALIGNMENT_CENTER: _GDNativeEnums.FlowContainer.AlignmentMode;
+  static readonly ALIGNMENT_CENTER: FlowContainer.AlignmentMode;
   /**
    * The child controls will be arranged at the end of the container, i.e. bottom if orientation is vertical, right if orientation is horizontal (left for RTL layout).
    */
-  static readonly ALIGNMENT_END: _GDNativeEnums.FlowContainer.AlignmentMode;
+  static readonly ALIGNMENT_END: FlowContainer.AlignmentMode;
   // enum LastWrapAlignmentMode
   /**
    * The last partially filled row or column will wrap aligned to the previous row or column in accordance with {@link alignment}.
    */
-  static readonly LAST_WRAP_ALIGNMENT_INHERIT: _GDNativeEnums.FlowContainer.LastWrapAlignmentMode;
+  static readonly LAST_WRAP_ALIGNMENT_INHERIT: FlowContainer.LastWrapAlignmentMode;
   /**
    * The last partially filled row or column will wrap aligned to the beginning of the previous row or column.
    */
-  static readonly LAST_WRAP_ALIGNMENT_BEGIN: _GDNativeEnums.FlowContainer.LastWrapAlignmentMode;
+  static readonly LAST_WRAP_ALIGNMENT_BEGIN: FlowContainer.LastWrapAlignmentMode;
   /**
    * The last partially filled row or column will wrap aligned to the center of the previous row or column.
    */
-  static readonly LAST_WRAP_ALIGNMENT_CENTER: _GDNativeEnums.FlowContainer.LastWrapAlignmentMode;
+  static readonly LAST_WRAP_ALIGNMENT_CENTER: FlowContainer.LastWrapAlignmentMode;
   /** The last partially filled row or column will wrap aligned to the end of the previous row or column. */
-  static readonly LAST_WRAP_ALIGNMENT_END: _GDNativeEnums.FlowContainer.LastWrapAlignmentMode;
+  static readonly LAST_WRAP_ALIGNMENT_END: FlowContainer.LastWrapAlignmentMode;
   static readonly AlignmentMode: typeof _GDNativeEnums.FlowContainer.AlignmentMode;
   static readonly LastWrapAlignmentMode: typeof _GDNativeEnums.FlowContainer.LastWrapAlignmentMode;
   static readonly [__native_enum_qualifiers]: Record<"AlignmentMode" | "LastWrapAlignmentMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

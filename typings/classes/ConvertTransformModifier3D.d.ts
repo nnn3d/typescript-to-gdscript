@@ -7,21 +7,21 @@ declare class ConvertTransformModifier3D extends BoneConstraint3D {
   setting_count: int;
 
   /** Returns the axis of the remapping destination transform. */
-  get_apply_axis(index: int): _GDNativeEnums.Vector3.Axis;
+  get_apply_axis(index: int): Vector3.Axis;
   /** Returns the maximum value of the remapping destination range. */
   get_apply_range_max(index: int): float;
   /** Returns the minimum value of the remapping destination range. */
   get_apply_range_min(index: int): float;
   /** Returns the operation of the remapping destination transform. */
-  get_apply_transform_mode(index: int): _GDNativeEnums.ConvertTransformModifier3D.TransformMode;
+  get_apply_transform_mode(index: int): ConvertTransformModifier3D.TransformMode;
   /** Returns the axis of the remapping source transform. */
-  get_reference_axis(index: int): _GDNativeEnums.Vector3.Axis;
+  get_reference_axis(index: int): Vector3.Axis;
   /** Returns the maximum value of the remapping source range. */
   get_reference_range_max(index: int): float;
   /** Returns the minimum value of the remapping source range. */
   get_reference_range_min(index: int): float;
   /** Returns the operation of the remapping source transform. */
-  get_reference_transform_mode(index: int): _GDNativeEnums.ConvertTransformModifier3D.TransformMode;
+  get_reference_transform_mode(index: int): ConvertTransformModifier3D.TransformMode;
   /** Returns `true` if the additive option is enabled in the setting at `index`. */
   is_additive(index: int): boolean;
   /** Returns `true` if the global option is enabled in the setting at `index`. */
@@ -35,13 +35,13 @@ declare class ConvertTransformModifier3D extends BoneConstraint3D {
    */
   set_additive(index: int, enabled: boolean): void;
   /** Sets the axis of the remapping destination transform. */
-  set_apply_axis(index: int, axis: _GDNativeEnums.Vector3.Axis): void;
+  set_apply_axis(index: int, axis: Vector3.Axis): void;
   /** Sets the maximum value of the remapping destination range. */
   set_apply_range_max(index: int, range_max: float): void;
   /** Sets the minimum value of the remapping destination range. */
   set_apply_range_min(index: int, range_min: float): void;
   /** Sets the operation of the remapping destination transform. */
-  set_apply_transform_mode(index: int, transform_mode: _GDNativeEnums.ConvertTransformModifier3D.TransformMode): void;
+  set_apply_transform_mode(index: int, transform_mode: ConvertTransformModifier3D.TransformMode): void;
   /**
    * Sets the global option in the setting at `index` to `enabled`.
    * If `enabled` is `true`, the global pose of the reference bone is used as the remapping source.
@@ -50,13 +50,13 @@ declare class ConvertTransformModifier3D extends BoneConstraint3D {
    */
   set_global(index: int, enabled: boolean): void;
   /** Sets the axis of the remapping source transform. */
-  set_reference_axis(index: int, axis: _GDNativeEnums.Vector3.Axis): void;
+  set_reference_axis(index: int, axis: Vector3.Axis): void;
   /** Sets the maximum value of the remapping source range. */
   set_reference_range_max(index: int, range_max: float): void;
   /** Sets the minimum value of the remapping source range. */
   set_reference_range_min(index: int, range_min: float): void;
   /** Sets the operation of the remapping source transform. */
-  set_reference_transform_mode(index: int, transform_mode: _GDNativeEnums.ConvertTransformModifier3D.TransformMode): void;
+  set_reference_transform_mode(index: int, transform_mode: ConvertTransformModifier3D.TransformMode): void;
   /**
    * Sets relative option in the setting at `index` to `enabled`.
    * If `enabled` is `true`, the extracted and applying transform is relative to the rest.
@@ -66,11 +66,11 @@ declare class ConvertTransformModifier3D extends BoneConstraint3D {
 
   // enum TransformMode
   /** Convert with position. Transfer the difference. */
-  static readonly TRANSFORM_MODE_POSITION: _GDNativeEnums.ConvertTransformModifier3D.TransformMode;
+  static readonly TRANSFORM_MODE_POSITION: ConvertTransformModifier3D.TransformMode;
   /** Convert with rotation. The angle is the roll for the specified axis. */
-  static readonly TRANSFORM_MODE_ROTATION: _GDNativeEnums.ConvertTransformModifier3D.TransformMode;
+  static readonly TRANSFORM_MODE_ROTATION: ConvertTransformModifier3D.TransformMode;
   /** Convert with scale. Transfers the ratio, not the difference. */
-  static readonly TRANSFORM_MODE_SCALE: _GDNativeEnums.ConvertTransformModifier3D.TransformMode;
+  static readonly TRANSFORM_MODE_SCALE: ConvertTransformModifier3D.TransformMode;
   static readonly TransformMode: typeof _GDNativeEnums.ConvertTransformModifier3D.TransformMode;
   static readonly [__native_enum_qualifiers]: Record<"TransformMode" | "ReferenceType" | "BoneAxis" | "BoneDirection" | "SecondaryDirection" | "RotationAxis" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

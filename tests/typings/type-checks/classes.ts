@@ -289,3 +289,47 @@ function test_native_static_props_without_enum_qualifiers(
   // @ts-expect-error — the constructor's prototype is not an instance static
   statics.prototype;
 }
+
+function test_signal_enum_parameters() {
+  DisplayServer.orientation_changed.connect(
+    (orientation: DisplayServer.SensorOrientation) => {
+      print(orientation);
+    },
+  );
+  DisplayServer.orientation_changed.emit(
+    DisplayServer.SENSOR_ORIENTATION_PORTRAIT,
+  );
+
+  // @ts-expect-error — orientation_changed takes SensorOrientation, not ScreenOrientation
+  DisplayServer.orientation_changed.emit(DisplayServer.SCREEN_PORTRAIT);
+  // @ts-expect-error — callback parameter keeps DisplayServer.SensorOrientation
+  DisplayServer.orientation_changed.connect((orientation: DisplayServer.ScreenOrientation) => {});
+}
+
+class GdScriptBuiltinEnumsTest extends Node {
+  @export_custom(
+    PropertyHint.PROPERTY_HINT_NONE,
+    'suffix:m',
+    PropertyUsageFlags.PROPERTY_USAGE_DEFAULT | PropertyUsageFlags.PROPERTY_USAGE_READ_ONLY,
+  )
+  distance: float = 0.0;
+
+  // @ts-expect-error — export_custom hint expects PropertyHint, not Error
+  @export_custom(Error.OK, 'suffix:m')
+  bad_hint: float = 0.0;
+
+  test_convert() {
+    const converted: unknown = convert([1, 2], Variant.Type.TYPE_PACKED_INT32_ARRAY);
+    // @ts-expect-error — convert type_ expects Variant.Type, not Error
+    convert([1, 2], Error.OK);
+    return converted;
+  }
+}
+
+function test_packed_scene_instantiate(scene: PackedScene<Node2D>) {
+  const a: Node2D = scene.instantiate();
+  const b: Node2D = scene.instantiate(PackedScene.GEN_EDIT_STATE_DISABLED);
+  const c: Node2D = scene.instantiate(PackedScene.GenEditState.GEN_EDIT_STATE_INSTANCE);
+  // @ts-expect-error — edit_state expects PackedScene.GenEditState, not Node.ProcessMode
+  scene.instantiate(Node.PROCESS_MODE_DISABLED);
+}

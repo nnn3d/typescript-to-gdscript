@@ -16,7 +16,7 @@ declare class DirectionalLight3D extends Light3D {
    */
   directional_shadow_max_distance: float;
   /** The light's shadow rendering algorithm. */
-  directional_shadow_mode: _GDNativeEnums.DirectionalLight3D.ShadowMode;
+  directional_shadow_mode: DirectionalLight3D.ShadowMode;
   /**
    * Sets the size of the directional shadow pancake. The pancake offsets the start of the shadow's camera frustum to provide a higher effective depth resolution for the shadow. However, a high pancake size can cause artifacts in the shadows of large objects that are close to the edge of the frustum. Reducing the pancake size can help. Setting the size to `0` turns off the pancaking effect.
    */
@@ -36,38 +36,38 @@ declare class DirectionalLight3D extends Light3D {
   /**
    * Whether this {@link DirectionalLight3D} is visible in the sky, in the scene, or both in the sky and in the scene.
    */
-  sky_mode: _GDNativeEnums.DirectionalLight3D.SkyMode;
+  sky_mode: DirectionalLight3D.SkyMode;
   set_blend_splits(value: boolean): void;
   is_blend_splits_enabled(): boolean;
-  set_shadow_mode(value: _GDNativeEnums.DirectionalLight3D.ShadowMode): void;
-  get_shadow_mode(): _GDNativeEnums.DirectionalLight3D.ShadowMode;
-  set_sky_mode(value: _GDNativeEnums.DirectionalLight3D.SkyMode): void;
-  get_sky_mode(): _GDNativeEnums.DirectionalLight3D.SkyMode;
+  set_shadow_mode(value: DirectionalLight3D.ShadowMode): void;
+  get_shadow_mode(): DirectionalLight3D.ShadowMode;
+  set_sky_mode(value: DirectionalLight3D.SkyMode): void;
+  get_sky_mode(): DirectionalLight3D.SkyMode;
 
   // enum ShadowMode
   /**
    * Renders the entire scene's shadow map from an orthogonal point of view. This is the fastest directional shadow mode. May result in blurrier shadows on close objects.
    */
-  static readonly SHADOW_ORTHOGONAL: _GDNativeEnums.DirectionalLight3D.ShadowMode;
+  static readonly SHADOW_ORTHOGONAL: DirectionalLight3D.ShadowMode;
   /**
    * Splits the view frustum in 2 areas, each with its own shadow map. This shadow mode is a compromise between {@link SHADOW_ORTHOGONAL} and {@link SHADOW_PARALLEL_4_SPLITS} in terms of performance.
    */
-  static readonly SHADOW_PARALLEL_2_SPLITS: _GDNativeEnums.DirectionalLight3D.ShadowMode;
+  static readonly SHADOW_PARALLEL_2_SPLITS: DirectionalLight3D.ShadowMode;
   /**
    * Splits the view frustum in 4 areas, each with its own shadow map. This is the slowest directional shadow mode.
    */
-  static readonly SHADOW_PARALLEL_4_SPLITS: _GDNativeEnums.DirectionalLight3D.ShadowMode;
+  static readonly SHADOW_PARALLEL_4_SPLITS: DirectionalLight3D.ShadowMode;
   // enum SkyMode
   /** Makes the light visible in both scene lighting and sky rendering. */
-  static readonly SKY_MODE_LIGHT_AND_SKY: _GDNativeEnums.DirectionalLight3D.SkyMode;
+  static readonly SKY_MODE_LIGHT_AND_SKY: DirectionalLight3D.SkyMode;
   /**
    * Makes the light visible in scene lighting only (including direct lighting and global illumination). When using this mode, the light will not be visible from sky shaders.
    */
-  static readonly SKY_MODE_LIGHT_ONLY: _GDNativeEnums.DirectionalLight3D.SkyMode;
+  static readonly SKY_MODE_LIGHT_ONLY: DirectionalLight3D.SkyMode;
   /**
    * Makes the light visible to sky shaders only. When using this mode the light will not cast light into the scene (either through direct lighting or through global illumination), but can be accessed through sky shaders. This can be useful, for example, when you want to control sky effects without illuminating the scene (during a night cycle, for example).
    */
-  static readonly SKY_MODE_SKY_ONLY: _GDNativeEnums.DirectionalLight3D.SkyMode;
+  static readonly SKY_MODE_SKY_ONLY: DirectionalLight3D.SkyMode;
   static readonly ShadowMode: typeof _GDNativeEnums.DirectionalLight3D.ShadowMode;
   static readonly SkyMode: typeof _GDNativeEnums.DirectionalLight3D.SkyMode;
   static readonly [__native_enum_qualifiers]: Record<"ShadowMode" | "SkyMode" | "Param" | "BakeMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

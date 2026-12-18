@@ -14,7 +14,7 @@ declare class ReflectionProbe extends VisualInstance3D {
   /**
    * The ambient color to use within the {@link ReflectionProbe}'s box defined by its {@link size}. The ambient color will smoothly blend with other {@link ReflectionProbe}s and the rest of the scene (outside the {@link ReflectionProbe}'s box defined by its {@link size}).
    */
-  ambient_mode: _GDNativeEnums.ReflectionProbe.AmbientMode;
+  ambient_mode: ReflectionProbe.AmbientMode;
   /** Defines the distance in meters over which a probe blends into the scene. */
   blend_distance: float;
   /**
@@ -61,13 +61,13 @@ declare class ReflectionProbe extends VisualInstance3D {
   /**
    * Sets how frequently the {@link ReflectionProbe} is updated. Can be {@link UPDATE_ONCE} or {@link UPDATE_ALWAYS}.
    */
-  update_mode: _GDNativeEnums.ReflectionProbe.UpdateMode;
+  update_mode: ReflectionProbe.UpdateMode;
   set_ambient_color(value: Color): void;
   get_ambient_color(): Color;
   set_ambient_color_energy(value: float): void;
   get_ambient_color_energy(): float;
-  set_ambient_mode(value: _GDNativeEnums.ReflectionProbe.AmbientMode): void;
-  get_ambient_mode(): _GDNativeEnums.ReflectionProbe.AmbientMode;
+  set_ambient_mode(value: ReflectionProbe.AmbientMode): void;
+  get_ambient_mode(): ReflectionProbe.AmbientMode;
   set_blend_distance(value: float): void;
   get_blend_distance(): float;
   set_enable_box_projection(value: boolean): void;
@@ -90,31 +90,31 @@ declare class ReflectionProbe extends VisualInstance3D {
   get_reflection_mask(): int;
   set_size(value: Vector3 | Vector3i): void;
   get_size(): Vector3;
-  set_update_mode(value: _GDNativeEnums.ReflectionProbe.UpdateMode): void;
-  get_update_mode(): _GDNativeEnums.ReflectionProbe.UpdateMode;
+  set_update_mode(value: ReflectionProbe.UpdateMode): void;
+  get_update_mode(): ReflectionProbe.UpdateMode;
 
   // enum UpdateMode
   /**
    * Update the probe once on the next frame (recommended for most objects). The corresponding radiance map will be generated over the following six frames. This takes more time to update than {@link UPDATE_ALWAYS}, but it has a lower performance cost and can result in higher-quality reflections. The ReflectionProbe is updated when its transform changes, but not when nearby geometry changes. You can force a {@link ReflectionProbe} update by moving the {@link ReflectionProbe} slightly in any direction.
    */
-  static readonly UPDATE_ONCE: _GDNativeEnums.ReflectionProbe.UpdateMode;
+  static readonly UPDATE_ONCE: ReflectionProbe.UpdateMode;
   /**
    * Update the probe every frame. This provides better results for fast-moving dynamic objects (such as cars). However, it has a significant performance cost. Due to the cost, it's recommended to only use one ReflectionProbe with {@link UPDATE_ALWAYS} at most per scene. For all other use cases, use {@link UPDATE_ONCE}.
    */
-  static readonly UPDATE_ALWAYS: _GDNativeEnums.ReflectionProbe.UpdateMode;
+  static readonly UPDATE_ALWAYS: ReflectionProbe.UpdateMode;
   // enum AmbientMode
   /**
    * Do not apply any ambient lighting inside the {@link ReflectionProbe}'s box defined by its {@link size}.
    */
-  static readonly AMBIENT_DISABLED: _GDNativeEnums.ReflectionProbe.AmbientMode;
+  static readonly AMBIENT_DISABLED: ReflectionProbe.AmbientMode;
   /**
    * Apply automatically-sourced environment lighting inside the {@link ReflectionProbe}'s box defined by its {@link size}.
    */
-  static readonly AMBIENT_ENVIRONMENT: _GDNativeEnums.ReflectionProbe.AmbientMode;
+  static readonly AMBIENT_ENVIRONMENT: ReflectionProbe.AmbientMode;
   /**
    * Apply custom ambient lighting inside the {@link ReflectionProbe}'s box defined by its {@link size}. See {@link ambient_color} and {@link ambient_color_energy}.
    */
-  static readonly AMBIENT_COLOR: _GDNativeEnums.ReflectionProbe.AmbientMode;
+  static readonly AMBIENT_COLOR: ReflectionProbe.AmbientMode;
   static readonly UpdateMode: typeof _GDNativeEnums.ReflectionProbe.UpdateMode;
   static readonly AmbientMode: typeof _GDNativeEnums.ReflectionProbe.AmbientMode;
   static readonly [__native_enum_qualifiers]: Record<"UpdateMode" | "AmbientMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

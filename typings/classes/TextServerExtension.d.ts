@@ -13,7 +13,7 @@ declare class TextServerExtension extends TextServer {
    */
   _create_font_linked_variation(font_rid: RID): RID;
   /** Creates a new buffer for complex text layout, with the given `direction` and `orientation`. */
-  _create_shaped_text(direction: _GDNativeEnums.TextServer.Direction, orientation: _GDNativeEnums.TextServer.Orientation): RID;
+  _create_shaped_text(direction: TextServer.Direction, orientation: TextServer.Orientation): RID;
   /** Draws box displaying character hexadecimal code. */
   _draw_hex_code_box(canvas: RID, size: int, pos: Vector2 | Vector2i, index: int, color: Color): void;
   /** Removes all rendered glyph information from the cache entry. */
@@ -35,7 +35,7 @@ declare class TextServerExtension extends TextServer {
    */
   _font_draw_glyph_outline(font_rid: RID, canvas: RID, size: int, outline_size: int, pos: Vector2 | Vector2i, index: int, color: Color, oversampling: float): void;
   /** Returns font anti-aliasing mode. */
-  _font_get_antialiasing(font_rid: RID): _GDNativeEnums.TextServer.FontAntialiasing;
+  _font_get_antialiasing(font_rid: RID): TextServer.FontAntialiasing;
   /** Returns the font ascent (number of pixels above the baseline). */
   _font_get_ascent(font_rid: RID, size: int): float;
   /** Returns extra baseline offset (as a fraction of font height). */
@@ -55,7 +55,7 @@ declare class TextServerExtension extends TextServer {
   /** Returns bitmap font fixed size. */
   _font_get_fixed_size(font_rid: RID): int;
   /** Returns bitmap font scaling mode. */
-  _font_get_fixed_size_scale_mode(font_rid: RID): _GDNativeEnums.TextServer.FixedSizeScaleMode;
+  _font_get_fixed_size_scale_mode(font_rid: RID): TextServer.FixedSizeScaleMode;
   /** Returns `true` if font texture mipmap generation is enabled. */
   _font_get_generate_mipmaps(font_rid: RID): boolean;
   /** Returns the font oversampling factor, shared by all fonts in the TextServer. */
@@ -81,7 +81,7 @@ declare class TextServerExtension extends TextServer {
   /** Returns rectangle in the cache texture containing the glyph. */
   _font_get_glyph_uv_rect(font_rid: RID, size: Vector2i | Vector2, glyph: int): Rect2;
   /** Returns the font hinting mode. Used by dynamic fonts only. */
-  _font_get_hinting(font_rid: RID): _GDNativeEnums.TextServer.Hinting;
+  _font_get_hinting(font_rid: RID): TextServer.Hinting;
   /**
    * Returns glyph position rounding behavior. If set to `true`, when aligning glyphs to the pixel boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no effect if subpixel positioning is enabled.
    */
@@ -141,7 +141,7 @@ declare class TextServerExtension extends TextServer {
    */
   _font_get_size_cache_list(font_rid: RID): Array<Vector2i>;
   /** Returns the spacing for `spacing` in pixels (not relative to the font size). */
-  _font_get_spacing(font_rid: RID, spacing: _GDNativeEnums.TextServer.SpacingType): int;
+  _font_get_spacing(font_rid: RID, spacing: TextServer.SpacingType): int;
   /**
    * Returns font stretch amount, compared to a normal width. A percentage value between `50%` and `200%`.
    */
@@ -151,7 +151,7 @@ declare class TextServerExtension extends TextServer {
   /** Returns font style name. */
   _font_get_style_name(font_rid: RID): string;
   /** Returns font subpixel glyph positioning mode. */
-  _font_get_subpixel_positioning(font_rid: RID): _GDNativeEnums.TextServer.SubpixelPositioning;
+  _font_get_subpixel_positioning(font_rid: RID): TextServer.SubpixelPositioning;
   /** Returns a string containing all the characters available in the font. */
   _font_get_supported_chars(font_rid: RID): string;
   /** Returns an array containing all glyph indices in the font. */
@@ -215,7 +215,7 @@ declare class TextServerExtension extends TextServer {
   /** If set to `true`, system fonts can be automatically used as fallbacks. */
   _font_set_allow_system_fallback(font_rid: RID, allow_system_fallback: boolean): void;
   /** Sets font anti-aliasing mode. */
-  _font_set_antialiasing(font_rid: RID, antialiasing: _GDNativeEnums.TextServer.FontAntialiasing): void;
+  _font_set_antialiasing(font_rid: RID, antialiasing: TextServer.FontAntialiasing): void;
   /** Sets the font ascent (number of pixels above the baseline). */
   _font_set_ascent(font_rid: RID, size: int, ascent: float): void;
   /** Sets extra baseline offset (as a fraction of font height). */
@@ -239,7 +239,7 @@ declare class TextServerExtension extends TextServer {
    */
   _font_set_fixed_size(font_rid: RID, fixed_size: int): void;
   /** Sets bitmap font scaling mode. This property is used only if `fixed_size` is greater than zero. */
-  _font_set_fixed_size_scale_mode(font_rid: RID, fixed_size_scale_mode: _GDNativeEnums.TextServer.FixedSizeScaleMode): void;
+  _font_set_fixed_size_scale_mode(font_rid: RID, fixed_size_scale_mode: TextServer.FixedSizeScaleMode): void;
   /** If set to `true` auto-hinting is preferred over font built-in hinting. */
   _font_set_force_autohinter(font_rid: RID, force_autohinter: boolean): void;
   /** If set to `true` font texture mipmap generation is enabled. */
@@ -257,7 +257,7 @@ declare class TextServerExtension extends TextServer {
   /** Sets rectangle in the cache texture containing the glyph. */
   _font_set_glyph_uv_rect(font_rid: RID, size: Vector2i | Vector2, glyph: int, uv_rect: Rect2 | Rect2i): void;
   /** Sets font hinting mode. Used by dynamic fonts only. */
-  _font_set_hinting(font_rid: RID, hinting: _GDNativeEnums.TextServer.Hinting): void;
+  _font_set_hinting(font_rid: RID, hinting: TextServer.Hinting): void;
   /**
    * Sets glyph position rounding behavior. If set to `true`, when aligning glyphs to the pixel boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no effect if subpixel positioning is enabled.
    */
@@ -297,7 +297,7 @@ declare class TextServerExtension extends TextServer {
   /** Adds override for {@link _font_is_script_supported}. */
   _font_set_script_support_override(font_rid: RID, script: string | NodePath, supported: boolean): void;
   /** Sets the spacing for `spacing` to `value` in pixels (not relative to the font size). */
-  _font_set_spacing(font_rid: RID, spacing: _GDNativeEnums.TextServer.SpacingType, value: int): void;
+  _font_set_spacing(font_rid: RID, spacing: TextServer.SpacingType, value: int): void;
   /** Sets font stretch amount, compared to a normal width. A percentage value between `50%` and `200%`. */
   _font_set_stretch(font_rid: RID, stretch: int): void;
   /** Sets the font style flags. */
@@ -305,7 +305,7 @@ declare class TextServerExtension extends TextServer {
   /** Sets the font style name. */
   _font_set_style_name(font_rid: RID, name_style: string | NodePath): void;
   /** Sets font subpixel glyph positioning mode. */
-  _font_set_subpixel_positioning(font_rid: RID, subpixel_positioning: _GDNativeEnums.TextServer.SubpixelPositioning): void;
+  _font_set_subpixel_positioning(font_rid: RID, subpixel_positioning: TextServer.SubpixelPositioning): void;
   /** Sets font cache texture image data. */
   _font_set_texture_image(font_rid: RID, size: Vector2i | Vector2, texture_index: int, image: Image): void;
   /** Sets array containing glyph packing data. */
@@ -360,7 +360,7 @@ declare class TextServerExtension extends TextServer {
   /** Returns `true` if `rid` is valid resource owned by this text server. */
   _has(rid: RID): boolean;
   /** Returns `true` if the server supports a feature. */
-  _has_feature(feature: _GDNativeEnums.TextServer.Feature): boolean;
+  _has_feature(feature: TextServer.Feature): boolean;
   /**
    * Returns index of the first string in `dict` which is visually confusable with the `string`, or `-1` if none is found.
    */
@@ -382,7 +382,7 @@ declare class TextServerExtension extends TextServer {
    */
   _parse_number(number: string | NodePath, language: string | NodePath): string;
   /** Default implementation of the BiDi algorithm override function. */
-  _parse_structured_text(parser_type: _GDNativeEnums.TextServer.StructuredTextParser, args: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, text: string | NodePath): Array<Vector3i>;
+  _parse_structured_text(parser_type: TextServer.StructuredTextParser, args: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, text: string | NodePath): Array<Vector3i>;
   /** Returns percent sign used in the given `language`. */
   _percent_sign(language: string | NodePath): string;
   /**
@@ -394,7 +394,7 @@ declare class TextServerExtension extends TextServer {
   /** Returns the number of uniform text runs in the buffer. */
   _shaped_get_run_count(shaped: RID): int;
   /** Returns the direction of the `index` text run (in visual order). */
-  _shaped_get_run_direction(shaped: RID, index: int): _GDNativeEnums.TextServer.Direction;
+  _shaped_get_run_direction(shaped: RID, index: int): TextServer.Direction;
   /** Returns the font RID of the `index` text run (in visual order). */
   _shaped_get_run_font_rid(shaped: RID, index: int): RID;
   /** Returns the font size of the `index` text run (in visual order). */
@@ -468,7 +468,7 @@ declare class TextServerExtension extends TextServer {
    */
   _shaped_text_get_descent(shaped: RID): float;
   /** Returns direction of the text. */
-  _shaped_text_get_direction(shaped: RID): _GDNativeEnums.TextServer.Direction;
+  _shaped_text_get_direction(shaped: RID): TextServer.Direction;
   /** Returns dominant direction of in the range of text. */
   _shaped_text_get_dominant_direction_in_range(shaped: RID, start: int, end: int): int;
   /** Returns number of glyphs in the ellipsis. */
@@ -484,7 +484,7 @@ declare class TextServerExtension extends TextServer {
   /** Returns composite character's bounds as offsets from the start of the line. */
   _shaped_text_get_grapheme_bounds(shaped: RID, pos: int): Vector2;
   /** Returns direction of the text, inferred by the BiDi algorithm. */
-  _shaped_text_get_inferred_direction(shaped: RID): _GDNativeEnums.TextServer.Direction;
+  _shaped_text_get_inferred_direction(shaped: RID): TextServer.Direction;
   /** Breaks text to the lines and returns character ranges for each line. */
   _shaped_text_get_line_breaks(shaped: RID, width: float, start: int, break_flags: int): PackedInt32Array;
   /** Breaks text to the lines and columns. Returns character ranges for each segment. */
@@ -498,7 +498,7 @@ declare class TextServerExtension extends TextServer {
   /** Returns array of inline objects. */
   _shaped_text_get_objects(shaped: RID): Array<unknown>;
   /** Returns text orientation. */
-  _shaped_text_get_orientation(shaped: RID): _GDNativeEnums.TextServer.Orientation;
+  _shaped_text_get_orientation(shaped: RID): TextServer.Orientation;
   /** Returns the parent buffer from which the substring originates. */
   _shaped_text_get_parent(shaped: RID): RID;
   /** Returns `true` if text buffer is configured to display control characters. */
@@ -514,7 +514,7 @@ declare class TextServerExtension extends TextServer {
   /** Returns size of the text. */
   _shaped_text_get_size(shaped: RID): Vector2;
   /** Returns extra spacing added between glyphs or lines in pixels. */
-  _shaped_text_get_spacing(shaped: RID, spacing: _GDNativeEnums.TextServer.SpacingType): int;
+  _shaped_text_get_spacing(shaped: RID, spacing: TextServer.SpacingType): int;
   /** Returns the position of the overrun trim. */
   _shaped_text_get_trim_pos(shaped: RID): int;
   /** Returns pixel offset of the underline below the baseline. */
@@ -560,9 +560,9 @@ declare class TextServerExtension extends TextServer {
   /**
    * Sets desired text direction. If set to {@link TextServer.DIRECTION_AUTO}, direction will be detected based on the buffer contents and current locale.
    */
-  _shaped_text_set_direction(shaped: RID, direction: _GDNativeEnums.TextServer.Direction): void;
+  _shaped_text_set_direction(shaped: RID, direction: TextServer.Direction): void;
   /** Sets desired text orientation. */
-  _shaped_text_set_orientation(shaped: RID, orientation: _GDNativeEnums.TextServer.Orientation): void;
+  _shaped_text_set_orientation(shaped: RID, orientation: TextServer.Orientation): void;
   /** If set to `true` text buffer will display control characters. */
   _shaped_text_set_preserve_control(shaped: RID, enabled: boolean): void;
   /**
@@ -570,7 +570,7 @@ declare class TextServerExtension extends TextServer {
    */
   _shaped_text_set_preserve_invalid(shaped: RID, enabled: boolean): void;
   /** Sets extra spacing added between glyphs or lines in pixels. */
-  _shaped_text_set_spacing(shaped: RID, spacing: _GDNativeEnums.TextServer.SpacingType, value: int): void;
+  _shaped_text_set_spacing(shaped: RID, spacing: TextServer.SpacingType, value: int): void;
   /** Shapes buffer if it's not shaped. Returns `true` if the string is shaped successfully. */
   _shaped_text_shape(shaped: RID): boolean;
   /** Returns text glyphs in the logical order. */

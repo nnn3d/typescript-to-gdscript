@@ -30,11 +30,11 @@ declare class EditorExportPreset extends RefCounted {
   /** Returns file filters to exclude during export. */
   get_exclude_filter(): string;
   /** Returns export file filter mode selected in the "Resources" tab of the export dialog. */
-  get_export_filter(): _GDNativeEnums.EditorExportPreset.ExportFilter;
+  get_export_filter(): EditorExportPreset.ExportFilter;
   /** Returns export target path. */
   get_export_path(): string;
   /** Returns file export mode for the specified file. */
-  get_file_export_mode(path: string | NodePath, default_?: _GDNativeEnums.EditorExportPreset.FileExportMode): _GDNativeEnums.EditorExportPreset.FileExportMode;
+  get_file_export_mode(path: string | NodePath, default_?: EditorExportPreset.FileExportMode): EditorExportPreset.FileExportMode;
   /** Returns array of files to export. */
   get_files_to_export(): PackedStringArray;
   /** Returns file filters to include during export. */
@@ -52,7 +52,7 @@ declare class EditorExportPreset extends RefCounted {
   /**
    * Returns the export mode used by GDScript files. `0` for "Text", `1` for "Binary tokens", and `2` for "Compressed binary tokens (smaller files)".
    */
-  get_script_export_mode(): _GDNativeEnums.EditorExportPreset.ScriptExportMode;
+  get_script_export_mode(): EditorExportPreset.ScriptExportMode;
   /**
    * Returns the preset's version number, or fall back to the {@link ProjectSettings.application/config/version} project setting if set to an empty string.
    * If `windows_version` is `true`, formats the returned version number to be compatible with Windows executable metadata.
@@ -72,20 +72,20 @@ declare class EditorExportPreset extends RefCounted {
   resolve_encryption_key(): PackedByteArray;
 
   // enum ExportFilter
-  static readonly EXPORT_ALL_RESOURCES: _GDNativeEnums.EditorExportPreset.ExportFilter;
-  static readonly EXPORT_SELECTED_SCENES: _GDNativeEnums.EditorExportPreset.ExportFilter;
-  static readonly EXPORT_SELECTED_RESOURCES: _GDNativeEnums.EditorExportPreset.ExportFilter;
-  static readonly EXCLUDE_SELECTED_RESOURCES: _GDNativeEnums.EditorExportPreset.ExportFilter;
-  static readonly EXPORT_CUSTOMIZED: _GDNativeEnums.EditorExportPreset.ExportFilter;
+  static readonly EXPORT_ALL_RESOURCES: EditorExportPreset.ExportFilter;
+  static readonly EXPORT_SELECTED_SCENES: EditorExportPreset.ExportFilter;
+  static readonly EXPORT_SELECTED_RESOURCES: EditorExportPreset.ExportFilter;
+  static readonly EXCLUDE_SELECTED_RESOURCES: EditorExportPreset.ExportFilter;
+  static readonly EXPORT_CUSTOMIZED: EditorExportPreset.ExportFilter;
   // enum FileExportMode
-  static readonly MODE_FILE_NOT_CUSTOMIZED: _GDNativeEnums.EditorExportPreset.FileExportMode;
-  static readonly MODE_FILE_STRIP: _GDNativeEnums.EditorExportPreset.FileExportMode;
-  static readonly MODE_FILE_KEEP: _GDNativeEnums.EditorExportPreset.FileExportMode;
-  static readonly MODE_FILE_REMOVE: _GDNativeEnums.EditorExportPreset.FileExportMode;
+  static readonly MODE_FILE_NOT_CUSTOMIZED: EditorExportPreset.FileExportMode;
+  static readonly MODE_FILE_STRIP: EditorExportPreset.FileExportMode;
+  static readonly MODE_FILE_KEEP: EditorExportPreset.FileExportMode;
+  static readonly MODE_FILE_REMOVE: EditorExportPreset.FileExportMode;
   // enum ScriptExportMode
-  static readonly MODE_SCRIPT_TEXT: _GDNativeEnums.EditorExportPreset.ScriptExportMode;
-  static readonly MODE_SCRIPT_BINARY_TOKENS: _GDNativeEnums.EditorExportPreset.ScriptExportMode;
-  static readonly MODE_SCRIPT_BINARY_TOKENS_COMPRESSED: _GDNativeEnums.EditorExportPreset.ScriptExportMode;
+  static readonly MODE_SCRIPT_TEXT: EditorExportPreset.ScriptExportMode;
+  static readonly MODE_SCRIPT_BINARY_TOKENS: EditorExportPreset.ScriptExportMode;
+  static readonly MODE_SCRIPT_BINARY_TOKENS_COMPRESSED: EditorExportPreset.ScriptExportMode;
   static readonly ExportFilter: typeof _GDNativeEnums.EditorExportPreset.ExportFilter;
   static readonly FileExportMode: typeof _GDNativeEnums.EditorExportPreset.FileExportMode;
   static readonly ScriptExportMode: typeof _GDNativeEnums.EditorExportPreset.ScriptExportMode;

@@ -3,7 +3,7 @@
 
 /** A container that can be expanded/collapsed. */
 declare class FoldableContainer extends Container {
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   /**
    * The {@link FoldableGroup} associated with the container. When multiple {@link FoldableContainer} nodes share the same group, only one of them is allowed to be unfolded.
    */
@@ -12,17 +12,17 @@ declare class FoldableContainer extends Container {
   folded: boolean;
   /** Language code used for text shaping algorithms. If left empty, the current locale is used instead. */
   language: string;
-  mouse_filter: _GDNativeEnums.Control.MouseFilter;
+  mouse_filter: Control.MouseFilter;
   /** The container's title text. */
   title: string;
   /** Title's horizontal text alignment. */
   title_alignment: HorizontalAlignment;
   /** Title's position. */
-  title_position: _GDNativeEnums.FoldableContainer.TitlePosition;
+  title_position: FoldableContainer.TitlePosition;
   /** Title text writing direction. */
-  title_text_direction: _GDNativeEnums.Control.TextDirection;
+  title_text_direction: Control.TextDirection;
   /** Defines the behavior of the title when the text is longer than the available space. */
-  title_text_overrun_behavior: _GDNativeEnums.TextServer.OverrunBehavior;
+  title_text_overrun_behavior: TextServer.OverrunBehavior;
   set_foldable_group(value: FoldableGroup | null): void;
   get_foldable_group(): FoldableGroup | null;
   set_folded(value: boolean): void;
@@ -33,12 +33,12 @@ declare class FoldableContainer extends Container {
   get_title(): string;
   set_title_alignment(value: HorizontalAlignment): void;
   get_title_alignment(): HorizontalAlignment;
-  set_title_position(value: _GDNativeEnums.FoldableContainer.TitlePosition): void;
-  get_title_position(): _GDNativeEnums.FoldableContainer.TitlePosition;
-  set_title_text_direction(value: _GDNativeEnums.Control.TextDirection): void;
-  get_title_text_direction(): _GDNativeEnums.Control.TextDirection;
-  set_title_text_overrun_behavior(value: _GDNativeEnums.TextServer.OverrunBehavior): void;
-  get_title_text_overrun_behavior(): _GDNativeEnums.TextServer.OverrunBehavior;
+  set_title_position(value: FoldableContainer.TitlePosition): void;
+  get_title_position(): FoldableContainer.TitlePosition;
+  set_title_text_direction(value: Control.TextDirection): void;
+  get_title_text_direction(): Control.TextDirection;
+  set_title_text_overrun_behavior(value: TextServer.OverrunBehavior): void;
+  get_title_text_overrun_behavior(): TextServer.OverrunBehavior;
 
   /**
    * Adds a {@link Control} that will be placed next to the container's title, obscuring the clickable area. Prime usage is adding {@link Button} nodes, but it can be any {@link Control}.
@@ -66,11 +66,11 @@ declare class FoldableContainer extends Container {
 
   // enum TitlePosition
   /** Makes the title appear at the top of the container. */
-  static readonly POSITION_TOP: _GDNativeEnums.FoldableContainer.TitlePosition;
+  static readonly POSITION_TOP: FoldableContainer.TitlePosition;
   /**
    * Makes the title appear at the bottom of the container. Also makes all StyleBoxes flipped vertically.
    */
-  static readonly POSITION_BOTTOM: _GDNativeEnums.FoldableContainer.TitlePosition;
+  static readonly POSITION_BOTTOM: FoldableContainer.TitlePosition;
   static readonly TitlePosition: typeof _GDNativeEnums.FoldableContainer.TitlePosition;
   static readonly [__native_enum_qualifiers]: Record<"TitlePosition" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

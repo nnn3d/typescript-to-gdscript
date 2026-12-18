@@ -29,7 +29,7 @@ function emitEnumMembers(cls: GodotClassXml, ctx: TypeContext, prefix: string): 
   const lines = [''];
   for (const e of cls.enums) {
     const group = ctx.classEnumTypes.get(`${cls.name}.${e.name}`);
-    const flatType = group && !group.isBitfield ? group.name : 'int';
+    const flatType = group && !group.isBitfield ? group.typeName : 'int';
     lines.push(`  // enum ${e.name}`);
     for (const v of e.values) {
       const constInfo = cls.constants.find((c) => c.name === v.name);
@@ -129,7 +129,7 @@ export function generateClassDeclaration(
     lines.push('');
     for (const sig of cls.signals) {
       lines.push(...emitJsDoc(sig.description));
-      const paramTypes = sig.parameters.map((p) => godotTypeToTs(p.type, ctx));
+      const paramTypes = sig.parameters.map((p) => godotTypeToTs(p.type, ctx, p));
       const sigName = needsQuoting(sig.name) ? `'${sig.name}'` : sig.name;
       lines.push(`  ${sigName}: Signal<[${paramTypes.join(', ')}]>;`);
     }

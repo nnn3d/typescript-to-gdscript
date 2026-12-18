@@ -4,47 +4,47 @@
 /** An unsigned integer scalar operator to be used within the visual shader graph. */
 declare class VisualShaderNodeUIntOp extends VisualShaderNode {
   /** An operator to be applied to the inputs. */
-  operator: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
-  set_operator(value: _GDNativeEnums.VisualShaderNodeUIntOp.Operator): void;
-  get_operator(): _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  operator: VisualShaderNodeUIntOp.Operator;
+  set_operator(value: VisualShaderNodeUIntOp.Operator): void;
+  get_operator(): VisualShaderNodeUIntOp.Operator;
 
   // enum Operator
   /** Sums two numbers using `a + b`. */
-  static readonly OP_ADD: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_ADD: VisualShaderNodeUIntOp.Operator;
   /** Subtracts two numbers using `a - b`. */
-  static readonly OP_SUB: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_SUB: VisualShaderNodeUIntOp.Operator;
   /** Multiplies two numbers using `a * b`. */
-  static readonly OP_MUL: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_MUL: VisualShaderNodeUIntOp.Operator;
   /** Divides two numbers using `a / b`. */
-  static readonly OP_DIV: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_DIV: VisualShaderNodeUIntOp.Operator;
   /** Calculates the remainder of two numbers using `a % b`. */
-  static readonly OP_MOD: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_MOD: VisualShaderNodeUIntOp.Operator;
   /** Returns the greater of two numbers. Translates to `max(a, b)` in the Godot Shader Language. */
-  static readonly OP_MAX: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_MAX: VisualShaderNodeUIntOp.Operator;
   /** Returns the lesser of two numbers. Translates to `max(a, b)` in the Godot Shader Language. */
-  static readonly OP_MIN: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_MIN: VisualShaderNodeUIntOp.Operator;
   /**
    * Returns the result of bitwise `AND` operation on the integer. Translates to `a & b` in the Godot Shader Language.
    */
-  static readonly OP_BITWISE_AND: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_BITWISE_AND: VisualShaderNodeUIntOp.Operator;
   /**
    * Returns the result of bitwise `OR` operation for two integers. Translates to `a | b` in the Godot Shader Language.
    */
-  static readonly OP_BITWISE_OR: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_BITWISE_OR: VisualShaderNodeUIntOp.Operator;
   /**
    * Returns the result of bitwise `XOR` operation for two integers. Translates to `a ^ b` in the Godot Shader Language.
    */
-  static readonly OP_BITWISE_XOR: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_BITWISE_XOR: VisualShaderNodeUIntOp.Operator;
   /**
    * Returns the result of bitwise left shift operation on the integer. Translates to `a << b` in the Godot Shader Language.
    */
-  static readonly OP_BITWISE_LEFT_SHIFT: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_BITWISE_LEFT_SHIFT: VisualShaderNodeUIntOp.Operator;
   /**
    * Returns the result of bitwise right shift operation on the integer. Translates to `a >> b` in the Godot Shader Language.
    */
-  static readonly OP_BITWISE_RIGHT_SHIFT: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_BITWISE_RIGHT_SHIFT: VisualShaderNodeUIntOp.Operator;
   /** Represents the size of the {@link Operator} enum. */
-  static readonly OP_ENUM_SIZE: _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
+  static readonly OP_ENUM_SIZE: VisualShaderNodeUIntOp.Operator;
   static readonly Operator: typeof _GDNativeEnums.VisualShaderNodeUIntOp.Operator;
   static readonly [__native_enum_qualifiers]: Record<"Operator" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

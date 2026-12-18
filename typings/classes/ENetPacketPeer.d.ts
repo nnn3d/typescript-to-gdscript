@@ -14,9 +14,9 @@ declare class ENetPacketPeer extends PacketPeer {
   /** Returns the remote port of this peer. */
   get_remote_port(): int;
   /** Returns the current peer state. */
-  get_state(): _GDNativeEnums.ENetPacketPeer.PeerState;
+  get_state(): ENetPacketPeer.PeerState;
   /** Returns the requested `statistic` for this peer. */
-  get_statistic(statistic: _GDNativeEnums.ENetPacketPeer.PeerStatistic): float;
+  get_statistic(statistic: ENetPacketPeer.PeerStatistic): float;
   /**
    * Returns `true` if the peer is currently active (i.e. the associated {@link ENetConnection} is still valid).
    */
@@ -65,72 +65,72 @@ declare class ENetPacketPeer extends PacketPeer {
 
   // enum PeerState
   /** The peer is disconnected. */
-  static readonly STATE_DISCONNECTED: _GDNativeEnums.ENetPacketPeer.PeerState;
+  static readonly STATE_DISCONNECTED: ENetPacketPeer.PeerState;
   /** The peer is currently attempting to connect. */
-  static readonly STATE_CONNECTING: _GDNativeEnums.ENetPacketPeer.PeerState;
+  static readonly STATE_CONNECTING: ENetPacketPeer.PeerState;
   /** The peer has acknowledged the connection request. */
-  static readonly STATE_ACKNOWLEDGING_CONNECT: _GDNativeEnums.ENetPacketPeer.PeerState;
+  static readonly STATE_ACKNOWLEDGING_CONNECT: ENetPacketPeer.PeerState;
   /** The peer is currently connecting. */
-  static readonly STATE_CONNECTION_PENDING: _GDNativeEnums.ENetPacketPeer.PeerState;
+  static readonly STATE_CONNECTION_PENDING: ENetPacketPeer.PeerState;
   /**
    * The peer has successfully connected, but is not ready to communicate with yet ({@link STATE_CONNECTED}).
    */
-  static readonly STATE_CONNECTION_SUCCEEDED: _GDNativeEnums.ENetPacketPeer.PeerState;
+  static readonly STATE_CONNECTION_SUCCEEDED: ENetPacketPeer.PeerState;
   /** The peer is currently connected and ready to communicate with. */
-  static readonly STATE_CONNECTED: _GDNativeEnums.ENetPacketPeer.PeerState;
+  static readonly STATE_CONNECTED: ENetPacketPeer.PeerState;
   /** The peer is expected to disconnect after it has no more outgoing packets to send. */
-  static readonly STATE_DISCONNECT_LATER: _GDNativeEnums.ENetPacketPeer.PeerState;
+  static readonly STATE_DISCONNECT_LATER: ENetPacketPeer.PeerState;
   /** The peer is currently disconnecting. */
-  static readonly STATE_DISCONNECTING: _GDNativeEnums.ENetPacketPeer.PeerState;
+  static readonly STATE_DISCONNECTING: ENetPacketPeer.PeerState;
   /** The peer has acknowledged the disconnection request. */
-  static readonly STATE_ACKNOWLEDGING_DISCONNECT: _GDNativeEnums.ENetPacketPeer.PeerState;
+  static readonly STATE_ACKNOWLEDGING_DISCONNECT: ENetPacketPeer.PeerState;
   /**
    * The peer has lost connection, but is not considered truly disconnected (as the peer didn't acknowledge the disconnection request).
    */
-  static readonly STATE_ZOMBIE: _GDNativeEnums.ENetPacketPeer.PeerState;
+  static readonly STATE_ZOMBIE: ENetPacketPeer.PeerState;
   // enum PeerStatistic
   /** Mean packet loss of reliable packets as a ratio with respect to the {@link PACKET_LOSS_SCALE}. */
-  static readonly PEER_PACKET_LOSS: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_PACKET_LOSS: ENetPacketPeer.PeerStatistic;
   /** Packet loss variance. */
-  static readonly PEER_PACKET_LOSS_VARIANCE: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_PACKET_LOSS_VARIANCE: ENetPacketPeer.PeerStatistic;
   /**
    * The time at which packet loss statistics were last updated (in milliseconds since the connection started). The interval for packet loss statistics updates is 10 seconds, and at least one packet must have been sent since the last statistics update.
    */
-  static readonly PEER_PACKET_LOSS_EPOCH: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_PACKET_LOSS_EPOCH: ENetPacketPeer.PeerStatistic;
   /** Mean packet round trip time for reliable packets. */
-  static readonly PEER_ROUND_TRIP_TIME: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_ROUND_TRIP_TIME: ENetPacketPeer.PeerStatistic;
   /** Variance of the mean round trip time. */
-  static readonly PEER_ROUND_TRIP_TIME_VARIANCE: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_ROUND_TRIP_TIME_VARIANCE: ENetPacketPeer.PeerStatistic;
   /** Last recorded round trip time for a reliable packet. */
-  static readonly PEER_LAST_ROUND_TRIP_TIME: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_LAST_ROUND_TRIP_TIME: ENetPacketPeer.PeerStatistic;
   /** Variance of the last trip time recorded. */
-  static readonly PEER_LAST_ROUND_TRIP_TIME_VARIANCE: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_LAST_ROUND_TRIP_TIME_VARIANCE: ENetPacketPeer.PeerStatistic;
   /** The peer's current throttle status. */
-  static readonly PEER_PACKET_THROTTLE: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_PACKET_THROTTLE: ENetPacketPeer.PeerStatistic;
   /**
    * The maximum number of unreliable packets that should not be dropped. This value is always greater than or equal to `1`. The initial value is equal to {@link PACKET_THROTTLE_SCALE}.
    */
-  static readonly PEER_PACKET_THROTTLE_LIMIT: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_PACKET_THROTTLE_LIMIT: ENetPacketPeer.PeerStatistic;
   /**
    * Internal value used to increment the packet throttle counter. The value is hardcoded to `7` and cannot be changed. You probably want to look at {@link PEER_PACKET_THROTTLE_ACCELERATION} instead.
    */
-  static readonly PEER_PACKET_THROTTLE_COUNTER: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_PACKET_THROTTLE_COUNTER: ENetPacketPeer.PeerStatistic;
   /**
    * The time at which throttle statistics were last updated (in milliseconds since the connection started). The interval for throttle statistics updates is {@link PEER_PACKET_THROTTLE_INTERVAL}.
    */
-  static readonly PEER_PACKET_THROTTLE_EPOCH: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_PACKET_THROTTLE_EPOCH: ENetPacketPeer.PeerStatistic;
   /**
    * The throttle's acceleration factor. Higher values will make ENet adapt to fluctuating network conditions faster, causing unrelaible packets to be sent *more* often. The default value is `2`.
    */
-  static readonly PEER_PACKET_THROTTLE_ACCELERATION: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_PACKET_THROTTLE_ACCELERATION: ENetPacketPeer.PeerStatistic;
   /**
    * The throttle's deceleration factor. Higher values will make ENet adapt to fluctuating network conditions faster, causing unrelaible packets to be sent *less* often. The default value is `2`.
    */
-  static readonly PEER_PACKET_THROTTLE_DECELERATION: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_PACKET_THROTTLE_DECELERATION: ENetPacketPeer.PeerStatistic;
   /**
    * The interval over which the lowest mean round trip time should be measured for use by the throttle mechanism (in milliseconds). The default value is `5000`.
    */
-  static readonly PEER_PACKET_THROTTLE_INTERVAL: _GDNativeEnums.ENetPacketPeer.PeerStatistic;
+  static readonly PEER_PACKET_THROTTLE_INTERVAL: ENetPacketPeer.PeerStatistic;
   static readonly PeerState: typeof _GDNativeEnums.ENetPacketPeer.PeerState;
   static readonly PeerStatistic: typeof _GDNativeEnums.ENetPacketPeer.PeerStatistic;
   static readonly [__native_enum_qualifiers]: Record<"PeerState" | "PeerStatistic" | "ConnectFlags", true>;

@@ -8,7 +8,7 @@ declare class Button extends BaseButton {
   /**
    * If set to something other than {@link TextServer.AUTOWRAP_OFF}, the text gets wrapped inside the node's bounding rectangle.
    */
-  autowrap_mode: _GDNativeEnums.TextServer.AutowrapMode;
+  autowrap_mode: TextServer.AutowrapMode;
   /**
    * Autowrap space trimming flags. See {@link TextServer.BREAK_TRIM_START_EDGE_SPACES} and {@link TextServer.BREAK_TRIM_END_EDGE_SPACES} for more info.
    */
@@ -39,17 +39,17 @@ declare class Button extends BaseButton {
   /** The button's text that will be displayed inside the button's area. */
   text: string;
   /** Base text writing direction. */
-  text_direction: _GDNativeEnums.Control.TextDirection;
+  text_direction: Control.TextDirection;
   /** Sets the clipping behavior when the text exceeds the node's bounding rectangle. */
-  text_overrun_behavior: _GDNativeEnums.TextServer.OverrunBehavior;
+  text_overrun_behavior: TextServer.OverrunBehavior;
   /**
    * Specifies if the icon should be aligned vertically to the top, bottom, or center of a button. Uses the same {@link VerticalAlignment} constants as the text alignment. If centered horizontally and vertically, text will draw on top of the icon.
    */
   vertical_icon_alignment: VerticalAlignment;
   set_text_alignment(value: HorizontalAlignment): void;
   get_text_alignment(): HorizontalAlignment;
-  set_autowrap_mode(value: _GDNativeEnums.TextServer.AutowrapMode): void;
-  get_autowrap_mode(): _GDNativeEnums.TextServer.AutowrapMode;
+  set_autowrap_mode(value: TextServer.AutowrapMode): void;
+  get_autowrap_mode(): TextServer.AutowrapMode;
   set_autowrap_trim_flags(value: int): void;
   get_autowrap_trim_flags(): int;
   set_clip_text(value: boolean): void;
@@ -66,10 +66,10 @@ declare class Button extends BaseButton {
   get_language(): string;
   set_text(value: string | NodePath): void;
   get_text(): string;
-  set_text_direction(value: _GDNativeEnums.Control.TextDirection): void;
-  get_text_direction(): _GDNativeEnums.Control.TextDirection;
-  set_text_overrun_behavior(value: _GDNativeEnums.TextServer.OverrunBehavior): void;
-  get_text_overrun_behavior(): _GDNativeEnums.TextServer.OverrunBehavior;
+  set_text_direction(value: Control.TextDirection): void;
+  get_text_direction(): Control.TextDirection;
+  set_text_overrun_behavior(value: TextServer.OverrunBehavior): void;
+  get_text_overrun_behavior(): TextServer.OverrunBehavior;
   set_vertical_icon_alignment(value: VerticalAlignment): void;
   get_vertical_icon_alignment(): VerticalAlignment;
 }

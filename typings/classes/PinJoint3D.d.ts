@@ -17,21 +17,21 @@ declare class PinJoint3D extends Joint3D {
   'params/impulse_clamp': float;
 
   /** Returns the value of the specified parameter. */
-  get_param(param: _GDNativeEnums.PinJoint3D.Param): float;
+  get_param(param: PinJoint3D.Param): float;
   /** Sets the value of the specified parameter. */
-  set_param(param: _GDNativeEnums.PinJoint3D.Param, value: float): void;
+  set_param(param: PinJoint3D.Param, value: float): void;
 
   // enum Param
   /**
    * The force with which the pinned objects stay in positional relation to each other. The higher, the stronger.
    */
-  static readonly PARAM_BIAS: _GDNativeEnums.PinJoint3D.Param;
+  static readonly PARAM_BIAS: PinJoint3D.Param;
   /**
    * The force with which the pinned objects stay in velocity relation to each other. The higher, the stronger.
    */
-  static readonly PARAM_DAMPING: _GDNativeEnums.PinJoint3D.Param;
+  static readonly PARAM_DAMPING: PinJoint3D.Param;
   /** If above 0, this value is the maximum value for an impulse that this Joint3D produces. */
-  static readonly PARAM_IMPULSE_CLAMP: _GDNativeEnums.PinJoint3D.Param;
+  static readonly PARAM_IMPULSE_CLAMP: PinJoint3D.Param;
   static readonly Param: typeof _GDNativeEnums.PinJoint3D.Param;
   static readonly [__native_enum_qualifiers]: Record<"Param" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

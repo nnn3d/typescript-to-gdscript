@@ -9,7 +9,7 @@ declare class RigidBody3D extends PhysicsBody3D {
    */
   angular_damp: float;
   /** Defines how {@link angular_damp} is applied. */
-  angular_damp_mode: _GDNativeEnums.RigidBody3D.DampMode;
+  angular_damp_mode: RigidBody3D.DampMode;
   /** The RigidBody3D's rotational velocity in *radians* per second. */
   angular_velocity: Vector3;
   /** If `true`, the body can enter sleep mode when there is no movement. See {@link sleeping}. */
@@ -20,7 +20,7 @@ declare class RigidBody3D extends PhysicsBody3D {
    */
   center_of_mass: Vector3;
   /** Defines the way the body's center of mass is set. */
-  center_of_mass_mode: _GDNativeEnums.RigidBody3D.CenterOfMassMode;
+  center_of_mass_mode: RigidBody3D.CenterOfMassMode;
   /**
    * The body's total constant positional forces applied during each physics update.
    * See {@link add_constant_force} and {@link add_constant_central_force}.
@@ -56,7 +56,7 @@ declare class RigidBody3D extends PhysicsBody3D {
    * The body's freeze mode. Determines the body's behavior when {@link freeze} is `true`.
    * **Note:** For a body that is always frozen, use {@link StaticBody3D} or {@link AnimatableBody3D} instead.
    */
-  freeze_mode: _GDNativeEnums.RigidBody3D.FreezeMode;
+  freeze_mode: RigidBody3D.FreezeMode;
   /**
    * This is multiplied by {@link ProjectSettings.physics/3d/default_gravity} to produce this body's gravity. For example, a value of `1.0` will apply normal gravity, `2.0` will apply double the gravity, and `0.5` will apply half the gravity to this body.
    */
@@ -73,7 +73,7 @@ declare class RigidBody3D extends PhysicsBody3D {
    */
   linear_damp: float;
   /** Defines how {@link linear_damp} is applied. */
-  linear_damp_mode: _GDNativeEnums.RigidBody3D.DampMode;
+  linear_damp_mode: RigidBody3D.DampMode;
   /**
    * The body's linear velocity in units per second. Can be used sporadically, but **don't set this every frame**, because physics may run in another thread and runs at a different granularity. Use {@link _integrate_forces} as your process loop for precise control of the body state.
    */
@@ -98,16 +98,16 @@ declare class RigidBody3D extends PhysicsBody3D {
   sleeping: boolean;
   set_angular_damp(value: float): void;
   get_angular_damp(): float;
-  set_angular_damp_mode(value: _GDNativeEnums.RigidBody3D.DampMode): void;
-  get_angular_damp_mode(): _GDNativeEnums.RigidBody3D.DampMode;
+  set_angular_damp_mode(value: RigidBody3D.DampMode): void;
+  get_angular_damp_mode(): RigidBody3D.DampMode;
   set_angular_velocity(value: Vector3 | Vector3i): void;
   get_angular_velocity(): Vector3;
   set_can_sleep(value: boolean): void;
   is_able_to_sleep(): boolean;
   set_center_of_mass(value: Vector3 | Vector3i): void;
   get_center_of_mass(): Vector3;
-  set_center_of_mass_mode(value: _GDNativeEnums.RigidBody3D.CenterOfMassMode): void;
-  get_center_of_mass_mode(): _GDNativeEnums.RigidBody3D.CenterOfMassMode;
+  set_center_of_mass_mode(value: RigidBody3D.CenterOfMassMode): void;
+  get_center_of_mass_mode(): RigidBody3D.CenterOfMassMode;
   set_constant_force(value: Vector3 | Vector3i): void;
   get_constant_force(): Vector3;
   set_constant_torque(value: Vector3 | Vector3i): void;
@@ -120,16 +120,16 @@ declare class RigidBody3D extends PhysicsBody3D {
   is_using_custom_integrator(): boolean;
   set_freeze_enabled(value: boolean): void;
   is_freeze_enabled(): boolean;
-  set_freeze_mode(value: _GDNativeEnums.RigidBody3D.FreezeMode): void;
-  get_freeze_mode(): _GDNativeEnums.RigidBody3D.FreezeMode;
+  set_freeze_mode(value: RigidBody3D.FreezeMode): void;
+  get_freeze_mode(): RigidBody3D.FreezeMode;
   set_gravity_scale(value: float): void;
   get_gravity_scale(): float;
   set_inertia(value: Vector3 | Vector3i): void;
   get_inertia(): Vector3;
   set_linear_damp(value: float): void;
   get_linear_damp(): float;
-  set_linear_damp_mode(value: _GDNativeEnums.RigidBody3D.DampMode): void;
-  get_linear_damp_mode(): _GDNativeEnums.RigidBody3D.DampMode;
+  set_linear_damp_mode(value: RigidBody3D.DampMode): void;
+  get_linear_damp_mode(): RigidBody3D.DampMode;
   set_linear_velocity(value: Vector3 | Vector3i): void;
   get_linear_velocity(): Vector3;
   set_lock_rotation_enabled(value: boolean): void;
@@ -261,25 +261,25 @@ declare class RigidBody3D extends PhysicsBody3D {
   /**
    * Static body freeze mode (default). The body is not affected by gravity and forces. It can be only moved by user code and doesn't collide with other bodies along its path.
    */
-  static readonly FREEZE_MODE_STATIC: _GDNativeEnums.RigidBody3D.FreezeMode;
+  static readonly FREEZE_MODE_STATIC: RigidBody3D.FreezeMode;
   /**
    * Kinematic body freeze mode. Similar to {@link FREEZE_MODE_STATIC}, but collides with other bodies along its path when moved. Useful for a frozen body that needs to be animated.
    */
-  static readonly FREEZE_MODE_KINEMATIC: _GDNativeEnums.RigidBody3D.FreezeMode;
+  static readonly FREEZE_MODE_KINEMATIC: RigidBody3D.FreezeMode;
   // enum CenterOfMassMode
   /**
    * In this mode, the body's center of mass is calculated automatically based on its shapes. This assumes that the shapes' origins are also their center of mass.
    */
-  static readonly CENTER_OF_MASS_MODE_AUTO: _GDNativeEnums.RigidBody3D.CenterOfMassMode;
+  static readonly CENTER_OF_MASS_MODE_AUTO: RigidBody3D.CenterOfMassMode;
   /**
    * In this mode, the body's center of mass is set through {@link center_of_mass}. Defaults to the body's origin position.
    */
-  static readonly CENTER_OF_MASS_MODE_CUSTOM: _GDNativeEnums.RigidBody3D.CenterOfMassMode;
+  static readonly CENTER_OF_MASS_MODE_CUSTOM: RigidBody3D.CenterOfMassMode;
   // enum DampMode
   /** In this mode, the body's damping value is added to any value set in areas or the default value. */
-  static readonly DAMP_MODE_COMBINE: _GDNativeEnums.RigidBody3D.DampMode;
+  static readonly DAMP_MODE_COMBINE: RigidBody3D.DampMode;
   /** In this mode, the body's damping value replaces any value set in areas or the default value. */
-  static readonly DAMP_MODE_REPLACE: _GDNativeEnums.RigidBody3D.DampMode;
+  static readonly DAMP_MODE_REPLACE: RigidBody3D.DampMode;
   static readonly FreezeMode: typeof _GDNativeEnums.RigidBody3D.FreezeMode;
   static readonly CenterOfMassMode: typeof _GDNativeEnums.RigidBody3D.CenterOfMassMode;
   static readonly DampMode: typeof _GDNativeEnums.RigidBody3D.DampMode;

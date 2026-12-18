@@ -4,7 +4,7 @@
 /** Shader source code (used by {@link RenderingDevice}). */
 declare class RDShaderSource extends RefCounted {
   /** The language the shader is written in. */
-  language: _GDNativeEnums.RenderingDevice.ShaderLanguage;
+  language: RenderingDevice.ShaderLanguage;
   /** Source code for the shader's any hit stage. */
   source_any_hit: string;
   /** Source code for the shader's closest hit stage. */
@@ -25,18 +25,18 @@ declare class RDShaderSource extends RefCounted {
   source_tesselation_evaluation: string;
   /** Source code for the shader's vertex stage. */
   source_vertex: string;
-  set_language(value: _GDNativeEnums.RenderingDevice.ShaderLanguage): void;
-  get_language(): _GDNativeEnums.RenderingDevice.ShaderLanguage;
+  set_language(value: RenderingDevice.ShaderLanguage): void;
+  get_language(): RenderingDevice.ShaderLanguage;
 
   /**
    * Returns source code for the specified shader `stage`. Equivalent to getting one of {@link source_compute}, {@link source_fragment}, {@link source_tesselation_control}, {@link source_tesselation_evaluation} or {@link source_vertex}.
    */
-  get_stage_source(stage: _GDNativeEnums.RenderingDevice.ShaderStage): string;
+  get_stage_source(stage: RenderingDevice.ShaderStage): string;
   /**
    * Sets `source` code for the specified shader `stage`. Equivalent to setting one of {@link source_compute}, {@link source_fragment}, {@link source_tesselation_control}, {@link source_tesselation_evaluation} or {@link source_vertex}.
    * **Note:** If you set the compute shader source code using this method directly, remember to remove the Godot-specific hint `#[compute]`.
    */
-  set_stage_source(stage: _GDNativeEnums.RenderingDevice.ShaderStage, source: string | NodePath): void;
+  set_stage_source(stage: RenderingDevice.ShaderStage, source: string | NodePath): void;
 }
 
 declare namespace RDShaderSource {

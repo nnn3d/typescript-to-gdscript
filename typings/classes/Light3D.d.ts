@@ -37,7 +37,7 @@ declare class Light3D extends VisualInstance3D {
    * The light's bake mode. This will affect the global illumination techniques that have an effect on the light's rendering.
    * **Note:** Meshes' global illumination mode will also affect the global illumination rendering. See {@link GeometryInstance3D.gi_mode}.
    */
-  light_bake_mode: _GDNativeEnums.Light3D.BakeMode;
+  light_bake_mode: Light3D.BakeMode;
   /**
    * The light's color in nonlinear sRGB encoding. An *overbright* color can be used to achieve a result equivalent to increasing the light's {@link light_energy}.
    */
@@ -140,8 +140,8 @@ declare class Light3D extends VisualInstance3D {
   get_distance_fade_shadow(): float;
   set_editor_only(value: boolean): void;
   is_editor_only(): boolean;
-  set_bake_mode(value: _GDNativeEnums.Light3D.BakeMode): void;
-  get_bake_mode(): _GDNativeEnums.Light3D.BakeMode;
+  set_bake_mode(value: Light3D.BakeMode): void;
+  get_bake_mode(): Light3D.BakeMode;
   set_color(value: Color): void;
   get_color(): Color;
   set_cull_mask(value: int): void;
@@ -166,78 +166,78 @@ declare class Light3D extends VisualInstance3D {
    */
   get_correlated_color(): Color;
   /** Returns the value of the specified {@link Light3D.Param} parameter. */
-  get_param(param: _GDNativeEnums.Light3D.Param): float;
+  get_param(param: Light3D.Param): float;
   /** Sets the value of the specified {@link Light3D.Param} parameter. */
-  set_param(param: _GDNativeEnums.Light3D.Param, value: float): void;
+  set_param(param: Light3D.Param, value: float): void;
 
   // enum Param
   /** Constant for accessing {@link light_energy}. */
-  static readonly PARAM_ENERGY: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_ENERGY: Light3D.Param;
   /** Constant for accessing {@link light_indirect_energy}. */
-  static readonly PARAM_INDIRECT_ENERGY: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_INDIRECT_ENERGY: Light3D.Param;
   /** Constant for accessing {@link light_volumetric_fog_energy}. */
-  static readonly PARAM_VOLUMETRIC_FOG_ENERGY: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_VOLUMETRIC_FOG_ENERGY: Light3D.Param;
   /** Constant for accessing {@link light_specular}. */
-  static readonly PARAM_SPECULAR: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SPECULAR: Light3D.Param;
   /** Constant for accessing {@link OmniLight3D.omni_range} or {@link SpotLight3D.spot_range}. */
-  static readonly PARAM_RANGE: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_RANGE: Light3D.Param;
   /** Constant for accessing {@link light_size}. */
-  static readonly PARAM_SIZE: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SIZE: Light3D.Param;
   /**
    * Constant for accessing {@link OmniLight3D.omni_attenuation} or {@link SpotLight3D.spot_attenuation}.
    */
-  static readonly PARAM_ATTENUATION: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_ATTENUATION: Light3D.Param;
   /** Constant for accessing {@link SpotLight3D.spot_angle}. */
-  static readonly PARAM_SPOT_ANGLE: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SPOT_ANGLE: Light3D.Param;
   /** Constant for accessing {@link SpotLight3D.spot_angle_attenuation}. */
-  static readonly PARAM_SPOT_ATTENUATION: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SPOT_ATTENUATION: Light3D.Param;
   /** Constant for accessing {@link DirectionalLight3D.directional_shadow_max_distance}. */
-  static readonly PARAM_SHADOW_MAX_DISTANCE: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SHADOW_MAX_DISTANCE: Light3D.Param;
   /** Constant for accessing {@link DirectionalLight3D.directional_shadow_split_1}. */
-  static readonly PARAM_SHADOW_SPLIT_1_OFFSET: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SHADOW_SPLIT_1_OFFSET: Light3D.Param;
   /** Constant for accessing {@link DirectionalLight3D.directional_shadow_split_2}. */
-  static readonly PARAM_SHADOW_SPLIT_2_OFFSET: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SHADOW_SPLIT_2_OFFSET: Light3D.Param;
   /** Constant for accessing {@link DirectionalLight3D.directional_shadow_split_3}. */
-  static readonly PARAM_SHADOW_SPLIT_3_OFFSET: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SHADOW_SPLIT_3_OFFSET: Light3D.Param;
   /** Constant for accessing {@link DirectionalLight3D.directional_shadow_fade_start}. */
-  static readonly PARAM_SHADOW_FADE_START: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SHADOW_FADE_START: Light3D.Param;
   /** Constant for accessing {@link shadow_normal_bias}. */
-  static readonly PARAM_SHADOW_NORMAL_BIAS: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SHADOW_NORMAL_BIAS: Light3D.Param;
   /** Constant for accessing {@link shadow_bias}. */
-  static readonly PARAM_SHADOW_BIAS: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SHADOW_BIAS: Light3D.Param;
   /** Constant for accessing {@link DirectionalLight3D.directional_shadow_pancake_size}. */
-  static readonly PARAM_SHADOW_PANCAKE_SIZE: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SHADOW_PANCAKE_SIZE: Light3D.Param;
   /** Constant for accessing {@link shadow_opacity}. */
-  static readonly PARAM_SHADOW_OPACITY: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SHADOW_OPACITY: Light3D.Param;
   /** Constant for accessing {@link shadow_blur}. */
-  static readonly PARAM_SHADOW_BLUR: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_SHADOW_BLUR: Light3D.Param;
   /** Constant for accessing {@link shadow_transmittance_bias}. */
-  static readonly PARAM_TRANSMITTANCE_BIAS: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_TRANSMITTANCE_BIAS: Light3D.Param;
   /**
    * Constant for accessing {@link light_intensity_lumens} and {@link light_intensity_lux}. Only used when {@link ProjectSettings.rendering/lights_and_shadows/use_physical_light_units} is `true`.
    */
-  static readonly PARAM_INTENSITY: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_INTENSITY: Light3D.Param;
   /** Constant for accessing {@link shadow_contact_shadows_blur}. */
-  static readonly PARAM_CONTACT_SHADOW_BLUR: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_CONTACT_SHADOW_BLUR: Light3D.Param;
   /** Represents the size of the {@link Param} enum. */
-  static readonly PARAM_MAX: _GDNativeEnums.Light3D.Param;
+  static readonly PARAM_MAX: Light3D.Param;
   // enum BakeMode
   /**
    * Light is ignored when baking. This is the fastest mode, but the light will not be taken into account when baking global illumination. This mode should generally be used for dynamic lights that change quickly, as the effect of global illumination is less noticeable on those lights.
    * **Note:** Hiding a light does *not* affect baking {@link LightmapGI}. Hiding a light will still affect baking {@link VoxelGI} and SDFGI (see {@link Environment.sdfgi_enabled}).
    */
-  static readonly BAKE_DISABLED: _GDNativeEnums.Light3D.BakeMode;
+  static readonly BAKE_DISABLED: Light3D.BakeMode;
   /**
    * Light is taken into account in static baking ({@link VoxelGI}, {@link LightmapGI}, SDFGI ({@link Environment.sdfgi_enabled})). The light can be moved around or modified, but its global illumination will not update in real-time.
    * **Note:** The light is not baked in {@link LightmapGI} if {@link editor_only} is `true`.
    * **Note:** When using {@link LightmapGI}, both the direct and indirect light are baked. Since direct light is baked, the light doesn't display a specular lobe by default on static lightmapped meshes ({@link LightmapGI.specular_intensity} can be enabled to get an approximation). The light will also not be able to cast shadows for dynamic objects onto static objects, although dynamic objects can still receive real-time shadows from other static or dynamic objects. Since real-time light computations are skipped on static lightmapped meshes, this bake mode improves runtime performance compared to {@link BAKE_DYNAMIC} and {@link BAKE_DISABLED}.
    */
-  static readonly BAKE_STATIC: _GDNativeEnums.Light3D.BakeMode;
+  static readonly BAKE_STATIC: Light3D.BakeMode;
   /**
    * Light is taken into account in dynamic baking ({@link VoxelGI} and SDFGI ({@link Environment.sdfgi_enabled})). The light can be moved around or modified with global illumination updating in real-time. The light's global illumination appearance will be slightly different compared to {@link BAKE_STATIC}. This has a greater performance cost compared to {@link BAKE_STATIC}. When using SDFGI, the update speed of dynamic lights is affected by {@link ProjectSettings.rendering/global_illumination/sdfgi/frames_to_update_lights}.
    * **Note:** When using {@link LightmapGI}, the light's indirect light is baked, but direct light and shadows remain real-time. This mode allows performing *subtle* changes to a light's color, energy, and position while still looking fairly correct. For example, you can use this to create flickering static torches that have their indirect light baked.
    */
-  static readonly BAKE_DYNAMIC: _GDNativeEnums.Light3D.BakeMode;
+  static readonly BAKE_DYNAMIC: Light3D.BakeMode;
   static readonly Param: typeof _GDNativeEnums.Light3D.Param;
   static readonly BakeMode: typeof _GDNativeEnums.Light3D.BakeMode;
   static readonly [__native_enum_qualifiers]: Record<"Param" | "BakeMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

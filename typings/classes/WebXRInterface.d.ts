@@ -78,7 +78,7 @@ declare class WebXRInterface extends XRInterface {
    * Returns the target ray mode for the given `input_source_id`.
    * This can help interpret the input coming from that input source. See XRInputSource.targetRayMode (https://developer.mozilla.org/en-US/docs/Web/API/XRInputSource/targetRayMode) for more information.
    */
-  get_input_source_target_ray_mode(input_source_id: int): _GDNativeEnums.WebXRInterface.TargetRayMode;
+  get_input_source_target_ray_mode(input_source_id: int): WebXRInterface.TargetRayMode;
   /**
    * Gets an {@link XRControllerTracker} for the given `input_source_id`.
    * In the context of WebXR, an input source can be an advanced VR controller like the Oculus Touch or Index controllers, or even a tap on the screen, a spoken voice command or a button press on the device itself. When a non-traditional input source is used, interpret the position and orientation of the {@link XRPositionalTracker} as a ray pointing at the object the user wishes to interact with.
@@ -166,13 +166,13 @@ declare class WebXRInterface extends XRInterface {
 
   // enum TargetRayMode
   /** We don't know the target ray mode. */
-  static readonly TARGET_RAY_MODE_UNKNOWN: _GDNativeEnums.WebXRInterface.TargetRayMode;
+  static readonly TARGET_RAY_MODE_UNKNOWN: WebXRInterface.TargetRayMode;
   /** Target ray originates at the viewer's eyes and points in the direction they are looking. */
-  static readonly TARGET_RAY_MODE_GAZE: _GDNativeEnums.WebXRInterface.TargetRayMode;
+  static readonly TARGET_RAY_MODE_GAZE: WebXRInterface.TargetRayMode;
   /** Target ray from a handheld pointer, most likely a VR touch controller. */
-  static readonly TARGET_RAY_MODE_TRACKED_POINTER: _GDNativeEnums.WebXRInterface.TargetRayMode;
+  static readonly TARGET_RAY_MODE_TRACKED_POINTER: WebXRInterface.TargetRayMode;
   /** Target ray from touch screen, mouse or other tactile input device. */
-  static readonly TARGET_RAY_MODE_SCREEN: _GDNativeEnums.WebXRInterface.TargetRayMode;
+  static readonly TARGET_RAY_MODE_SCREEN: WebXRInterface.TargetRayMode;
   static readonly TargetRayMode: typeof _GDNativeEnums.WebXRInterface.TargetRayMode;
   static readonly [__native_enum_qualifiers]: Record<"TargetRayMode" | "Capabilities" | "TrackingStatus" | "PlayAreaMode" | "EnvironmentBlendMode" | "VRSTextureFormat" | "ConnectFlags", true>;
 }

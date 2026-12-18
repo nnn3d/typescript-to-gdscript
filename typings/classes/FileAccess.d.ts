@@ -23,7 +23,7 @@ declare class FileAccess extends RefCounted {
    * If `keep` is `true`, the file is not deleted when the returned {@link FileAccess} is freed.
    * Returns `null` if opening the file failed. You can use {@link get_open_error} to check the error that occurred.
    */
-  static create_temp(mode_flags: _GDNativeEnums.FileAccess.ModeFlags, prefix?: string | NodePath, extension?: string | NodePath, keep?: boolean): FileAccess | null;
+  static create_temp(mode_flags: FileAccess.ModeFlags, prefix?: string | NodePath, extension?: string | NodePath, keep?: boolean): FileAccess | null;
   /**
    * Returns `true` if the file cursor has already read past the end of the file.
    * **Note:** `eof_reached() == false` cannot be used to check whether there is more data available. To loop while there is more data available, use:
@@ -195,24 +195,24 @@ declare class FileAccess extends RefCounted {
    * Creates a new {@link FileAccess} object and opens the file for writing or reading, depending on the flags.
    * Returns `null` if opening the file failed. You can use {@link get_open_error} to check the error that occurred.
    */
-  static open(path: string | NodePath, flags: _GDNativeEnums.FileAccess.ModeFlags): FileAccess | null;
+  static open(path: string | NodePath, flags: FileAccess.ModeFlags): FileAccess | null;
   /**
    * Creates a new {@link FileAccess} object and opens a compressed file for reading or writing.
    * **Note:** {@link open_compressed} can only read files that were saved by Godot, not third-party compression formats. See GitHub issue #28999 (https://github.com/godotengine/godot/issues/28999) for a workaround.
    * Returns `null` if opening the file failed. You can use {@link get_open_error} to check the error that occurred.
    */
-  static open_compressed(path: string | NodePath, mode_flags: _GDNativeEnums.FileAccess.ModeFlags, compression_mode?: _GDNativeEnums.FileAccess.CompressionMode): FileAccess | null;
+  static open_compressed(path: string | NodePath, mode_flags: FileAccess.ModeFlags, compression_mode?: FileAccess.CompressionMode): FileAccess | null;
   /**
    * Creates a new {@link FileAccess} object and opens an encrypted file in write or read mode. You need to pass a binary key to encrypt/decrypt it.
    * **Note:** The provided key must be 32 bytes long.
    * Returns `null` if opening the file failed. You can use {@link get_open_error} to check the error that occurred.
    */
-  static open_encrypted(path: string | NodePath, mode_flags: _GDNativeEnums.FileAccess.ModeFlags, key: PackedByteArray | Array<unknown>, iv?: PackedByteArray | Array<unknown>): FileAccess | null;
+  static open_encrypted(path: string | NodePath, mode_flags: FileAccess.ModeFlags, key: PackedByteArray | Array<unknown>, iv?: PackedByteArray | Array<unknown>): FileAccess | null;
   /**
    * Creates a new {@link FileAccess} object and opens an encrypted file in write or read mode. You need to pass a password to encrypt/decrypt it.
    * Returns `null` if opening the file failed. You can use {@link get_open_error} to check the error that occurred.
    */
-  static open_encrypted_with_pass(path: string | NodePath, mode_flags: _GDNativeEnums.FileAccess.ModeFlags, pass: string | NodePath): FileAccess | null;
+  static open_encrypted_with_pass(path: string | NodePath, mode_flags: FileAccess.ModeFlags, pass: string | NodePath): FileAccess | null;
   /**
    * Removes file extended attribute with name `attribute_name`.
    * **Note:** This method is implemented on Linux, macOS, and Windows.
@@ -350,34 +350,34 @@ declare class FileAccess extends RefCounted {
 
   // enum ModeFlags
   /** Opens the file for read operations. The file cursor is positioned at the beginning of the file. */
-  static readonly READ: _GDNativeEnums.FileAccess.ModeFlags;
+  static readonly READ: FileAccess.ModeFlags;
   /**
    * Opens the file for write operations. If the file exists, it is truncated to zero length and its contents are cleared. Otherwise, it is created.
    * **Note:** When creating a file it must be in an already existing directory. To recursively create directories for a file path, see {@link DirAccess.make_dir_recursive}.
    */
-  static readonly WRITE: _GDNativeEnums.FileAccess.ModeFlags;
+  static readonly WRITE: FileAccess.ModeFlags;
   /**
    * Opens the file for read and write operations. Does not truncate the file. The file cursor is positioned at the beginning of the file.
    */
-  static readonly READ_WRITE: _GDNativeEnums.FileAccess.ModeFlags;
+  static readonly READ_WRITE: FileAccess.ModeFlags;
   /**
    * Opens the file for read and write operations. If the file exists, it is truncated to zero length and its contents are cleared. Otherwise, it is created. The file cursor is positioned at the beginning of the file.
    * **Note:** When creating a file it must be in an already existing directory. To recursively create directories for a file path, see {@link DirAccess.make_dir_recursive}.
    */
-  static readonly WRITE_READ: _GDNativeEnums.FileAccess.ModeFlags;
+  static readonly WRITE_READ: FileAccess.ModeFlags;
   // enum CompressionMode
   /** Uses the FastLZ (https://fastlz.org/) compression method. */
-  static readonly COMPRESSION_FASTLZ: _GDNativeEnums.FileAccess.CompressionMode;
+  static readonly COMPRESSION_FASTLZ: FileAccess.CompressionMode;
   /** Uses the DEFLATE (https://en.wikipedia.org/wiki/DEFLATE) compression method. */
-  static readonly COMPRESSION_DEFLATE: _GDNativeEnums.FileAccess.CompressionMode;
+  static readonly COMPRESSION_DEFLATE: FileAccess.CompressionMode;
   /** Uses the Zstandard (https://facebook.github.io/zstd/) compression method. */
-  static readonly COMPRESSION_ZSTD: _GDNativeEnums.FileAccess.CompressionMode;
+  static readonly COMPRESSION_ZSTD: FileAccess.CompressionMode;
   /** Uses the gzip (https://www.gzip.org/) compression method. */
-  static readonly COMPRESSION_GZIP: _GDNativeEnums.FileAccess.CompressionMode;
+  static readonly COMPRESSION_GZIP: FileAccess.CompressionMode;
   /**
    * Uses the brotli (https://github.com/google/brotli) compression method (only decompression is supported).
    */
-  static readonly COMPRESSION_BROTLI: _GDNativeEnums.FileAccess.CompressionMode;
+  static readonly COMPRESSION_BROTLI: FileAccess.CompressionMode;
   // enum UnixPermissionFlags
   /** Read for owner bit. */
   static readonly UNIX_READ_OWNER: int;

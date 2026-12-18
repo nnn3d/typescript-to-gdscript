@@ -54,6 +54,9 @@ export function emptyTypeContext(): TypeContext {
 
 // ─── Constants ───────────────────────────────────────────────────
 
+/** Classes to skip entirely (handled by gd-helpers.d.ts or TS builtins) */
+export const SKIP_CLASSES = new Set(['int', 'float', 'bool', 'Nil']);
+
 /** TS primitive types — widening between two primitives is excluded (too noisy). */
 export const TS_PRIMITIVE_TYPES = new Set(['int', 'float', 'boolean', 'string', 'void', 'unknown']);
 
@@ -245,7 +248,7 @@ function resolveEnumType(ref: GodotEnumRef | undefined, ctx: TypeContext): strin
   if (!ref?.enumName || ref.isBitfield) return undefined;
   if (ctx.globalEnumNames.has(ref.enumName)) return ref.enumName;
   const group = ctx.classEnumTypes.get(ref.enumName);
-  return group && !group.isBitfield ? group.name : undefined;
+  return group && !group.isBitfield ? group.typeName : undefined;
 }
 
 /**

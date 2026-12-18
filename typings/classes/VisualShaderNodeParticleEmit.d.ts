@@ -4,21 +4,21 @@
 /** A visual shader node that forces to emit a particle from a sub-emitter. */
 declare class VisualShaderNodeParticleEmit extends VisualShaderNode {
   /** Flags used to override the properties defined in the sub-emitter's process material. */
-  flags: _GDNativeEnums.VisualShaderNodeParticleEmit.EmitFlags;
-  set_flags(value: _GDNativeEnums.VisualShaderNodeParticleEmit.EmitFlags): void;
-  get_flags(): _GDNativeEnums.VisualShaderNodeParticleEmit.EmitFlags;
+  flags: VisualShaderNodeParticleEmit.EmitFlags;
+  set_flags(value: VisualShaderNodeParticleEmit.EmitFlags): void;
+  get_flags(): VisualShaderNodeParticleEmit.EmitFlags;
 
   // enum EmitFlags
   /** If enabled, the particle starts with the position defined by this node. */
-  static readonly EMIT_FLAG_POSITION: _GDNativeEnums.VisualShaderNodeParticleEmit.EmitFlags;
+  static readonly EMIT_FLAG_POSITION: VisualShaderNodeParticleEmit.EmitFlags;
   /** If enabled, the particle starts with the rotation and scale defined by this node. */
-  static readonly EMIT_FLAG_ROT_SCALE: _GDNativeEnums.VisualShaderNodeParticleEmit.EmitFlags;
+  static readonly EMIT_FLAG_ROT_SCALE: VisualShaderNodeParticleEmit.EmitFlags;
   /** If enabled,the particle starts with the velocity defined by this node. */
-  static readonly EMIT_FLAG_VELOCITY: _GDNativeEnums.VisualShaderNodeParticleEmit.EmitFlags;
+  static readonly EMIT_FLAG_VELOCITY: VisualShaderNodeParticleEmit.EmitFlags;
   /** If enabled, the particle starts with the color defined by this node. */
-  static readonly EMIT_FLAG_COLOR: _GDNativeEnums.VisualShaderNodeParticleEmit.EmitFlags;
+  static readonly EMIT_FLAG_COLOR: VisualShaderNodeParticleEmit.EmitFlags;
   /** If enabled, the particle starts with the `CUSTOM` data defined by this node. */
-  static readonly EMIT_FLAG_CUSTOM: _GDNativeEnums.VisualShaderNodeParticleEmit.EmitFlags;
+  static readonly EMIT_FLAG_CUSTOM: VisualShaderNodeParticleEmit.EmitFlags;
   static readonly EmitFlags: typeof _GDNativeEnums.VisualShaderNodeParticleEmit.EmitFlags;
   static readonly [__native_enum_qualifiers]: Record<"EmitFlags" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

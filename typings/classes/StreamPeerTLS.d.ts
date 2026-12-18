@@ -14,7 +14,7 @@ declare class StreamPeerTLS extends StreamPeer {
   /** Disconnects from host. */
   disconnect_from_stream(): void;
   /** Returns the status of the connection. */
-  get_status(): _GDNativeEnums.StreamPeerTLS.Status;
+  get_status(): StreamPeerTLS.Status;
   /**
    * Returns the underlying {@link StreamPeer} connection, used in {@link accept_stream} or {@link connect_to_stream}.
    */
@@ -26,17 +26,17 @@ declare class StreamPeerTLS extends StreamPeer {
 
   // enum Status
   /** A status representing a {@link StreamPeerTLS} that is disconnected. */
-  static readonly STATUS_DISCONNECTED: _GDNativeEnums.StreamPeerTLS.Status;
+  static readonly STATUS_DISCONNECTED: StreamPeerTLS.Status;
   /** A status representing a {@link StreamPeerTLS} during handshaking. */
-  static readonly STATUS_HANDSHAKING: _GDNativeEnums.StreamPeerTLS.Status;
+  static readonly STATUS_HANDSHAKING: StreamPeerTLS.Status;
   /** A status representing a {@link StreamPeerTLS} that is connected to a host. */
-  static readonly STATUS_CONNECTED: _GDNativeEnums.StreamPeerTLS.Status;
+  static readonly STATUS_CONNECTED: StreamPeerTLS.Status;
   /** A status representing a {@link StreamPeerTLS} in error state. */
-  static readonly STATUS_ERROR: _GDNativeEnums.StreamPeerTLS.Status;
+  static readonly STATUS_ERROR: StreamPeerTLS.Status;
   /**
    * An error status that shows a mismatch in the TLS certificate domain presented by the host and the domain requested for validation.
    */
-  static readonly STATUS_ERROR_HOSTNAME_MISMATCH: _GDNativeEnums.StreamPeerTLS.Status;
+  static readonly STATUS_ERROR_HOSTNAME_MISMATCH: StreamPeerTLS.Status;
   static readonly Status: typeof _GDNativeEnums.StreamPeerTLS.Status;
   static readonly [__native_enum_qualifiers]: Record<"Status" | "ConnectFlags", true>;
 }

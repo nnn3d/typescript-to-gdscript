@@ -21,7 +21,7 @@ declare class VehicleWheel3D extends Node3D {
    * A negative value will result in the wheel reversing.
    */
   engine_force: float;
-  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
+  physics_interpolation_mode: Node.PhysicsInterpolationMode;
   /**
    * The steering angle for the wheel, in radians. Setting this to a non-zero value will result in the vehicle turning when it's moving.
    */

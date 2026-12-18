@@ -4,21 +4,21 @@
 /** Performs a fused multiply-add operation within the visual shader graph. */
 declare class VisualShaderNodeMultiplyAdd extends VisualShaderNode {
   /** A type of operands and returned value. */
-  op_type: _GDNativeEnums.VisualShaderNodeMultiplyAdd.OpType;
-  set_op_type(value: _GDNativeEnums.VisualShaderNodeMultiplyAdd.OpType): void;
-  get_op_type(): _GDNativeEnums.VisualShaderNodeMultiplyAdd.OpType;
+  op_type: VisualShaderNodeMultiplyAdd.OpType;
+  set_op_type(value: VisualShaderNodeMultiplyAdd.OpType): void;
+  get_op_type(): VisualShaderNodeMultiplyAdd.OpType;
 
   // enum OpType
   /** A floating-point scalar type. */
-  static readonly OP_TYPE_SCALAR: _GDNativeEnums.VisualShaderNodeMultiplyAdd.OpType;
+  static readonly OP_TYPE_SCALAR: VisualShaderNodeMultiplyAdd.OpType;
   /** A 2D vector type. */
-  static readonly OP_TYPE_VECTOR_2D: _GDNativeEnums.VisualShaderNodeMultiplyAdd.OpType;
+  static readonly OP_TYPE_VECTOR_2D: VisualShaderNodeMultiplyAdd.OpType;
   /** A 3D vector type. */
-  static readonly OP_TYPE_VECTOR_3D: _GDNativeEnums.VisualShaderNodeMultiplyAdd.OpType;
+  static readonly OP_TYPE_VECTOR_3D: VisualShaderNodeMultiplyAdd.OpType;
   /** A 4D vector type. */
-  static readonly OP_TYPE_VECTOR_4D: _GDNativeEnums.VisualShaderNodeMultiplyAdd.OpType;
+  static readonly OP_TYPE_VECTOR_4D: VisualShaderNodeMultiplyAdd.OpType;
   /** Represents the size of the {@link OpType} enum. */
-  static readonly OP_TYPE_MAX: _GDNativeEnums.VisualShaderNodeMultiplyAdd.OpType;
+  static readonly OP_TYPE_MAX: VisualShaderNodeMultiplyAdd.OpType;
   static readonly OpType: typeof _GDNativeEnums.VisualShaderNodeMultiplyAdd.OpType;
   static readonly [__native_enum_qualifiers]: Record<"OpType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

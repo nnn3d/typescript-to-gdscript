@@ -16,7 +16,7 @@ declare class ImporterMesh extends Resource {
    * The `flags` argument is the bitwise OR of, as required: One value of {@link Mesh.ArrayCustomFormat} left shifted by `ARRAY_FORMAT_CUSTOMn_SHIFT` for each custom channel in use, {@link Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE}, {@link Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS}, or {@link Mesh.ARRAY_FLAG_USES_EMPTY_VERTEX_ARRAY}.
    * **Note:** When using indices, it is recommended to only use points, lines, or triangles.
    */
-  add_surface(primitive: _GDNativeEnums.Mesh.PrimitiveType, arrays: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, blend_shapes?: Array<Array<unknown>>, lods?: Dictionary, material?: Material, name?: string | NodePath, flags?: int): void;
+  add_surface(primitive: Mesh.PrimitiveType, arrays: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array, blend_shapes?: Array<Array<unknown>>, lods?: Dictionary, material?: Material, name?: string | NodePath, flags?: int): void;
   /** Removes all surfaces and blend shapes from this {@link ImporterMesh}. */
   clear(): void;
   /**
@@ -34,7 +34,7 @@ declare class ImporterMesh extends Resource {
   /** Returns the number of blend shapes that the mesh holds. */
   get_blend_shape_count(): int;
   /** Returns the blend shape mode for this Mesh. */
-  get_blend_shape_mode(): _GDNativeEnums.Mesh.BlendShapeMode;
+  get_blend_shape_mode(): Mesh.BlendShapeMode;
   /** Returns the name of the blend shape at this index. */
   get_blend_shape_name(blend_shape_idx: int): string;
   /** Returns the size hint of this mesh for lightmap-unwrapping in UV-space. */
@@ -66,7 +66,7 @@ declare class ImporterMesh extends Resource {
   /** Gets the name assigned to this surface. */
   get_surface_name(surface_idx: int): string;
   /** Returns the primitive type of the requested surface (see {@link add_surface}). */
-  get_surface_primitive_type(surface_idx: int): _GDNativeEnums.Mesh.PrimitiveType;
+  get_surface_primitive_type(surface_idx: int): Mesh.PrimitiveType;
   /**
    * Merges multiple {@link ImporterMesh}es into a single {@link ImporterMesh}. Each input mesh is transformed by the corresponding {@link Transform3D} in the `relative_transforms` array, which must be the same size as `importer_meshes`. Negative scales are supported, and the winding order in the mesh data will be corrected to account for this.
    * If `deduplicate_surfaces` is `true` and multiple meshes have surfaces with the same names and formats, the surfaces will be merged together when the meshes are merged, and will use the material from the first matching surface. This is useful for reducing the number of surfaces in the resulting mesh, and avoids duplicating materials. Surfaces with bone weights will never be deduplicated. If `deduplicate_surfaces` is `false`, the surfaces will always be kept separate, and will be given unique names.
@@ -74,7 +74,7 @@ declare class ImporterMesh extends Resource {
    */
   static merge_importer_meshes(importer_meshes: Array<ImporterMesh>, relative_transforms: Array<Transform3D>, deduplicate_surfaces?: boolean): ImporterMesh | null;
   /** Sets the blend shape mode. */
-  set_blend_shape_mode(mode: _GDNativeEnums.Mesh.BlendShapeMode): void;
+  set_blend_shape_mode(mode: Mesh.BlendShapeMode): void;
   /** Sets the size hint of this mesh for lightmap-unwrapping in UV-space. */
   set_lightmap_size_hint(size: Vector2i | Vector2): void;
   /** Sets a {@link Material} for a given surface. Surface will be rendered using this material. */

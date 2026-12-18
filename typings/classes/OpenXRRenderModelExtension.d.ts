@@ -27,7 +27,7 @@ declare class OpenXRRenderModelExtension extends OpenXRExtensionWrapper {
   /** Returns the current local transform for an animatable node. This is updated every frame. */
   render_model_get_animatable_node_transform(render_model: RID, index: int): Transform3D;
   /** Returns the tracking confidence of the tracking data for the render model. */
-  render_model_get_confidence(render_model: RID): _GDNativeEnums.XRPose.TrackingConfidence;
+  render_model_get_confidence(render_model: RID): XRPose.TrackingConfidence;
   /**
    * Returns the root transform of a render model. This is the tracked position relative to our {@link XROrigin3D} node.
    */

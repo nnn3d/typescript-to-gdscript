@@ -4,9 +4,9 @@
 /** A control used to edit properties of an object. */
 declare class EditorInspector extends ScrollContainer {
   draw_focus_border: boolean;
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   follow_focus: boolean;
-  horizontal_scroll_mode: _GDNativeEnums.ScrollContainer.ScrollMode;
+  horizontal_scroll_mode: ScrollContainer.ScrollMode;
 
   /** Collapses all foldable sections. */
   collapse_all_folding(): void;

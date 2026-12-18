@@ -7,11 +7,11 @@ declare interface AccessibilityServer extends GodotObject {
    * Creates a new, empty accessibility element resource.
    * **Note:** An accessibility element is created and freed automatically for each {@link Node}. In general, this function should not be called manually.
    */
-  create_element(window_id: int, role: _GDNativeEnums.AccessibilityServer.AccessibilityRole): RID;
+  create_element(window_id: int, role: AccessibilityServer.AccessibilityRole): RID;
   /**
    * Creates a new, empty accessibility sub-element resource. Sub-elements can be used to provide accessibility information for objects which are not {@link Node}s, such as list items, table cells, or menu items. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the {@link free_element} method.
    */
-  create_sub_element(parent_rid: RID, role: _GDNativeEnums.AccessibilityServer.AccessibilityRole, insert_pos?: int): RID;
+  create_sub_element(parent_rid: RID, role: AccessibilityServer.AccessibilityRole, insert_pos?: int): RID;
   /**
    * Creates a new, empty accessibility sub-element from the shaped text buffer. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the {@link free_element} method.
    * If `is_last_line` is `true`, no trailing newline is appended to the text content. Set to `true` for the last line in multi-line text fields and for single-line text fields.
@@ -46,7 +46,7 @@ declare interface AccessibilityServer extends GodotObject {
   /**
    * Adds a callback for the accessibility action (action which can be performed by using a special screen reader command or buttons on the Braille display), and marks this action as supported. The action callback receives one {@link Variant} argument, which value depends on action type.
    */
-  update_add_action(id: RID, action: _GDNativeEnums.AccessibilityServer.AccessibilityAction, callable: Callable): void;
+  update_add_action(id: RID, action: AccessibilityServer.AccessibilityAction, callable: Callable): void;
   /**
    * Adds a child accessibility element.
    * **Note:** {@link Node} children and sub-elements are added to the child list automatically.
@@ -94,7 +94,7 @@ declare interface AccessibilityServer extends GodotObject {
   /** Sets element accessibility extra information added to the element name. */
   update_set_extra_info(id: RID, name: string | NodePath): void;
   /** Sets element flag. */
-  update_set_flag(id: RID, flag: _GDNativeEnums.AccessibilityServer.AccessibilityFlags, value: boolean): void;
+  update_set_flag(id: RID, flag: AccessibilityServer.AccessibilityFlags, value: boolean): void;
   /** Sets currently focused element. */
   update_set_focus(id: RID): void;
   /** Sets element foreground color. */
@@ -116,7 +116,7 @@ declare interface AccessibilityServer extends GodotObject {
   /** Sets the orientation of the list elements. */
   update_set_list_orientation(id: RID, vertical: boolean): void;
   /** Sets the priority of the live region updates. */
-  update_set_live(id: RID, live: _GDNativeEnums.AccessibilityServer.AccessibilityLiveMode): void;
+  update_set_live(id: RID, live: AccessibilityServer.AccessibilityLiveMode): void;
   /** Sets the element to be a member of the group. */
   update_set_member_of(id: RID, group_id: RID): void;
   /** Sets element accessibility name. */
@@ -134,11 +134,11 @@ declare interface AccessibilityServer extends GodotObject {
   /** Sets placeholder text. */
   update_set_placeholder(id: RID, placeholder: string | NodePath): void;
   /** Sets popup type for popup buttons. */
-  update_set_popup_type(id: RID, popup: _GDNativeEnums.AccessibilityServer.AccessibilityPopupType): void;
+  update_set_popup_type(id: RID, popup: AccessibilityServer.AccessibilityPopupType): void;
   /** Sets previous element on the line. */
   update_set_previous_on_line(id: RID, other_id: RID): void;
   /** Sets element accessibility role. */
-  update_set_role(id: RID, role: _GDNativeEnums.AccessibilityServer.AccessibilityRole): void;
+  update_set_role(id: RID, role: AccessibilityServer.AccessibilityRole): void;
   /** Sets element accessibility role description text. */
   update_set_role_description(id: RID, description: string | NodePath): void;
   /** Sets scroll bar x position. */
@@ -186,155 +186,155 @@ declare interface AccessibilityServer extends GodotObject {
 
   // enum AccessibilityRole
   /** Unknown or custom role. */
-  readonly ROLE_UNKNOWN: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_UNKNOWN: AccessibilityServer.AccessibilityRole;
   /** Default dialog button element. */
-  readonly ROLE_DEFAULT_BUTTON: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_DEFAULT_BUTTON: AccessibilityServer.AccessibilityRole;
   /** Audio player element. */
-  readonly ROLE_AUDIO: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_AUDIO: AccessibilityServer.AccessibilityRole;
   /** Video player element. */
-  readonly ROLE_VIDEO: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_VIDEO: AccessibilityServer.AccessibilityRole;
   /** Non-editable text label. */
-  readonly ROLE_STATIC_TEXT: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_STATIC_TEXT: AccessibilityServer.AccessibilityRole;
   /**
    * Container element. Elements with this role are used for internal structure and ignored by screen readers.
    */
-  readonly ROLE_CONTAINER: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_CONTAINER: AccessibilityServer.AccessibilityRole;
   /** Panel container element. */
-  readonly ROLE_PANEL: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_PANEL: AccessibilityServer.AccessibilityRole;
   /** Button element. */
-  readonly ROLE_BUTTON: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_BUTTON: AccessibilityServer.AccessibilityRole;
   /** Link element. */
-  readonly ROLE_LINK: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_LINK: AccessibilityServer.AccessibilityRole;
   /** Check box element. */
-  readonly ROLE_CHECK_BOX: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_CHECK_BOX: AccessibilityServer.AccessibilityRole;
   /** Radio button element. */
-  readonly ROLE_RADIO_BUTTON: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_RADIO_BUTTON: AccessibilityServer.AccessibilityRole;
   /** Check button element. */
-  readonly ROLE_CHECK_BUTTON: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_CHECK_BUTTON: AccessibilityServer.AccessibilityRole;
   /** Scroll bar element. */
-  readonly ROLE_SCROLL_BAR: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_SCROLL_BAR: AccessibilityServer.AccessibilityRole;
   /** Scroll container element. */
-  readonly ROLE_SCROLL_VIEW: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_SCROLL_VIEW: AccessibilityServer.AccessibilityRole;
   /** Container splitter handle element. */
-  readonly ROLE_SPLITTER: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_SPLITTER: AccessibilityServer.AccessibilityRole;
   /** Slider element. */
-  readonly ROLE_SLIDER: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_SLIDER: AccessibilityServer.AccessibilityRole;
   /** Spin box element. */
-  readonly ROLE_SPIN_BUTTON: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_SPIN_BUTTON: AccessibilityServer.AccessibilityRole;
   /** Progress indicator element. */
-  readonly ROLE_PROGRESS_INDICATOR: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_PROGRESS_INDICATOR: AccessibilityServer.AccessibilityRole;
   /** Editable text field element. */
-  readonly ROLE_TEXT_FIELD: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_TEXT_FIELD: AccessibilityServer.AccessibilityRole;
   /** Multiline editable text field element. */
-  readonly ROLE_MULTILINE_TEXT_FIELD: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_MULTILINE_TEXT_FIELD: AccessibilityServer.AccessibilityRole;
   /** Color picker element. */
-  readonly ROLE_COLOR_PICKER: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_COLOR_PICKER: AccessibilityServer.AccessibilityRole;
   /** Table element. */
-  readonly ROLE_TABLE: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_TABLE: AccessibilityServer.AccessibilityRole;
   /** Table/tree cell element. */
-  readonly ROLE_CELL: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_CELL: AccessibilityServer.AccessibilityRole;
   /** Table/tree row element. */
-  readonly ROLE_ROW: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_ROW: AccessibilityServer.AccessibilityRole;
   /** Table/tree row group element. */
-  readonly ROLE_ROW_GROUP: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_ROW_GROUP: AccessibilityServer.AccessibilityRole;
   /** Table/tree row header element. */
-  readonly ROLE_ROW_HEADER: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_ROW_HEADER: AccessibilityServer.AccessibilityRole;
   /** Table/tree column header element. */
-  readonly ROLE_COLUMN_HEADER: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_COLUMN_HEADER: AccessibilityServer.AccessibilityRole;
   /** Tree view element. */
-  readonly ROLE_TREE: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_TREE: AccessibilityServer.AccessibilityRole;
   /** Tree view item element. */
-  readonly ROLE_TREE_ITEM: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_TREE_ITEM: AccessibilityServer.AccessibilityRole;
   /** List element. */
-  readonly ROLE_LIST: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_LIST: AccessibilityServer.AccessibilityRole;
   /** List item element. */
-  readonly ROLE_LIST_ITEM: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_LIST_ITEM: AccessibilityServer.AccessibilityRole;
   /** List view element. */
-  readonly ROLE_LIST_BOX: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_LIST_BOX: AccessibilityServer.AccessibilityRole;
   /** List view item element. */
-  readonly ROLE_LIST_BOX_OPTION: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_LIST_BOX_OPTION: AccessibilityServer.AccessibilityRole;
   /** Tab bar element. */
-  readonly ROLE_TAB_BAR: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_TAB_BAR: AccessibilityServer.AccessibilityRole;
   /** Tab bar item element. */
-  readonly ROLE_TAB: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_TAB: AccessibilityServer.AccessibilityRole;
   /** Tab panel element. */
-  readonly ROLE_TAB_PANEL: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_TAB_PANEL: AccessibilityServer.AccessibilityRole;
   /** Menu bar element. */
-  readonly ROLE_MENU_BAR: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_MENU_BAR: AccessibilityServer.AccessibilityRole;
   /** Popup menu element. */
-  readonly ROLE_MENU: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_MENU: AccessibilityServer.AccessibilityRole;
   /** Popup menu item element. */
-  readonly ROLE_MENU_ITEM: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_MENU_ITEM: AccessibilityServer.AccessibilityRole;
   /** Popup menu check button item element. */
-  readonly ROLE_MENU_ITEM_CHECK_BOX: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_MENU_ITEM_CHECK_BOX: AccessibilityServer.AccessibilityRole;
   /** Popup menu radio button item element. */
-  readonly ROLE_MENU_ITEM_RADIO: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_MENU_ITEM_RADIO: AccessibilityServer.AccessibilityRole;
   /** Image element. */
-  readonly ROLE_IMAGE: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_IMAGE: AccessibilityServer.AccessibilityRole;
   /** Window element. */
-  readonly ROLE_WINDOW: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_WINDOW: AccessibilityServer.AccessibilityRole;
   /** Embedded window title bar element. */
-  readonly ROLE_TITLE_BAR: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_TITLE_BAR: AccessibilityServer.AccessibilityRole;
   /** Dialog window element. */
-  readonly ROLE_DIALOG: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_DIALOG: AccessibilityServer.AccessibilityRole;
   /** Tooltip element. */
-  readonly ROLE_TOOLTIP: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_TOOLTIP: AccessibilityServer.AccessibilityRole;
   /** Region/landmark element. Screen readers can navigate between regions using landmark navigation. */
-  readonly ROLE_REGION: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_REGION: AccessibilityServer.AccessibilityRole;
   /**
    * Unifor text run.
    * Note: This role is used for internal text elements, and should not be assigned to nodes.
    */
-  readonly ROLE_TEXT_RUN: _GDNativeEnums.AccessibilityServer.AccessibilityRole;
+  readonly ROLE_TEXT_RUN: AccessibilityServer.AccessibilityRole;
   // enum AccessibilityPopupType
   /** Popup menu. */
-  readonly POPUP_MENU: _GDNativeEnums.AccessibilityServer.AccessibilityPopupType;
+  readonly POPUP_MENU: AccessibilityServer.AccessibilityPopupType;
   /** Popup list. */
-  readonly POPUP_LIST: _GDNativeEnums.AccessibilityServer.AccessibilityPopupType;
+  readonly POPUP_LIST: AccessibilityServer.AccessibilityPopupType;
   /** Popup tree view. */
-  readonly POPUP_TREE: _GDNativeEnums.AccessibilityServer.AccessibilityPopupType;
+  readonly POPUP_TREE: AccessibilityServer.AccessibilityPopupType;
   /** Popup dialog. */
-  readonly POPUP_DIALOG: _GDNativeEnums.AccessibilityServer.AccessibilityPopupType;
+  readonly POPUP_DIALOG: AccessibilityServer.AccessibilityPopupType;
   // enum AccessibilityFlags
   /** Element is hidden for accessibility tools. */
-  readonly FLAG_HIDDEN: _GDNativeEnums.AccessibilityServer.AccessibilityFlags;
+  readonly FLAG_HIDDEN: AccessibilityServer.AccessibilityFlags;
   /** Element supports multiple item selection. */
-  readonly FLAG_MULTISELECTABLE: _GDNativeEnums.AccessibilityServer.AccessibilityFlags;
+  readonly FLAG_MULTISELECTABLE: AccessibilityServer.AccessibilityFlags;
   /** Element require user input. */
-  readonly FLAG_REQUIRED: _GDNativeEnums.AccessibilityServer.AccessibilityFlags;
+  readonly FLAG_REQUIRED: AccessibilityServer.AccessibilityFlags;
   /** Element is a visited link. */
-  readonly FLAG_VISITED: _GDNativeEnums.AccessibilityServer.AccessibilityFlags;
+  readonly FLAG_VISITED: AccessibilityServer.AccessibilityFlags;
   /** Element content is not ready (e.g. loading). */
-  readonly FLAG_BUSY: _GDNativeEnums.AccessibilityServer.AccessibilityFlags;
+  readonly FLAG_BUSY: AccessibilityServer.AccessibilityFlags;
   /** Element is modal window. */
-  readonly FLAG_MODAL: _GDNativeEnums.AccessibilityServer.AccessibilityFlags;
+  readonly FLAG_MODAL: AccessibilityServer.AccessibilityFlags;
   /** Element allows touches to be passed through when a screen reader is in touch exploration mode. */
-  readonly FLAG_TOUCH_PASSTHROUGH: _GDNativeEnums.AccessibilityServer.AccessibilityFlags;
+  readonly FLAG_TOUCH_PASSTHROUGH: AccessibilityServer.AccessibilityFlags;
   /** Element is text field with selectable but read-only text. */
-  readonly FLAG_READONLY: _GDNativeEnums.AccessibilityServer.AccessibilityFlags;
+  readonly FLAG_READONLY: AccessibilityServer.AccessibilityFlags;
   /** Element is disabled. */
-  readonly FLAG_DISABLED: _GDNativeEnums.AccessibilityServer.AccessibilityFlags;
+  readonly FLAG_DISABLED: AccessibilityServer.AccessibilityFlags;
   /** Element clips children. */
-  readonly FLAG_CLIPS_CHILDREN: _GDNativeEnums.AccessibilityServer.AccessibilityFlags;
+  readonly FLAG_CLIPS_CHILDREN: AccessibilityServer.AccessibilityFlags;
   // enum AccessibilityAction
   /** Single click action, callback argument is not set. */
-  readonly ACTION_CLICK: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_CLICK: AccessibilityServer.AccessibilityAction;
   /** Focus action, callback argument is not set. */
-  readonly ACTION_FOCUS: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_FOCUS: AccessibilityServer.AccessibilityAction;
   /** Blur action, callback argument is not set. */
-  readonly ACTION_BLUR: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_BLUR: AccessibilityServer.AccessibilityAction;
   /** Collapse action, callback argument is not set. */
-  readonly ACTION_COLLAPSE: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_COLLAPSE: AccessibilityServer.AccessibilityAction;
   /** Expand action, callback argument is not set. */
-  readonly ACTION_EXPAND: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_EXPAND: AccessibilityServer.AccessibilityAction;
   /** Decrement action, callback argument is not set. */
-  readonly ACTION_DECREMENT: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_DECREMENT: AccessibilityServer.AccessibilityAction;
   /** Increment action, callback argument is not set. */
-  readonly ACTION_INCREMENT: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_INCREMENT: AccessibilityServer.AccessibilityAction;
   /** Hide tooltip action, callback argument is not set. */
-  readonly ACTION_HIDE_TOOLTIP: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_HIDE_TOOLTIP: AccessibilityServer.AccessibilityAction;
   /** Show tooltip action, callback argument is not set. */
-  readonly ACTION_SHOW_TOOLTIP: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SHOW_TOOLTIP: AccessibilityServer.AccessibilityAction;
   /**
    * Set text selection action, callback argument is set to {@link Dictionary} with the following keys:
    * - `"start_element"` accessibility element of the selection start.
@@ -342,64 +342,64 @@ declare interface AccessibilityServer extends GodotObject {
    * - `"end_element"` accessibility element of the selection end.
    * - `"end_char"` character offset relative to the accessibility element of the selection end.
    */
-  readonly ACTION_SET_TEXT_SELECTION: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SET_TEXT_SELECTION: AccessibilityServer.AccessibilityAction;
   /** Replace text action, callback argument is set to {@link String} with the replacement text. */
-  readonly ACTION_REPLACE_SELECTED_TEXT: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_REPLACE_SELECTED_TEXT: AccessibilityServer.AccessibilityAction;
   /** Scroll backward action, callback argument is not set. */
-  readonly ACTION_SCROLL_BACKWARD: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SCROLL_BACKWARD: AccessibilityServer.AccessibilityAction;
   /** Scroll down action, callback argument is set to {@link AccessibilityScrollUnit}. */
-  readonly ACTION_SCROLL_DOWN: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SCROLL_DOWN: AccessibilityServer.AccessibilityAction;
   /** Scroll forward action, callback argument is not set. */
-  readonly ACTION_SCROLL_FORWARD: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SCROLL_FORWARD: AccessibilityServer.AccessibilityAction;
   /** Scroll left action, callback argument is set to {@link AccessibilityScrollUnit}. */
-  readonly ACTION_SCROLL_LEFT: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SCROLL_LEFT: AccessibilityServer.AccessibilityAction;
   /** Scroll right action, callback argument is set to {@link AccessibilityScrollUnit}. */
-  readonly ACTION_SCROLL_RIGHT: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SCROLL_RIGHT: AccessibilityServer.AccessibilityAction;
   /** Scroll up action, callback argument is set to {@link AccessibilityScrollUnit}. */
-  readonly ACTION_SCROLL_UP: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SCROLL_UP: AccessibilityServer.AccessibilityAction;
   /** Scroll into view action, callback argument is set to {@link AccessibilityScrollHint}. */
-  readonly ACTION_SCROLL_INTO_VIEW: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SCROLL_INTO_VIEW: AccessibilityServer.AccessibilityAction;
   /**
    * Scroll to point action, callback argument is set to {@link Vector2} with the relative point coordinates.
    */
-  readonly ACTION_SCROLL_TO_POINT: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SCROLL_TO_POINT: AccessibilityServer.AccessibilityAction;
   /** Set scroll offset action, callback argument is set to {@link Vector2} with the scroll offset. */
-  readonly ACTION_SET_SCROLL_OFFSET: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SET_SCROLL_OFFSET: AccessibilityServer.AccessibilityAction;
   /** Set value action, callback argument is set to {@link String} or number with the new value. */
-  readonly ACTION_SET_VALUE: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SET_VALUE: AccessibilityServer.AccessibilityAction;
   /** Show context menu action, callback argument is not set. */
-  readonly ACTION_SHOW_CONTEXT_MENU: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_SHOW_CONTEXT_MENU: AccessibilityServer.AccessibilityAction;
   /** Custom action, callback argument is set to the integer action ID. */
-  readonly ACTION_CUSTOM: _GDNativeEnums.AccessibilityServer.AccessibilityAction;
+  readonly ACTION_CUSTOM: AccessibilityServer.AccessibilityAction;
   // enum AccessibilityLiveMode
   /** Indicates that updates to the live region should not be presented. */
-  readonly LIVE_OFF: _GDNativeEnums.AccessibilityServer.AccessibilityLiveMode;
+  readonly LIVE_OFF: AccessibilityServer.AccessibilityLiveMode;
   /**
    * Indicates that updates to the live region should be presented at the next opportunity (for example at the end of speaking the current sentence).
    */
-  readonly LIVE_POLITE: _GDNativeEnums.AccessibilityServer.AccessibilityLiveMode;
+  readonly LIVE_POLITE: AccessibilityServer.AccessibilityLiveMode;
   /**
    * Indicates that updates to the live region have the highest priority and should be presented immediately.
    */
-  readonly LIVE_ASSERTIVE: _GDNativeEnums.AccessibilityServer.AccessibilityLiveMode;
+  readonly LIVE_ASSERTIVE: AccessibilityServer.AccessibilityLiveMode;
   // enum AccessibilityScrollUnit
   /** The amount by which to scroll. A single item of a list, line of text. */
-  readonly SCROLL_UNIT_ITEM: _GDNativeEnums.AccessibilityServer.AccessibilityScrollUnit;
+  readonly SCROLL_UNIT_ITEM: AccessibilityServer.AccessibilityScrollUnit;
   /** The amount by which to scroll. A single page. */
-  readonly SCROLL_UNIT_PAGE: _GDNativeEnums.AccessibilityServer.AccessibilityScrollUnit;
+  readonly SCROLL_UNIT_PAGE: AccessibilityServer.AccessibilityScrollUnit;
   // enum AccessibilityScrollHint
   /** A preferred position for the node scrolled into view. Top-left edge of the scroll container. */
-  readonly SCROLL_HINT_TOP_LEFT: _GDNativeEnums.AccessibilityServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_TOP_LEFT: AccessibilityServer.AccessibilityScrollHint;
   /** A preferred position for the node scrolled into view. Bottom-right edge of the scroll container. */
-  readonly SCROLL_HINT_BOTTOM_RIGHT: _GDNativeEnums.AccessibilityServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_BOTTOM_RIGHT: AccessibilityServer.AccessibilityScrollHint;
   /** A preferred position for the node scrolled into view. Top edge of the scroll container. */
-  readonly SCROLL_HINT_TOP_EDGE: _GDNativeEnums.AccessibilityServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_TOP_EDGE: AccessibilityServer.AccessibilityScrollHint;
   /** A preferred position for the node scrolled into view. Bottom edge of the scroll container. */
-  readonly SCROLL_HINT_BOTTOM_EDGE: _GDNativeEnums.AccessibilityServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_BOTTOM_EDGE: AccessibilityServer.AccessibilityScrollHint;
   /** A preferred position for the node scrolled into view. Left edge of the scroll container. */
-  readonly SCROLL_HINT_LEFT_EDGE: _GDNativeEnums.AccessibilityServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_LEFT_EDGE: AccessibilityServer.AccessibilityScrollHint;
   /** A preferred position for the node scrolled into view. Right edge of the scroll container. */
-  readonly SCROLL_HINT_RIGHT_EDGE: _GDNativeEnums.AccessibilityServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_RIGHT_EDGE: AccessibilityServer.AccessibilityScrollHint;
 }
 declare const AccessibilityServer: AccessibilityServer & {
   readonly AccessibilityRole: typeof _GDNativeEnums.AccessibilityServer.AccessibilityRole;

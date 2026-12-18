@@ -16,18 +16,18 @@ declare class OmniLight3D extends Light3D {
    * **Note:** {@link omni_range} is not affected by {@link Node3D.scale} (the light's scale or its parent's scale).
    */
   omni_range: float;
-  omni_shadow_mode: _GDNativeEnums.OmniLight3D.ShadowMode;
+  omni_shadow_mode: OmniLight3D.ShadowMode;
   shadow_normal_bias: float;
-  set_shadow_mode(value: _GDNativeEnums.OmniLight3D.ShadowMode): void;
-  get_shadow_mode(): _GDNativeEnums.OmniLight3D.ShadowMode;
+  set_shadow_mode(value: OmniLight3D.ShadowMode): void;
+  get_shadow_mode(): OmniLight3D.ShadowMode;
 
   // enum ShadowMode
   /**
    * Shadows are rendered to a dual-paraboloid texture. Faster than {@link SHADOW_CUBE}, but lower-quality.
    */
-  static readonly SHADOW_DUAL_PARABOLOID: _GDNativeEnums.OmniLight3D.ShadowMode;
+  static readonly SHADOW_DUAL_PARABOLOID: OmniLight3D.ShadowMode;
   /** Shadows are rendered to a cubemap. Slower than {@link SHADOW_DUAL_PARABOLOID}, but higher-quality. */
-  static readonly SHADOW_CUBE: _GDNativeEnums.OmniLight3D.ShadowMode;
+  static readonly SHADOW_CUBE: OmniLight3D.ShadowMode;
   static readonly ShadowMode: typeof _GDNativeEnums.OmniLight3D.ShadowMode;
   static readonly [__native_enum_qualifiers]: Record<"ShadowMode" | "Param" | "BakeMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

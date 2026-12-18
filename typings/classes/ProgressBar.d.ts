@@ -26,15 +26,15 @@ declare class ProgressBar extends Range {
   /**
    * The progress bar fills from begin to end horizontally, according to the language direction. If {@link Control.is_layout_rtl} returns `false`, it fills from left to right, and if it returns `true`, it fills from right to left.
    */
-  static readonly FILL_BEGIN_TO_END: _GDNativeEnums.ProgressBar.FillMode;
+  static readonly FILL_BEGIN_TO_END: ProgressBar.FillMode;
   /**
    * The progress bar fills from end to begin horizontally, according to the language direction. If {@link Control.is_layout_rtl} returns `false`, it fills from right to left, and if it returns `true`, it fills from left to right.
    */
-  static readonly FILL_END_TO_BEGIN: _GDNativeEnums.ProgressBar.FillMode;
+  static readonly FILL_END_TO_BEGIN: ProgressBar.FillMode;
   /** The progress fills from top to bottom. */
-  static readonly FILL_TOP_TO_BOTTOM: _GDNativeEnums.ProgressBar.FillMode;
+  static readonly FILL_TOP_TO_BOTTOM: ProgressBar.FillMode;
   /** The progress fills from bottom to top. */
-  static readonly FILL_BOTTOM_TO_TOP: _GDNativeEnums.ProgressBar.FillMode;
+  static readonly FILL_BOTTOM_TO_TOP: ProgressBar.FillMode;
   static readonly FillMode: typeof _GDNativeEnums.ProgressBar.FillMode;
   static readonly [__native_enum_qualifiers]: Record<"FillMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

@@ -48,7 +48,7 @@ declare class ScriptLanguageExtension extends ScriptLanguage {
   _make_template(template: string | NodePath, class_name: string | NodePath, base_class_name: string | NodePath): Script;
   _open_in_external_editor(script: Script, line: int, column: int): Error;
   _overrides_external_editor(): boolean;
-  _preferred_file_name_casing(): _GDNativeEnums.ScriptLanguage.ScriptNameCasing;
+  _preferred_file_name_casing(): ScriptLanguage.ScriptNameCasing;
   _profiling_get_accumulated_data(info_array: unknown, info_max: int): int;
   _profiling_get_frame_data(info_array: unknown, info_max: int): int;
   _profiling_set_save_native_calls(enable: boolean): void;
@@ -74,48 +74,48 @@ declare class ScriptLanguageExtension extends ScriptLanguage {
   _validate_path(path: string | NodePath): string;
 
   // enum LookupResultType
-  static readonly LOOKUP_RESULT_SCRIPT_LOCATION: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_CLASS: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_CLASS_CONSTANT: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_CLASS_PROPERTY: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_CLASS_METHOD: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_CLASS_SIGNAL: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_CLASS_ENUM: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_CLASS_TBD_GLOBALSCOPE: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_CLASS_ANNOTATION: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_LOCAL_CONSTANT: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_LOCAL_VARIABLE: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
-  static readonly LOOKUP_RESULT_MAX: _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_SCRIPT_LOCATION: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_CLASS: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_CLASS_CONSTANT: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_CLASS_PROPERTY: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_CLASS_METHOD: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_CLASS_SIGNAL: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_CLASS_ENUM: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_CLASS_TBD_GLOBALSCOPE: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_CLASS_ANNOTATION: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_LOCAL_CONSTANT: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_LOCAL_VARIABLE: ScriptLanguageExtension.LookupResultType;
+  static readonly LOOKUP_RESULT_MAX: ScriptLanguageExtension.LookupResultType;
   // enum CodeCompletionLocation
   /**
    * The option is local to the location of the code completion query - e.g. a local variable. Subsequent value of location represent options from the outer class, the exact value represent how far they are (in terms of inner classes).
    */
-  static readonly LOCATION_LOCAL: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionLocation;
+  static readonly LOCATION_LOCAL: ScriptLanguageExtension.CodeCompletionLocation;
   /**
    * The option is from the containing class or a parent class, relative to the location of the code completion query. Perform a bitwise OR with the class depth (e.g. `0` for the local class, `1` for the parent, `2` for the grandparent, etc.) to store the depth of an option in the class or a parent class.
    */
-  static readonly LOCATION_PARENT_MASK: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionLocation;
+  static readonly LOCATION_PARENT_MASK: ScriptLanguageExtension.CodeCompletionLocation;
   /**
    * The option is from user code which is not local and not in a derived class (e.g. Autoload Singletons).
    */
-  static readonly LOCATION_OTHER_USER_CODE: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionLocation;
+  static readonly LOCATION_OTHER_USER_CODE: ScriptLanguageExtension.CodeCompletionLocation;
   /**
    * The option is from other engine code, not covered by the other enum constants - e.g. built-in classes.
    */
-  static readonly LOCATION_OTHER: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionLocation;
+  static readonly LOCATION_OTHER: ScriptLanguageExtension.CodeCompletionLocation;
   // enum CodeCompletionKind
-  static readonly CODE_COMPLETION_KIND_CLASS: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_FUNCTION: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_SIGNAL: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_VARIABLE: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_MEMBER: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_ENUM: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_CONSTANT: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_NODE_PATH: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_FILE_PATH: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_PLAIN_TEXT: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_KEYWORD: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
-  static readonly CODE_COMPLETION_KIND_MAX: _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_CLASS: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_FUNCTION: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_SIGNAL: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_VARIABLE: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_MEMBER: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_ENUM: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_CONSTANT: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_NODE_PATH: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_FILE_PATH: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_PLAIN_TEXT: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_KEYWORD: ScriptLanguageExtension.CodeCompletionKind;
+  static readonly CODE_COMPLETION_KIND_MAX: ScriptLanguageExtension.CodeCompletionKind;
   static readonly LookupResultType: typeof _GDNativeEnums.ScriptLanguageExtension.LookupResultType;
   static readonly CodeCompletionLocation: typeof _GDNativeEnums.ScriptLanguageExtension.CodeCompletionLocation;
   static readonly CodeCompletionKind: typeof _GDNativeEnums.ScriptLanguageExtension.CodeCompletionKind;

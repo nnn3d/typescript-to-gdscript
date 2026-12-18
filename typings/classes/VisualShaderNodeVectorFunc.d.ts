@@ -4,83 +4,83 @@
 /** A vector function to be used within the visual shader graph. */
 declare class VisualShaderNodeVectorFunc extends VisualShaderNodeVectorBase {
   /** The function to be performed. */
-  function: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
-  set_function(value: _GDNativeEnums.VisualShaderNodeVectorFunc.Function): void;
-  get_function(): _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  function: VisualShaderNodeVectorFunc.Function;
+  set_function(value: VisualShaderNodeVectorFunc.Function): void;
+  get_function(): VisualShaderNodeVectorFunc.Function;
 
   // enum Function
   /** Normalizes the vector so that it has a length of `1` but points in the same direction. */
-  static readonly FUNC_NORMALIZE: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_NORMALIZE: VisualShaderNodeVectorFunc.Function;
   /** Clamps the value between `0.0` and `1.0`. */
-  static readonly FUNC_SATURATE: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_SATURATE: VisualShaderNodeVectorFunc.Function;
   /** Returns the opposite value of the parameter. */
-  static readonly FUNC_NEGATE: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_NEGATE: VisualShaderNodeVectorFunc.Function;
   /** Returns `1/vector`. */
-  static readonly FUNC_RECIPROCAL: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_RECIPROCAL: VisualShaderNodeVectorFunc.Function;
   /** Returns the absolute value of the parameter. */
-  static readonly FUNC_ABS: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_ABS: VisualShaderNodeVectorFunc.Function;
   /** Returns the arc-cosine of the parameter. */
-  static readonly FUNC_ACOS: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_ACOS: VisualShaderNodeVectorFunc.Function;
   /** Returns the inverse hyperbolic cosine of the parameter. */
-  static readonly FUNC_ACOSH: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_ACOSH: VisualShaderNodeVectorFunc.Function;
   /** Returns the arc-sine of the parameter. */
-  static readonly FUNC_ASIN: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_ASIN: VisualShaderNodeVectorFunc.Function;
   /** Returns the inverse hyperbolic sine of the parameter. */
-  static readonly FUNC_ASINH: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_ASINH: VisualShaderNodeVectorFunc.Function;
   /** Returns the arc-tangent of the parameter. */
-  static readonly FUNC_ATAN: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_ATAN: VisualShaderNodeVectorFunc.Function;
   /** Returns the inverse hyperbolic tangent of the parameter. */
-  static readonly FUNC_ATANH: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_ATANH: VisualShaderNodeVectorFunc.Function;
   /** Finds the nearest integer that is greater than or equal to the parameter. */
-  static readonly FUNC_CEIL: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_CEIL: VisualShaderNodeVectorFunc.Function;
   /** Returns the cosine of the parameter. */
-  static readonly FUNC_COS: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_COS: VisualShaderNodeVectorFunc.Function;
   /** Returns the hyperbolic cosine of the parameter. */
-  static readonly FUNC_COSH: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_COSH: VisualShaderNodeVectorFunc.Function;
   /** Converts a quantity in radians to degrees. */
-  static readonly FUNC_DEGREES: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_DEGREES: VisualShaderNodeVectorFunc.Function;
   /** Base-e Exponential. */
-  static readonly FUNC_EXP: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_EXP: VisualShaderNodeVectorFunc.Function;
   /** Base-2 Exponential. */
-  static readonly FUNC_EXP2: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_EXP2: VisualShaderNodeVectorFunc.Function;
   /** Finds the nearest integer less than or equal to the parameter. */
-  static readonly FUNC_FLOOR: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_FLOOR: VisualShaderNodeVectorFunc.Function;
   /** Computes the fractional part of the argument. */
-  static readonly FUNC_FRACT: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_FRACT: VisualShaderNodeVectorFunc.Function;
   /** Returns the inverse of the square root of the parameter. */
-  static readonly FUNC_INVERSE_SQRT: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_INVERSE_SQRT: VisualShaderNodeVectorFunc.Function;
   /** Natural logarithm. */
-  static readonly FUNC_LOG: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_LOG: VisualShaderNodeVectorFunc.Function;
   /** Base-2 logarithm. */
-  static readonly FUNC_LOG2: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_LOG2: VisualShaderNodeVectorFunc.Function;
   /** Converts a quantity in degrees to radians. */
-  static readonly FUNC_RADIANS: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_RADIANS: VisualShaderNodeVectorFunc.Function;
   /** Finds the nearest integer to the parameter. */
-  static readonly FUNC_ROUND: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_ROUND: VisualShaderNodeVectorFunc.Function;
   /** Finds the nearest even integer to the parameter. */
-  static readonly FUNC_ROUNDEVEN: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_ROUNDEVEN: VisualShaderNodeVectorFunc.Function;
   /**
    * Extracts the sign of the parameter, i.e. returns `-1` if the parameter is negative, `1` if it's positive and `0` otherwise.
    */
-  static readonly FUNC_SIGN: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_SIGN: VisualShaderNodeVectorFunc.Function;
   /** Returns the sine of the parameter. */
-  static readonly FUNC_SIN: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_SIN: VisualShaderNodeVectorFunc.Function;
   /** Returns the hyperbolic sine of the parameter. */
-  static readonly FUNC_SINH: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_SINH: VisualShaderNodeVectorFunc.Function;
   /** Returns the square root of the parameter. */
-  static readonly FUNC_SQRT: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_SQRT: VisualShaderNodeVectorFunc.Function;
   /** Returns the tangent of the parameter. */
-  static readonly FUNC_TAN: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_TAN: VisualShaderNodeVectorFunc.Function;
   /** Returns the hyperbolic tangent of the parameter. */
-  static readonly FUNC_TANH: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_TANH: VisualShaderNodeVectorFunc.Function;
   /**
    * Returns a value equal to the nearest integer to the parameter whose absolute value is not larger than the absolute value of the parameter.
    */
-  static readonly FUNC_TRUNC: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_TRUNC: VisualShaderNodeVectorFunc.Function;
   /** Returns `1.0 - vector`. */
-  static readonly FUNC_ONEMINUS: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_ONEMINUS: VisualShaderNodeVectorFunc.Function;
   /** Represents the size of the {@link Function} enum. */
-  static readonly FUNC_MAX: _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
+  static readonly FUNC_MAX: VisualShaderNodeVectorFunc.Function;
   static readonly Function: typeof _GDNativeEnums.VisualShaderNodeVectorFunc.Function;
   static readonly [__native_enum_qualifiers]: Record<"Function" | "OpType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

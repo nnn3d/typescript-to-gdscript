@@ -4,7 +4,7 @@
 /** Abstract base class for GUI buttons. */
 declare class BaseButton extends Control {
   /** Determines when the button is considered clicked. */
-  action_mode: _GDNativeEnums.BaseButton.ActionMode;
+  action_mode: BaseButton.ActionMode;
   /**
    * The {@link ButtonGroup} associated with the button. Not to be confused with node groups.
    * **Note:** The button will be configured as a radio button if a {@link ButtonGroup} is assigned to it.
@@ -25,7 +25,7 @@ declare class BaseButton extends Control {
    * **Note:** If the button is disabled while held down, {@link button_up} will be emitted.
    */
   disabled: boolean;
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   /**
    * If `true`, the button stays pressed when moving the cursor outside the button while pressing it.
    * **Note:** This property only affects the button's visual appearance. Signals will be emitted at the same moment regardless of this property's value.
@@ -46,8 +46,8 @@ declare class BaseButton extends Control {
    * If `true`, the button is in toggle mode. Makes the button flip state between pressed and unpressed each time its area is clicked.
    */
   toggle_mode: boolean;
-  set_action_mode(value: _GDNativeEnums.BaseButton.ActionMode): void;
-  get_action_mode(): _GDNativeEnums.BaseButton.ActionMode;
+  set_action_mode(value: BaseButton.ActionMode): void;
+  get_action_mode(): BaseButton.ActionMode;
   set_button_group(value: ButtonGroup | null): void;
   get_button_group(): ButtonGroup | null;
   set_button_mask(value: int): void;
@@ -76,7 +76,7 @@ declare class BaseButton extends Control {
   /**
    * Returns the visual state used to draw the button. This is useful mainly when implementing your own draw code by either overriding _draw() or connecting to "draw" signal. The visual state of the button is defined by the {@link DrawMode} enum.
    */
-  get_draw_mode(): _GDNativeEnums.BaseButton.DrawMode;
+  get_draw_mode(): BaseButton.DrawMode;
   /** Returns `true` if the mouse has entered the button and has not left it yet. */
   is_hovered(): boolean;
   /**
@@ -106,20 +106,20 @@ declare class BaseButton extends Control {
 
   // enum DrawMode
   /** The normal state (i.e. not pressed, not hovered, not toggled and enabled) of buttons. */
-  static readonly DRAW_NORMAL: _GDNativeEnums.BaseButton.DrawMode;
+  static readonly DRAW_NORMAL: BaseButton.DrawMode;
   /** The state of buttons are pressed. */
-  static readonly DRAW_PRESSED: _GDNativeEnums.BaseButton.DrawMode;
+  static readonly DRAW_PRESSED: BaseButton.DrawMode;
   /** The state of buttons are hovered. */
-  static readonly DRAW_HOVER: _GDNativeEnums.BaseButton.DrawMode;
+  static readonly DRAW_HOVER: BaseButton.DrawMode;
   /** The state of buttons are disabled. */
-  static readonly DRAW_DISABLED: _GDNativeEnums.BaseButton.DrawMode;
+  static readonly DRAW_DISABLED: BaseButton.DrawMode;
   /** The state of buttons are both hovered and pressed. */
-  static readonly DRAW_HOVER_PRESSED: _GDNativeEnums.BaseButton.DrawMode;
+  static readonly DRAW_HOVER_PRESSED: BaseButton.DrawMode;
   // enum ActionMode
   /** Require just a press to consider the button clicked. */
-  static readonly ACTION_MODE_BUTTON_PRESS: _GDNativeEnums.BaseButton.ActionMode;
+  static readonly ACTION_MODE_BUTTON_PRESS: BaseButton.ActionMode;
   /** Require a press and a subsequent release before considering the button clicked. */
-  static readonly ACTION_MODE_BUTTON_RELEASE: _GDNativeEnums.BaseButton.ActionMode;
+  static readonly ACTION_MODE_BUTTON_RELEASE: BaseButton.ActionMode;
   static readonly DrawMode: typeof _GDNativeEnums.BaseButton.DrawMode;
   static readonly ActionMode: typeof _GDNativeEnums.BaseButton.ActionMode;
   static readonly [__native_enum_qualifiers]: Record<"DrawMode" | "ActionMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

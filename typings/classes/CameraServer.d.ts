@@ -32,13 +32,13 @@ declare interface CameraServer extends GodotObject {
 
   // enum FeedImage
   /** The RGBA camera image. */
-  readonly FEED_RGBA_IMAGE: _GDNativeEnums.CameraServer.FeedImage;
+  readonly FEED_RGBA_IMAGE: CameraServer.FeedImage;
   /** The YCbCr (https://en.wikipedia.org/wiki/YCbCr) camera image. */
-  readonly FEED_YCBCR_IMAGE: _GDNativeEnums.CameraServer.FeedImage;
+  readonly FEED_YCBCR_IMAGE: CameraServer.FeedImage;
   /** The Y component camera image. */
-  readonly FEED_Y_IMAGE: _GDNativeEnums.CameraServer.FeedImage;
+  readonly FEED_Y_IMAGE: CameraServer.FeedImage;
   /** The CbCr component camera image. */
-  readonly FEED_CBCR_IMAGE: _GDNativeEnums.CameraServer.FeedImage;
+  readonly FEED_CBCR_IMAGE: CameraServer.FeedImage;
 }
 declare const CameraServer: CameraServer & {
   readonly FeedImage: typeof _GDNativeEnums.CameraServer.FeedImage;

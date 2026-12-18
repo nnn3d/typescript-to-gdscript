@@ -3,8 +3,8 @@
 
 /** A camera node which automatically positions itself based on XR tracking data. */
 declare class XRCamera3D extends Camera3D {
-  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
-  process_mode: _GDNativeEnums.Node.ProcessMode;
+  physics_interpolation_mode: Node.PhysicsInterpolationMode;
+  process_mode: Node.ProcessMode;
   /**
    * The name of the camera tracker we're bound to. Which trackers are available is not known during design time.
    * The default tracker refers to the HMD position of the main player. Consult the documentation of the {@link XRInterface} for any additional trackers. There may be additional tracked headsets for multiplayer systems or a tracker may be available for a physical camera in a mixed reality scenario.

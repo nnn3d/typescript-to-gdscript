@@ -4,23 +4,23 @@
 /** A material that processes blit calls to a DrawableTexture. */
 declare class BlitMaterial extends Material {
   /** The manner in which the newly blitted texture is blended with the original DrawableTexture. */
-  blend_mode: _GDNativeEnums.BlitMaterial.BlendMode;
-  set_blend_mode(value: _GDNativeEnums.BlitMaterial.BlendMode): void;
-  get_blend_mode(): _GDNativeEnums.BlitMaterial.BlendMode;
+  blend_mode: BlitMaterial.BlendMode;
+  set_blend_mode(value: BlitMaterial.BlendMode): void;
+  get_blend_mode(): BlitMaterial.BlendMode;
 
   // enum BlendMode
   /** Mix blending mode. Colors are assumed to be independent of the alpha (opacity) value. */
-  static readonly BLEND_MODE_MIX: _GDNativeEnums.BlitMaterial.BlendMode;
+  static readonly BLEND_MODE_MIX: BlitMaterial.BlendMode;
   /** Additive blending mode. */
-  static readonly BLEND_MODE_ADD: _GDNativeEnums.BlitMaterial.BlendMode;
+  static readonly BLEND_MODE_ADD: BlitMaterial.BlendMode;
   /** Subtractive blending mode. */
-  static readonly BLEND_MODE_SUB: _GDNativeEnums.BlitMaterial.BlendMode;
+  static readonly BLEND_MODE_SUB: BlitMaterial.BlendMode;
   /** Multiplicative blending mode. */
-  static readonly BLEND_MODE_MUL: _GDNativeEnums.BlitMaterial.BlendMode;
+  static readonly BLEND_MODE_MUL: BlitMaterial.BlendMode;
   /** No blending mode, direct color copy. */
-  static readonly BLEND_MODE_DISABLED: _GDNativeEnums.BlitMaterial.BlendMode;
+  static readonly BLEND_MODE_DISABLED: BlitMaterial.BlendMode;
   /** Mix blending mode. Colors are assumed to be premultiplied by the alpha (opacity) value. */
-  static readonly BLEND_MODE_PREMULTIPLIED_ALPHA: _GDNativeEnums.BlitMaterial.BlendMode;
+  static readonly BLEND_MODE_PREMULTIPLIED_ALPHA: BlitMaterial.BlendMode;
   static readonly BlendMode: typeof _GDNativeEnums.BlitMaterial.BlendMode;
   static readonly [__native_enum_qualifiers]: Record<"BlendMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

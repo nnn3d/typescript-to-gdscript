@@ -44,60 +44,60 @@ declare class SkeletonModifier3D extends Node3D {
 
   // enum BoneAxis
   /** Enumerated value for the +X axis. */
-  static readonly BONE_AXIS_PLUS_X: _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  static readonly BONE_AXIS_PLUS_X: SkeletonModifier3D.BoneAxis;
   /** Enumerated value for the -X axis. */
-  static readonly BONE_AXIS_MINUS_X: _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  static readonly BONE_AXIS_MINUS_X: SkeletonModifier3D.BoneAxis;
   /** Enumerated value for the +Y axis. */
-  static readonly BONE_AXIS_PLUS_Y: _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  static readonly BONE_AXIS_PLUS_Y: SkeletonModifier3D.BoneAxis;
   /** Enumerated value for the -Y axis. */
-  static readonly BONE_AXIS_MINUS_Y: _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  static readonly BONE_AXIS_MINUS_Y: SkeletonModifier3D.BoneAxis;
   /** Enumerated value for the +Z axis. */
-  static readonly BONE_AXIS_PLUS_Z: _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  static readonly BONE_AXIS_PLUS_Z: SkeletonModifier3D.BoneAxis;
   /** Enumerated value for the -Z axis. */
-  static readonly BONE_AXIS_MINUS_Z: _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  static readonly BONE_AXIS_MINUS_Z: SkeletonModifier3D.BoneAxis;
   // enum BoneDirection
   /** Enumerated value for the +X axis. */
-  static readonly BONE_DIRECTION_PLUS_X: _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  static readonly BONE_DIRECTION_PLUS_X: SkeletonModifier3D.BoneDirection;
   /** Enumerated value for the -X axis. */
-  static readonly BONE_DIRECTION_MINUS_X: _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  static readonly BONE_DIRECTION_MINUS_X: SkeletonModifier3D.BoneDirection;
   /** Enumerated value for the +Y axis. */
-  static readonly BONE_DIRECTION_PLUS_Y: _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  static readonly BONE_DIRECTION_PLUS_Y: SkeletonModifier3D.BoneDirection;
   /** Enumerated value for the -Y axis. */
-  static readonly BONE_DIRECTION_MINUS_Y: _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  static readonly BONE_DIRECTION_MINUS_Y: SkeletonModifier3D.BoneDirection;
   /** Enumerated value for the +Z axis. */
-  static readonly BONE_DIRECTION_PLUS_Z: _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  static readonly BONE_DIRECTION_PLUS_Z: SkeletonModifier3D.BoneDirection;
   /** Enumerated value for the -Z axis. */
-  static readonly BONE_DIRECTION_MINUS_Z: _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  static readonly BONE_DIRECTION_MINUS_Z: SkeletonModifier3D.BoneDirection;
   /** Enumerated value for the axis from a parent bone to the child bone. */
-  static readonly BONE_DIRECTION_FROM_PARENT: _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  static readonly BONE_DIRECTION_FROM_PARENT: SkeletonModifier3D.BoneDirection;
   // enum SecondaryDirection
   /** Enumerated value for the case when the axis is undefined. */
-  static readonly SECONDARY_DIRECTION_NONE: _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  static readonly SECONDARY_DIRECTION_NONE: SkeletonModifier3D.SecondaryDirection;
   /** Enumerated value for the +X axis. */
-  static readonly SECONDARY_DIRECTION_PLUS_X: _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  static readonly SECONDARY_DIRECTION_PLUS_X: SkeletonModifier3D.SecondaryDirection;
   /** Enumerated value for the -X axis. */
-  static readonly SECONDARY_DIRECTION_MINUS_X: _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  static readonly SECONDARY_DIRECTION_MINUS_X: SkeletonModifier3D.SecondaryDirection;
   /** Enumerated value for the +Y axis. */
-  static readonly SECONDARY_DIRECTION_PLUS_Y: _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  static readonly SECONDARY_DIRECTION_PLUS_Y: SkeletonModifier3D.SecondaryDirection;
   /** Enumerated value for the -Y axis. */
-  static readonly SECONDARY_DIRECTION_MINUS_Y: _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  static readonly SECONDARY_DIRECTION_MINUS_Y: SkeletonModifier3D.SecondaryDirection;
   /** Enumerated value for the +Z axis. */
-  static readonly SECONDARY_DIRECTION_PLUS_Z: _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  static readonly SECONDARY_DIRECTION_PLUS_Z: SkeletonModifier3D.SecondaryDirection;
   /** Enumerated value for the -Z axis. */
-  static readonly SECONDARY_DIRECTION_MINUS_Z: _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  static readonly SECONDARY_DIRECTION_MINUS_Z: SkeletonModifier3D.SecondaryDirection;
   /** Enumerated value for an optional axis. */
-  static readonly SECONDARY_DIRECTION_CUSTOM: _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  static readonly SECONDARY_DIRECTION_CUSTOM: SkeletonModifier3D.SecondaryDirection;
   // enum RotationAxis
   /** Enumerated value for the rotation of the X axis. */
-  static readonly ROTATION_AXIS_X: _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  static readonly ROTATION_AXIS_X: SkeletonModifier3D.RotationAxis;
   /** Enumerated value for the rotation of the Y axis. */
-  static readonly ROTATION_AXIS_Y: _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  static readonly ROTATION_AXIS_Y: SkeletonModifier3D.RotationAxis;
   /** Enumerated value for the rotation of the Z axis. */
-  static readonly ROTATION_AXIS_Z: _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  static readonly ROTATION_AXIS_Z: SkeletonModifier3D.RotationAxis;
   /** Enumerated value for the unconstrained rotation. */
-  static readonly ROTATION_AXIS_ALL: _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  static readonly ROTATION_AXIS_ALL: SkeletonModifier3D.RotationAxis;
   /** Enumerated value for an optional rotation axis. */
-  static readonly ROTATION_AXIS_CUSTOM: _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  static readonly ROTATION_AXIS_CUSTOM: SkeletonModifier3D.RotationAxis;
   static readonly BoneAxis: typeof _GDNativeEnums.SkeletonModifier3D.BoneAxis;
   static readonly BoneDirection: typeof _GDNativeEnums.SkeletonModifier3D.BoneDirection;
   static readonly SecondaryDirection: typeof _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;

@@ -4,19 +4,19 @@
 /** Object for storing the queries plane semantic label result data. */
 declare class OpenXRSpatialComponentPlaneSemanticLabelList extends OpenXRSpatialComponentData {
   /** Returns the plane semantic label for the parent entity at this `index`. */
-  get_plane_semantic_label(index: int): _GDNativeEnums.OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
+  get_plane_semantic_label(index: int): OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
 
   // enum PlaneSemanticLabel
   /** Uncategorized plane. */
-  static readonly PLANE_SEMANTIC_LABEL_UNCATEGORIZED: _GDNativeEnums.OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
+  static readonly PLANE_SEMANTIC_LABEL_UNCATEGORIZED: OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
   /** Plane represents a floor. */
-  static readonly PLANE_SEMANTIC_LABEL_FLOOR: _GDNativeEnums.OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
+  static readonly PLANE_SEMANTIC_LABEL_FLOOR: OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
   /** Plane represents a wall. */
-  static readonly PLANE_SEMANTIC_LABEL_WALL: _GDNativeEnums.OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
+  static readonly PLANE_SEMANTIC_LABEL_WALL: OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
   /** Plane represents a ceiling. */
-  static readonly PLANE_SEMANTIC_LABEL_CEILING: _GDNativeEnums.OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
+  static readonly PLANE_SEMANTIC_LABEL_CEILING: OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
   /** Plane represents the surface of a table. */
-  static readonly PLANE_SEMANTIC_LABEL_TABLE: _GDNativeEnums.OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
+  static readonly PLANE_SEMANTIC_LABEL_TABLE: OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
   static readonly PlaneSemanticLabel: typeof _GDNativeEnums.OpenXRSpatialComponentPlaneSemanticLabelList.PlaneSemanticLabel;
   static readonly [__native_enum_qualifiers]: Record<"PlaneSemanticLabel" | "ConnectFlags", true>;
 }

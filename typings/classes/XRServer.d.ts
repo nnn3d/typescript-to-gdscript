@@ -40,7 +40,7 @@ declare interface XRServer extends GodotObject {
    * For this method to produce usable results, tracking information must be available. This often takes a few frames after starting your game.
    * You should call this method after a few seconds have passed. For example, when the user requests a realignment of the display holding a designated button on a controller for a short period of time, or when implementing a teleport mechanism.
    */
-  center_on_hmd(rotation_mode: _GDNativeEnums.XRServer.RotationMode, keep_height: boolean): void;
+  center_on_hmd(rotation_mode: XRServer.RotationMode, keep_height: boolean): void;
   /** Clears the reference frame that was set by previous calls to {@link center_on_hmd}. */
   clear_reference_frame(): void;
   /**
@@ -105,40 +105,40 @@ declare interface XRServer extends GodotObject {
   /**
    * The tracker tracks the position of an XR camera (HMD, external camera, phone camera for phone based AR).
    */
-  readonly TRACKER_CAMERA: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_CAMERA: XRServer.TrackerType;
   /** The tracker tracks the location of a controller. */
-  readonly TRACKER_CONTROLLER: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_CONTROLLER: XRServer.TrackerType;
   /** The tracker tracks the location of a base station. */
-  readonly TRACKER_BASESTATION: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_BASESTATION: XRServer.TrackerType;
   /** The tracker tracks the location and size of an AR anchor. */
-  readonly TRACKER_ANCHOR: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_ANCHOR: XRServer.TrackerType;
   /** The tracker tracks the location and joints of a hand. */
-  readonly TRACKER_HAND: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_HAND: XRServer.TrackerType;
   /** The tracker tracks the location and joints of a body. */
-  readonly TRACKER_BODY: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_BODY: XRServer.TrackerType;
   /** The tracker tracks the expressions of a face. */
-  readonly TRACKER_FACE: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_FACE: XRServer.TrackerType;
   /** Used internally to filter trackers of any known type. */
-  readonly TRACKER_ANY_KNOWN: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_ANY_KNOWN: XRServer.TrackerType;
   /** Used internally if we haven't set the tracker type yet. */
-  readonly TRACKER_UNKNOWN: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_UNKNOWN: XRServer.TrackerType;
   /** Used internally to select all trackers. */
-  readonly TRACKER_ANY: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_ANY: XRServer.TrackerType;
   /**
    * The tracker tracks the location of the player's head. This is usually a location centered between the player's eyes. Note that for handheld AR devices this can be the current location of the device.
    */
-  readonly TRACKER_HEAD: _GDNativeEnums.XRServer.TrackerType;
+  readonly TRACKER_HEAD: XRServer.TrackerType;
   // enum RotationMode
   /**
    * Fully reset the orientation of the HMD. Regardless of what direction the user is looking to in the real world. The user will look dead ahead in the virtual world.
    */
-  readonly RESET_FULL_ROTATION: _GDNativeEnums.XRServer.RotationMode;
+  readonly RESET_FULL_ROTATION: XRServer.RotationMode;
   /**
    * Resets the orientation but keeps the tilt of the device. So if we're looking down, we keep looking down but heading will be reset.
    */
-  readonly RESET_BUT_KEEP_TILT: _GDNativeEnums.XRServer.RotationMode;
+  readonly RESET_BUT_KEEP_TILT: XRServer.RotationMode;
   /** Does not reset the orientation of the HMD, only the position of the player gets centered. */
-  readonly DONT_RESET_ROTATION: _GDNativeEnums.XRServer.RotationMode;
+  readonly DONT_RESET_ROTATION: XRServer.RotationMode;
 }
 declare const XRServer: XRServer & {
   readonly TrackerType: typeof _GDNativeEnums.XRServer.TrackerType;

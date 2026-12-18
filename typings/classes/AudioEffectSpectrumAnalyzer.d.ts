@@ -12,31 +12,31 @@ declare class AudioEffectSpectrumAnalyzer extends AudioEffect {
   /**
    * The size of the Fast Fourier transform (https://en.wikipedia.org/wiki/Fast_Fourier_transform) buffer. Higher values smooth out the spectrum analysis over time, but have greater latency. The effects of this higher latency are especially noticeable with sudden amplitude changes.
    */
-  fft_size: _GDNativeEnums.AudioEffectSpectrumAnalyzer.FFTSize;
+  fft_size: AudioEffectSpectrumAnalyzer.FFTSize;
   set_buffer_length(value: float): void;
   get_buffer_length(): float;
-  set_fft_size(value: _GDNativeEnums.AudioEffectSpectrumAnalyzer.FFTSize): void;
-  get_fft_size(): _GDNativeEnums.AudioEffectSpectrumAnalyzer.FFTSize;
+  set_fft_size(value: AudioEffectSpectrumAnalyzer.FFTSize): void;
+  get_fft_size(): AudioEffectSpectrumAnalyzer.FFTSize;
 
   // enum FFTSize
   /**
    * Use a buffer of 256 samples for the Fast Fourier transform. Lowest latency, but least stable over time.
    */
-  static readonly FFT_SIZE_256: _GDNativeEnums.AudioEffectSpectrumAnalyzer.FFTSize;
+  static readonly FFT_SIZE_256: AudioEffectSpectrumAnalyzer.FFTSize;
   /** Use a buffer of 512 samples for the Fast Fourier transform. Low latency, but less stable over time. */
-  static readonly FFT_SIZE_512: _GDNativeEnums.AudioEffectSpectrumAnalyzer.FFTSize;
+  static readonly FFT_SIZE_512: AudioEffectSpectrumAnalyzer.FFTSize;
   /**
    * Use a buffer of 1024 samples for the Fast Fourier transform. This is a compromise between latency and stability over time.
    */
-  static readonly FFT_SIZE_1024: _GDNativeEnums.AudioEffectSpectrumAnalyzer.FFTSize;
+  static readonly FFT_SIZE_1024: AudioEffectSpectrumAnalyzer.FFTSize;
   /** Use a buffer of 2048 samples for the Fast Fourier transform. High latency, but stable over time. */
-  static readonly FFT_SIZE_2048: _GDNativeEnums.AudioEffectSpectrumAnalyzer.FFTSize;
+  static readonly FFT_SIZE_2048: AudioEffectSpectrumAnalyzer.FFTSize;
   /**
    * Use a buffer of 4096 samples for the Fast Fourier transform. Highest latency, but most stable over time.
    */
-  static readonly FFT_SIZE_4096: _GDNativeEnums.AudioEffectSpectrumAnalyzer.FFTSize;
+  static readonly FFT_SIZE_4096: AudioEffectSpectrumAnalyzer.FFTSize;
   /** Represents the size of the {@link FFTSize} enum. */
-  static readonly FFT_SIZE_MAX: _GDNativeEnums.AudioEffectSpectrumAnalyzer.FFTSize;
+  static readonly FFT_SIZE_MAX: AudioEffectSpectrumAnalyzer.FFTSize;
   static readonly FFTSize: typeof _GDNativeEnums.AudioEffectSpectrumAnalyzer.FFTSize;
   static readonly [__native_enum_qualifiers]: Record<"FFTSize" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

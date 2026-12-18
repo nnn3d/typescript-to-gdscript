@@ -4,19 +4,19 @@
 /** A base type for the nodes that perform vector operations within the visual shader graph. */
 declare class VisualShaderNodeVectorBase extends VisualShaderNode {
   /** A vector type that this operation is performed on. */
-  op_type: _GDNativeEnums.VisualShaderNodeVectorBase.OpType;
-  set_op_type(value: _GDNativeEnums.VisualShaderNodeVectorBase.OpType): void;
-  get_op_type(): _GDNativeEnums.VisualShaderNodeVectorBase.OpType;
+  op_type: VisualShaderNodeVectorBase.OpType;
+  set_op_type(value: VisualShaderNodeVectorBase.OpType): void;
+  get_op_type(): VisualShaderNodeVectorBase.OpType;
 
   // enum OpType
   /** A 2D vector type. */
-  static readonly OP_TYPE_VECTOR_2D: _GDNativeEnums.VisualShaderNodeVectorBase.OpType;
+  static readonly OP_TYPE_VECTOR_2D: VisualShaderNodeVectorBase.OpType;
   /** A 3D vector type. */
-  static readonly OP_TYPE_VECTOR_3D: _GDNativeEnums.VisualShaderNodeVectorBase.OpType;
+  static readonly OP_TYPE_VECTOR_3D: VisualShaderNodeVectorBase.OpType;
   /** A 4D vector type. */
-  static readonly OP_TYPE_VECTOR_4D: _GDNativeEnums.VisualShaderNodeVectorBase.OpType;
+  static readonly OP_TYPE_VECTOR_4D: VisualShaderNodeVectorBase.OpType;
   /** Represents the size of the {@link OpType} enum. */
-  static readonly OP_TYPE_MAX: _GDNativeEnums.VisualShaderNodeVectorBase.OpType;
+  static readonly OP_TYPE_MAX: VisualShaderNodeVectorBase.OpType;
   static readonly OpType: typeof _GDNativeEnums.VisualShaderNodeVectorBase.OpType;
   static readonly [__native_enum_qualifiers]: Record<"OpType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

@@ -169,17 +169,17 @@ declare interface ProjectionConstructor {
 
   // enum Planes
   /** The index value of the projection's near clipping plane. */
-  readonly PLANE_NEAR: _GDNativeEnums.Projection.Planes;
+  readonly PLANE_NEAR: Projection.Planes;
   /** The index value of the projection's far clipping plane. */
-  readonly PLANE_FAR: _GDNativeEnums.Projection.Planes;
+  readonly PLANE_FAR: Projection.Planes;
   /** The index value of the projection's left clipping plane. */
-  readonly PLANE_LEFT: _GDNativeEnums.Projection.Planes;
+  readonly PLANE_LEFT: Projection.Planes;
   /** The index value of the projection's top clipping plane. */
-  readonly PLANE_TOP: _GDNativeEnums.Projection.Planes;
+  readonly PLANE_TOP: Projection.Planes;
   /** The index value of the projection's right clipping plane. */
-  readonly PLANE_RIGHT: _GDNativeEnums.Projection.Planes;
+  readonly PLANE_RIGHT: Projection.Planes;
   /** The index value of the projection bottom clipping plane. */
-  readonly PLANE_BOTTOM: _GDNativeEnums.Projection.Planes;
+  readonly PLANE_BOTTOM: Projection.Planes;
   readonly Planes: typeof _GDNativeEnums.Projection.Planes;
 
   /**

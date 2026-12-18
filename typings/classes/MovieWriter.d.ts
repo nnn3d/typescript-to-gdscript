@@ -10,7 +10,7 @@ declare class MovieWriter extends GodotObject {
   /**
    * Called when the audio speaker mode used for recording the audio is requested by the engine. This can affect the number of output channels in the resulting audio file/stream. Defaults to {@link AudioServer.SPEAKER_MODE_STEREO} if {@link _get_audio_speaker_mode} is not overridden.
    */
-  _get_audio_speaker_mode(): _GDNativeEnums.AudioServer.SpeakerMode;
+  _get_audio_speaker_mode(): AudioServer.SpeakerMode;
   /** Returns the list of supported filename extensions for movies written with this {@link MovieWriter}. */
   _get_supported_extensions(): PackedStringArray;
   /**

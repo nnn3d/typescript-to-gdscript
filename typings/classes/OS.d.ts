@@ -268,18 +268,18 @@ declare interface OS extends GodotObject {
    * Returns the type of the standard error device.
    * **Note:** This method is implemented on Linux, macOS, and Windows.
    */
-  get_stderr_type(): _GDNativeEnums.OS.StdHandleType;
+  get_stderr_type(): OS.StdHandleType;
   /**
    * Returns the type of the standard input device.
    * **Note:** This method is implemented on Linux, macOS, and Windows.
    * **Note:** On exported Windows builds, run the console wrapper executable to access the standard input. If you need a single executable with full console support, use a custom build compiled with the `windows_subsystem=console` flag.
    */
-  get_stdin_type(): _GDNativeEnums.OS.StdHandleType;
+  get_stdin_type(): OS.StdHandleType;
   /**
    * Returns the type of the standard output device.
    * **Note:** This method is implemented on Linux, macOS, and Windows.
    */
-  get_stdout_type(): _GDNativeEnums.OS.StdHandleType;
+  get_stdout_type(): OS.StdHandleType;
   /**
    * Returns the list of certification authorities trusted by the operating system as a string of concatenated certificates in PEM format.
    */
@@ -289,7 +289,7 @@ declare interface OS extends GodotObject {
    * **Note:** This method is implemented on Android, Linux, macOS and Windows.
    * **Note:** Shared storage is implemented on Android and allows to differentiate between app specific and shared directories, if `shared_storage` is `true`. Shared directories have additional restrictions on Android.
    */
-  get_system_dir(dir: _GDNativeEnums.OS.SystemDir, shared_storage?: boolean): string;
+  get_system_dir(dir: OS.SystemDir, shared_storage?: boolean): string;
   /**
    * Returns the path to the system font file with `font_name` and style. Returns an empty string if no matching fonts found.
    * The following aliases can be used to request default fonts: "sans-serif", "serif", "monospace", "cursive", and "fantasy".
@@ -518,49 +518,49 @@ declare interface OS extends GodotObject {
   /**
    * The Vulkan rendering driver. It requires Vulkan 1.0 support and automatically uses features from Vulkan 1.1, 1.2, and 1.3 if available.
    */
-  readonly RENDERING_DRIVER_VULKAN: _GDNativeEnums.OS.RenderingDriver;
+  readonly RENDERING_DRIVER_VULKAN: OS.RenderingDriver;
   /**
    * The OpenGL 3 rendering driver. It uses OpenGL 3.3 Core Profile on desktop platforms, OpenGL ES 3.0 on mobile devices, and WebGL 2.0 on Web.
    */
-  readonly RENDERING_DRIVER_OPENGL3: _GDNativeEnums.OS.RenderingDriver;
+  readonly RENDERING_DRIVER_OPENGL3: OS.RenderingDriver;
   /** The Direct3D 12 rendering driver. It requires the 12_0 feature level and Shader Model 6.0 support. */
-  readonly RENDERING_DRIVER_D3D12: _GDNativeEnums.OS.RenderingDriver;
+  readonly RENDERING_DRIVER_D3D12: OS.RenderingDriver;
   /** The Metal rendering driver. */
-  readonly RENDERING_DRIVER_METAL: _GDNativeEnums.OS.RenderingDriver;
+  readonly RENDERING_DRIVER_METAL: OS.RenderingDriver;
   // enum SystemDir
   /** Refers to the Desktop directory path. */
-  readonly SYSTEM_DIR_DESKTOP: _GDNativeEnums.OS.SystemDir;
+  readonly SYSTEM_DIR_DESKTOP: OS.SystemDir;
   /** Refers to the DCIM (Digital Camera Images) directory path. */
-  readonly SYSTEM_DIR_DCIM: _GDNativeEnums.OS.SystemDir;
+  readonly SYSTEM_DIR_DCIM: OS.SystemDir;
   /** Refers to the Documents directory path. */
-  readonly SYSTEM_DIR_DOCUMENTS: _GDNativeEnums.OS.SystemDir;
+  readonly SYSTEM_DIR_DOCUMENTS: OS.SystemDir;
   /** Refers to the Downloads directory path. */
-  readonly SYSTEM_DIR_DOWNLOADS: _GDNativeEnums.OS.SystemDir;
+  readonly SYSTEM_DIR_DOWNLOADS: OS.SystemDir;
   /** Refers to the Movies (or Videos) directory path. */
-  readonly SYSTEM_DIR_MOVIES: _GDNativeEnums.OS.SystemDir;
+  readonly SYSTEM_DIR_MOVIES: OS.SystemDir;
   /** Refers to the Music directory path. */
-  readonly SYSTEM_DIR_MUSIC: _GDNativeEnums.OS.SystemDir;
+  readonly SYSTEM_DIR_MUSIC: OS.SystemDir;
   /** Refers to the Pictures directory path. */
-  readonly SYSTEM_DIR_PICTURES: _GDNativeEnums.OS.SystemDir;
+  readonly SYSTEM_DIR_PICTURES: OS.SystemDir;
   /** Refers to the Ringtones directory path. */
-  readonly SYSTEM_DIR_RINGTONES: _GDNativeEnums.OS.SystemDir;
+  readonly SYSTEM_DIR_RINGTONES: OS.SystemDir;
   // enum StdHandleType
   /** Standard I/O device is invalid. No data can be received from or sent to these standard I/O devices. */
-  readonly STD_HANDLE_INVALID: _GDNativeEnums.OS.StdHandleType;
+  readonly STD_HANDLE_INVALID: OS.StdHandleType;
   /**
    * Standard I/O device is a console. This typically occurs when Godot is run from a terminal with no redirection. This is also used for all standard I/O devices when running Godot from the editor, at least on desktop platforms.
    */
-  readonly STD_HANDLE_CONSOLE: _GDNativeEnums.OS.StdHandleType;
+  readonly STD_HANDLE_CONSOLE: OS.StdHandleType;
   /**
    * Standard I/O device is a regular file. This typically occurs with redirection from a terminal, e.g. `godot > stdout.txt`, `godot < stdin.txt` or `godot > stdout_stderr.txt 2>&1`.
    */
-  readonly STD_HANDLE_FILE: _GDNativeEnums.OS.StdHandleType;
+  readonly STD_HANDLE_FILE: OS.StdHandleType;
   /**
    * Standard I/O device is a FIFO/pipe. This typically occurs with pipe usage from a terminal, e.g. `echo "Hello" | godot`.
    */
-  readonly STD_HANDLE_PIPE: _GDNativeEnums.OS.StdHandleType;
+  readonly STD_HANDLE_PIPE: OS.StdHandleType;
   /** Standard I/O device type is unknown. */
-  readonly STD_HANDLE_UNKNOWN: _GDNativeEnums.OS.StdHandleType;
+  readonly STD_HANDLE_UNKNOWN: OS.StdHandleType;
 }
 declare const OS: OS & {
   readonly RenderingDriver: typeof _GDNativeEnums.OS.RenderingDriver;

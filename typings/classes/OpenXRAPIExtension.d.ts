@@ -90,7 +90,7 @@ declare class OpenXRAPIExtension extends RefCounted {
   /**
    * Returns {@link OpenXRAPIExtension.OpenXRAlphaBlendModeSupport} denoting if {@link XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND} is really supported, emulated or not supported at all.
    */
-  is_environment_blend_mode_alpha_supported(): _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
+  is_environment_blend_mode_alpha_supported(): OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
   /** Returns `true` if OpenXR is initialized. */
   is_initialized(): boolean;
   /**
@@ -186,11 +186,11 @@ declare class OpenXRAPIExtension extends RefCounted {
 
   // enum OpenXRAlphaBlendModeSupport
   /** Means that {@link XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND} isn't supported at all. */
-  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE: _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
+  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_NONE: OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
   /** Means that {@link XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND} is really supported. */
-  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL: _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
+  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_REAL: OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
   /** Means that {@link XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND} is emulated. */
-  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_EMULATING: _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
+  static readonly OPENXR_ALPHA_BLEND_MODE_SUPPORT_EMULATING: OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
   static readonly OpenXRAlphaBlendModeSupport: typeof _GDNativeEnums.OpenXRAPIExtension.OpenXRAlphaBlendModeSupport;
   static readonly [__native_enum_qualifiers]: Record<"OpenXRAlphaBlendModeSupport" | "ConnectFlags", true>;
 }

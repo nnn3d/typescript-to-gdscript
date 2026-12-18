@@ -16,7 +16,7 @@ declare interface ClassDB extends GodotObject {
   /** Returns whether the specified `class` is available or not. */
   class_exists(class_: string): boolean;
   /** Returns the API type of the specified `class`. */
-  class_get_api_type(class_: string): _GDNativeEnums.ClassDB.APIType;
+  class_get_api_type(class_: string): ClassDB.APIType;
   /** Returns an array with all the keys in `enum` of `class` or its ancestry. */
   class_get_enum_constants(class_: string, enum_: string, no_inheritance?: boolean): PackedStringArray;
   /** Returns an array with all the enums of `class` or its ancestry. */
@@ -101,15 +101,15 @@ declare interface ClassDB extends GodotObject {
 
   // enum APIType
   /** Native Core class type. */
-  readonly API_CORE: _GDNativeEnums.ClassDB.APIType;
+  readonly API_CORE: ClassDB.APIType;
   /** Native Editor class type. */
-  readonly API_EDITOR: _GDNativeEnums.ClassDB.APIType;
+  readonly API_EDITOR: ClassDB.APIType;
   /** GDExtension class type. */
-  readonly API_EXTENSION: _GDNativeEnums.ClassDB.APIType;
+  readonly API_EXTENSION: ClassDB.APIType;
   /** GDExtension Editor class type. */
-  readonly API_EDITOR_EXTENSION: _GDNativeEnums.ClassDB.APIType;
+  readonly API_EDITOR_EXTENSION: ClassDB.APIType;
   /** Unknown class type. */
-  readonly API_NONE: _GDNativeEnums.ClassDB.APIType;
+  readonly API_NONE: ClassDB.APIType;
 }
 declare const ClassDB: ClassDB & {
   readonly APIType: typeof _GDNativeEnums.ClassDB.APIType;

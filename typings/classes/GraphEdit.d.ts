@@ -16,9 +16,9 @@ declare class GraphEdit extends Control {
    * Connections with `keep_alive` set to `false` may be deleted automatically if invalid during a redraw.
    */
   connections: Array<Dictionary>;
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   /** The pattern used for drawing the grid. */
-  grid_pattern: _GDNativeEnums.GraphEdit.GridPattern;
+  grid_pattern: GraphEdit.GridPattern;
   /** If `true`, the minimap is visible. */
   minimap_enabled: boolean;
   /** The opacity of the minimap rectangle. */
@@ -28,7 +28,7 @@ declare class GraphEdit extends Control {
    */
   minimap_size: Vector2;
   /** Defines the control scheme for panning with mouse wheel. */
-  panning_scheme: _GDNativeEnums.GraphEdit.PanningScheme;
+  panning_scheme: GraphEdit.PanningScheme;
   /**
    * If `true`, enables disconnection of existing connections in the GraphEdit by dragging the right end.
    */
@@ -73,16 +73,16 @@ declare class GraphEdit extends Control {
   get_connection_lines_thickness(): float;
   set_connections(value: Array<Dictionary>): void;
   get_connection_list(): Array<Dictionary>;
-  set_grid_pattern(value: _GDNativeEnums.GraphEdit.GridPattern): void;
-  get_grid_pattern(): _GDNativeEnums.GraphEdit.GridPattern;
+  set_grid_pattern(value: GraphEdit.GridPattern): void;
+  get_grid_pattern(): GraphEdit.GridPattern;
   set_minimap_enabled(value: boolean): void;
   is_minimap_enabled(): boolean;
   set_minimap_opacity(value: float): void;
   get_minimap_opacity(): float;
   set_minimap_size(value: Vector2 | Vector2i): void;
   get_minimap_size(): Vector2;
-  set_panning_scheme(value: _GDNativeEnums.GraphEdit.PanningScheme): void;
-  get_panning_scheme(): _GDNativeEnums.GraphEdit.PanningScheme;
+  set_panning_scheme(value: GraphEdit.PanningScheme): void;
+  get_panning_scheme(): GraphEdit.PanningScheme;
   set_right_disconnects(value: boolean): void;
   is_right_disconnects_enabled(): boolean;
   set_scroll_offset(value: Vector2 | Vector2i): void;
@@ -295,14 +295,14 @@ declare class GraphEdit extends Control {
 
   // enum PanningScheme
   /** `Mouse Wheel` will zoom, `Ctrl + Mouse Wheel` will move the view. */
-  static readonly SCROLL_ZOOMS: _GDNativeEnums.GraphEdit.PanningScheme;
+  static readonly SCROLL_ZOOMS: GraphEdit.PanningScheme;
   /** `Mouse Wheel` will move the view, `Ctrl + Mouse Wheel` will zoom. */
-  static readonly SCROLL_PANS: _GDNativeEnums.GraphEdit.PanningScheme;
+  static readonly SCROLL_PANS: GraphEdit.PanningScheme;
   // enum GridPattern
   /** Draw the grid using solid lines. */
-  static readonly GRID_PATTERN_LINES: _GDNativeEnums.GraphEdit.GridPattern;
+  static readonly GRID_PATTERN_LINES: GraphEdit.GridPattern;
   /** Draw the grid using dots. */
-  static readonly GRID_PATTERN_DOTS: _GDNativeEnums.GraphEdit.GridPattern;
+  static readonly GRID_PATTERN_DOTS: GraphEdit.GridPattern;
   static readonly PanningScheme: typeof _GDNativeEnums.GraphEdit.PanningScheme;
   static readonly GridPattern: typeof _GDNativeEnums.GraphEdit.GridPattern;
   static readonly [__native_enum_qualifiers]: Record<"PanningScheme" | "GridPattern" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

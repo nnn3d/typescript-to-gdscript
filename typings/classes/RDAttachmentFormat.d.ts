@@ -4,15 +4,15 @@
 /** Attachment format (used by {@link RenderingDevice}). */
 declare class RDAttachmentFormat extends RefCounted {
   /** The attachment's data format. */
-  format: _GDNativeEnums.RenderingDevice.DataFormat;
+  format: RenderingDevice.DataFormat;
   /** The number of samples used when sampling the attachment. */
-  samples: _GDNativeEnums.RenderingDevice.TextureSamples;
+  samples: RenderingDevice.TextureSamples;
   /** The attachment's usage flags, which determine what can be done with it. */
   usage_flags: int;
-  set_format(value: _GDNativeEnums.RenderingDevice.DataFormat): void;
-  get_format(): _GDNativeEnums.RenderingDevice.DataFormat;
-  set_samples(value: _GDNativeEnums.RenderingDevice.TextureSamples): void;
-  get_samples(): _GDNativeEnums.RenderingDevice.TextureSamples;
+  set_format(value: RenderingDevice.DataFormat): void;
+  get_format(): RenderingDevice.DataFormat;
+  set_samples(value: RenderingDevice.TextureSamples): void;
+  get_samples(): RenderingDevice.TextureSamples;
   set_usage_flags(value: int): void;
   get_usage_flags(): int;
 }

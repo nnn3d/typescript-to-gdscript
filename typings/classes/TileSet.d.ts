@@ -6,25 +6,25 @@ declare class TileSet extends Resource {
   /**
    * For all half-offset shapes (Isometric, Hexagonal and Half-Offset square), changes the way tiles are indexed in the {@link TileMapLayer} grid.
    */
-  tile_layout: _GDNativeEnums.TileSet.TileLayout;
+  tile_layout: TileSet.TileLayout;
   /**
    * For all half-offset shapes (Isometric, Hexagonal and Half-Offset square), determines the offset axis.
    */
-  tile_offset_axis: _GDNativeEnums.TileSet.TileOffsetAxis;
+  tile_offset_axis: TileSet.TileOffsetAxis;
   /** The tile shape. */
-  tile_shape: _GDNativeEnums.TileSet.TileShape;
+  tile_shape: TileSet.TileShape;
   /**
    * The tile size, in pixels. For all tile shapes, this size corresponds to the encompassing rectangle of the tile shape. This is thus the minimal cell size required in an atlas.
    */
   tile_size: Vector2i;
   /** Enables/Disable uv clipping when rendering the tiles. */
   uv_clipping: boolean;
-  set_tile_layout(value: _GDNativeEnums.TileSet.TileLayout): void;
-  get_tile_layout(): _GDNativeEnums.TileSet.TileLayout;
-  set_tile_offset_axis(value: _GDNativeEnums.TileSet.TileOffsetAxis): void;
-  get_tile_offset_axis(): _GDNativeEnums.TileSet.TileOffsetAxis;
-  set_tile_shape(value: _GDNativeEnums.TileSet.TileShape): void;
-  get_tile_shape(): _GDNativeEnums.TileSet.TileShape;
+  set_tile_layout(value: TileSet.TileLayout): void;
+  get_tile_layout(): TileSet.TileLayout;
+  set_tile_offset_axis(value: TileSet.TileOffsetAxis): void;
+  get_tile_offset_axis(): TileSet.TileOffsetAxis;
+  set_tile_shape(value: TileSet.TileShape): void;
+  get_tile_shape(): TileSet.TileShape;
   set_tile_size(value: Vector2i | Vector2): void;
   get_tile_size(): Vector2i;
   set_uv_clipping(value: boolean): void;
@@ -142,7 +142,7 @@ declare class TileSet extends Resource {
   /** Returns a terrain's name. */
   get_terrain_name(terrain_set: int, terrain_index: int): string;
   /** Returns a terrain set mode. */
-  get_terrain_set_mode(terrain_set: int): _GDNativeEnums.TileSet.TerrainMode;
+  get_terrain_set_mode(terrain_set: int): TileSet.TerrainMode;
   /** Returns the terrain sets count. */
   get_terrain_sets_count(): int;
   /** Returns the number of terrains in the given terrain set. */
@@ -265,88 +265,88 @@ declare class TileSet extends Resource {
   /**
    * Sets a terrain mode. Each mode determines which bits of a tile shape is used to match the neighboring tiles' terrains.
    */
-  set_terrain_set_mode(terrain_set: int, mode: _GDNativeEnums.TileSet.TerrainMode): void;
+  set_terrain_set_mode(terrain_set: int, mode: TileSet.TerrainMode): void;
 
   // enum TileShape
   /** Rectangular tile shape. */
-  static readonly TILE_SHAPE_SQUARE: _GDNativeEnums.TileSet.TileShape;
+  static readonly TILE_SHAPE_SQUARE: TileSet.TileShape;
   /**
    * Diamond tile shape (for isometric look).
    * **Note:** Isometric {@link TileSet} works best if all sibling {@link TileMapLayer}s and their parent inheriting from {@link Node2D} have Y-sort enabled.
    */
-  static readonly TILE_SHAPE_ISOMETRIC: _GDNativeEnums.TileSet.TileShape;
+  static readonly TILE_SHAPE_ISOMETRIC: TileSet.TileShape;
   /** Rectangular tile shape with one row/column out of two offset by half a tile. */
-  static readonly TILE_SHAPE_HALF_OFFSET_SQUARE: _GDNativeEnums.TileSet.TileShape;
+  static readonly TILE_SHAPE_HALF_OFFSET_SQUARE: TileSet.TileShape;
   /** Hexagonal tile shape. */
-  static readonly TILE_SHAPE_HEXAGON: _GDNativeEnums.TileSet.TileShape;
+  static readonly TILE_SHAPE_HEXAGON: TileSet.TileShape;
   // enum TileLayout
   /**
    * Tile coordinates layout where both axis stay consistent with their respective local horizontal and vertical axis.
    */
-  static readonly TILE_LAYOUT_STACKED: _GDNativeEnums.TileSet.TileLayout;
+  static readonly TILE_LAYOUT_STACKED: TileSet.TileLayout;
   /** Same as {@link TILE_LAYOUT_STACKED}, but the first half-offset is negative instead of positive. */
-  static readonly TILE_LAYOUT_STACKED_OFFSET: _GDNativeEnums.TileSet.TileLayout;
+  static readonly TILE_LAYOUT_STACKED_OFFSET: TileSet.TileLayout;
   /**
    * Tile coordinates layout where the horizontal axis stay horizontal, and the vertical one goes down-right.
    */
-  static readonly TILE_LAYOUT_STAIRS_RIGHT: _GDNativeEnums.TileSet.TileLayout;
+  static readonly TILE_LAYOUT_STAIRS_RIGHT: TileSet.TileLayout;
   /**
    * Tile coordinates layout where the vertical axis stay vertical, and the horizontal one goes down-right.
    */
-  static readonly TILE_LAYOUT_STAIRS_DOWN: _GDNativeEnums.TileSet.TileLayout;
+  static readonly TILE_LAYOUT_STAIRS_DOWN: TileSet.TileLayout;
   /**
    * Tile coordinates layout where the horizontal axis goes up-right, and the vertical one goes down-right.
    */
-  static readonly TILE_LAYOUT_DIAMOND_RIGHT: _GDNativeEnums.TileSet.TileLayout;
+  static readonly TILE_LAYOUT_DIAMOND_RIGHT: TileSet.TileLayout;
   /**
    * Tile coordinates layout where the horizontal axis goes down-right, and the vertical one goes down-left.
    */
-  static readonly TILE_LAYOUT_DIAMOND_DOWN: _GDNativeEnums.TileSet.TileLayout;
+  static readonly TILE_LAYOUT_DIAMOND_DOWN: TileSet.TileLayout;
   // enum TileOffsetAxis
   /** Horizontal half-offset. */
-  static readonly TILE_OFFSET_AXIS_HORIZONTAL: _GDNativeEnums.TileSet.TileOffsetAxis;
+  static readonly TILE_OFFSET_AXIS_HORIZONTAL: TileSet.TileOffsetAxis;
   /** Vertical half-offset. */
-  static readonly TILE_OFFSET_AXIS_VERTICAL: _GDNativeEnums.TileSet.TileOffsetAxis;
+  static readonly TILE_OFFSET_AXIS_VERTICAL: TileSet.TileOffsetAxis;
   // enum CellNeighbor
   /** Neighbor on the right side. */
-  static readonly CELL_NEIGHBOR_RIGHT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_RIGHT_SIDE: TileSet.CellNeighbor;
   /** Neighbor in the right corner. */
-  static readonly CELL_NEIGHBOR_RIGHT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_RIGHT_CORNER: TileSet.CellNeighbor;
   /** Neighbor on the bottom right side. */
-  static readonly CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_BOTTOM_RIGHT_SIDE: TileSet.CellNeighbor;
   /** Neighbor in the bottom right corner. */
-  static readonly CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_BOTTOM_RIGHT_CORNER: TileSet.CellNeighbor;
   /** Neighbor on the bottom side. */
-  static readonly CELL_NEIGHBOR_BOTTOM_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_BOTTOM_SIDE: TileSet.CellNeighbor;
   /** Neighbor in the bottom corner. */
-  static readonly CELL_NEIGHBOR_BOTTOM_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_BOTTOM_CORNER: TileSet.CellNeighbor;
   /** Neighbor on the bottom left side. */
-  static readonly CELL_NEIGHBOR_BOTTOM_LEFT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_BOTTOM_LEFT_SIDE: TileSet.CellNeighbor;
   /** Neighbor in the bottom left corner. */
-  static readonly CELL_NEIGHBOR_BOTTOM_LEFT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_BOTTOM_LEFT_CORNER: TileSet.CellNeighbor;
   /** Neighbor on the left side. */
-  static readonly CELL_NEIGHBOR_LEFT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_LEFT_SIDE: TileSet.CellNeighbor;
   /** Neighbor in the left corner. */
-  static readonly CELL_NEIGHBOR_LEFT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_LEFT_CORNER: TileSet.CellNeighbor;
   /** Neighbor on the top left side. */
-  static readonly CELL_NEIGHBOR_TOP_LEFT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_TOP_LEFT_SIDE: TileSet.CellNeighbor;
   /** Neighbor in the top left corner. */
-  static readonly CELL_NEIGHBOR_TOP_LEFT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_TOP_LEFT_CORNER: TileSet.CellNeighbor;
   /** Neighbor on the top side. */
-  static readonly CELL_NEIGHBOR_TOP_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_TOP_SIDE: TileSet.CellNeighbor;
   /** Neighbor in the top corner. */
-  static readonly CELL_NEIGHBOR_TOP_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_TOP_CORNER: TileSet.CellNeighbor;
   /** Neighbor on the top right side. */
-  static readonly CELL_NEIGHBOR_TOP_RIGHT_SIDE: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_TOP_RIGHT_SIDE: TileSet.CellNeighbor;
   /** Neighbor in the top right corner. */
-  static readonly CELL_NEIGHBOR_TOP_RIGHT_CORNER: _GDNativeEnums.TileSet.CellNeighbor;
+  static readonly CELL_NEIGHBOR_TOP_RIGHT_CORNER: TileSet.CellNeighbor;
   // enum TerrainMode
   /** Requires both corners and side to match with neighboring tiles' terrains. */
-  static readonly TERRAIN_MODE_MATCH_CORNERS_AND_SIDES: _GDNativeEnums.TileSet.TerrainMode;
+  static readonly TERRAIN_MODE_MATCH_CORNERS_AND_SIDES: TileSet.TerrainMode;
   /** Requires corners to match with neighboring tiles' terrains. */
-  static readonly TERRAIN_MODE_MATCH_CORNERS: _GDNativeEnums.TileSet.TerrainMode;
+  static readonly TERRAIN_MODE_MATCH_CORNERS: TileSet.TerrainMode;
   /** Requires sides to match with neighboring tiles' terrains. */
-  static readonly TERRAIN_MODE_MATCH_SIDES: _GDNativeEnums.TileSet.TerrainMode;
+  static readonly TERRAIN_MODE_MATCH_SIDES: TileSet.TerrainMode;
   static readonly TileShape: typeof _GDNativeEnums.TileSet.TileShape;
   static readonly TileLayout: typeof _GDNativeEnums.TileSet.TileLayout;
   static readonly TileOffsetAxis: typeof _GDNativeEnums.TileSet.TileOffsetAxis;

@@ -132,7 +132,7 @@ declare class EditorPlugin extends Node {
    * Adds a plugin to the context menu. `slot` is the context menu where the plugin will be added.
    * **Note:** A plugin instance can belong only to a single context menu slot.
    */
-  add_context_menu_plugin(slot: _GDNativeEnums.EditorContextMenuPlugin.ContextMenuSlot, plugin: EditorContextMenuPlugin): void;
+  add_context_menu_plugin(slot: EditorContextMenuPlugin.ContextMenuSlot, plugin: EditorContextMenuPlugin): void;
   /**
    * Adds a control to the bottom panel (together with Output, Debug, Animation, etc.). Returns a reference to a button that is outside the scene tree. It's up to you to hide/show the button when needed. When your plugin is deactivated, make sure to remove your custom control with {@link remove_control_from_bottom_panel} and free it with {@link Node.queue_free}.
    * `shortcut` is a shortcut that, when activated, will toggle the bottom panel's visibility. The shortcut object is only set when this control is added to the bottom panel.
@@ -144,14 +144,14 @@ declare class EditorPlugin extends Node {
    * Please remember that you have to manage the visibility of your custom controls yourself (and likely hide it after adding it).
    * When your plugin is deactivated, make sure to remove your custom control with {@link remove_control_from_container} and free it with {@link Node.queue_free}.
    */
-  add_control_to_container(container: _GDNativeEnums.EditorPlugin.CustomControlContainer, control: Control): void;
+  add_control_to_container(container: EditorPlugin.CustomControlContainer, control: Control): void;
   /**
    * Adds the control to a specific dock slot.
    * If the dock is repositioned and as long as the plugin is active, the editor will save the dock position on further sessions.
    * When your plugin is deactivated, make sure to remove your custom control with {@link remove_control_from_docks} and free it with {@link Node.queue_free}.
    * Optionally, you can specify a shortcut parameter. When pressed, this shortcut will open and focus the dock.
    */
-  add_control_to_dock(slot: _GDNativeEnums.EditorPlugin.DockSlot, control: Control, shortcut?: Shortcut): void;
+  add_control_to_dock(slot: EditorPlugin.DockSlot, control: Control, shortcut?: Shortcut): void;
   /**
    * Adds a custom type, which will appear in the list of nodes or resources.
    * When a given node or resource is selected, the base type will be instantiated (e.g. "Node3D", "Control", "Resource"), then the script will be loaded and set to this object.
@@ -259,7 +259,7 @@ declare class EditorPlugin extends Node {
   /**
    * Removes the control from the specified container. You have to manually {@link Node.queue_free} the control.
    */
-  remove_control_from_container(container: _GDNativeEnums.EditorPlugin.CustomControlContainer, control: Control): void;
+  remove_control_from_container(container: EditorPlugin.CustomControlContainer, control: Control): void;
   /** Removes the control from the dock. You have to manually {@link Node.queue_free} the control. */
   remove_control_from_docks(control: Control): void;
   /** Removes a custom type added by {@link add_custom_type}. */
@@ -328,61 +328,61 @@ declare class EditorPlugin extends Node {
 
   // enum CustomControlContainer
   /** Main editor toolbar, next to play buttons. */
-  static readonly CONTAINER_TOOLBAR: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_TOOLBAR: EditorPlugin.CustomControlContainer;
   /** The toolbar that appears when 3D editor is active. */
-  static readonly CONTAINER_SPATIAL_EDITOR_MENU: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_SPATIAL_EDITOR_MENU: EditorPlugin.CustomControlContainer;
   /** Left sidebar of the 3D editor. */
-  static readonly CONTAINER_SPATIAL_EDITOR_SIDE_LEFT: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_SPATIAL_EDITOR_SIDE_LEFT: EditorPlugin.CustomControlContainer;
   /** Right sidebar of the 3D editor. */
-  static readonly CONTAINER_SPATIAL_EDITOR_SIDE_RIGHT: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_SPATIAL_EDITOR_SIDE_RIGHT: EditorPlugin.CustomControlContainer;
   /** Bottom panel of the 3D editor. */
-  static readonly CONTAINER_SPATIAL_EDITOR_BOTTOM: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_SPATIAL_EDITOR_BOTTOM: EditorPlugin.CustomControlContainer;
   /** The toolbar that appears when 2D editor is active. */
-  static readonly CONTAINER_CANVAS_EDITOR_MENU: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_CANVAS_EDITOR_MENU: EditorPlugin.CustomControlContainer;
   /** Left sidebar of the 2D editor. */
-  static readonly CONTAINER_CANVAS_EDITOR_SIDE_LEFT: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_CANVAS_EDITOR_SIDE_LEFT: EditorPlugin.CustomControlContainer;
   /** Right sidebar of the 2D editor. */
-  static readonly CONTAINER_CANVAS_EDITOR_SIDE_RIGHT: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_CANVAS_EDITOR_SIDE_RIGHT: EditorPlugin.CustomControlContainer;
   /** Bottom panel of the 2D editor. */
-  static readonly CONTAINER_CANVAS_EDITOR_BOTTOM: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_CANVAS_EDITOR_BOTTOM: EditorPlugin.CustomControlContainer;
   /** Bottom section of the inspector. */
-  static readonly CONTAINER_INSPECTOR_BOTTOM: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_INSPECTOR_BOTTOM: EditorPlugin.CustomControlContainer;
   /** Tab of Project Settings dialog, to the left of other tabs. */
-  static readonly CONTAINER_PROJECT_SETTING_TAB_LEFT: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_PROJECT_SETTING_TAB_LEFT: EditorPlugin.CustomControlContainer;
   /** Tab of Project Settings dialog, to the right of other tabs. */
-  static readonly CONTAINER_PROJECT_SETTING_TAB_RIGHT: _GDNativeEnums.EditorPlugin.CustomControlContainer;
+  static readonly CONTAINER_PROJECT_SETTING_TAB_RIGHT: EditorPlugin.CustomControlContainer;
   // enum DockSlot
   /** The dock is closed. */
-  static readonly DOCK_SLOT_NONE: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_NONE: EditorPlugin.DockSlot;
   /** Dock slot, left side, upper-left (empty in default layout). */
-  static readonly DOCK_SLOT_LEFT_UL: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_LEFT_UL: EditorPlugin.DockSlot;
   /** Dock slot, left side, bottom-left (empty in default layout). */
-  static readonly DOCK_SLOT_LEFT_BL: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_LEFT_BL: EditorPlugin.DockSlot;
   /** Dock slot, left side, upper-right (in default layout includes Scene and Import docks). */
-  static readonly DOCK_SLOT_LEFT_UR: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_LEFT_UR: EditorPlugin.DockSlot;
   /** Dock slot, left side, bottom-right (in default layout includes FileSystem dock). */
-  static readonly DOCK_SLOT_LEFT_BR: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_LEFT_BR: EditorPlugin.DockSlot;
   /** Dock slot, right side, upper-left (in default layout includes Inspector, Node, and History docks). */
-  static readonly DOCK_SLOT_RIGHT_UL: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_RIGHT_UL: EditorPlugin.DockSlot;
   /** Dock slot, right side, bottom-left (empty in default layout). */
-  static readonly DOCK_SLOT_RIGHT_BL: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_RIGHT_BL: EditorPlugin.DockSlot;
   /** Dock slot, right side, upper-right (empty in default layout). */
-  static readonly DOCK_SLOT_RIGHT_UR: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_RIGHT_UR: EditorPlugin.DockSlot;
   /** Dock slot, right side, bottom-right (empty in default layout). */
-  static readonly DOCK_SLOT_RIGHT_BR: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_RIGHT_BR: EditorPlugin.DockSlot;
   /** Bottom panel. */
-  static readonly DOCK_SLOT_BOTTOM: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_BOTTOM: EditorPlugin.DockSlot;
   /** Represents the size of the {@link DockSlot} enum. */
-  static readonly DOCK_SLOT_MAX: _GDNativeEnums.EditorPlugin.DockSlot;
+  static readonly DOCK_SLOT_MAX: EditorPlugin.DockSlot;
   // enum AfterGUIInput
   /** Forwards the {@link InputEvent} to other EditorPlugins. */
-  static readonly AFTER_GUI_INPUT_PASS: _GDNativeEnums.EditorPlugin.AfterGUIInput;
+  static readonly AFTER_GUI_INPUT_PASS: EditorPlugin.AfterGUIInput;
   /** Prevents the {@link InputEvent} from reaching other Editor classes. */
-  static readonly AFTER_GUI_INPUT_STOP: _GDNativeEnums.EditorPlugin.AfterGUIInput;
+  static readonly AFTER_GUI_INPUT_STOP: EditorPlugin.AfterGUIInput;
   /**
    * Pass the {@link InputEvent} to other editor plugins except the main {@link Node3D} one. This can be used to prevent node selection changes and work with sub-gizmos instead.
    */
-  static readonly AFTER_GUI_INPUT_CUSTOM: _GDNativeEnums.EditorPlugin.AfterGUIInput;
+  static readonly AFTER_GUI_INPUT_CUSTOM: EditorPlugin.AfterGUIInput;
   static readonly CustomControlContainer: typeof _GDNativeEnums.EditorPlugin.CustomControlContainer;
   static readonly DockSlot: typeof _GDNativeEnums.EditorPlugin.DockSlot;
   static readonly AfterGUIInput: typeof _GDNativeEnums.EditorPlugin.AfterGUIInput;

@@ -4,29 +4,29 @@
 /** A selector function for use within the visual shader graph. */
 declare class VisualShaderNodeSwitch extends VisualShaderNode {
   /** A type of operands and returned value. */
-  op_type: _GDNativeEnums.VisualShaderNodeSwitch.OpType;
-  set_op_type(value: _GDNativeEnums.VisualShaderNodeSwitch.OpType): void;
-  get_op_type(): _GDNativeEnums.VisualShaderNodeSwitch.OpType;
+  op_type: VisualShaderNodeSwitch.OpType;
+  set_op_type(value: VisualShaderNodeSwitch.OpType): void;
+  get_op_type(): VisualShaderNodeSwitch.OpType;
 
   // enum OpType
   /** A floating-point scalar. */
-  static readonly OP_TYPE_FLOAT: _GDNativeEnums.VisualShaderNodeSwitch.OpType;
+  static readonly OP_TYPE_FLOAT: VisualShaderNodeSwitch.OpType;
   /** An integer scalar. */
-  static readonly OP_TYPE_INT: _GDNativeEnums.VisualShaderNodeSwitch.OpType;
+  static readonly OP_TYPE_INT: VisualShaderNodeSwitch.OpType;
   /** An unsigned integer scalar. */
-  static readonly OP_TYPE_UINT: _GDNativeEnums.VisualShaderNodeSwitch.OpType;
+  static readonly OP_TYPE_UINT: VisualShaderNodeSwitch.OpType;
   /** A 2D vector type. */
-  static readonly OP_TYPE_VECTOR_2D: _GDNativeEnums.VisualShaderNodeSwitch.OpType;
+  static readonly OP_TYPE_VECTOR_2D: VisualShaderNodeSwitch.OpType;
   /** A 3D vector type. */
-  static readonly OP_TYPE_VECTOR_3D: _GDNativeEnums.VisualShaderNodeSwitch.OpType;
+  static readonly OP_TYPE_VECTOR_3D: VisualShaderNodeSwitch.OpType;
   /** A 4D vector type. */
-  static readonly OP_TYPE_VECTOR_4D: _GDNativeEnums.VisualShaderNodeSwitch.OpType;
+  static readonly OP_TYPE_VECTOR_4D: VisualShaderNodeSwitch.OpType;
   /** A boolean type. */
-  static readonly OP_TYPE_BOOLEAN: _GDNativeEnums.VisualShaderNodeSwitch.OpType;
+  static readonly OP_TYPE_BOOLEAN: VisualShaderNodeSwitch.OpType;
   /** A transform type. */
-  static readonly OP_TYPE_TRANSFORM: _GDNativeEnums.VisualShaderNodeSwitch.OpType;
+  static readonly OP_TYPE_TRANSFORM: VisualShaderNodeSwitch.OpType;
   /** Represents the size of the {@link OpType} enum. */
-  static readonly OP_TYPE_MAX: _GDNativeEnums.VisualShaderNodeSwitch.OpType;
+  static readonly OP_TYPE_MAX: VisualShaderNodeSwitch.OpType;
   static readonly OpType: typeof _GDNativeEnums.VisualShaderNodeSwitch.OpType;
   static readonly [__native_enum_qualifiers]: Record<"OpType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

@@ -7,7 +7,7 @@ declare class SpringBoneCollision3D extends Node3D {
   bone: int;
   /** The name of the attached bone. */
   bone_name: string;
-  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
+  physics_interpolation_mode: Node.PhysicsInterpolationMode;
   /** The offset of the position from {@link Skeleton3D}'s {@link bone} pose position. */
   position_offset: Vector3;
   /** The offset of the rotation from {@link Skeleton3D}'s {@link bone} pose rotation. */

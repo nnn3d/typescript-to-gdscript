@@ -12,7 +12,7 @@ declare class UPNPDevice extends RefCounted {
   /** IGD service type. */
   igd_service_type: string;
   /** IGD status. */
-  igd_status: _GDNativeEnums.UPNPDevice.IGDStatus;
+  igd_status: UPNPDevice.IGDStatus;
   /** Service type. */
   service_type: string;
   set_description_url(value: string | NodePath): void;
@@ -23,8 +23,8 @@ declare class UPNPDevice extends RefCounted {
   get_igd_our_addr(): string;
   set_igd_service_type(value: string | NodePath): void;
   get_igd_service_type(): string;
-  set_igd_status(value: _GDNativeEnums.UPNPDevice.IGDStatus): void;
-  get_igd_status(): _GDNativeEnums.UPNPDevice.IGDStatus;
+  set_igd_status(value: UPNPDevice.IGDStatus): void;
+  get_igd_status(): UPNPDevice.IGDStatus;
   set_service_type(value: string | NodePath): void;
   get_service_type(): string;
 
@@ -45,25 +45,25 @@ declare class UPNPDevice extends RefCounted {
 
   // enum IGDStatus
   /** OK. */
-  static readonly IGD_STATUS_OK: _GDNativeEnums.UPNPDevice.IGDStatus;
+  static readonly IGD_STATUS_OK: UPNPDevice.IGDStatus;
   /** HTTP error. */
-  static readonly IGD_STATUS_HTTP_ERROR: _GDNativeEnums.UPNPDevice.IGDStatus;
+  static readonly IGD_STATUS_HTTP_ERROR: UPNPDevice.IGDStatus;
   /** Empty HTTP response. */
-  static readonly IGD_STATUS_HTTP_EMPTY: _GDNativeEnums.UPNPDevice.IGDStatus;
+  static readonly IGD_STATUS_HTTP_EMPTY: UPNPDevice.IGDStatus;
   /** Returned response contained no URLs. */
-  static readonly IGD_STATUS_NO_URLS: _GDNativeEnums.UPNPDevice.IGDStatus;
+  static readonly IGD_STATUS_NO_URLS: UPNPDevice.IGDStatus;
   /** Not a valid IGD. */
-  static readonly IGD_STATUS_NO_IGD: _GDNativeEnums.UPNPDevice.IGDStatus;
+  static readonly IGD_STATUS_NO_IGD: UPNPDevice.IGDStatus;
   /** Disconnected. */
-  static readonly IGD_STATUS_DISCONNECTED: _GDNativeEnums.UPNPDevice.IGDStatus;
+  static readonly IGD_STATUS_DISCONNECTED: UPNPDevice.IGDStatus;
   /** Unknown device. */
-  static readonly IGD_STATUS_UNKNOWN_DEVICE: _GDNativeEnums.UPNPDevice.IGDStatus;
+  static readonly IGD_STATUS_UNKNOWN_DEVICE: UPNPDevice.IGDStatus;
   /** Invalid control. */
-  static readonly IGD_STATUS_INVALID_CONTROL: _GDNativeEnums.UPNPDevice.IGDStatus;
+  static readonly IGD_STATUS_INVALID_CONTROL: UPNPDevice.IGDStatus;
   /** Memory allocation error. */
-  static readonly IGD_STATUS_MALLOC_ERROR: _GDNativeEnums.UPNPDevice.IGDStatus;
+  static readonly IGD_STATUS_MALLOC_ERROR: UPNPDevice.IGDStatus;
   /** Unknown error. */
-  static readonly IGD_STATUS_UNKNOWN_ERROR: _GDNativeEnums.UPNPDevice.IGDStatus;
+  static readonly IGD_STATUS_UNKNOWN_ERROR: UPNPDevice.IGDStatus;
   static readonly IGDStatus: typeof _GDNativeEnums.UPNPDevice.IGDStatus;
   static readonly [__native_enum_qualifiers]: Record<"IGDStatus" | "ConnectFlags", true>;
 }

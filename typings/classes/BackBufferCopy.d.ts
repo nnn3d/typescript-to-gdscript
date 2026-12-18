@@ -4,13 +4,13 @@
 /** A node that copies a region of the screen to a buffer for access in shader code. */
 declare class BackBufferCopy extends Node2D {
   /** Buffer mode. */
-  copy_mode: _GDNativeEnums.BackBufferCopy.CopyMode;
+  copy_mode: BackBufferCopy.CopyMode;
   /**
    * The area covered by the {@link BackBufferCopy}. Only used if {@link copy_mode} is {@link COPY_MODE_RECT}.
    */
   rect: Rect2;
-  set_copy_mode(value: _GDNativeEnums.BackBufferCopy.CopyMode): void;
-  get_copy_mode(): _GDNativeEnums.BackBufferCopy.CopyMode;
+  set_copy_mode(value: BackBufferCopy.CopyMode): void;
+  get_copy_mode(): BackBufferCopy.CopyMode;
   set_rect(value: Rect2 | Rect2i): void;
   get_rect(): Rect2;
 
@@ -18,11 +18,11 @@ declare class BackBufferCopy extends Node2D {
   /**
    * Disables the buffering mode. This means the {@link BackBufferCopy} node will directly use the portion of screen it covers.
    */
-  static readonly COPY_MODE_DISABLED: _GDNativeEnums.BackBufferCopy.CopyMode;
+  static readonly COPY_MODE_DISABLED: BackBufferCopy.CopyMode;
   /** {@link BackBufferCopy} buffers a rectangular region. */
-  static readonly COPY_MODE_RECT: _GDNativeEnums.BackBufferCopy.CopyMode;
+  static readonly COPY_MODE_RECT: BackBufferCopy.CopyMode;
   /** {@link BackBufferCopy} buffers the entire screen. */
-  static readonly COPY_MODE_VIEWPORT: _GDNativeEnums.BackBufferCopy.CopyMode;
+  static readonly COPY_MODE_VIEWPORT: BackBufferCopy.CopyMode;
   static readonly CopyMode: typeof _GDNativeEnums.BackBufferCopy.CopyMode;
   static readonly [__native_enum_qualifiers]: Record<"CopyMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

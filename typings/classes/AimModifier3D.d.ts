@@ -7,9 +7,9 @@ declare class AimModifier3D extends BoneConstraint3D {
   setting_count: int;
 
   /** Returns the forward axis of the bone. */
-  get_forward_axis(index: int): _GDNativeEnums.SkeletonModifier3D.BoneAxis;
+  get_forward_axis(index: int): SkeletonModifier3D.BoneAxis;
   /** Returns the axis of the first rotation. It is enabled only if {@link is_using_euler} is `true`. */
-  get_primary_rotation_axis(index: int): _GDNativeEnums.Vector3.Axis;
+  get_primary_rotation_axis(index: int): Vector3.Axis;
   /** Returns `true` if the relative option is enabled in the setting at `index`. */
   is_relative(index: int): boolean;
   /** Returns `true` if it provides rotation with using euler. */
@@ -19,9 +19,9 @@ declare class AimModifier3D extends BoneConstraint3D {
    */
   is_using_secondary_rotation(index: int): boolean;
   /** Sets the forward axis of the bone. */
-  set_forward_axis(index: int, axis: _GDNativeEnums.SkeletonModifier3D.BoneAxis): void;
+  set_forward_axis(index: int, axis: SkeletonModifier3D.BoneAxis): void;
   /** Sets the axis of the first rotation. It is enabled only if {@link is_using_euler} is `true`. */
-  set_primary_rotation_axis(index: int, axis: _GDNativeEnums.Vector3.Axis): void;
+  set_primary_rotation_axis(index: int, axis: Vector3.Axis): void;
   /**
    * Sets relative option in the setting at `index` to `enabled`.
    * If sets `enabled` to `true`, the rotation is applied relative to the pose.

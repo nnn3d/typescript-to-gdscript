@@ -22,7 +22,7 @@ declare class NavigationPathQueryParameters3D extends RefCounted {
   /**
    * The path postprocessing applied to the raw path corridor found by the {@link pathfinding_algorithm}.
    */
-  path_postprocessing: _GDNativeEnums.NavigationPathQueryParameters3D.PathPostProcessing;
+  path_postprocessing: NavigationPathQueryParameters3D.PathPostProcessing;
   /**
    * The maximum allowed length of the returned path in world units. A path will be clipped when going over this length. A value of `0` or below counts as disabled.
    */
@@ -41,7 +41,7 @@ declare class NavigationPathQueryParameters3D extends RefCounted {
    */
   path_search_max_polygons: int;
   /** The pathfinding algorithm used in the path query. */
-  pathfinding_algorithm: _GDNativeEnums.NavigationPathQueryParameters3D.PathfindingAlgorithm;
+  pathfinding_algorithm: NavigationPathQueryParameters3D.PathfindingAlgorithm;
   /** The path simplification amount in world units. */
   simplify_epsilon: float;
   /**
@@ -63,8 +63,8 @@ declare class NavigationPathQueryParameters3D extends RefCounted {
   get_metadata_flags(): int;
   set_navigation_layers(value: int): void;
   get_navigation_layers(): int;
-  set_path_postprocessing(value: _GDNativeEnums.NavigationPathQueryParameters3D.PathPostProcessing): void;
-  get_path_postprocessing(): _GDNativeEnums.NavigationPathQueryParameters3D.PathPostProcessing;
+  set_path_postprocessing(value: NavigationPathQueryParameters3D.PathPostProcessing): void;
+  get_path_postprocessing(): NavigationPathQueryParameters3D.PathPostProcessing;
   set_path_return_max_length(value: float): void;
   get_path_return_max_length(): float;
   set_path_return_max_radius(value: float): void;
@@ -73,8 +73,8 @@ declare class NavigationPathQueryParameters3D extends RefCounted {
   get_path_search_max_distance(): float;
   set_path_search_max_polygons(value: int): void;
   get_path_search_max_polygons(): int;
-  set_pathfinding_algorithm(value: _GDNativeEnums.NavigationPathQueryParameters3D.PathfindingAlgorithm): void;
-  get_pathfinding_algorithm(): _GDNativeEnums.NavigationPathQueryParameters3D.PathfindingAlgorithm;
+  set_pathfinding_algorithm(value: NavigationPathQueryParameters3D.PathfindingAlgorithm): void;
+  get_pathfinding_algorithm(): NavigationPathQueryParameters3D.PathfindingAlgorithm;
   set_simplify_epsilon(value: float): void;
   get_simplify_epsilon(): float;
   set_simplify_path(value: boolean): void;
@@ -86,18 +86,18 @@ declare class NavigationPathQueryParameters3D extends RefCounted {
 
   // enum PathfindingAlgorithm
   /** The path query uses the default A* pathfinding algorithm. */
-  static readonly PATHFINDING_ALGORITHM_ASTAR: _GDNativeEnums.NavigationPathQueryParameters3D.PathfindingAlgorithm;
+  static readonly PATHFINDING_ALGORITHM_ASTAR: NavigationPathQueryParameters3D.PathfindingAlgorithm;
   // enum PathPostProcessing
   /**
    * Applies a funnel algorithm to the raw path corridor found by the pathfinding algorithm. This will result in the shortest path possible inside the path corridor. This postprocessing very much depends on the navigation mesh polygon layout and the created corridor. Especially tile- or gridbased layouts can face artificial corners with diagonal movement due to a jagged path corridor imposed by the cell shapes.
    */
-  static readonly PATH_POSTPROCESSING_CORRIDORFUNNEL: _GDNativeEnums.NavigationPathQueryParameters3D.PathPostProcessing;
+  static readonly PATH_POSTPROCESSING_CORRIDORFUNNEL: NavigationPathQueryParameters3D.PathPostProcessing;
   /**
    * Centers every position in the middle of the traveled navigation mesh's polygon edge. This creates better paths for tile- or grid-based layouts that restrict the movement to the cells' centers.
    */
-  static readonly PATH_POSTPROCESSING_EDGECENTERED: _GDNativeEnums.NavigationPathQueryParameters3D.PathPostProcessing;
+  static readonly PATH_POSTPROCESSING_EDGECENTERED: NavigationPathQueryParameters3D.PathPostProcessing;
   /** Applies no postprocessing and returns the raw path corridor as found by the pathfinding algorithm. */
-  static readonly PATH_POSTPROCESSING_NONE: _GDNativeEnums.NavigationPathQueryParameters3D.PathPostProcessing;
+  static readonly PATH_POSTPROCESSING_NONE: NavigationPathQueryParameters3D.PathPostProcessing;
   // enum PathMetadataFlags
   /** Don't include any additional metadata about the returned path. */
   static readonly PATH_METADATA_INCLUDE_NONE: int;

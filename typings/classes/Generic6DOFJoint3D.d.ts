@@ -207,12 +207,12 @@ declare class Generic6DOFJoint3D extends Joint3D {
    * Returns the joint's current angular target as a body-space quaternion. If no explicit target was set via {@link set_angular_target_rotation}, the value is derived from {@link PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT} on backends that support it; other backends return the identity quaternion.
    */
   get_angular_target_rotation(): Quaternion;
-  get_flag_x(flag: _GDNativeEnums.Generic6DOFJoint3D.Flag): boolean;
-  get_flag_y(flag: _GDNativeEnums.Generic6DOFJoint3D.Flag): boolean;
-  get_flag_z(flag: _GDNativeEnums.Generic6DOFJoint3D.Flag): boolean;
-  get_param_x(param: _GDNativeEnums.Generic6DOFJoint3D.Param): float;
-  get_param_y(param: _GDNativeEnums.Generic6DOFJoint3D.Param): float;
-  get_param_z(param: _GDNativeEnums.Generic6DOFJoint3D.Param): float;
+  get_flag_x(flag: Generic6DOFJoint3D.Flag): boolean;
+  get_flag_y(flag: Generic6DOFJoint3D.Flag): boolean;
+  get_flag_z(flag: Generic6DOFJoint3D.Flag): boolean;
+  get_param_x(param: Generic6DOFJoint3D.Param): float;
+  get_param_y(param: Generic6DOFJoint3D.Param): float;
+  get_param_z(param: Generic6DOFJoint3D.Param): float;
   /**
    * Returns `true` if a quaternion angular target was explicitly set via {@link set_angular_target_rotation} and has not been cleared. Returns `false` when the joint is driven by {@link PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT} only.
    */
@@ -222,83 +222,83 @@ declare class Generic6DOFJoint3D extends Joint3D {
    * **Note:** Only for Jolt backend. Other 3D physics backends may ignore this value.
    */
   set_angular_target_rotation(target_rotation: Quaternion | Basis): void;
-  set_flag_x(flag: _GDNativeEnums.Generic6DOFJoint3D.Flag, value: boolean): void;
-  set_flag_y(flag: _GDNativeEnums.Generic6DOFJoint3D.Flag, value: boolean): void;
-  set_flag_z(flag: _GDNativeEnums.Generic6DOFJoint3D.Flag, value: boolean): void;
-  set_param_x(param: _GDNativeEnums.Generic6DOFJoint3D.Param, value: float): void;
-  set_param_y(param: _GDNativeEnums.Generic6DOFJoint3D.Param, value: float): void;
-  set_param_z(param: _GDNativeEnums.Generic6DOFJoint3D.Param, value: float): void;
+  set_flag_x(flag: Generic6DOFJoint3D.Flag, value: boolean): void;
+  set_flag_y(flag: Generic6DOFJoint3D.Flag, value: boolean): void;
+  set_flag_z(flag: Generic6DOFJoint3D.Flag, value: boolean): void;
+  set_param_x(param: Generic6DOFJoint3D.Param, value: float): void;
+  set_param_y(param: Generic6DOFJoint3D.Param, value: float): void;
+  set_param_z(param: Generic6DOFJoint3D.Param, value: float): void;
 
   // enum Param
   /** The minimum difference between the pivot points' axes. */
-  static readonly PARAM_LINEAR_LOWER_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_LOWER_LIMIT: Generic6DOFJoint3D.Param;
   /** The maximum difference between the pivot points' axes. */
-  static readonly PARAM_LINEAR_UPPER_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_UPPER_LIMIT: Generic6DOFJoint3D.Param;
   /** A factor applied to the movement across the axes. The lower, the slower the movement. */
-  static readonly PARAM_LINEAR_LIMIT_SOFTNESS: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_LIMIT_SOFTNESS: Generic6DOFJoint3D.Param;
   /** The amount of restitution on the axes' movement. The lower, the more momentum gets lost. */
-  static readonly PARAM_LINEAR_RESTITUTION: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_RESTITUTION: Generic6DOFJoint3D.Param;
   /** The amount of damping that happens at the linear motion across the axes. */
-  static readonly PARAM_LINEAR_DAMPING: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_DAMPING: Generic6DOFJoint3D.Param;
   /** The velocity the linear motor will try to reach. */
-  static readonly PARAM_LINEAR_MOTOR_TARGET_VELOCITY: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_MOTOR_TARGET_VELOCITY: Generic6DOFJoint3D.Param;
   /** The maximum force the linear motor will apply while trying to reach the velocity target. */
-  static readonly PARAM_LINEAR_MOTOR_FORCE_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Param;
-  static readonly PARAM_LINEAR_SPRING_STIFFNESS: _GDNativeEnums.Generic6DOFJoint3D.Param;
-  static readonly PARAM_LINEAR_SPRING_DAMPING: _GDNativeEnums.Generic6DOFJoint3D.Param;
-  static readonly PARAM_LINEAR_SPRING_EQUILIBRIUM_POINT: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_MOTOR_FORCE_LIMIT: Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_SPRING_STIFFNESS: Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_SPRING_DAMPING: Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_SPRING_EQUILIBRIUM_POINT: Generic6DOFJoint3D.Param;
   /** The minimum rotation in negative direction to break loose and rotate around the axes. */
-  static readonly PARAM_ANGULAR_LOWER_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_LOWER_LIMIT: Generic6DOFJoint3D.Param;
   /** The minimum rotation in positive direction to break loose and rotate around the axes. */
-  static readonly PARAM_ANGULAR_UPPER_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_UPPER_LIMIT: Generic6DOFJoint3D.Param;
   /** The speed of all rotations across the axes. */
-  static readonly PARAM_ANGULAR_LIMIT_SOFTNESS: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_LIMIT_SOFTNESS: Generic6DOFJoint3D.Param;
   /** The amount of rotational damping across the axes. The lower, the more damping occurs. */
-  static readonly PARAM_ANGULAR_DAMPING: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_DAMPING: Generic6DOFJoint3D.Param;
   /** The amount of rotational restitution across the axes. The lower, the more restitution occurs. */
-  static readonly PARAM_ANGULAR_RESTITUTION: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_RESTITUTION: Generic6DOFJoint3D.Param;
   /** The maximum amount of force that can occur, when rotating around the axes. */
-  static readonly PARAM_ANGULAR_FORCE_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_FORCE_LIMIT: Generic6DOFJoint3D.Param;
   /**
    * When rotating across the axes, this error tolerance factor defines how much the correction gets slowed down. The lower, the slower.
    */
-  static readonly PARAM_ANGULAR_ERP: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_ERP: Generic6DOFJoint3D.Param;
   /** Target speed for the motor at the axes. */
-  static readonly PARAM_ANGULAR_MOTOR_TARGET_VELOCITY: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_MOTOR_TARGET_VELOCITY: Generic6DOFJoint3D.Param;
   /** Maximum acceleration for the motor at the axes. */
-  static readonly PARAM_ANGULAR_MOTOR_FORCE_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Param;
-  static readonly PARAM_ANGULAR_SPRING_STIFFNESS: _GDNativeEnums.Generic6DOFJoint3D.Param;
-  static readonly PARAM_ANGULAR_SPRING_DAMPING: _GDNativeEnums.Generic6DOFJoint3D.Param;
-  static readonly PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_MOTOR_FORCE_LIMIT: Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_SPRING_STIFFNESS: Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_SPRING_DAMPING: Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT: Generic6DOFJoint3D.Param;
   /**
    * The maximum force the joint can apply along this linear axis.
    * Used by both the spring drive and the linear motor; supersedes {@link PARAM_LINEAR_MOTOR_FORCE_LIMIT} when set.
    * **Note:** Only for Jolt backend. Other 3D physics backends may ignore this value.
    */
-  static readonly PARAM_LINEAR_DRIVE_FORCE_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_LINEAR_DRIVE_FORCE_LIMIT: Generic6DOFJoint3D.Param;
   /**
    * The maximum torque the joint can apply around this angular axis.
    * Used by both the spring drive and the angular motor; supersedes {@link PARAM_ANGULAR_MOTOR_FORCE_LIMIT} when set.
    * **Note:** Only for Jolt backend. Other 3D physics backends may ignore this value.
    */
-  static readonly PARAM_ANGULAR_DRIVE_TORQUE_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_ANGULAR_DRIVE_TORQUE_LIMIT: Generic6DOFJoint3D.Param;
   /** Represents the size of the {@link Param} enum. */
-  static readonly PARAM_MAX: _GDNativeEnums.Generic6DOFJoint3D.Param;
+  static readonly PARAM_MAX: Generic6DOFJoint3D.Param;
   // enum Flag
   /** If enabled, linear motion is possible within the given limits. */
-  static readonly FLAG_ENABLE_LINEAR_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Flag;
+  static readonly FLAG_ENABLE_LINEAR_LIMIT: Generic6DOFJoint3D.Flag;
   /** If enabled, rotational motion is possible within the given limits. */
-  static readonly FLAG_ENABLE_ANGULAR_LIMIT: _GDNativeEnums.Generic6DOFJoint3D.Flag;
-  static readonly FLAG_ENABLE_LINEAR_SPRING: _GDNativeEnums.Generic6DOFJoint3D.Flag;
-  static readonly FLAG_ENABLE_ANGULAR_SPRING: _GDNativeEnums.Generic6DOFJoint3D.Flag;
+  static readonly FLAG_ENABLE_ANGULAR_LIMIT: Generic6DOFJoint3D.Flag;
+  static readonly FLAG_ENABLE_LINEAR_SPRING: Generic6DOFJoint3D.Flag;
+  static readonly FLAG_ENABLE_ANGULAR_SPRING: Generic6DOFJoint3D.Flag;
   /** If enabled, there is a rotational or angular motor across these axes. */
-  static readonly FLAG_ENABLE_ANGULAR_MOTOR: _GDNativeEnums.Generic6DOFJoint3D.Flag;
+  static readonly FLAG_ENABLE_ANGULAR_MOTOR: Generic6DOFJoint3D.Flag;
   /** If enabled, there is a rotational or angular motor across these axes. */
-  static readonly FLAG_ENABLE_MOTOR: _GDNativeEnums.Generic6DOFJoint3D.Flag;
+  static readonly FLAG_ENABLE_MOTOR: Generic6DOFJoint3D.Flag;
   /** If enabled, there is a linear motor across these axes. */
-  static readonly FLAG_ENABLE_LINEAR_MOTOR: _GDNativeEnums.Generic6DOFJoint3D.Flag;
+  static readonly FLAG_ENABLE_LINEAR_MOTOR: Generic6DOFJoint3D.Flag;
   /** Represents the size of the {@link Flag} enum. */
-  static readonly FLAG_MAX: _GDNativeEnums.Generic6DOFJoint3D.Flag;
+  static readonly FLAG_MAX: Generic6DOFJoint3D.Flag;
   static readonly Param: typeof _GDNativeEnums.Generic6DOFJoint3D.Param;
   static readonly Flag: typeof _GDNativeEnums.Generic6DOFJoint3D.Flag;
   static readonly [__native_enum_qualifiers]: Record<"Param" | "Flag" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

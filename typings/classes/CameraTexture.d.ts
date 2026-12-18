@@ -11,13 +11,13 @@ declare class CameraTexture extends Texture2D {
   /**
    * Which image within the {@link CameraFeed} we want access to, important if the camera image is split in a Y and CbCr component.
    */
-  which_feed: _GDNativeEnums.CameraServer.FeedImage;
+  which_feed: CameraServer.FeedImage;
   set_camera_feed_id(value: int): void;
   get_camera_feed_id(): int;
   set_camera_active(value: boolean): void;
   get_camera_active(): boolean;
-  set_which_feed(value: _GDNativeEnums.CameraServer.FeedImage): void;
-  get_which_feed(): _GDNativeEnums.CameraServer.FeedImage;
+  set_which_feed(value: CameraServer.FeedImage): void;
+  get_which_feed(): CameraServer.FeedImage;
 }
 
 declare namespace CameraTexture {

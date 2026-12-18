@@ -6,30 +6,30 @@ declare class LineBase3D extends GeometryInstance3D {
 
   // enum MeshAlignment
   /** Align the line normal to the local Y axis of the line node. */
-  static readonly MESH_ALIGNMENT_LOCAL: _GDNativeEnums.LineBase3D.MeshAlignment;
+  static readonly MESH_ALIGNMENT_LOCAL: LineBase3D.MeshAlignment;
   /**
    * Align the normal of each section of the LineBase3D to face the camera.
    * See also {@link SpriteBase3D.billboard} and {@link BaseMaterial3D.BillboardMode}
    */
-  static readonly MESH_ALIGNMENT_BILLBOARD: _GDNativeEnums.LineBase3D.MeshAlignment;
+  static readonly MESH_ALIGNMENT_BILLBOARD: LineBase3D.MeshAlignment;
   /** Represents the size of the {@link MeshAlignment} enum. */
-  static readonly MESH_ALIGNMENT_MAX: _GDNativeEnums.LineBase3D.MeshAlignment;
+  static readonly MESH_ALIGNMENT_MAX: LineBase3D.MeshAlignment;
   // enum TilingMode
   /** Assign UVs from `0` to `1` across the length of the line. */
-  static readonly TILING_MODE_STRETCH: _GDNativeEnums.LineBase3D.TilingMode;
+  static readonly TILING_MODE_STRETCH: LineBase3D.TilingMode;
   /** Assign UVs from `0` to current length, across the length of the line. */
-  static readonly TILING_MODE_TILE: _GDNativeEnums.LineBase3D.TilingMode;
+  static readonly TILING_MODE_TILE: LineBase3D.TilingMode;
   /** Represents the size of the {@link TilingMode} enum. */
-  static readonly TILING_MAX: _GDNativeEnums.LineBase3D.TilingMode;
+  static readonly TILING_MAX: LineBase3D.TilingMode;
   // enum MaterialMode
   /** Assign a built-in mix material to the line. */
-  static readonly MATERIAL_MODE_MIX: _GDNativeEnums.LineBase3D.MaterialMode;
+  static readonly MATERIAL_MODE_MIX: LineBase3D.MaterialMode;
   /** Assign a built-in additive material to the line. */
-  static readonly MATERIAL_MODE_ADD: _GDNativeEnums.LineBase3D.MaterialMode;
+  static readonly MATERIAL_MODE_ADD: LineBase3D.MaterialMode;
   /** Assign a custom material to the line. */
-  static readonly MATERIAL_MODE_CUSTOM: _GDNativeEnums.LineBase3D.MaterialMode;
+  static readonly MATERIAL_MODE_CUSTOM: LineBase3D.MaterialMode;
   /** Represents the size of the {@link MaterialMode} enum. */
-  static readonly MATERIAL_MODE_MAX: _GDNativeEnums.LineBase3D.MaterialMode;
+  static readonly MATERIAL_MODE_MAX: LineBase3D.MaterialMode;
   static readonly MeshAlignment: typeof _GDNativeEnums.LineBase3D.MeshAlignment;
   static readonly TilingMode: typeof _GDNativeEnums.LineBase3D.TilingMode;
   static readonly MaterialMode: typeof _GDNativeEnums.LineBase3D.MaterialMode;

@@ -7,11 +7,11 @@ declare interface DisplayServer extends GodotObject {
    * Creates a new, empty accessibility element resource.
    * **Note:** An accessibility element is created and freed automatically for each {@link Node}. In general, this function should not be called manually.
    */
-  accessibility_create_element(window_id: int, role: _GDNativeEnums.DisplayServer.AccessibilityRole): RID;
+  accessibility_create_element(window_id: int, role: DisplayServer.AccessibilityRole): RID;
   /**
    * Creates a new, empty accessibility sub-element resource. Sub-elements can be used to provide accessibility information for objects which are not {@link Node}s, such as list items, table cells, or menu items. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the {@link accessibility_free_element} method.
    */
-  accessibility_create_sub_element(parent_rid: RID, role: _GDNativeEnums.DisplayServer.AccessibilityRole, insert_pos?: int): RID;
+  accessibility_create_sub_element(parent_rid: RID, role: DisplayServer.AccessibilityRole, insert_pos?: int): RID;
   /**
    * Creates a new, empty accessibility sub-element from the shaped text buffer. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the {@link accessibility_free_element} method.
    * If `is_last_line` is `true`, no trailing newline is appended to the text content. Set to `true` for the last line in multi-line text fields and for single-line text fields.
@@ -65,7 +65,7 @@ declare interface DisplayServer extends GodotObject {
   /**
    * Adds a callback for the accessibility action (action which can be performed by using a special screen reader command or buttons on the Braille display), and marks this action as supported. The action callback receives one {@link Variant} argument, which value depends on action type.
    */
-  accessibility_update_add_action(id: RID, action: _GDNativeEnums.DisplayServer.AccessibilityAction, callable: Callable): void;
+  accessibility_update_add_action(id: RID, action: DisplayServer.AccessibilityAction, callable: Callable): void;
   /**
    * Adds a child accessibility element.
    * **Note:** {@link Node} children and sub-elements are added to the child list automatically.
@@ -109,7 +109,7 @@ declare interface DisplayServer extends GodotObject {
   /** Sets element accessibility extra information added to the element name. */
   accessibility_update_set_extra_info(id: RID, name: string | NodePath): void;
   /** Sets element flag. */
-  accessibility_update_set_flag(id: RID, flag: _GDNativeEnums.DisplayServer.AccessibilityFlags, value: boolean): void;
+  accessibility_update_set_flag(id: RID, flag: DisplayServer.AccessibilityFlags, value: boolean): void;
   /** Sets currently focused element. */
   accessibility_update_set_focus(id: RID): void;
   /** Sets element foreground color. */
@@ -131,7 +131,7 @@ declare interface DisplayServer extends GodotObject {
   /** Sets the orientation of the list elements. */
   accessibility_update_set_list_orientation(id: RID, vertical: boolean): void;
   /** Sets the priority of the live region updates. */
-  accessibility_update_set_live(id: RID, live: _GDNativeEnums.DisplayServer.AccessibilityLiveMode): void;
+  accessibility_update_set_live(id: RID, live: DisplayServer.AccessibilityLiveMode): void;
   /** Sets the element to be a member of the group. */
   accessibility_update_set_member_of(id: RID, group_id: RID): void;
   /** Sets element accessibility name. */
@@ -149,11 +149,11 @@ declare interface DisplayServer extends GodotObject {
   /** Sets placeholder text. */
   accessibility_update_set_placeholder(id: RID, placeholder: string | NodePath): void;
   /** Sets popup type for popup buttons. */
-  accessibility_update_set_popup_type(id: RID, popup: _GDNativeEnums.DisplayServer.AccessibilityPopupType): void;
+  accessibility_update_set_popup_type(id: RID, popup: DisplayServer.AccessibilityPopupType): void;
   /** Sets previous element on the line. */
   accessibility_update_set_previous_on_line(id: RID, other_id: RID): void;
   /** Sets element accessibility role. */
-  accessibility_update_set_role(id: RID, role: _GDNativeEnums.DisplayServer.AccessibilityRole): void;
+  accessibility_update_set_role(id: RID, role: DisplayServer.AccessibilityRole): void;
   /** Sets element accessibility role description text. */
   accessibility_update_set_role_description(id: RID, description: string | NodePath): void;
   /** Sets scroll bar x position. */
@@ -239,17 +239,17 @@ declare interface DisplayServer extends GodotObject {
    */
   create_status_indicator(icon: Texture2D, tooltip: string | NodePath, callback: Callable): int;
   /** Returns the default mouse cursor shape set by {@link cursor_set_shape}. */
-  cursor_get_shape(): _GDNativeEnums.DisplayServer.CursorShape;
+  cursor_get_shape(): DisplayServer.CursorShape;
   /**
    * Sets a custom mouse cursor image for the given `shape`. This means the user's operating system and mouse cursor theme will no longer influence the mouse cursor's appearance.
    * `cursor` can be either a {@link Texture2D} or an {@link Image}, and it should not be larger than 256×256 to display correctly. Optionally, `hotspot` can be set to offset the image's position relative to the click point. By default, `hotspot` is set to the top-left corner of the image. See also {@link cursor_set_shape}.
    * **Note:** On Web, calling this method every frame can cause the cursor to flicker.
    */
-  cursor_set_custom_image(cursor: Resource, shape?: _GDNativeEnums.DisplayServer.CursorShape, hotspot?: Vector2 | Vector2i): void;
+  cursor_set_custom_image(cursor: Resource, shape?: DisplayServer.CursorShape, hotspot?: Vector2 | Vector2i): void;
   /**
    * Sets the default mouse cursor shape. The cursor's appearance will vary depending on the user's operating system and mouse cursor theme. See also {@link cursor_get_shape} and {@link cursor_set_custom_image}.
    */
-  cursor_set_shape(shape: _GDNativeEnums.DisplayServer.CursorShape): void;
+  cursor_set_shape(shape: DisplayServer.CursorShape): void;
   /** Removes the application status indicator. */
   delete_status_indicator(id: int): void;
   /**
@@ -283,7 +283,7 @@ declare interface DisplayServer extends GodotObject {
    * To avoid opening the file picker again after each app restart, you can take persistable URI permission as follows:
    * The persistable URI permission remains valid across app restarts as long as the directory is not moved, renamed, or deleted.
    */
-  file_dialog_show(title: string | NodePath, current_directory: string | NodePath, filename: string | NodePath, show_hidden: boolean, mode: _GDNativeEnums.DisplayServer.FileDialogMode, filters: PackedStringArray | Array<unknown>, callback: Callable, parent_window_id?: int): Error;
+  file_dialog_show(title: string | NodePath, current_directory: string | NodePath, filename: string | NodePath, show_hidden: boolean, mode: DisplayServer.FileDialogMode, filters: PackedStringArray | Array<unknown>, callback: Callable, parent_window_id?: int): Error;
   /**
    * Displays OS native dialog for selecting files or directories in the file system with additional user selectable options.
    * Each filter string in the `filters` array should be formatted like this: `*.png,*.jpg,*.jpeg;Image Files;image/png,image/jpeg`. The description text of the filter is optional and can be omitted. It is recommended to set both file extension and MIME type. See also {@link FileDialog.filters}.
@@ -299,7 +299,7 @@ declare interface DisplayServer extends GodotObject {
    * **Note:** On macOS, native file dialogs have no title.
    * **Note:** On macOS, sandboxed apps will save security-scoped bookmarks to retain access to the opened folders across multiple sessions. Use {@link OS.get_granted_permissions} to get a list of saved bookmarks.
    */
-  file_dialog_with_options_show(title: string | NodePath, current_directory: string | NodePath, root: string | NodePath, filename: string | NodePath, show_hidden: boolean, mode: _GDNativeEnums.DisplayServer.FileDialogMode, filters: PackedStringArray | Array<unknown>, options: Array<Dictionary>, callback: Callable, parent_window_id?: int): Error;
+  file_dialog_with_options_show(title: string | NodePath, current_directory: string | NodePath, root: string | NodePath, filename: string | NodePath, show_hidden: boolean, mode: DisplayServer.FileDialogMode, filters: PackedStringArray | Array<unknown>, options: Array<Dictionary>, callback: Callable, parent_window_id?: int): Error;
   /**
    * Forces window manager processing while ignoring all {@link InputEvent}s. See also {@link process_events}.
    * **Note:** This method is implemented on Windows and macOS.
@@ -664,7 +664,7 @@ declare interface DisplayServer extends GodotObject {
   /**
    * Returns `true` if the specified `feature` is supported by the current {@link DisplayServer}, `false` otherwise.
    */
-  has_feature(feature: _GDNativeEnums.DisplayServer.Feature): boolean;
+  has_feature(feature: DisplayServer.Feature): boolean;
   /**
    * Returns `true` if a hardware keyboard is connected.
    * **Note:** This method is implemented on Android and iOS. On other platforms, this method always returns `true`.
@@ -755,11 +755,11 @@ declare interface DisplayServer extends GodotObject {
    */
   mouse_get_button_state(): int;
   /** Returns the current mouse mode. See also {@link mouse_set_mode}. */
-  mouse_get_mode(): _GDNativeEnums.DisplayServer.MouseMode;
+  mouse_get_mode(): DisplayServer.MouseMode;
   /** Returns the mouse cursor's current position in screen coordinates. */
   mouse_get_position(): Vector2i;
   /** Sets the current mouse mode. See also {@link mouse_get_mode}. */
-  mouse_set_mode(mouse_mode: _GDNativeEnums.DisplayServer.MouseMode): void;
+  mouse_set_mode(mouse_mode: DisplayServer.MouseMode): void;
   /**
    * Enters picture-in-picture mode.
    * **Note:** This method is implemented on Android.
@@ -815,7 +815,7 @@ declare interface DisplayServer extends GodotObject {
    * **Note:** One of the following constants can be used as `screen`: {@link SCREEN_OF_MAIN_WINDOW}, {@link SCREEN_PRIMARY}, {@link SCREEN_WITH_MOUSE_FOCUS}, or {@link SCREEN_WITH_KEYBOARD_FOCUS}.
    * **Note:** This method is implemented on Android and iOS. On other platforms, this method always returns {@link SCREEN_LANDSCAPE}.
    */
-  screen_get_orientation(screen?: int): _GDNativeEnums.DisplayServer.ScreenOrientation;
+  screen_get_orientation(screen?: int): DisplayServer.ScreenOrientation;
   /**
    * Returns the color of the pixel at the given screen `position`. On multi-monitor setups, the screen position is relative to the virtual desktop area.
    * **Note:** This method is implemented on Linux (X11, excluding XWayland), macOS, and Windows. On other platforms, this method always returns `Color(0, 0, 0, 1)`.
@@ -868,7 +868,7 @@ declare interface DisplayServer extends GodotObject {
    * **Note:** This method is implemented on Android and iOS.
    * **Note:** On iOS, this method has no effect if {@link ProjectSettings.display/window/handheld/orientation} is not set to {@link SCREEN_SENSOR}.
    */
-  screen_set_orientation(orientation: _GDNativeEnums.DisplayServer.ScreenOrientation, screen?: int): void;
+  screen_set_orientation(orientation: DisplayServer.ScreenOrientation, screen?: int): void;
   /**
    * Displays a toast notification with `title`, `text`, and optionally `image`. `image` should be square, have a maximum edge length of 512 pixels, and should not exceed 4 MB when encoded as PNG. `callback` should accept two arguments: [int] (notification ID) and {@link NotificationStatus}. Returns the notification ID or {@link INVALID_NOTIFICATION_ID} if it failed.
    * **Note:** This method is only implemented on Windows.
@@ -992,7 +992,7 @@ declare interface DisplayServer extends GodotObject {
    * **Note:** The granularity of the boundary callbacks is engine dependent.
    * **Note:** This method is implemented on Android, iOS, Web, Linux (X11/Wayland), macOS, and Windows.
    */
-  tts_set_utterance_callback(event: _GDNativeEnums.DisplayServer.TTSUtteranceEvent, callable: Callable): void;
+  tts_set_utterance_callback(event: DisplayServer.TTSUtteranceEvent, callable: Callable): void;
   /**
    * Adds an utterance to the queue. If `interrupt` is `true`, the queue is cleared first.
    * - `voice` identifier is one of the `"id"` values returned by {@link tts_get_voices} or one of the values returned by {@link tts_get_voices_for_language}.
@@ -1031,7 +1031,7 @@ declare interface DisplayServer extends GodotObject {
    * `cursor_start` and `cursor_end` can optionally define the current text selection.
    * **Note:** This method is implemented on Android, iOS and Web.
    */
-  virtual_keyboard_show(existing_text: string | NodePath, position?: Rect2 | Rect2i, type_?: _GDNativeEnums.DisplayServer.VirtualKeyboardType, max_length?: int, cursor_start?: int, cursor_end?: int): void;
+  virtual_keyboard_show(existing_text: string | NodePath, position?: Rect2 | Rect2i, type_?: DisplayServer.VirtualKeyboardType, max_length?: int, cursor_start?: int, cursor_end?: int): void;
   /**
    * Sets the mouse cursor position to the given `position` relative to an origin at the upper left corner of the currently focused game Window Manager window.
    * **Note:** {@link warp_mouse} is only supported on Windows, macOS, and Linux (X11/Wayland). It has no effect on Android, iOS, and Web.
@@ -1051,7 +1051,7 @@ declare interface DisplayServer extends GodotObject {
    */
   window_get_current_screen(window_id?: int): int;
   /** Returns the current value of the given window's `flag`. */
-  window_get_flag(flag: _GDNativeEnums.DisplayServer.WindowFlags, window_id?: int): boolean;
+  window_get_flag(flag: DisplayServer.WindowFlags, window_id?: int): boolean;
   /**
    * When {@link window_is_hdr_output_enabled} returns `true`, this returns the current maximum luminance in nits (cd/m²) for HDR output by the window specified by `window_id`. If the maximum luminance is being automatically adjusted based on the screen's capabilities, this method will return that value. Otherwise, it will return the value set by {@link window_set_hdr_output_max_luminance}. This maximum luminance value is used when calculating {@link window_get_output_max_linear_value}.
    * **Note:** This maximum luminance may not match the physical behavior of the screen, but will always be proportionally correct relative to {@link window_get_hdr_output_current_reference_luminance}.
@@ -1075,12 +1075,12 @@ declare interface DisplayServer extends GodotObject {
   /** Returns the window's minimum size (in pixels). See also {@link window_set_min_size}. */
   window_get_min_size(window_id?: int): Vector2i;
   /** Returns the mode of the given window. */
-  window_get_mode(window_id?: int): _GDNativeEnums.DisplayServer.WindowMode;
+  window_get_mode(window_id?: int): DisplayServer.WindowMode;
   /**
    * Returns internal structure pointers for use in plugins.
    * **Note:** This method is implemented on Android, Linux (X11/Wayland), macOS, and Windows.
    */
-  window_get_native_handle(handle_type: _GDNativeEnums.DisplayServer.HandleType, window_id?: int): int;
+  window_get_native_handle(handle_type: DisplayServer.HandleType, window_id?: int): int;
   /**
    * Returns the maximum value for linear color components that can be displayed for the window specified by `window_id`, regardless of SDR or HDR output. Returns `1.0` if HDR is not enabled or not supported. When HDR output is enabled, this is calculated based on {@link window_get_hdr_output_current_reference_luminance} and {@link window_get_hdr_output_current_max_luminance}. The {@link Window.output_max_linear_value_changed} signal will be emitted whenever this value changes. This value is used by tonemapping and other {@link Environment} effects to ensure that bright colors are presented in the range that can be displayed by this window. Corresponds to {@link Window.get_output_max_linear_value}.
    */
@@ -1113,7 +1113,7 @@ declare interface DisplayServer extends GodotObject {
    */
   window_get_title_size(title: string | NodePath, window_id?: int): Vector2i;
   /** Returns the V-Sync mode of the given window. */
-  window_get_vsync_mode(window_id?: int): _GDNativeEnums.DisplayServer.VSyncMode;
+  window_get_vsync_mode(window_id?: int): DisplayServer.VSyncMode;
   /** Returns `true` if the window specified by `window_id` is focused. */
   window_is_focused(window_id?: int): boolean;
   /**
@@ -1177,7 +1177,7 @@ declare interface DisplayServer extends GodotObject {
    */
   window_set_exclusive(window_id: int, exclusive: boolean): void;
   /** Enables or disables the given window's given `flag`. */
-  window_set_flag(flag: _GDNativeEnums.DisplayServer.WindowFlags, enabled: boolean, window_id?: int): void;
+  window_set_flag(flag: DisplayServer.WindowFlags, enabled: boolean, window_id?: int): void;
   /**
    * Sets the maximum luminance in nits (cd/m²) for HDR output by the window specified by `window_id`. If `max_luminance` is negative, the window uses the screen's maximum luminance that is reported by the operating system. By default, this luminance is set to `-1.0` for every window. Typically this property should be left at this default value, but may optionally be exposed through in-game settings to allow the player to correct an inaccurate maximum luminance reported by the operating system. See also {@link window_get_hdr_output_current_max_luminance} and {@link window_get_hdr_output_max_luminance}.
    * **Note:** This method is only implemented on macOS and Windows. Other platforms will always use the screen's maximum luminance that is reported by the operating system.
@@ -1234,7 +1234,7 @@ declare interface DisplayServer extends GodotObject {
    * **Note:** On Android, setting it to {@link WINDOW_MODE_FULLSCREEN} or {@link WINDOW_MODE_EXCLUSIVE_FULLSCREEN} will enable immersive mode.
    * **Note:** Setting the window to full screen forcibly sets the borderless flag to `true`, so make sure to set it back to `false` when not wanted.
    */
-  window_set_mode(mode: _GDNativeEnums.DisplayServer.WindowMode, window_id?: int): void;
+  window_set_mode(mode: DisplayServer.WindowMode, window_id?: int): void;
   /**
    * Sets a polygonal region of the window which accepts mouse events. Mouse events outside the region will be passed through.
    * Passing an empty array will disable passthrough support (all mouse events will be intercepted by the window, which is the default behavior).
@@ -1268,7 +1268,7 @@ declare interface DisplayServer extends GodotObject {
    * **Note:** This method is implemented only on Windows and macOS.
    * **Note:** On macOS, the progress bar is displayed only for the main window.
    */
-  window_set_taskbar_progress_state(state: _GDNativeEnums.DisplayServer.ProgressState, window_id?: int): void;
+  window_set_taskbar_progress_state(state: DisplayServer.ProgressState, window_id?: int): void;
   /**
    * Creates a progress bar on the taskbar/dock icon of the window specified by `window_id` if it does not exist, sets the progress of the icon.
    * `value` acts as a relative percentage value, ranges from `0.0` (lowest) to `1.0` (highest).
@@ -1293,7 +1293,7 @@ declare interface DisplayServer extends GodotObject {
    * Depending on the platform and used renderer, the engine will fall back to {@link VSYNC_ENABLED} if the desired mode is not supported.
    * **Note:** V-Sync modes other than {@link VSYNC_ENABLED} are only supported in the Forward+ and Mobile rendering methods, not Compatibility.
    */
-  window_set_vsync_mode(vsync_mode: _GDNativeEnums.DisplayServer.VSyncMode, window_id?: int): void;
+  window_set_vsync_mode(vsync_mode: DisplayServer.VSyncMode, window_id?: int): void;
   /**
    * When {@link WINDOW_FLAG_EXTEND_TO_TITLE} flag is set, set offset to the center of the first titlebar button.
    * **Note:** This flag is implemented only on macOS.
@@ -1313,287 +1313,287 @@ declare interface DisplayServer extends GodotObject {
    * Starts an interactive resize operation on the window with the given `window_id`, using the current mouse position. Call this method when handling a mouse button being pressed to simulate a pressed event on the window's edge.
    * **Note:** This method is implemented on Linux (X11/Wayland), macOS, and Windows.
    */
-  window_start_resize(edge: _GDNativeEnums.DisplayServer.WindowResizeEdge, window_id?: int): void;
+  window_start_resize(edge: DisplayServer.WindowResizeEdge, window_id?: int): void;
 
   /**
    * Emitted when the screen orientation changes. `orientation` is the new orientation.
    * **Note:** This method is implemented on Android and iOS.
    */
-  orientation_changed: Signal<[int]>;
+  orientation_changed: Signal<[DisplayServer.SensorOrientation]>;
 
   // enum Feature
   /**
    * Display server supports global menu. This allows the application to display its menu items in the operating system's top bar. **macOS**
    */
-  readonly FEATURE_GLOBAL_MENU: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_GLOBAL_MENU: DisplayServer.Feature;
   /**
    * Display server supports multiple windows that can be moved outside of the main window. **Windows, macOS, Linux (X11)**
    */
-  readonly FEATURE_SUBWINDOWS: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_SUBWINDOWS: DisplayServer.Feature;
   /** Display server supports touchscreen input. **Windows, Linux (X11/Wayland), Android, iOS, Web** */
-  readonly FEATURE_TOUCHSCREEN: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_TOUCHSCREEN: DisplayServer.Feature;
   /** Display server supports mouse input. **Windows, macOS, Linux (X11/Wayland), Android, Web** */
-  readonly FEATURE_MOUSE: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_MOUSE: DisplayServer.Feature;
   /**
    * Display server supports warping mouse coordinates to keep the mouse cursor constrained within an area, but looping when one of the edges is reached. **Windows, macOS, Linux (X11/Wayland)**
    */
-  readonly FEATURE_MOUSE_WARP: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_MOUSE_WARP: DisplayServer.Feature;
   /**
    * Display server supports setting and getting clipboard data. See also {@link FEATURE_CLIPBOARD_PRIMARY}. **Windows, macOS, Linux (X11/Wayland), Android, iOS, Web**
    */
-  readonly FEATURE_CLIPBOARD: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_CLIPBOARD: DisplayServer.Feature;
   /**
    * Display server supports popping up a virtual keyboard when requested to input text without a physical keyboard. **Android, iOS, Web**
    */
-  readonly FEATURE_VIRTUAL_KEYBOARD: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_VIRTUAL_KEYBOARD: DisplayServer.Feature;
   /**
    * Display server supports setting the mouse cursor shape to be different from the default. **Windows, macOS, Linux (X11/Wayland), Android, Web**
    */
-  readonly FEATURE_CURSOR_SHAPE: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_CURSOR_SHAPE: DisplayServer.Feature;
   /**
    * Display server supports setting the mouse cursor shape to a custom image. **Windows, macOS, Linux (X11/Wayland), Web**
    */
-  readonly FEATURE_CUSTOM_CURSOR_SHAPE: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_CUSTOM_CURSOR_SHAPE: DisplayServer.Feature;
   /**
    * Display server supports spawning text dialogs using the operating system's native look-and-feel. See {@link dialog_show}. **Windows, macOS**
    */
-  readonly FEATURE_NATIVE_DIALOG: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_NATIVE_DIALOG: DisplayServer.Feature;
   /**
    * Display server supports Input Method Editor (https://en.wikipedia.org/wiki/Input_method), which is commonly used for inputting Chinese/Japanese/Korean text. This is handled by the operating system, rather than by Godot. **Windows, macOS, Linux (X11)**
    */
-  readonly FEATURE_IME: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_IME: DisplayServer.Feature;
   /**
    * Display server supports windows can use per-pixel transparency to make windows behind them partially or fully visible. **Windows, macOS, Linux (X11/Wayland), Android**
    */
-  readonly FEATURE_WINDOW_TRANSPARENCY: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_WINDOW_TRANSPARENCY: DisplayServer.Feature;
   /**
    * Display server supports querying the operating system's display scale factor. This allows automatically detecting the hiDPI display *reliably*, instead of guessing based on the screen resolution and the display's reported DPI (which might be unreliable due to broken monitor EDID). **Windows, Linux (Wayland), macOS**
    */
-  readonly FEATURE_HIDPI: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_HIDPI: DisplayServer.Feature;
   /**
    * Display server supports changing the window icon (usually displayed in the top-left corner). **Windows, macOS, Linux (X11/Wayland)**
    * **Note:** Use on Wayland requires the compositor to implement the xdg_toplevel_icon_v1 (https://wayland.app/protocols/xdg-toplevel-icon-v1#xdg_toplevel_icon_v1) protocol, which not all compositors do. See xdg_toplevel_icon_v1#compositor-support (https://wayland.app/protocols/xdg-toplevel-icon-v1#compositor-support) for more information on individual compositor support.
    */
-  readonly FEATURE_ICON: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_ICON: DisplayServer.Feature;
   /**
    * Display server supports changing the window icon (usually displayed in the top-left corner). **Windows, macOS**
    */
-  readonly FEATURE_NATIVE_ICON: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_NATIVE_ICON: DisplayServer.Feature;
   /** Display server supports changing the screen orientation. **Android, iOS** */
-  readonly FEATURE_ORIENTATION: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_ORIENTATION: DisplayServer.Feature;
   /**
    * Display server supports V-Sync status can be changed from the default (which is forced to be enabled platforms not supporting this feature). **Windows, macOS, Linux (X11/Wayland)**
    */
-  readonly FEATURE_SWAP_BUFFERS: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_SWAP_BUFFERS: DisplayServer.Feature;
   /**
    * Display server supports Primary clipboard can be used. This is a different clipboard from {@link FEATURE_CLIPBOARD}. **Linux (X11/Wayland)**
    */
-  readonly FEATURE_CLIPBOARD_PRIMARY: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_CLIPBOARD_PRIMARY: DisplayServer.Feature;
   /**
    * Display server supports text-to-speech. See `tts_*` methods. **Windows, macOS, Linux (X11/Wayland), Android, iOS, Web**
    */
-  readonly FEATURE_TEXT_TO_SPEECH: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_TEXT_TO_SPEECH: DisplayServer.Feature;
   /**
    * Display server supports expanding window content to the title. See {@link WINDOW_FLAG_EXTEND_TO_TITLE}. **macOS**
    */
-  readonly FEATURE_EXTEND_TO_TITLE: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_EXTEND_TO_TITLE: DisplayServer.Feature;
   /** Display server supports reading screen pixels. See {@link screen_get_pixel}. */
-  readonly FEATURE_SCREEN_CAPTURE: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_SCREEN_CAPTURE: DisplayServer.Feature;
   /** Display server supports application status indicators. */
-  readonly FEATURE_STATUS_INDICATOR: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_STATUS_INDICATOR: DisplayServer.Feature;
   /** Display server supports native help system search callbacks. See {@link help_set_search_callbacks}. */
-  readonly FEATURE_NATIVE_HELP: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_NATIVE_HELP: DisplayServer.Feature;
   /**
    * Display server supports spawning text input dialogs using the operating system's native look-and-feel. See {@link dialog_input_text}. **Windows, macOS**
    */
-  readonly FEATURE_NATIVE_DIALOG_INPUT: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_NATIVE_DIALOG_INPUT: DisplayServer.Feature;
   /**
    * Display server supports spawning dialogs for selecting files or directories using the operating system's native look-and-feel. See {@link file_dialog_show}. **Windows, macOS, Linux (X11/Wayland), Android**
    */
-  readonly FEATURE_NATIVE_DIALOG_FILE: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_NATIVE_DIALOG_FILE: DisplayServer.Feature;
   /**
    * The display server supports all features of {@link FEATURE_NATIVE_DIALOG_FILE}, with the added functionality of Options and native dialog file access to `res://` and `user://` paths. See {@link file_dialog_show} and {@link file_dialog_with_options_show}. **Windows, macOS, Linux (X11/Wayland)**
    */
-  readonly FEATURE_NATIVE_DIALOG_FILE_EXTRA: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_NATIVE_DIALOG_FILE_EXTRA: DisplayServer.Feature;
   /**
    * The display server supports initiating window drag and resize operations on demand. See {@link window_start_drag} and {@link window_start_resize}.
    */
-  readonly FEATURE_WINDOW_DRAG: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_WINDOW_DRAG: DisplayServer.Feature;
   /** Display server supports {@link WINDOW_FLAG_EXCLUDE_FROM_CAPTURE} window flag. **Windows, macOS** */
-  readonly FEATURE_SCREEN_EXCLUDE_FROM_CAPTURE: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_SCREEN_EXCLUDE_FROM_CAPTURE: DisplayServer.Feature;
   /** Display server supports embedding a window from another process. **Windows, Linux (X11), macOS** */
-  readonly FEATURE_WINDOW_EMBEDDING: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_WINDOW_EMBEDDING: DisplayServer.Feature;
   /** Native file selection dialog supports MIME types as filters. */
-  readonly FEATURE_NATIVE_DIALOG_FILE_MIME: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_NATIVE_DIALOG_FILE_MIME: DisplayServer.Feature;
   /** Display server supports system emoji and symbol picker. **Windows, macOS** */
-  readonly FEATURE_EMOJI_AND_SYMBOL_PICKER: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_EMOJI_AND_SYMBOL_PICKER: DisplayServer.Feature;
   /** Display server supports native color picker. **Linux (X11/Wayland)** */
-  readonly FEATURE_NATIVE_COLOR_PICKER: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_NATIVE_COLOR_PICKER: DisplayServer.Feature;
   /**
    * Display server automatically fits popups according to the screen boundaries. Window nodes should not attempt to do that themselves.
    */
-  readonly FEATURE_SELF_FITTING_WINDOWS: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_SELF_FITTING_WINDOWS: DisplayServer.Feature;
   /**
    * Display server supports interaction with screen reader or Braille display. **Linux (X11/Wayland), macOS, Windows**
    */
-  readonly FEATURE_ACCESSIBILITY_SCREEN_READER: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_ACCESSIBILITY_SCREEN_READER: DisplayServer.Feature;
   /** Display server supports HDR output. **Linux (Wayland), macOS, iOS, visionOS, Windows** */
-  readonly FEATURE_HDR_OUTPUT: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_HDR_OUTPUT: DisplayServer.Feature;
   /** Display server supports putting the application in picture-in-picture mode. **Android** */
-  readonly FEATURE_PIP_MODE: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_PIP_MODE: DisplayServer.Feature;
   /** Display server is embedding windows to another process. **macOS** */
-  readonly FEATURE_EMBEDDED: _GDNativeEnums.DisplayServer.Feature;
+  readonly FEATURE_EMBEDDED: DisplayServer.Feature;
   // enum AccessibilityRole
   /** Unknown or custom role. */
-  readonly ROLE_UNKNOWN: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_UNKNOWN: DisplayServer.AccessibilityRole;
   /** Default dialog button element. */
-  readonly ROLE_DEFAULT_BUTTON: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_DEFAULT_BUTTON: DisplayServer.AccessibilityRole;
   /** Audio player element. */
-  readonly ROLE_AUDIO: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_AUDIO: DisplayServer.AccessibilityRole;
   /** Video player element. */
-  readonly ROLE_VIDEO: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_VIDEO: DisplayServer.AccessibilityRole;
   /** Non-editable text label. */
-  readonly ROLE_STATIC_TEXT: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_STATIC_TEXT: DisplayServer.AccessibilityRole;
   /**
    * Container element. Elements with this role are used for internal structure and ignored by screen readers.
    */
-  readonly ROLE_CONTAINER: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_CONTAINER: DisplayServer.AccessibilityRole;
   /** Panel container element. */
-  readonly ROLE_PANEL: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_PANEL: DisplayServer.AccessibilityRole;
   /** Button element. */
-  readonly ROLE_BUTTON: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_BUTTON: DisplayServer.AccessibilityRole;
   /** Link element. */
-  readonly ROLE_LINK: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_LINK: DisplayServer.AccessibilityRole;
   /** Check box element. */
-  readonly ROLE_CHECK_BOX: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_CHECK_BOX: DisplayServer.AccessibilityRole;
   /** Radio button element. */
-  readonly ROLE_RADIO_BUTTON: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_RADIO_BUTTON: DisplayServer.AccessibilityRole;
   /** Check button element. */
-  readonly ROLE_CHECK_BUTTON: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_CHECK_BUTTON: DisplayServer.AccessibilityRole;
   /** Scroll bar element. */
-  readonly ROLE_SCROLL_BAR: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_SCROLL_BAR: DisplayServer.AccessibilityRole;
   /** Scroll container element. */
-  readonly ROLE_SCROLL_VIEW: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_SCROLL_VIEW: DisplayServer.AccessibilityRole;
   /** Container splitter handle element. */
-  readonly ROLE_SPLITTER: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_SPLITTER: DisplayServer.AccessibilityRole;
   /** Slider element. */
-  readonly ROLE_SLIDER: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_SLIDER: DisplayServer.AccessibilityRole;
   /** Spin box element. */
-  readonly ROLE_SPIN_BUTTON: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_SPIN_BUTTON: DisplayServer.AccessibilityRole;
   /** Progress indicator element. */
-  readonly ROLE_PROGRESS_INDICATOR: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_PROGRESS_INDICATOR: DisplayServer.AccessibilityRole;
   /** Editable text field element. */
-  readonly ROLE_TEXT_FIELD: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_TEXT_FIELD: DisplayServer.AccessibilityRole;
   /** Multiline editable text field element. */
-  readonly ROLE_MULTILINE_TEXT_FIELD: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_MULTILINE_TEXT_FIELD: DisplayServer.AccessibilityRole;
   /** Color picker element. */
-  readonly ROLE_COLOR_PICKER: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_COLOR_PICKER: DisplayServer.AccessibilityRole;
   /** Table element. */
-  readonly ROLE_TABLE: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_TABLE: DisplayServer.AccessibilityRole;
   /** Table/tree cell element. */
-  readonly ROLE_CELL: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_CELL: DisplayServer.AccessibilityRole;
   /** Table/tree row element. */
-  readonly ROLE_ROW: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_ROW: DisplayServer.AccessibilityRole;
   /** Table/tree row group element. */
-  readonly ROLE_ROW_GROUP: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_ROW_GROUP: DisplayServer.AccessibilityRole;
   /** Table/tree row header element. */
-  readonly ROLE_ROW_HEADER: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_ROW_HEADER: DisplayServer.AccessibilityRole;
   /** Table/tree column header element. */
-  readonly ROLE_COLUMN_HEADER: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_COLUMN_HEADER: DisplayServer.AccessibilityRole;
   /** Tree view element. */
-  readonly ROLE_TREE: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_TREE: DisplayServer.AccessibilityRole;
   /** Tree view item element. */
-  readonly ROLE_TREE_ITEM: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_TREE_ITEM: DisplayServer.AccessibilityRole;
   /** List element. */
-  readonly ROLE_LIST: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_LIST: DisplayServer.AccessibilityRole;
   /** List item element. */
-  readonly ROLE_LIST_ITEM: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_LIST_ITEM: DisplayServer.AccessibilityRole;
   /** List view element. */
-  readonly ROLE_LIST_BOX: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_LIST_BOX: DisplayServer.AccessibilityRole;
   /** List view item element. */
-  readonly ROLE_LIST_BOX_OPTION: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_LIST_BOX_OPTION: DisplayServer.AccessibilityRole;
   /** Tab bar element. */
-  readonly ROLE_TAB_BAR: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_TAB_BAR: DisplayServer.AccessibilityRole;
   /** Tab bar item element. */
-  readonly ROLE_TAB: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_TAB: DisplayServer.AccessibilityRole;
   /** Tab panel element. */
-  readonly ROLE_TAB_PANEL: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_TAB_PANEL: DisplayServer.AccessibilityRole;
   /** Menu bar element. */
-  readonly ROLE_MENU_BAR: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_MENU_BAR: DisplayServer.AccessibilityRole;
   /** Popup menu element. */
-  readonly ROLE_MENU: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_MENU: DisplayServer.AccessibilityRole;
   /** Popup menu item element. */
-  readonly ROLE_MENU_ITEM: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_MENU_ITEM: DisplayServer.AccessibilityRole;
   /** Popup menu check button item element. */
-  readonly ROLE_MENU_ITEM_CHECK_BOX: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_MENU_ITEM_CHECK_BOX: DisplayServer.AccessibilityRole;
   /** Popup menu radio button item element. */
-  readonly ROLE_MENU_ITEM_RADIO: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_MENU_ITEM_RADIO: DisplayServer.AccessibilityRole;
   /** Image element. */
-  readonly ROLE_IMAGE: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_IMAGE: DisplayServer.AccessibilityRole;
   /** Window element. */
-  readonly ROLE_WINDOW: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_WINDOW: DisplayServer.AccessibilityRole;
   /** Embedded window title bar element. */
-  readonly ROLE_TITLE_BAR: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_TITLE_BAR: DisplayServer.AccessibilityRole;
   /** Dialog window element. */
-  readonly ROLE_DIALOG: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_DIALOG: DisplayServer.AccessibilityRole;
   /** Tooltip element. */
-  readonly ROLE_TOOLTIP: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_TOOLTIP: DisplayServer.AccessibilityRole;
   /** Region/landmark element. Screen readers can navigate between regions using landmark navigation. */
-  readonly ROLE_REGION: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_REGION: DisplayServer.AccessibilityRole;
   /**
    * Unifor text run.
    * Note: This role is used for internal text elements, and should not be assigned to nodes.
    */
-  readonly ROLE_TEXT_RUN: _GDNativeEnums.DisplayServer.AccessibilityRole;
+  readonly ROLE_TEXT_RUN: DisplayServer.AccessibilityRole;
   // enum AccessibilityPopupType
   /** Popup menu. */
-  readonly POPUP_MENU: _GDNativeEnums.DisplayServer.AccessibilityPopupType;
+  readonly POPUP_MENU: DisplayServer.AccessibilityPopupType;
   /** Popup list. */
-  readonly POPUP_LIST: _GDNativeEnums.DisplayServer.AccessibilityPopupType;
+  readonly POPUP_LIST: DisplayServer.AccessibilityPopupType;
   /** Popup tree view. */
-  readonly POPUP_TREE: _GDNativeEnums.DisplayServer.AccessibilityPopupType;
+  readonly POPUP_TREE: DisplayServer.AccessibilityPopupType;
   /** Popup dialog. */
-  readonly POPUP_DIALOG: _GDNativeEnums.DisplayServer.AccessibilityPopupType;
+  readonly POPUP_DIALOG: DisplayServer.AccessibilityPopupType;
   // enum AccessibilityFlags
   /** Element is hidden for accessibility tools. */
-  readonly FLAG_HIDDEN: _GDNativeEnums.DisplayServer.AccessibilityFlags;
+  readonly FLAG_HIDDEN: DisplayServer.AccessibilityFlags;
   /** Element supports multiple item selection. */
-  readonly FLAG_MULTISELECTABLE: _GDNativeEnums.DisplayServer.AccessibilityFlags;
+  readonly FLAG_MULTISELECTABLE: DisplayServer.AccessibilityFlags;
   /** Element require user input. */
-  readonly FLAG_REQUIRED: _GDNativeEnums.DisplayServer.AccessibilityFlags;
+  readonly FLAG_REQUIRED: DisplayServer.AccessibilityFlags;
   /** Element is a visited link. */
-  readonly FLAG_VISITED: _GDNativeEnums.DisplayServer.AccessibilityFlags;
+  readonly FLAG_VISITED: DisplayServer.AccessibilityFlags;
   /** Element content is not ready (e.g. loading). */
-  readonly FLAG_BUSY: _GDNativeEnums.DisplayServer.AccessibilityFlags;
+  readonly FLAG_BUSY: DisplayServer.AccessibilityFlags;
   /** Element is modal window. */
-  readonly FLAG_MODAL: _GDNativeEnums.DisplayServer.AccessibilityFlags;
+  readonly FLAG_MODAL: DisplayServer.AccessibilityFlags;
   /** Element allows touches to be passed through when a screen reader is in touch exploration mode. */
-  readonly FLAG_TOUCH_PASSTHROUGH: _GDNativeEnums.DisplayServer.AccessibilityFlags;
+  readonly FLAG_TOUCH_PASSTHROUGH: DisplayServer.AccessibilityFlags;
   /** Element is text field with selectable but read-only text. */
-  readonly FLAG_READONLY: _GDNativeEnums.DisplayServer.AccessibilityFlags;
+  readonly FLAG_READONLY: DisplayServer.AccessibilityFlags;
   /** Element is disabled. */
-  readonly FLAG_DISABLED: _GDNativeEnums.DisplayServer.AccessibilityFlags;
+  readonly FLAG_DISABLED: DisplayServer.AccessibilityFlags;
   /** Element clips children. */
-  readonly FLAG_CLIPS_CHILDREN: _GDNativeEnums.DisplayServer.AccessibilityFlags;
+  readonly FLAG_CLIPS_CHILDREN: DisplayServer.AccessibilityFlags;
   // enum AccessibilityAction
   /** Single click action, callback argument is not set. */
-  readonly ACTION_CLICK: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_CLICK: DisplayServer.AccessibilityAction;
   /** Focus action, callback argument is not set. */
-  readonly ACTION_FOCUS: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_FOCUS: DisplayServer.AccessibilityAction;
   /** Blur action, callback argument is not set. */
-  readonly ACTION_BLUR: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_BLUR: DisplayServer.AccessibilityAction;
   /** Collapse action, callback argument is not set. */
-  readonly ACTION_COLLAPSE: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_COLLAPSE: DisplayServer.AccessibilityAction;
   /** Expand action, callback argument is not set. */
-  readonly ACTION_EXPAND: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_EXPAND: DisplayServer.AccessibilityAction;
   /** Decrement action, callback argument is not set. */
-  readonly ACTION_DECREMENT: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_DECREMENT: DisplayServer.AccessibilityAction;
   /** Increment action, callback argument is not set. */
-  readonly ACTION_INCREMENT: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_INCREMENT: DisplayServer.AccessibilityAction;
   /** Hide tooltip action, callback argument is not set. */
-  readonly ACTION_HIDE_TOOLTIP: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_HIDE_TOOLTIP: DisplayServer.AccessibilityAction;
   /** Show tooltip action, callback argument is not set. */
-  readonly ACTION_SHOW_TOOLTIP: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SHOW_TOOLTIP: DisplayServer.AccessibilityAction;
   /**
    * Set text selection action, callback argument is set to {@link Dictionary} with the following keys:
    * - `"start_element"` accessibility element of the selection start.
@@ -1601,218 +1601,218 @@ declare interface DisplayServer extends GodotObject {
    * - `"end_element"` accessibility element of the selection end.
    * - `"end_char"` character offset relative to the accessibility element of the selection end.
    */
-  readonly ACTION_SET_TEXT_SELECTION: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SET_TEXT_SELECTION: DisplayServer.AccessibilityAction;
   /** Replace text action, callback argument is set to {@link String} with the replacement text. */
-  readonly ACTION_REPLACE_SELECTED_TEXT: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_REPLACE_SELECTED_TEXT: DisplayServer.AccessibilityAction;
   /** Scroll backward action, callback argument is not set. */
-  readonly ACTION_SCROLL_BACKWARD: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SCROLL_BACKWARD: DisplayServer.AccessibilityAction;
   /** Scroll down action, callback argument is set to {@link AccessibilityScrollUnit}. */
-  readonly ACTION_SCROLL_DOWN: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SCROLL_DOWN: DisplayServer.AccessibilityAction;
   /** Scroll forward action, callback argument is not set. */
-  readonly ACTION_SCROLL_FORWARD: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SCROLL_FORWARD: DisplayServer.AccessibilityAction;
   /** Scroll left action, callback argument is set to {@link AccessibilityScrollUnit}. */
-  readonly ACTION_SCROLL_LEFT: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SCROLL_LEFT: DisplayServer.AccessibilityAction;
   /** Scroll right action, callback argument is set to {@link AccessibilityScrollUnit}. */
-  readonly ACTION_SCROLL_RIGHT: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SCROLL_RIGHT: DisplayServer.AccessibilityAction;
   /** Scroll up action, callback argument is set to {@link AccessibilityScrollUnit}. */
-  readonly ACTION_SCROLL_UP: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SCROLL_UP: DisplayServer.AccessibilityAction;
   /** Scroll into view action, callback argument is set to {@link AccessibilityScrollHint}. */
-  readonly ACTION_SCROLL_INTO_VIEW: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SCROLL_INTO_VIEW: DisplayServer.AccessibilityAction;
   /**
    * Scroll to point action, callback argument is set to {@link Vector2} with the relative point coordinates.
    */
-  readonly ACTION_SCROLL_TO_POINT: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SCROLL_TO_POINT: DisplayServer.AccessibilityAction;
   /** Set scroll offset action, callback argument is set to {@link Vector2} with the scroll offset. */
-  readonly ACTION_SET_SCROLL_OFFSET: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SET_SCROLL_OFFSET: DisplayServer.AccessibilityAction;
   /** Set value action, callback argument is set to {@link String} or number with the new value. */
-  readonly ACTION_SET_VALUE: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SET_VALUE: DisplayServer.AccessibilityAction;
   /** Show context menu action, callback argument is not set. */
-  readonly ACTION_SHOW_CONTEXT_MENU: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_SHOW_CONTEXT_MENU: DisplayServer.AccessibilityAction;
   /** Custom action, callback argument is set to the integer action ID. */
-  readonly ACTION_CUSTOM: _GDNativeEnums.DisplayServer.AccessibilityAction;
+  readonly ACTION_CUSTOM: DisplayServer.AccessibilityAction;
   // enum AccessibilityLiveMode
   /** Indicates that updates to the live region should not be presented. */
-  readonly LIVE_OFF: _GDNativeEnums.DisplayServer.AccessibilityLiveMode;
+  readonly LIVE_OFF: DisplayServer.AccessibilityLiveMode;
   /**
    * Indicates that updates to the live region should be presented at the next opportunity (for example at the end of speaking the current sentence).
    */
-  readonly LIVE_POLITE: _GDNativeEnums.DisplayServer.AccessibilityLiveMode;
+  readonly LIVE_POLITE: DisplayServer.AccessibilityLiveMode;
   /**
    * Indicates that updates to the live region have the highest priority and should be presented immediately.
    */
-  readonly LIVE_ASSERTIVE: _GDNativeEnums.DisplayServer.AccessibilityLiveMode;
+  readonly LIVE_ASSERTIVE: DisplayServer.AccessibilityLiveMode;
   // enum AccessibilityScrollUnit
   /** The amount by which to scroll. A single item of a list, line of text. */
-  readonly SCROLL_UNIT_ITEM: _GDNativeEnums.DisplayServer.AccessibilityScrollUnit;
+  readonly SCROLL_UNIT_ITEM: DisplayServer.AccessibilityScrollUnit;
   /** The amount by which to scroll. A single page. */
-  readonly SCROLL_UNIT_PAGE: _GDNativeEnums.DisplayServer.AccessibilityScrollUnit;
+  readonly SCROLL_UNIT_PAGE: DisplayServer.AccessibilityScrollUnit;
   // enum AccessibilityScrollHint
   /** A preferred position for the node scrolled into view. Top-left edge of the scroll container. */
-  readonly SCROLL_HINT_TOP_LEFT: _GDNativeEnums.DisplayServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_TOP_LEFT: DisplayServer.AccessibilityScrollHint;
   /** A preferred position for the node scrolled into view. Bottom-right edge of the scroll container. */
-  readonly SCROLL_HINT_BOTTOM_RIGHT: _GDNativeEnums.DisplayServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_BOTTOM_RIGHT: DisplayServer.AccessibilityScrollHint;
   /** A preferred position for the node scrolled into view. Top edge of the scroll container. */
-  readonly SCROLL_HINT_TOP_EDGE: _GDNativeEnums.DisplayServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_TOP_EDGE: DisplayServer.AccessibilityScrollHint;
   /** A preferred position for the node scrolled into view. Bottom edge of the scroll container. */
-  readonly SCROLL_HINT_BOTTOM_EDGE: _GDNativeEnums.DisplayServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_BOTTOM_EDGE: DisplayServer.AccessibilityScrollHint;
   /** A preferred position for the node scrolled into view. Left edge of the scroll container. */
-  readonly SCROLL_HINT_LEFT_EDGE: _GDNativeEnums.DisplayServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_LEFT_EDGE: DisplayServer.AccessibilityScrollHint;
   /** A preferred position for the node scrolled into view. Right edge of the scroll container. */
-  readonly SCROLL_HINT_RIGHT_EDGE: _GDNativeEnums.DisplayServer.AccessibilityScrollHint;
+  readonly SCROLL_HINT_RIGHT_EDGE: DisplayServer.AccessibilityScrollHint;
   // enum MouseMode
   /** Makes the mouse cursor visible if it is hidden. */
-  readonly MOUSE_MODE_VISIBLE: _GDNativeEnums.DisplayServer.MouseMode;
+  readonly MOUSE_MODE_VISIBLE: DisplayServer.MouseMode;
   /** Makes the mouse cursor hidden if it is visible. */
-  readonly MOUSE_MODE_HIDDEN: _GDNativeEnums.DisplayServer.MouseMode;
+  readonly MOUSE_MODE_HIDDEN: DisplayServer.MouseMode;
   /**
    * Captures the mouse. The mouse will be hidden and its position locked at the center of the window manager's window.
    * **Note:** If you want to process the mouse's movement in this mode, you need to use {@link InputEventMouseMotion.relative} or {@link InputEventMouseMotion.screen_relative}.
    * **Note:** Even when captured, the mouse cursor is still able to press buttons if they overlap with the center of the window.
    */
-  readonly MOUSE_MODE_CAPTURED: _GDNativeEnums.DisplayServer.MouseMode;
+  readonly MOUSE_MODE_CAPTURED: DisplayServer.MouseMode;
   /** Confines the mouse cursor to the game window, and make it visible. */
-  readonly MOUSE_MODE_CONFINED: _GDNativeEnums.DisplayServer.MouseMode;
+  readonly MOUSE_MODE_CONFINED: DisplayServer.MouseMode;
   /** Confines the mouse cursor to the game window, and make it hidden. */
-  readonly MOUSE_MODE_CONFINED_HIDDEN: _GDNativeEnums.DisplayServer.MouseMode;
+  readonly MOUSE_MODE_CONFINED_HIDDEN: DisplayServer.MouseMode;
   /** Max value of the {@link MouseMode}. */
-  readonly MOUSE_MODE_MAX: _GDNativeEnums.DisplayServer.MouseMode;
+  readonly MOUSE_MODE_MAX: DisplayServer.MouseMode;
   // enum ScreenOrientation
   /** Default landscape orientation. */
-  readonly SCREEN_LANDSCAPE: _GDNativeEnums.DisplayServer.ScreenOrientation;
+  readonly SCREEN_LANDSCAPE: DisplayServer.ScreenOrientation;
   /** Default portrait orientation. */
-  readonly SCREEN_PORTRAIT: _GDNativeEnums.DisplayServer.ScreenOrientation;
+  readonly SCREEN_PORTRAIT: DisplayServer.ScreenOrientation;
   /** Reverse landscape orientation (upside down). */
-  readonly SCREEN_REVERSE_LANDSCAPE: _GDNativeEnums.DisplayServer.ScreenOrientation;
+  readonly SCREEN_REVERSE_LANDSCAPE: DisplayServer.ScreenOrientation;
   /** Reverse portrait orientation (upside down). */
-  readonly SCREEN_REVERSE_PORTRAIT: _GDNativeEnums.DisplayServer.ScreenOrientation;
+  readonly SCREEN_REVERSE_PORTRAIT: DisplayServer.ScreenOrientation;
   /** Automatic landscape orientation (default or reverse depending on sensor). */
-  readonly SCREEN_SENSOR_LANDSCAPE: _GDNativeEnums.DisplayServer.ScreenOrientation;
+  readonly SCREEN_SENSOR_LANDSCAPE: DisplayServer.ScreenOrientation;
   /** Automatic portrait orientation (default or reverse depending on sensor). */
-  readonly SCREEN_SENSOR_PORTRAIT: _GDNativeEnums.DisplayServer.ScreenOrientation;
+  readonly SCREEN_SENSOR_PORTRAIT: DisplayServer.ScreenOrientation;
   /** Automatic landscape or portrait orientation (default or reverse depending on sensor). */
-  readonly SCREEN_SENSOR: _GDNativeEnums.DisplayServer.ScreenOrientation;
+  readonly SCREEN_SENSOR: DisplayServer.ScreenOrientation;
   // enum SensorOrientation
   /** Unspecified screen sensor orientation. */
-  readonly SENSOR_ORIENTATION_UNDEFINED: _GDNativeEnums.DisplayServer.SensorOrientation;
+  readonly SENSOR_ORIENTATION_UNDEFINED: DisplayServer.SensorOrientation;
   /** Portrait orientation (either standard portrait or reverse portrait). */
-  readonly SENSOR_ORIENTATION_PORTRAIT: _GDNativeEnums.DisplayServer.SensorOrientation;
+  readonly SENSOR_ORIENTATION_PORTRAIT: DisplayServer.SensorOrientation;
   /** Landscape orientation (either standard landscape or reverse landscape). */
-  readonly SENSOR_ORIENTATION_LANDSCAPE: _GDNativeEnums.DisplayServer.SensorOrientation;
+  readonly SENSOR_ORIENTATION_LANDSCAPE: DisplayServer.SensorOrientation;
   // enum VirtualKeyboardType
   /** Default text virtual keyboard. */
-  readonly KEYBOARD_TYPE_DEFAULT: _GDNativeEnums.DisplayServer.VirtualKeyboardType;
+  readonly KEYBOARD_TYPE_DEFAULT: DisplayServer.VirtualKeyboardType;
   /** Multiline virtual keyboard. */
-  readonly KEYBOARD_TYPE_MULTILINE: _GDNativeEnums.DisplayServer.VirtualKeyboardType;
+  readonly KEYBOARD_TYPE_MULTILINE: DisplayServer.VirtualKeyboardType;
   /** Virtual number keypad, useful for PIN entry. */
-  readonly KEYBOARD_TYPE_NUMBER: _GDNativeEnums.DisplayServer.VirtualKeyboardType;
+  readonly KEYBOARD_TYPE_NUMBER: DisplayServer.VirtualKeyboardType;
   /** Virtual number keypad, useful for entering fractional numbers. */
-  readonly KEYBOARD_TYPE_NUMBER_DECIMAL: _GDNativeEnums.DisplayServer.VirtualKeyboardType;
+  readonly KEYBOARD_TYPE_NUMBER_DECIMAL: DisplayServer.VirtualKeyboardType;
   /** Virtual phone number keypad. */
-  readonly KEYBOARD_TYPE_PHONE: _GDNativeEnums.DisplayServer.VirtualKeyboardType;
+  readonly KEYBOARD_TYPE_PHONE: DisplayServer.VirtualKeyboardType;
   /** Virtual keyboard with additional keys to assist with typing email addresses. */
-  readonly KEYBOARD_TYPE_EMAIL_ADDRESS: _GDNativeEnums.DisplayServer.VirtualKeyboardType;
+  readonly KEYBOARD_TYPE_EMAIL_ADDRESS: DisplayServer.VirtualKeyboardType;
   /**
    * Virtual keyboard for entering a password. On most platforms, this should disable autocomplete and autocapitalization.
    * **Note:** This is not supported on Web. Instead, this behaves identically to {@link KEYBOARD_TYPE_DEFAULT}.
    */
-  readonly KEYBOARD_TYPE_PASSWORD: _GDNativeEnums.DisplayServer.VirtualKeyboardType;
+  readonly KEYBOARD_TYPE_PASSWORD: DisplayServer.VirtualKeyboardType;
   /** Virtual keyboard with additional keys to assist with typing URLs. */
-  readonly KEYBOARD_TYPE_URL: _GDNativeEnums.DisplayServer.VirtualKeyboardType;
+  readonly KEYBOARD_TYPE_URL: DisplayServer.VirtualKeyboardType;
   // enum CursorShape
   /**
    * Arrow cursor shape. This is the default when not pointing anything that overrides the mouse cursor, such as a {@link LineEdit} or {@link TextEdit}.
    */
-  readonly CURSOR_ARROW: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_ARROW: DisplayServer.CursorShape;
   /**
    * I-beam cursor shape. This is used by default when hovering a control that accepts text input, such as {@link LineEdit} or {@link TextEdit}.
    */
-  readonly CURSOR_IBEAM: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_IBEAM: DisplayServer.CursorShape;
   /**
    * Pointing hand cursor shape. This is used by default when hovering a {@link LinkButton} or a URL tag in a {@link RichTextLabel}.
    */
-  readonly CURSOR_POINTING_HAND: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_POINTING_HAND: DisplayServer.CursorShape;
   /**
    * Crosshair cursor. This is intended to be displayed when the user needs precise aim over an element, such as a rectangle selection tool or a color picker.
    */
-  readonly CURSOR_CROSS: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_CROSS: DisplayServer.CursorShape;
   /**
    * Wait cursor. On most cursor themes, this displays a spinning icon *besides* the arrow. Intended to be used for non-blocking operations (when the user can do something else at the moment). See also {@link CURSOR_BUSY}.
    */
-  readonly CURSOR_WAIT: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_WAIT: DisplayServer.CursorShape;
   /**
    * Wait cursor. On most cursor themes, this *replaces* the arrow with a spinning icon. Intended to be used for blocking operations (when the user can't do anything else at the moment). See also {@link CURSOR_WAIT}.
    */
-  readonly CURSOR_BUSY: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_BUSY: DisplayServer.CursorShape;
   /**
    * Dragging hand cursor. This is displayed during drag-and-drop operations. See also {@link CURSOR_CAN_DROP}.
    */
-  readonly CURSOR_DRAG: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_DRAG: DisplayServer.CursorShape;
   /**
    * "Can drop" cursor. This is displayed during drag-and-drop operations if hovering over a {@link Control} that can accept the drag-and-drop event. On most cursor themes, this displays a dragging hand with an arrow symbol besides it. See also {@link CURSOR_DRAG}.
    */
-  readonly CURSOR_CAN_DROP: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_CAN_DROP: DisplayServer.CursorShape;
   /**
    * Forbidden cursor. This is displayed during drag-and-drop operations if the hovered {@link Control} can't accept the drag-and-drop event.
    */
-  readonly CURSOR_FORBIDDEN: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_FORBIDDEN: DisplayServer.CursorShape;
   /**
    * Vertical resize cursor. Intended to be displayed when the hovered {@link Control} can be vertically resized using the mouse. See also {@link CURSOR_VSPLIT}.
    */
-  readonly CURSOR_VSIZE: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_VSIZE: DisplayServer.CursorShape;
   /**
    * Horizontal resize cursor. Intended to be displayed when the hovered {@link Control} can be horizontally resized using the mouse. See also {@link CURSOR_HSPLIT}.
    */
-  readonly CURSOR_HSIZE: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_HSIZE: DisplayServer.CursorShape;
   /**
    * Secondary diagonal resize cursor (top-right/bottom-left). Intended to be displayed when the hovered {@link Control} can be resized on both axes at once using the mouse.
    */
-  readonly CURSOR_BDIAGSIZE: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_BDIAGSIZE: DisplayServer.CursorShape;
   /**
    * Main diagonal resize cursor (top-left/bottom-right). Intended to be displayed when the hovered {@link Control} can be resized on both axes at once using the mouse.
    */
-  readonly CURSOR_FDIAGSIZE: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_FDIAGSIZE: DisplayServer.CursorShape;
   /**
    * Move cursor. Intended to be displayed when the hovered {@link Control} can be moved using the mouse.
    */
-  readonly CURSOR_MOVE: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_MOVE: DisplayServer.CursorShape;
   /**
    * Vertical split cursor. This is displayed when hovering a {@link Control} with splits that can be vertically resized using the mouse, such as {@link VSplitContainer}. On some cursor themes, this cursor may have the same appearance as {@link CURSOR_VSIZE}.
    */
-  readonly CURSOR_VSPLIT: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_VSPLIT: DisplayServer.CursorShape;
   /**
    * Horizontal split cursor. This is displayed when hovering a {@link Control} with splits that can be horizontally resized using the mouse, such as {@link HSplitContainer}. On some cursor themes, this cursor may have the same appearance as {@link CURSOR_HSIZE}.
    */
-  readonly CURSOR_HSPLIT: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_HSPLIT: DisplayServer.CursorShape;
   /**
    * Help cursor. On most cursor themes, this displays a question mark icon instead of the mouse cursor. Intended to be used when the user has requested help on the next element that will be clicked.
    */
-  readonly CURSOR_HELP: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_HELP: DisplayServer.CursorShape;
   /** Represents the size of the {@link CursorShape} enum. */
-  readonly CURSOR_MAX: _GDNativeEnums.DisplayServer.CursorShape;
+  readonly CURSOR_MAX: DisplayServer.CursorShape;
   // enum FileDialogMode
   /** The native file dialog allows selecting one, and only one file. */
-  readonly FILE_DIALOG_MODE_OPEN_FILE: _GDNativeEnums.DisplayServer.FileDialogMode;
+  readonly FILE_DIALOG_MODE_OPEN_FILE: DisplayServer.FileDialogMode;
   /** The native file dialog allows selecting multiple files. */
-  readonly FILE_DIALOG_MODE_OPEN_FILES: _GDNativeEnums.DisplayServer.FileDialogMode;
+  readonly FILE_DIALOG_MODE_OPEN_FILES: DisplayServer.FileDialogMode;
   /** The native file dialog only allows selecting a directory, disallowing the selection of any file. */
-  readonly FILE_DIALOG_MODE_OPEN_DIR: _GDNativeEnums.DisplayServer.FileDialogMode;
+  readonly FILE_DIALOG_MODE_OPEN_DIR: DisplayServer.FileDialogMode;
   /** The native file dialog allows selecting one file or directory. */
-  readonly FILE_DIALOG_MODE_OPEN_ANY: _GDNativeEnums.DisplayServer.FileDialogMode;
+  readonly FILE_DIALOG_MODE_OPEN_ANY: DisplayServer.FileDialogMode;
   /** The native file dialog will warn when a file exists. */
-  readonly FILE_DIALOG_MODE_SAVE_FILE: _GDNativeEnums.DisplayServer.FileDialogMode;
+  readonly FILE_DIALOG_MODE_SAVE_FILE: DisplayServer.FileDialogMode;
   // enum WindowMode
   /**
    * Windowed mode, i.e. {@link Window} doesn't occupy the whole screen (unless set to the size of the screen).
    */
-  readonly WINDOW_MODE_WINDOWED: _GDNativeEnums.DisplayServer.WindowMode;
+  readonly WINDOW_MODE_WINDOWED: DisplayServer.WindowMode;
   /**
    * Minimized window mode, i.e. {@link Window} is not visible and available on window manager's window list. Normally happens when the minimize button is pressed.
    */
-  readonly WINDOW_MODE_MINIMIZED: _GDNativeEnums.DisplayServer.WindowMode;
+  readonly WINDOW_MODE_MINIMIZED: DisplayServer.WindowMode;
   /**
    * Maximized window mode, i.e. {@link Window} will occupy whole screen area except task bar and still display its borders. Normally happens when the maximize button is pressed.
    */
-  readonly WINDOW_MODE_MAXIMIZED: _GDNativeEnums.DisplayServer.WindowMode;
+  readonly WINDOW_MODE_MAXIMIZED: DisplayServer.WindowMode;
   /**
    * Full screen mode with full multi-window support.
    * Full screen window covers the entire display area of a screen and has no decorations. The display's video mode is not changed.
@@ -1820,7 +1820,7 @@ declare interface DisplayServer extends GodotObject {
    * **On macOS:** A new desktop is used to display the running project.
    * **Note:** Regardless of the platform, enabling full screen will change the window size to match the monitor's size. Therefore, make sure your project supports multiple resolutions ($DOCS_URL/tutorials/rendering/multiple_resolutions.html) when enabling full screen mode.
    */
-  readonly WINDOW_MODE_FULLSCREEN: _GDNativeEnums.DisplayServer.WindowMode;
+  readonly WINDOW_MODE_FULLSCREEN: DisplayServer.WindowMode;
   /**
    * A single window full screen mode. This mode has less overhead, but only one window can be open on a given screen at a time (opening a child window or application switching will trigger a full screen transition).
    * Full screen window covers the entire display area of a screen and has no border or decorations. The display's video mode is not changed.
@@ -1832,182 +1832,182 @@ declare interface DisplayServer extends GodotObject {
    * **On Linux (Wayland):** Equivalent to {@link WINDOW_MODE_FULLSCREEN}.
    * **Note:** Regardless of the platform, enabling full screen will change the window size to match the monitor's size. Therefore, make sure your project supports multiple resolutions ($DOCS_URL/tutorials/rendering/multiple_resolutions.html) when enabling full screen mode.
    */
-  readonly WINDOW_MODE_EXCLUSIVE_FULLSCREEN: _GDNativeEnums.DisplayServer.WindowMode;
+  readonly WINDOW_MODE_EXCLUSIVE_FULLSCREEN: DisplayServer.WindowMode;
   // enum ProgressState
   /** Stops displaying progress and returns the button to its normal state. */
-  readonly PROGRESS_STATE_NOPROGRESS: _GDNativeEnums.DisplayServer.ProgressState;
+  readonly PROGRESS_STATE_NOPROGRESS: DisplayServer.ProgressState;
   /**
    * The progress indicator shows an indeterminate progress.
    * On Windows, the progress indicator does not grow in size, but cycles repeatedly along the length of the taskbar button by default.
    */
-  readonly PROGRESS_STATE_INDETERMINATE: _GDNativeEnums.DisplayServer.ProgressState;
+  readonly PROGRESS_STATE_INDETERMINATE: DisplayServer.ProgressState;
   /** The progress indicator shows progress normally. */
-  readonly PROGRESS_STATE_NORMAL: _GDNativeEnums.DisplayServer.ProgressState;
+  readonly PROGRESS_STATE_NORMAL: DisplayServer.ProgressState;
   /**
    * The progress indicator shows that an error has occurred.
    * On Windows, the progress indicator turns red by default to show that an error has occurred in one of the windows that is broadcasting progress.
    */
-  readonly PROGRESS_STATE_ERROR: _GDNativeEnums.DisplayServer.ProgressState;
+  readonly PROGRESS_STATE_ERROR: DisplayServer.ProgressState;
   /**
    * The progress indicator shows it was paused.
    * On Windows, the progress indicator turns yellow by default to show that progress is currently stopped in one of the windows but can be resumed by the user.
    */
-  readonly PROGRESS_STATE_PAUSED: _GDNativeEnums.DisplayServer.ProgressState;
+  readonly PROGRESS_STATE_PAUSED: DisplayServer.ProgressState;
   // enum WindowFlags
   /**
    * The window can't be resized by dragging its resize grip. It's still possible to resize the window using {@link window_set_size}. This flag is ignored for full screen windows.
    * **Note:** This flag is implemented on Linux (X11), macOS, and Windows.
    */
-  readonly WINDOW_FLAG_RESIZE_DISABLED: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_RESIZE_DISABLED: DisplayServer.WindowFlags;
   /**
    * The window do not have native title bar and other decorations. This flag is ignored for full-screen windows.
    * **Note:** This flag is implemented on Linux (X11/Wayland), macOS, and Windows.
    */
-  readonly WINDOW_FLAG_BORDERLESS: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_BORDERLESS: DisplayServer.WindowFlags;
   /**
    * The window is floating on top of all other windows. This flag is ignored for full-screen windows.
    * **Note:** This flag is implemented on Linux (X11), macOS, and Windows.
    */
-  readonly WINDOW_FLAG_ALWAYS_ON_TOP: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_ALWAYS_ON_TOP: DisplayServer.WindowFlags;
   /**
    * The window background can be transparent.
    * **Note:** This flag has no effect if {@link is_window_transparency_available} returns `false`.
    * **Note:** Transparency support is implemented on Linux (X11/Wayland), macOS, and Windows, but availability might vary depending on GPU driver, display manager, and compositor capabilities.
    * **Note:** Transparency support is implemented on Android, but can only be enabled via {@link ProjectSettings.display/window/per_pixel_transparency/allowed}. This flag has no effect on Android.
    */
-  readonly WINDOW_FLAG_TRANSPARENT: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_TRANSPARENT: DisplayServer.WindowFlags;
   /**
    * The window can't be focused. No-focus window will ignore all input, except mouse clicks.
    * **Note:** This flag is implemented on Linux (X11), macOS, and Windows.
    */
-  readonly WINDOW_FLAG_NO_FOCUS: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_NO_FOCUS: DisplayServer.WindowFlags;
   /**
    * Window is part of menu or {@link OptionButton} dropdown. This flag can't be changed when the window is visible. An active popup window will exclusively receive all input, without stealing focus from its parent. Popup windows are automatically closed when uses click outside it, or when an application is switched. Popup window must have transient parent set (see {@link window_set_transient}).
    * **Note:** This flag is implemented on Linux (X11/Wayland), macOS, and Windows.
    */
-  readonly WINDOW_FLAG_POPUP: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_POPUP: DisplayServer.WindowFlags;
   /**
    * Window content is expanded to the full size of the window. Unlike borderless window, the frame is left intact and can be used to resize the window, title bar is transparent, but have minimize/maximize/close buttons.
    * Use {@link window_set_window_buttons_offset} to adjust minimize/maximize/close buttons offset.
    * Use {@link window_get_safe_title_margins} to determine area under the title bar that is not covered by decorations.
    * **Note:** This flag is implemented only on macOS.
    */
-  readonly WINDOW_FLAG_EXTEND_TO_TITLE: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_EXTEND_TO_TITLE: DisplayServer.WindowFlags;
   /**
    * All mouse events are passed to the underlying window of the same application.
    * **Note:** This flag is implemented on Linux (X11/Wayland), macOS, and Windows.
    */
-  readonly WINDOW_FLAG_MOUSE_PASSTHROUGH: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_MOUSE_PASSTHROUGH: DisplayServer.WindowFlags;
   /**
    * Window style is overridden, forcing sharp corners.
    * **Note:** This flag is implemented only on Windows (11).
    */
-  readonly WINDOW_FLAG_SHARP_CORNERS: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_SHARP_CORNERS: DisplayServer.WindowFlags;
   /**
    * Window is excluded from screenshots taken by {@link screen_get_image}, {@link screen_get_image_rect}, and {@link screen_get_pixel}.
    * **Note:** This flag is implemented on macOS and Windows (10, 20H1).
    * **Note:** Setting this flag will prevent standard screenshot methods from capturing a window image, but does **NOT** guarantee that other apps won't be able to capture an image. It should not be used as a DRM or security measure.
    */
-  readonly WINDOW_FLAG_EXCLUDE_FROM_CAPTURE: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_EXCLUDE_FROM_CAPTURE: DisplayServer.WindowFlags;
   /**
    * Signals the window manager that this window is supposed to be an implementation-defined "popup" (usually a floating, borderless, untileable and immovable child window).
    * **Note:** This flag is implemented on Linux (Wayland).
    */
-  readonly WINDOW_FLAG_POPUP_WM_HINT: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_POPUP_WM_HINT: DisplayServer.WindowFlags;
   /**
    * Window minimize button is disabled.
    * **Note:** This flag is implemented on Linux (X11), macOS, and Windows.
    */
-  readonly WINDOW_FLAG_MINIMIZE_DISABLED: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_MINIMIZE_DISABLED: DisplayServer.WindowFlags;
   /**
    * Window maximize button is disabled.
    * **Note:** This flag is implemented on Linux (X11), macOS, and Windows.
    */
-  readonly WINDOW_FLAG_MAXIMIZE_DISABLED: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_MAXIMIZE_DISABLED: DisplayServer.WindowFlags;
   /** Represents the size of the {@link WindowFlags} enum. */
-  readonly WINDOW_FLAG_MAX: _GDNativeEnums.DisplayServer.WindowFlags;
+  readonly WINDOW_FLAG_MAX: DisplayServer.WindowFlags;
   // enum WindowEvent
   /** Sent when the mouse pointer enters the window. */
-  readonly WINDOW_EVENT_MOUSE_ENTER: _GDNativeEnums.DisplayServer.WindowEvent;
+  readonly WINDOW_EVENT_MOUSE_ENTER: DisplayServer.WindowEvent;
   /** Sent when the mouse pointer exits the window. */
-  readonly WINDOW_EVENT_MOUSE_EXIT: _GDNativeEnums.DisplayServer.WindowEvent;
+  readonly WINDOW_EVENT_MOUSE_EXIT: DisplayServer.WindowEvent;
   /** Sent when the window grabs focus. */
-  readonly WINDOW_EVENT_FOCUS_IN: _GDNativeEnums.DisplayServer.WindowEvent;
+  readonly WINDOW_EVENT_FOCUS_IN: DisplayServer.WindowEvent;
   /** Sent when the window loses focus. */
-  readonly WINDOW_EVENT_FOCUS_OUT: _GDNativeEnums.DisplayServer.WindowEvent;
+  readonly WINDOW_EVENT_FOCUS_OUT: DisplayServer.WindowEvent;
   /** Sent when the user has attempted to close the window (e.g. close button is pressed). */
-  readonly WINDOW_EVENT_CLOSE_REQUEST: _GDNativeEnums.DisplayServer.WindowEvent;
+  readonly WINDOW_EVENT_CLOSE_REQUEST: DisplayServer.WindowEvent;
   /**
    * Sent when the device "Back" button is pressed.
    * **Note:** This event is implemented only on Android.
    */
-  readonly WINDOW_EVENT_GO_BACK_REQUEST: _GDNativeEnums.DisplayServer.WindowEvent;
+  readonly WINDOW_EVENT_GO_BACK_REQUEST: DisplayServer.WindowEvent;
   /**
    * Sent when the window is moved to the display with different DPI, or display DPI is changed.
    * **Note:** This flag is implemented only on macOS and Linux (Wayland).
    */
-  readonly WINDOW_EVENT_DPI_CHANGE: _GDNativeEnums.DisplayServer.WindowEvent;
+  readonly WINDOW_EVENT_DPI_CHANGE: DisplayServer.WindowEvent;
   /**
    * Sent when the window title bar decoration is changed (e.g. {@link WINDOW_FLAG_EXTEND_TO_TITLE} is set or window entered/exited full screen mode).
    * **Note:** This flag is implemented only on macOS.
    */
-  readonly WINDOW_EVENT_TITLEBAR_CHANGE: _GDNativeEnums.DisplayServer.WindowEvent;
+  readonly WINDOW_EVENT_TITLEBAR_CHANGE: DisplayServer.WindowEvent;
   /**
    * Sent when the window has been forcibly closed by the display server. The window will immediately hide and clean any internal rendering references.
    * **Note:** This flag is implemented only on Linux (Wayland).
    */
-  readonly WINDOW_EVENT_FORCE_CLOSE: _GDNativeEnums.DisplayServer.WindowEvent;
+  readonly WINDOW_EVENT_FORCE_CLOSE: DisplayServer.WindowEvent;
   /**
    * Sent when the output max linear value returned by {@link Window.get_output_max_linear_value} has changed.
    * This occurs when HDR output is enabled or disabled and when any HDR output luminance values of the window have changed, such as when the player adjusts their screen brightness setting or moves the window to a different screen.
    */
-  readonly WINDOW_EVENT_OUTPUT_MAX_LINEAR_VALUE_CHANGED: _GDNativeEnums.DisplayServer.WindowEvent;
+  readonly WINDOW_EVENT_OUTPUT_MAX_LINEAR_VALUE_CHANGED: DisplayServer.WindowEvent;
   // enum WindowResizeEdge
   /** Top-left edge of a window. */
-  readonly WINDOW_EDGE_TOP_LEFT: _GDNativeEnums.DisplayServer.WindowResizeEdge;
+  readonly WINDOW_EDGE_TOP_LEFT: DisplayServer.WindowResizeEdge;
   /** Top edge of a window. */
-  readonly WINDOW_EDGE_TOP: _GDNativeEnums.DisplayServer.WindowResizeEdge;
+  readonly WINDOW_EDGE_TOP: DisplayServer.WindowResizeEdge;
   /** Top-right edge of a window. */
-  readonly WINDOW_EDGE_TOP_RIGHT: _GDNativeEnums.DisplayServer.WindowResizeEdge;
+  readonly WINDOW_EDGE_TOP_RIGHT: DisplayServer.WindowResizeEdge;
   /** Left edge of a window. */
-  readonly WINDOW_EDGE_LEFT: _GDNativeEnums.DisplayServer.WindowResizeEdge;
+  readonly WINDOW_EDGE_LEFT: DisplayServer.WindowResizeEdge;
   /** Right edge of a window. */
-  readonly WINDOW_EDGE_RIGHT: _GDNativeEnums.DisplayServer.WindowResizeEdge;
+  readonly WINDOW_EDGE_RIGHT: DisplayServer.WindowResizeEdge;
   /** Bottom-left edge of a window. */
-  readonly WINDOW_EDGE_BOTTOM_LEFT: _GDNativeEnums.DisplayServer.WindowResizeEdge;
+  readonly WINDOW_EDGE_BOTTOM_LEFT: DisplayServer.WindowResizeEdge;
   /** Bottom edge of a window. */
-  readonly WINDOW_EDGE_BOTTOM: _GDNativeEnums.DisplayServer.WindowResizeEdge;
+  readonly WINDOW_EDGE_BOTTOM: DisplayServer.WindowResizeEdge;
   /** Bottom-right edge of a window. */
-  readonly WINDOW_EDGE_BOTTOM_RIGHT: _GDNativeEnums.DisplayServer.WindowResizeEdge;
+  readonly WINDOW_EDGE_BOTTOM_RIGHT: DisplayServer.WindowResizeEdge;
   /** Represents the size of the {@link WindowResizeEdge} enum. */
-  readonly WINDOW_EDGE_MAX: _GDNativeEnums.DisplayServer.WindowResizeEdge;
+  readonly WINDOW_EDGE_MAX: DisplayServer.WindowResizeEdge;
   // enum NotificationStatus
   /** User activates a toast notification through a click or touch. */
-  readonly NOTIFICATION_ACTIVATED: _GDNativeEnums.DisplayServer.NotificationStatus;
+  readonly NOTIFICATION_ACTIVATED: DisplayServer.NotificationStatus;
   /** A toast notification expires or is explicitly dismissed by the user. */
-  readonly NOTIFICATION_DISMISSED: _GDNativeEnums.DisplayServer.NotificationStatus;
+  readonly NOTIFICATION_DISMISSED: DisplayServer.NotificationStatus;
   /** Attempts to raise a toast notification failed. */
-  readonly NOTIFICATION_FAILED: _GDNativeEnums.DisplayServer.NotificationStatus;
+  readonly NOTIFICATION_FAILED: DisplayServer.NotificationStatus;
   // enum VSyncMode
   /**
    * No vertical synchronization, which means the engine will display frames as fast as possible (tearing may be visible). Framerate is unlimited (regardless of {@link Engine.max_fps}).
    * [note]Since the framerate may reach very high values, this can lead to audible coil whine depending on the hardware. To avoid this, cap the framerate with {@link Engine.max_fps} (lower values result in less coil whine).[/note]
    */
-  readonly VSYNC_DISABLED: _GDNativeEnums.DisplayServer.VSyncMode;
+  readonly VSYNC_DISABLED: DisplayServer.VSyncMode;
   /**
    * Default vertical synchronization mode, the image is displayed only on vertical blanking intervals (no tearing is visible). Framerate is limited by the monitor refresh rate (regardless of {@link Engine.max_fps}).
    */
-  readonly VSYNC_ENABLED: _GDNativeEnums.DisplayServer.VSyncMode;
+  readonly VSYNC_ENABLED: DisplayServer.VSyncMode;
   /**
    * Behaves like {@link VSYNC_DISABLED} when the framerate drops below the screen's refresh rate to reduce stuttering (tearing may be visible). Otherwise, vertical synchronization is enabled to avoid tearing. Framerate is limited by the monitor refresh rate (regardless of {@link Engine.max_fps}). Behaves like {@link VSYNC_ENABLED} when using the Compatibility rendering method.
    */
-  readonly VSYNC_ADAPTIVE: _GDNativeEnums.DisplayServer.VSyncMode;
+  readonly VSYNC_ADAPTIVE: DisplayServer.VSyncMode;
   /**
    * Displays the most recent image in the queue on vertical blanking intervals, while rendering to the other images (no tearing is visible). Framerate is unlimited (regardless of {@link Engine.max_fps}).
    * Although not guaranteed, the images can be rendered as fast as possible, which may reduce input lag (also called "Fast" V-Sync mode). {@link VSYNC_MAILBOX} works best when at least twice as many frames as the display refresh rate are rendered. Behaves like {@link VSYNC_ENABLED} when using the Compatibility rendering method.
    * [note]Since the framerate may reach very high values, this can lead to audible coil whine depending on the hardware. To avoid this, cap the framerate with {@link Engine.max_fps} (lower values result in less coil whine).[/note]
    */
-  readonly VSYNC_MAILBOX: _GDNativeEnums.DisplayServer.VSyncMode;
+  readonly VSYNC_MAILBOX: DisplayServer.VSyncMode;
   // enum HandleType
   /**
    * Display handle:
@@ -2015,7 +2015,7 @@ declare interface DisplayServer extends GodotObject {
    * - Linux (Wayland): `wl_display` for the display.
    * - Android: `EGLDisplay` for the display.
    */
-  readonly DISPLAY_HANDLE: _GDNativeEnums.DisplayServer.HandleType;
+  readonly DISPLAY_HANDLE: DisplayServer.HandleType;
   /**
    * Window handle:
    * - Windows: `HWND` for the window.
@@ -2025,14 +2025,14 @@ declare interface DisplayServer extends GodotObject {
    * - iOS: `UIViewController*` for the view controller.
    * - Android: `jObject` for the activity.
    */
-  readonly WINDOW_HANDLE: _GDNativeEnums.DisplayServer.HandleType;
+  readonly WINDOW_HANDLE: DisplayServer.HandleType;
   /**
    * Window view:
    * - Windows: `HDC` for the window (only with the Compatibility renderer).
    * - macOS: `NSView*` for the window main view.
    * - iOS: `UIView*` for the window main view.
    */
-  readonly WINDOW_VIEW: _GDNativeEnums.DisplayServer.HandleType;
+  readonly WINDOW_VIEW: DisplayServer.HandleType;
   /**
    * OpenGL context (only with the Compatibility renderer):
    * - Windows: `HGLRC` for the window (native GL), or `EGLContext` for the window (ANGLE).
@@ -2041,38 +2041,38 @@ declare interface DisplayServer extends GodotObject {
    * - macOS: `NSOpenGLContext*` for the window (native GL), or `EGLContext` for the window (ANGLE).
    * - Android: `EGLContext` for the window.
    */
-  readonly OPENGL_CONTEXT: _GDNativeEnums.DisplayServer.HandleType;
+  readonly OPENGL_CONTEXT: DisplayServer.HandleType;
   /**
    * - Windows: `EGLDisplay` for the window (ANGLE).
    * - macOS: `EGLDisplay` for the window (ANGLE).
    * - Linux (Wayland): `EGLDisplay` for the window.
    */
-  readonly EGL_DISPLAY: _GDNativeEnums.DisplayServer.HandleType;
+  readonly EGL_DISPLAY: DisplayServer.HandleType;
   /**
    * - Windows: `EGLConfig` for the window (ANGLE).
    * - macOS: `EGLConfig` for the window (ANGLE).
    * - Linux (Wayland): `EGLConfig` for the window.
    */
-  readonly EGL_CONFIG: _GDNativeEnums.DisplayServer.HandleType;
+  readonly EGL_CONFIG: DisplayServer.HandleType;
   /**
    * The GLX `VisualID` for the window.
    * **Note:** Only available on Linux when using X11.
    */
-  readonly GLX_VISUALID: _GDNativeEnums.DisplayServer.HandleType;
+  readonly GLX_VISUALID: DisplayServer.HandleType;
   /**
    * The `GLXFBConfig` for the window.
    * **Note:** Only available on Linux when using X11.
    */
-  readonly GLX_FBCONFIG: _GDNativeEnums.DisplayServer.HandleType;
+  readonly GLX_FBCONFIG: DisplayServer.HandleType;
   // enum TTSUtteranceEvent
   /** Utterance has begun to be spoken. */
-  readonly TTS_UTTERANCE_STARTED: _GDNativeEnums.DisplayServer.TTSUtteranceEvent;
+  readonly TTS_UTTERANCE_STARTED: DisplayServer.TTSUtteranceEvent;
   /** Utterance was successfully finished. */
-  readonly TTS_UTTERANCE_ENDED: _GDNativeEnums.DisplayServer.TTSUtteranceEvent;
+  readonly TTS_UTTERANCE_ENDED: DisplayServer.TTSUtteranceEvent;
   /** Utterance was canceled, or TTS service was unable to process it. */
-  readonly TTS_UTTERANCE_CANCELED: _GDNativeEnums.DisplayServer.TTSUtteranceEvent;
+  readonly TTS_UTTERANCE_CANCELED: DisplayServer.TTSUtteranceEvent;
   /** Utterance reached a word or sentence boundary. */
-  readonly TTS_UTTERANCE_BOUNDARY: _GDNativeEnums.DisplayServer.TTSUtteranceEvent;
+  readonly TTS_UTTERANCE_BOUNDARY: DisplayServer.TTSUtteranceEvent;
 
   /**
    * The ID that refers to a screen that does not exist. This is returned by some {@link DisplayServer} methods if no screen matches the requested result.

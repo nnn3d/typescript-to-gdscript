@@ -4,15 +4,15 @@
 /** Manages toast notifications within the editor. */
 declare class EditorToaster extends HBoxContainer {
   /** Pushes a toast notification to the editor for display. */
-  push_toast(message: string | NodePath, severity?: _GDNativeEnums.EditorToaster.Severity, tooltip?: string | NodePath): void;
+  push_toast(message: string | NodePath, severity?: EditorToaster.Severity, tooltip?: string | NodePath): void;
 
   // enum Severity
   /** Toast will display with an INFO severity. */
-  static readonly SEVERITY_INFO: _GDNativeEnums.EditorToaster.Severity;
+  static readonly SEVERITY_INFO: EditorToaster.Severity;
   /** Toast will display with a WARNING severity and have a corresponding color. */
-  static readonly SEVERITY_WARNING: _GDNativeEnums.EditorToaster.Severity;
+  static readonly SEVERITY_WARNING: EditorToaster.Severity;
   /** Toast will display with an ERROR severity and have a corresponding color. */
-  static readonly SEVERITY_ERROR: _GDNativeEnums.EditorToaster.Severity;
+  static readonly SEVERITY_ERROR: EditorToaster.Severity;
   static readonly Severity: typeof _GDNativeEnums.EditorToaster.Severity;
   static readonly [__native_enum_qualifiers]: Record<"Severity" | "AlignmentMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

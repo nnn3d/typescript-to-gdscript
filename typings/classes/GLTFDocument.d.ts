@@ -25,15 +25,15 @@ declare class GLTFDocument extends Resource {
    * How to process the root node during export. The default and recommended value is {@link ROOT_NODE_MODE_SINGLE_ROOT}.
    * **Note:** Regardless of how the glTF file is exported, when importing, the root node type and name can be overridden in the scene import settings tab.
    */
-  root_node_mode: _GDNativeEnums.GLTFDocument.RootNodeMode;
+  root_node_mode: GLTFDocument.RootNodeMode;
   /**
    * How to handle texture maps during import. The default and recommended value is {@link TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL}, which automatically remaps from glTF's flexible texture map system to the more specific texture map slots in Godot's {@link StandardMaterial3D} class. Alternatively, {@link TEXTURE_MAP_MODE_DO_NOT_REMAP} can be used to preserve the original texture maps from the glTF file, which may be desirable if using the glTF file with custom shaders, but may not display correctly with Godot's built-in materials.
    */
-  texture_map_mode: _GDNativeEnums.GLTFDocument.TextureMapMode;
+  texture_map_mode: GLTFDocument.TextureMapMode;
   /**
    * How to deal with node visibility during export. This setting does nothing if all nodes are visible. The default and recommended value is {@link VISIBILITY_MODE_INCLUDE_REQUIRED}, which uses the `KHR_node_visibility` extension.
    */
-  visibility_mode: _GDNativeEnums.GLTFDocument.VisibilityMode;
+  visibility_mode: GLTFDocument.VisibilityMode;
   set_fallback_image_format(value: string | NodePath): void;
   get_fallback_image_format(): string;
   set_fallback_image_quality(value: float): void;
@@ -42,12 +42,12 @@ declare class GLTFDocument extends Resource {
   get_image_format(): string;
   set_lossy_quality(value: float): void;
   get_lossy_quality(): float;
-  set_root_node_mode(value: _GDNativeEnums.GLTFDocument.RootNodeMode): void;
-  get_root_node_mode(): _GDNativeEnums.GLTFDocument.RootNodeMode;
-  set_texture_map_mode(value: _GDNativeEnums.GLTFDocument.TextureMapMode): void;
-  get_texture_map_mode(): _GDNativeEnums.GLTFDocument.TextureMapMode;
-  set_visibility_mode(value: _GDNativeEnums.GLTFDocument.VisibilityMode): void;
-  get_visibility_mode(): _GDNativeEnums.GLTFDocument.VisibilityMode;
+  set_root_node_mode(value: GLTFDocument.RootNodeMode): void;
+  get_root_node_mode(): GLTFDocument.RootNodeMode;
+  set_texture_map_mode(value: GLTFDocument.TextureMapMode): void;
+  get_texture_map_mode(): GLTFDocument.TextureMapMode;
+  set_visibility_mode(value: GLTFDocument.VisibilityMode): void;
+  get_visibility_mode(): GLTFDocument.VisibilityMode;
 
   /**
    * Takes a {@link PackedByteArray} defining a glTF and imports the data to the given {@link GLTFState} object through the `state` parameter.
@@ -102,37 +102,37 @@ declare class GLTFDocument extends Resource {
   /**
    * Treat the Godot scene's root node as the root node of the glTF file, and mark it as the single root node via the `GODOT_single_root` glTF extension. This will be parsed the same as {@link ROOT_NODE_MODE_KEEP_ROOT} if the implementation does not support `GODOT_single_root`.
    */
-  static readonly ROOT_NODE_MODE_SINGLE_ROOT: _GDNativeEnums.GLTFDocument.RootNodeMode;
+  static readonly ROOT_NODE_MODE_SINGLE_ROOT: GLTFDocument.RootNodeMode;
   /**
    * Treat the Godot scene's root node as the root node of the glTF file, but do not mark it as anything special. An extra root node will be generated when importing into Godot. This uses only vanilla glTF features. This is equivalent to the behavior in Godot 4.1 and earlier.
    */
-  static readonly ROOT_NODE_MODE_KEEP_ROOT: _GDNativeEnums.GLTFDocument.RootNodeMode;
+  static readonly ROOT_NODE_MODE_KEEP_ROOT: GLTFDocument.RootNodeMode;
   /**
    * Treat the Godot scene's root node as the name of the glTF scene, and add all of its children as root nodes of the glTF file. This uses only vanilla glTF features. This avoids an extra root node, but only the name of the Godot scene's root node will be preserved, as it will not be saved as a node.
    */
-  static readonly ROOT_NODE_MODE_MULTI_ROOT: _GDNativeEnums.GLTFDocument.RootNodeMode;
+  static readonly ROOT_NODE_MODE_MULTI_ROOT: GLTFDocument.RootNodeMode;
   // enum TextureMapMode
   /**
    * Import the texture maps in the glTF file as they are, without trying to fit them into specific texture slots suitable for Godot's built-in materials. This may be desirable if using the glTF file with custom shaders, but may not display correctly with Godot's built-in materials. This is equivalent to the behavior in Godot 4.6 and earlier.
    */
-  static readonly TEXTURE_MAP_MODE_DO_NOT_REMAP: _GDNativeEnums.GLTFDocument.TextureMapMode;
+  static readonly TEXTURE_MAP_MODE_DO_NOT_REMAP: GLTFDocument.TextureMapMode;
   /**
    * Import the texture maps in the glTF file remapped to the most suitable texture slots based on Godot's {@link StandardMaterial3D} class. This is the default behavior.
    */
-  static readonly TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL: _GDNativeEnums.GLTFDocument.TextureMapMode;
+  static readonly TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL: GLTFDocument.TextureMapMode;
   // enum VisibilityMode
   /**
    * If the scene contains any non-visible nodes, include them, mark them as non-visible with `KHR_node_visibility`, and require that importers respect their non-visibility. Downside: If the importer does not support `KHR_node_visibility`, the file cannot be imported.
    */
-  static readonly VISIBILITY_MODE_INCLUDE_REQUIRED: _GDNativeEnums.GLTFDocument.VisibilityMode;
+  static readonly VISIBILITY_MODE_INCLUDE_REQUIRED: GLTFDocument.VisibilityMode;
   /**
    * If the scene contains any non-visible nodes, include them, mark them as non-visible with `KHR_node_visibility`, and do not impose any requirements on importers. Downside: If the importer does not support `KHR_node_visibility`, invisible objects will be visible.
    */
-  static readonly VISIBILITY_MODE_INCLUDE_OPTIONAL: _GDNativeEnums.GLTFDocument.VisibilityMode;
+  static readonly VISIBILITY_MODE_INCLUDE_OPTIONAL: GLTFDocument.VisibilityMode;
   /**
    * If the scene contains any non-visible nodes, do not include them in the export. This is the same as the behavior in Godot 4.4 and earlier. Downside: Invisible nodes will not exist in the exported file.
    */
-  static readonly VISIBILITY_MODE_EXCLUDE: _GDNativeEnums.GLTFDocument.VisibilityMode;
+  static readonly VISIBILITY_MODE_EXCLUDE: GLTFDocument.VisibilityMode;
   // enum ImportFlags
   /**
    * If `true`, generate vertex tangents using Mikktspace (http://www.mikktspace.com/) if the input meshes don't have tangent data. When possible, it's recommended to let the 3D modeling software generate tangents on export instead of relying on this option. Tangents are required for correct display of normal and height maps, along with any material/shader features that require tangents.

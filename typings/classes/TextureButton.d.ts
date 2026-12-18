@@ -14,7 +14,7 @@ declare class TextureButton extends BaseButton {
   /**
    * Controls the texture's behavior when you resize the node's bounding rectangle. See the {@link StretchMode} constants for available options.
    */
-  stretch_mode: _GDNativeEnums.TextureButton.StretchMode;
+  stretch_mode: TextureButton.StretchMode;
   /**
    * Pure black and white {@link BitMap} image to use for click detection. On the mask, white pixels represent the button's clickable area. Use it to create buttons with curved shapes.
    */
@@ -45,8 +45,8 @@ declare class TextureButton extends BaseButton {
   is_flipped_v(): boolean;
   set_ignore_texture_size(value: boolean): void;
   get_ignore_texture_size(): boolean;
-  set_stretch_mode(value: _GDNativeEnums.TextureButton.StretchMode): void;
-  get_stretch_mode(): _GDNativeEnums.TextureButton.StretchMode;
+  set_stretch_mode(value: TextureButton.StretchMode): void;
+  get_stretch_mode(): TextureButton.StretchMode;
   set_click_mask(value: BitMap | null): void;
   get_click_mask(): BitMap | null;
   set_texture_disabled(value: Texture2D | null): void;
@@ -62,21 +62,21 @@ declare class TextureButton extends BaseButton {
 
   // enum StretchMode
   /** Scale to fit the node's bounding rectangle. */
-  static readonly STRETCH_SCALE: _GDNativeEnums.TextureButton.StretchMode;
+  static readonly STRETCH_SCALE: TextureButton.StretchMode;
   /** Tile inside the node's bounding rectangle. */
-  static readonly STRETCH_TILE: _GDNativeEnums.TextureButton.StretchMode;
+  static readonly STRETCH_TILE: TextureButton.StretchMode;
   /** The texture keeps its original size and stays in the bounding rectangle's top-left corner. */
-  static readonly STRETCH_KEEP: _GDNativeEnums.TextureButton.StretchMode;
+  static readonly STRETCH_KEEP: TextureButton.StretchMode;
   /** The texture keeps its original size and stays centered in the node's bounding rectangle. */
-  static readonly STRETCH_KEEP_CENTERED: _GDNativeEnums.TextureButton.StretchMode;
+  static readonly STRETCH_KEEP_CENTERED: TextureButton.StretchMode;
   /** Scale the texture to fit the node's bounding rectangle, but maintain the texture's aspect ratio. */
-  static readonly STRETCH_KEEP_ASPECT: _GDNativeEnums.TextureButton.StretchMode;
+  static readonly STRETCH_KEEP_ASPECT: TextureButton.StretchMode;
   /** Scale the texture to fit the node's bounding rectangle, center it, and maintain its aspect ratio. */
-  static readonly STRETCH_KEEP_ASPECT_CENTERED: _GDNativeEnums.TextureButton.StretchMode;
+  static readonly STRETCH_KEEP_ASPECT_CENTERED: TextureButton.StretchMode;
   /**
    * Scale the texture so that the shorter side fits the bounding rectangle. The other side clips to the node's limits.
    */
-  static readonly STRETCH_KEEP_ASPECT_COVERED: _GDNativeEnums.TextureButton.StretchMode;
+  static readonly STRETCH_KEEP_ASPECT_COVERED: TextureButton.StretchMode;
   static readonly StretchMode: typeof _GDNativeEnums.TextureButton.StretchMode;
   static readonly [__native_enum_qualifiers]: Record<"StretchMode" | "DrawMode" | "ActionMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

@@ -22,7 +22,7 @@ declare class OpenXRSpatialContainerExtension extends OpenXRExtensionWrapper {
    * If the request is accepted, {@link spatial_container_bounds_changed} will be emitted with the updated bounds mode.
    * Otherwise, {@link spatial_container_bounds_mode_request_denied} will be emitted.
    */
-  request_spatial_container_bounds_mode(bounds_mode: _GDNativeEnums.OpenXRSpatialContainerState.BoundsMode): boolean;
+  request_spatial_container_bounds_mode(bounds_mode: OpenXRSpatialContainerState.BoundsMode): boolean;
   /**
    * Sends a request to the runtime to update the visibility of the spatial container.
    * If the request is accepted, {@link spatial_container_visible_changed} will be emitted with the updated visibility.

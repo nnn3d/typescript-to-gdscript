@@ -10,7 +10,7 @@ declare class PacketPeerDTLS extends PacketPeer {
   /** Disconnects this peer, terminating the DTLS session. */
   disconnect_from_peer(): void;
   /** Returns the status of the connection. */
-  get_status(): _GDNativeEnums.PacketPeerDTLS.Status;
+  get_status(): PacketPeerDTLS.Status;
   /**
    * Poll the connection to check for incoming packets. Call this frequently to update the status and keep the connection working.
    */
@@ -18,19 +18,19 @@ declare class PacketPeerDTLS extends PacketPeer {
 
   // enum Status
   /** A status representing a {@link PacketPeerDTLS} that is disconnected. */
-  static readonly STATUS_DISCONNECTED: _GDNativeEnums.PacketPeerDTLS.Status;
+  static readonly STATUS_DISCONNECTED: PacketPeerDTLS.Status;
   /**
    * A status representing a {@link PacketPeerDTLS} that is currently performing the handshake with a remote peer.
    */
-  static readonly STATUS_HANDSHAKING: _GDNativeEnums.PacketPeerDTLS.Status;
+  static readonly STATUS_HANDSHAKING: PacketPeerDTLS.Status;
   /** A status representing a {@link PacketPeerDTLS} that is connected to a remote peer. */
-  static readonly STATUS_CONNECTED: _GDNativeEnums.PacketPeerDTLS.Status;
+  static readonly STATUS_CONNECTED: PacketPeerDTLS.Status;
   /** A status representing a {@link PacketPeerDTLS} in a generic error state. */
-  static readonly STATUS_ERROR: _GDNativeEnums.PacketPeerDTLS.Status;
+  static readonly STATUS_ERROR: PacketPeerDTLS.Status;
   /**
    * An error status that shows a mismatch in the DTLS certificate domain presented by the host and the domain requested for validation.
    */
-  static readonly STATUS_ERROR_HOSTNAME_MISMATCH: _GDNativeEnums.PacketPeerDTLS.Status;
+  static readonly STATUS_ERROR_HOSTNAME_MISMATCH: PacketPeerDTLS.Status;
   static readonly Status: typeof _GDNativeEnums.PacketPeerDTLS.Status;
   static readonly [__native_enum_qualifiers]: Record<"Status" | "ConnectFlags", true>;
 }

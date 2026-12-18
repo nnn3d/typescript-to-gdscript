@@ -16,7 +16,7 @@ declare class RibbonTrailMesh extends PrimitiveMesh {
   /** The total number of sections on the ribbon. */
   sections: int;
   /** Determines the shape of the ribbon. */
-  shape: _GDNativeEnums.RibbonTrailMesh.Shape;
+  shape: RibbonTrailMesh.Shape;
   /**
    * The baseline size of the ribbon. The size of a particular section segment is obtained by multiplying this size by the value of the {@link curve} at the given distance.
    */
@@ -29,16 +29,16 @@ declare class RibbonTrailMesh extends PrimitiveMesh {
   get_section_segments(): int;
   set_sections(value: int): void;
   get_sections(): int;
-  set_shape(value: _GDNativeEnums.RibbonTrailMesh.Shape): void;
-  get_shape(): _GDNativeEnums.RibbonTrailMesh.Shape;
+  set_shape(value: RibbonTrailMesh.Shape): void;
+  get_shape(): RibbonTrailMesh.Shape;
   set_size(value: float): void;
   get_size(): float;
 
   // enum Shape
   /** Gives the mesh a single flat face. */
-  static readonly SHAPE_FLAT: _GDNativeEnums.RibbonTrailMesh.Shape;
+  static readonly SHAPE_FLAT: RibbonTrailMesh.Shape;
   /** Gives the mesh two perpendicular flat faces, making a cross shape. */
-  static readonly SHAPE_CROSS: _GDNativeEnums.RibbonTrailMesh.Shape;
+  static readonly SHAPE_CROSS: RibbonTrailMesh.Shape;
   static readonly Shape: typeof _GDNativeEnums.RibbonTrailMesh.Shape;
   static readonly [__native_enum_qualifiers]: Record<"Shape" | "PrimitiveType" | "ArrayType" | "ArrayCustomFormat" | "ArrayFormat" | "BlendShapeMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

@@ -7,20 +7,20 @@ declare class XRBodyTracker extends XRPositionalTracker {
   body_flags: int;
   /** If `true`, the body tracking data is valid. */
   has_tracking_data: boolean;
-  type: _GDNativeEnums.XRServer.TrackerType;
+  type: XRServer.TrackerType;
   set_body_flags(value: int): void;
   get_body_flags(): int;
   set_has_tracking_data(value: boolean): void;
   get_has_tracking_data(): boolean;
 
   /** Returns flags about the validity of the tracking data for the given body joint. */
-  get_joint_flags(joint: _GDNativeEnums.XRBodyTracker.Joint): int;
+  get_joint_flags(joint: XRBodyTracker.Joint): int;
   /** Returns the transform for the given body joint. */
-  get_joint_transform(joint: _GDNativeEnums.XRBodyTracker.Joint): Transform3D;
+  get_joint_transform(joint: XRBodyTracker.Joint): Transform3D;
   /** Sets flags about the validity of the tracking data for the given body joint. */
-  set_joint_flags(joint: _GDNativeEnums.XRBodyTracker.Joint, flags: int): void;
+  set_joint_flags(joint: XRBodyTracker.Joint, flags: int): void;
   /** Sets the transform for the given body joint. */
-  set_joint_transform(joint: _GDNativeEnums.XRBodyTracker.Joint, transform: Transform3D | Projection): void;
+  set_joint_transform(joint: XRBodyTracker.Joint, transform: Transform3D | Projection): void;
 
   // enum BodyFlags
   /** Upper body tracking supported. */
@@ -31,181 +31,181 @@ declare class XRBodyTracker extends XRPositionalTracker {
   static readonly BODY_FLAG_HANDS_SUPPORTED: int;
   // enum Joint
   /** Root joint. */
-  static readonly JOINT_ROOT: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_ROOT: XRBodyTracker.Joint;
   /** Hips joint. */
-  static readonly JOINT_HIPS: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_HIPS: XRBodyTracker.Joint;
   /** Spine joint. */
-  static readonly JOINT_SPINE: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_SPINE: XRBodyTracker.Joint;
   /** Chest joint. */
-  static readonly JOINT_CHEST: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_CHEST: XRBodyTracker.Joint;
   /** Upper chest joint. */
-  static readonly JOINT_UPPER_CHEST: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_UPPER_CHEST: XRBodyTracker.Joint;
   /** Neck joint. */
-  static readonly JOINT_NECK: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_NECK: XRBodyTracker.Joint;
   /** Head joint. */
-  static readonly JOINT_HEAD: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_HEAD: XRBodyTracker.Joint;
   /** Head tip joint. */
-  static readonly JOINT_HEAD_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_HEAD_TIP: XRBodyTracker.Joint;
   /** Left shoulder joint. */
-  static readonly JOINT_LEFT_SHOULDER: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_SHOULDER: XRBodyTracker.Joint;
   /** Left upper arm joint. */
-  static readonly JOINT_LEFT_UPPER_ARM: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_UPPER_ARM: XRBodyTracker.Joint;
   /** Left lower arm joint. */
-  static readonly JOINT_LEFT_LOWER_ARM: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_LOWER_ARM: XRBodyTracker.Joint;
   /** Right shoulder joint. */
-  static readonly JOINT_RIGHT_SHOULDER: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_SHOULDER: XRBodyTracker.Joint;
   /** Right upper arm joint. */
-  static readonly JOINT_RIGHT_UPPER_ARM: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_UPPER_ARM: XRBodyTracker.Joint;
   /** Right lower arm joint. */
-  static readonly JOINT_RIGHT_LOWER_ARM: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_LOWER_ARM: XRBodyTracker.Joint;
   /** Left upper leg joint. */
-  static readonly JOINT_LEFT_UPPER_LEG: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_UPPER_LEG: XRBodyTracker.Joint;
   /** Left lower leg joint. */
-  static readonly JOINT_LEFT_LOWER_LEG: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_LOWER_LEG: XRBodyTracker.Joint;
   /** Left foot joint. */
-  static readonly JOINT_LEFT_FOOT: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_FOOT: XRBodyTracker.Joint;
   /** Left toes joint. */
-  static readonly JOINT_LEFT_TOES: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_TOES: XRBodyTracker.Joint;
   /** Right upper leg joint. */
-  static readonly JOINT_RIGHT_UPPER_LEG: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_UPPER_LEG: XRBodyTracker.Joint;
   /** Right lower leg joint. */
-  static readonly JOINT_RIGHT_LOWER_LEG: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_LOWER_LEG: XRBodyTracker.Joint;
   /** Right foot joint. */
-  static readonly JOINT_RIGHT_FOOT: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_FOOT: XRBodyTracker.Joint;
   /** Right toes joint. */
-  static readonly JOINT_RIGHT_TOES: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_TOES: XRBodyTracker.Joint;
   /** Left hand joint. */
-  static readonly JOINT_LEFT_HAND: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_HAND: XRBodyTracker.Joint;
   /** Left palm joint. */
-  static readonly JOINT_LEFT_PALM: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_PALM: XRBodyTracker.Joint;
   /** Left wrist joint. */
-  static readonly JOINT_LEFT_WRIST: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_WRIST: XRBodyTracker.Joint;
   /** Left thumb metacarpal joint. */
-  static readonly JOINT_LEFT_THUMB_METACARPAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_THUMB_METACARPAL: XRBodyTracker.Joint;
   /** Left thumb phalanx proximal joint. */
-  static readonly JOINT_LEFT_THUMB_PHALANX_PROXIMAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_THUMB_PHALANX_PROXIMAL: XRBodyTracker.Joint;
   /** Left thumb phalanx distal joint. */
-  static readonly JOINT_LEFT_THUMB_PHALANX_DISTAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_THUMB_PHALANX_DISTAL: XRBodyTracker.Joint;
   /** Left thumb tip joint. */
-  static readonly JOINT_LEFT_THUMB_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_THUMB_TIP: XRBodyTracker.Joint;
   /** Left index finger metacarpal joint. */
-  static readonly JOINT_LEFT_INDEX_FINGER_METACARPAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_INDEX_FINGER_METACARPAL: XRBodyTracker.Joint;
   /** Left index finger phalanx proximal joint. */
-  static readonly JOINT_LEFT_INDEX_FINGER_PHALANX_PROXIMAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_INDEX_FINGER_PHALANX_PROXIMAL: XRBodyTracker.Joint;
   /** Left index finger phalanx intermediate joint. */
-  static readonly JOINT_LEFT_INDEX_FINGER_PHALANX_INTERMEDIATE: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_INDEX_FINGER_PHALANX_INTERMEDIATE: XRBodyTracker.Joint;
   /** Left index finger phalanx distal joint. */
-  static readonly JOINT_LEFT_INDEX_FINGER_PHALANX_DISTAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_INDEX_FINGER_PHALANX_DISTAL: XRBodyTracker.Joint;
   /** Left index finger tip joint. */
-  static readonly JOINT_LEFT_INDEX_FINGER_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_INDEX_FINGER_TIP: XRBodyTracker.Joint;
   /** Left middle finger metacarpal joint. */
-  static readonly JOINT_LEFT_MIDDLE_FINGER_METACARPAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_MIDDLE_FINGER_METACARPAL: XRBodyTracker.Joint;
   /** Left middle finger phalanx proximal joint. */
-  static readonly JOINT_LEFT_MIDDLE_FINGER_PHALANX_PROXIMAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_MIDDLE_FINGER_PHALANX_PROXIMAL: XRBodyTracker.Joint;
   /** Left middle finger phalanx intermediate joint. */
-  static readonly JOINT_LEFT_MIDDLE_FINGER_PHALANX_INTERMEDIATE: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_MIDDLE_FINGER_PHALANX_INTERMEDIATE: XRBodyTracker.Joint;
   /** Left middle finger phalanx distal joint. */
-  static readonly JOINT_LEFT_MIDDLE_FINGER_PHALANX_DISTAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_MIDDLE_FINGER_PHALANX_DISTAL: XRBodyTracker.Joint;
   /** Left middle finger tip joint. */
-  static readonly JOINT_LEFT_MIDDLE_FINGER_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_MIDDLE_FINGER_TIP: XRBodyTracker.Joint;
   /** Left ring finger metacarpal joint. */
-  static readonly JOINT_LEFT_RING_FINGER_METACARPAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_RING_FINGER_METACARPAL: XRBodyTracker.Joint;
   /** Left ring finger phalanx proximal joint. */
-  static readonly JOINT_LEFT_RING_FINGER_PHALANX_PROXIMAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_RING_FINGER_PHALANX_PROXIMAL: XRBodyTracker.Joint;
   /** Left ring finger phalanx intermediate joint. */
-  static readonly JOINT_LEFT_RING_FINGER_PHALANX_INTERMEDIATE: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_RING_FINGER_PHALANX_INTERMEDIATE: XRBodyTracker.Joint;
   /** Left ring finger phalanx distal joint. */
-  static readonly JOINT_LEFT_RING_FINGER_PHALANX_DISTAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_RING_FINGER_PHALANX_DISTAL: XRBodyTracker.Joint;
   /** Left ring finger tip joint. */
-  static readonly JOINT_LEFT_RING_FINGER_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_RING_FINGER_TIP: XRBodyTracker.Joint;
   /** Left pinky finger metacarpal joint. */
-  static readonly JOINT_LEFT_PINKY_FINGER_METACARPAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_PINKY_FINGER_METACARPAL: XRBodyTracker.Joint;
   /** Left pinky finger phalanx proximal joint. */
-  static readonly JOINT_LEFT_PINKY_FINGER_PHALANX_PROXIMAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_PINKY_FINGER_PHALANX_PROXIMAL: XRBodyTracker.Joint;
   /** Left pinky finger phalanx intermediate joint. */
-  static readonly JOINT_LEFT_PINKY_FINGER_PHALANX_INTERMEDIATE: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_PINKY_FINGER_PHALANX_INTERMEDIATE: XRBodyTracker.Joint;
   /** Left pinky finger phalanx distal joint. */
-  static readonly JOINT_LEFT_PINKY_FINGER_PHALANX_DISTAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_PINKY_FINGER_PHALANX_DISTAL: XRBodyTracker.Joint;
   /** Left pinky finger tip joint. */
-  static readonly JOINT_LEFT_PINKY_FINGER_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_PINKY_FINGER_TIP: XRBodyTracker.Joint;
   /** Right hand joint. */
-  static readonly JOINT_RIGHT_HAND: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_HAND: XRBodyTracker.Joint;
   /** Right palm joint. */
-  static readonly JOINT_RIGHT_PALM: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_PALM: XRBodyTracker.Joint;
   /** Right wrist joint. */
-  static readonly JOINT_RIGHT_WRIST: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_WRIST: XRBodyTracker.Joint;
   /** Right thumb metacarpal joint. */
-  static readonly JOINT_RIGHT_THUMB_METACARPAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_THUMB_METACARPAL: XRBodyTracker.Joint;
   /** Right thumb phalanx proximal joint. */
-  static readonly JOINT_RIGHT_THUMB_PHALANX_PROXIMAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_THUMB_PHALANX_PROXIMAL: XRBodyTracker.Joint;
   /** Right thumb phalanx distal joint. */
-  static readonly JOINT_RIGHT_THUMB_PHALANX_DISTAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_THUMB_PHALANX_DISTAL: XRBodyTracker.Joint;
   /** Right thumb tip joint. */
-  static readonly JOINT_RIGHT_THUMB_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_THUMB_TIP: XRBodyTracker.Joint;
   /** Right index finger metacarpal joint. */
-  static readonly JOINT_RIGHT_INDEX_FINGER_METACARPAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_INDEX_FINGER_METACARPAL: XRBodyTracker.Joint;
   /** Right index finger phalanx proximal joint. */
-  static readonly JOINT_RIGHT_INDEX_FINGER_PHALANX_PROXIMAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_INDEX_FINGER_PHALANX_PROXIMAL: XRBodyTracker.Joint;
   /** Right index finger phalanx intermediate joint. */
-  static readonly JOINT_RIGHT_INDEX_FINGER_PHALANX_INTERMEDIATE: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_INDEX_FINGER_PHALANX_INTERMEDIATE: XRBodyTracker.Joint;
   /** Right index finger phalanx distal joint. */
-  static readonly JOINT_RIGHT_INDEX_FINGER_PHALANX_DISTAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_INDEX_FINGER_PHALANX_DISTAL: XRBodyTracker.Joint;
   /** Right index finger tip joint. */
-  static readonly JOINT_RIGHT_INDEX_FINGER_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_INDEX_FINGER_TIP: XRBodyTracker.Joint;
   /** Right middle finger metacarpal joint. */
-  static readonly JOINT_RIGHT_MIDDLE_FINGER_METACARPAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_MIDDLE_FINGER_METACARPAL: XRBodyTracker.Joint;
   /** Right middle finger phalanx proximal joint. */
-  static readonly JOINT_RIGHT_MIDDLE_FINGER_PHALANX_PROXIMAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_MIDDLE_FINGER_PHALANX_PROXIMAL: XRBodyTracker.Joint;
   /** Right middle finger phalanx intermediate joint. */
-  static readonly JOINT_RIGHT_MIDDLE_FINGER_PHALANX_INTERMEDIATE: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_MIDDLE_FINGER_PHALANX_INTERMEDIATE: XRBodyTracker.Joint;
   /** Right middle finger phalanx distal joint. */
-  static readonly JOINT_RIGHT_MIDDLE_FINGER_PHALANX_DISTAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_MIDDLE_FINGER_PHALANX_DISTAL: XRBodyTracker.Joint;
   /** Right middle finger tip joint. */
-  static readonly JOINT_RIGHT_MIDDLE_FINGER_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_MIDDLE_FINGER_TIP: XRBodyTracker.Joint;
   /** Right ring finger metacarpal joint. */
-  static readonly JOINT_RIGHT_RING_FINGER_METACARPAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_RING_FINGER_METACARPAL: XRBodyTracker.Joint;
   /** Right ring finger phalanx proximal joint. */
-  static readonly JOINT_RIGHT_RING_FINGER_PHALANX_PROXIMAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_RING_FINGER_PHALANX_PROXIMAL: XRBodyTracker.Joint;
   /** Right ring finger phalanx intermediate joint. */
-  static readonly JOINT_RIGHT_RING_FINGER_PHALANX_INTERMEDIATE: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_RING_FINGER_PHALANX_INTERMEDIATE: XRBodyTracker.Joint;
   /** Right ring finger phalanx distal joint. */
-  static readonly JOINT_RIGHT_RING_FINGER_PHALANX_DISTAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_RING_FINGER_PHALANX_DISTAL: XRBodyTracker.Joint;
   /** Right ring finger tip joint. */
-  static readonly JOINT_RIGHT_RING_FINGER_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_RING_FINGER_TIP: XRBodyTracker.Joint;
   /** Right pinky finger metacarpal joint. */
-  static readonly JOINT_RIGHT_PINKY_FINGER_METACARPAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_PINKY_FINGER_METACARPAL: XRBodyTracker.Joint;
   /** Right pinky finger phalanx proximal joint. */
-  static readonly JOINT_RIGHT_PINKY_FINGER_PHALANX_PROXIMAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_PINKY_FINGER_PHALANX_PROXIMAL: XRBodyTracker.Joint;
   /** Right pinky finger phalanx intermediate joint. */
-  static readonly JOINT_RIGHT_PINKY_FINGER_PHALANX_INTERMEDIATE: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_PINKY_FINGER_PHALANX_INTERMEDIATE: XRBodyTracker.Joint;
   /** Right pinky finger phalanx distal joint. */
-  static readonly JOINT_RIGHT_PINKY_FINGER_PHALANX_DISTAL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_PINKY_FINGER_PHALANX_DISTAL: XRBodyTracker.Joint;
   /** Right pinky finger tip joint. */
-  static readonly JOINT_RIGHT_PINKY_FINGER_TIP: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_PINKY_FINGER_TIP: XRBodyTracker.Joint;
   /** Lower chest joint. */
-  static readonly JOINT_LOWER_CHEST: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LOWER_CHEST: XRBodyTracker.Joint;
   /** Left scapula joint. */
-  static readonly JOINT_LEFT_SCAPULA: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_SCAPULA: XRBodyTracker.Joint;
   /** Left wrist twist joint. */
-  static readonly JOINT_LEFT_WRIST_TWIST: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_WRIST_TWIST: XRBodyTracker.Joint;
   /** Right scapula joint. */
-  static readonly JOINT_RIGHT_SCAPULA: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_SCAPULA: XRBodyTracker.Joint;
   /** Right wrist twist joint. */
-  static readonly JOINT_RIGHT_WRIST_TWIST: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_WRIST_TWIST: XRBodyTracker.Joint;
   /** Left foot twist joint. */
-  static readonly JOINT_LEFT_FOOT_TWIST: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_FOOT_TWIST: XRBodyTracker.Joint;
   /** Left heel joint. */
-  static readonly JOINT_LEFT_HEEL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_HEEL: XRBodyTracker.Joint;
   /** Left middle foot joint. */
-  static readonly JOINT_LEFT_MIDDLE_FOOT: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_LEFT_MIDDLE_FOOT: XRBodyTracker.Joint;
   /** Right foot twist joint. */
-  static readonly JOINT_RIGHT_FOOT_TWIST: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_FOOT_TWIST: XRBodyTracker.Joint;
   /** Right heel joint. */
-  static readonly JOINT_RIGHT_HEEL: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_HEEL: XRBodyTracker.Joint;
   /** Right middle foot joint. */
-  static readonly JOINT_RIGHT_MIDDLE_FOOT: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_RIGHT_MIDDLE_FOOT: XRBodyTracker.Joint;
   /** Represents the size of the {@link Joint} enum. */
-  static readonly JOINT_MAX: _GDNativeEnums.XRBodyTracker.Joint;
+  static readonly JOINT_MAX: XRBodyTracker.Joint;
   // enum JointFlags
   /** The joint's orientation data is valid. */
   static readonly JOINT_FLAG_ORIENTATION_VALID: int;

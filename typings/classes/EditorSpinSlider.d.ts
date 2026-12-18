@@ -4,7 +4,7 @@
 /** Godot editor's control for editing numeric values. */
 declare class EditorSpinSlider extends Range {
   /** The state in which the control used to manipulate the value will be. */
-  control_state: _GDNativeEnums.EditorSpinSlider.ControlState;
+  control_state: EditorSpinSlider.ControlState;
   /**
    * If `true`, changing via dragging is applied only at the end of the input (for example, when the user releases a mouse button).
    */
@@ -15,7 +15,7 @@ declare class EditorSpinSlider extends Range {
   editing_integer: boolean;
   /** If `true`, the slider will not draw background. */
   flat: boolean;
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   /** If `true`, the slider and up/down arrows are hidden. */
   hide_slider: boolean;
   /** The text that displays to the left of the value. */
@@ -28,8 +28,8 @@ declare class EditorSpinSlider extends Range {
    * The suffix to display after the value (in a faded color). This should generally be a plural word. You may have to use an abbreviation if the suffix is too long to be displayed.
    */
   suffix: string;
-  set_control_state(value: _GDNativeEnums.EditorSpinSlider.ControlState): void;
-  get_control_state(): _GDNativeEnums.EditorSpinSlider.ControlState;
+  set_control_state(value: EditorSpinSlider.ControlState): void;
+  get_control_state(): EditorSpinSlider.ControlState;
   set_deferred_drag_mode_enabled(value: boolean): void;
   is_deferred_drag_mode_enabled(): boolean;
   set_editing_integer(value: boolean): void;
@@ -60,11 +60,11 @@ declare class EditorSpinSlider extends Range {
   /**
    * The type of control used will depend on the value of {@link editing_integer}. Up-down arrows if `true`, a slider if `false`.
    */
-  static readonly CONTROL_STATE_DEFAULT: _GDNativeEnums.EditorSpinSlider.ControlState;
+  static readonly CONTROL_STATE_DEFAULT: EditorSpinSlider.ControlState;
   /** A slider will always be used, even if {@link editing_integer} is enabled. */
-  static readonly CONTROL_STATE_PREFER_SLIDER: _GDNativeEnums.EditorSpinSlider.ControlState;
+  static readonly CONTROL_STATE_PREFER_SLIDER: EditorSpinSlider.ControlState;
   /** Neither the up-down arrows nor the slider will be shown. */
-  static readonly CONTROL_STATE_HIDE: _GDNativeEnums.EditorSpinSlider.ControlState;
+  static readonly CONTROL_STATE_HIDE: EditorSpinSlider.ControlState;
   static readonly ControlState: typeof _GDNativeEnums.EditorSpinSlider.ControlState;
   static readonly [__native_enum_qualifiers]: Record<"ControlState" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

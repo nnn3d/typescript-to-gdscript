@@ -22,7 +22,7 @@ declare class GPUParticles3D extends GeometryInstance3D {
    * Particle draw order.
    * **Note:** {@link DRAW_ORDER_INDEX} is the only option that supports motion vectors for effects like TAA. It is suggested to use this draw order if the particles are opaque to fix ghosting artifacts.
    */
-  draw_order: _GDNativeEnums.GPUParticles3D.DrawOrder;
+  draw_order: GPUParticles3D.DrawOrder;
   /** {@link Mesh} that is drawn for the first draw pass. */
   draw_pass_1: Mesh | null;
   /** {@link Mesh} that is drawn for the second draw pass. */
@@ -106,13 +106,13 @@ declare class GPUParticles3D extends GeometryInstance3D {
    */
   trail_lifetime: float;
   /** The alignment of particles. Use this for billboarding and aligning to velocity. */
-  transform_align: _GDNativeEnums.GPUParticles3D.TransformAlign;
+  transform_align: GPUParticles3D.TransformAlign;
   /**
    * When using transform align local billboard, which axis to use for the billboarding. Supports only X or Y.
    */
-  transform_align_axis: _GDNativeEnums.RenderingServer.ParticlesTransformAlignAxis;
+  transform_align_axis: RenderingServer.ParticlesTransformAlignAxis;
   /** In the case of billboarded particles, which custom channel to read from to calculate their angle. */
-  transform_align_channel_filter: _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc;
+  transform_align_channel_filter: RenderingServer.ParticlesTransformAlignCustomSrc;
   /**
    * If `true`, particles will use the same seed for every simulation using the seed defined in {@link seed}. This is useful for situations where the visual outcome should be consistent across replays, for example when using Movie Maker mode.
    */
@@ -129,8 +129,8 @@ declare class GPUParticles3D extends GeometryInstance3D {
   get_amount_ratio(): float;
   set_collision_base_size(value: float): void;
   get_collision_base_size(): float;
-  set_draw_order(value: _GDNativeEnums.GPUParticles3D.DrawOrder): void;
-  get_draw_order(): _GDNativeEnums.GPUParticles3D.DrawOrder;
+  set_draw_order(value: GPUParticles3D.DrawOrder): void;
+  get_draw_order(): GPUParticles3D.DrawOrder;
   set_draw_passes(value: int): void;
   get_draw_passes(): int;
   set_skin(value: Skin | null): void;
@@ -169,12 +169,12 @@ declare class GPUParticles3D extends GeometryInstance3D {
   is_trail_enabled(): boolean;
   set_trail_lifetime(value: float): void;
   get_trail_lifetime(): float;
-  set_transform_align(value: _GDNativeEnums.GPUParticles3D.TransformAlign): void;
-  get_transform_align(): _GDNativeEnums.GPUParticles3D.TransformAlign;
-  set_transform_align_axis(value: _GDNativeEnums.RenderingServer.ParticlesTransformAlignAxis): void;
-  get_transform_align_axis(): _GDNativeEnums.RenderingServer.ParticlesTransformAlignAxis;
-  set_transform_align_channel_filter(value: _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc): void;
-  get_transform_align_channel_filter(): _GDNativeEnums.RenderingServer.ParticlesTransformAlignCustomSrc;
+  set_transform_align(value: GPUParticles3D.TransformAlign): void;
+  get_transform_align(): GPUParticles3D.TransformAlign;
+  set_transform_align_axis(value: RenderingServer.ParticlesTransformAlignAxis): void;
+  get_transform_align_axis(): RenderingServer.ParticlesTransformAlignAxis;
+  set_transform_align_channel_filter(value: RenderingServer.ParticlesTransformAlignCustomSrc): void;
+  get_transform_align_channel_filter(): RenderingServer.ParticlesTransformAlignCustomSrc;
   set_use_fixed_seed(value: boolean): void;
   get_use_fixed_seed(): boolean;
   set_visibility_aabb(value: AABB): void;
@@ -218,39 +218,39 @@ declare class GPUParticles3D extends GeometryInstance3D {
 
   // enum DrawOrder
   /** Particles are drawn in the order emitted. */
-  static readonly DRAW_ORDER_INDEX: _GDNativeEnums.GPUParticles3D.DrawOrder;
+  static readonly DRAW_ORDER_INDEX: GPUParticles3D.DrawOrder;
   /**
    * Particles are drawn in order of remaining lifetime. In other words, the particle with the highest lifetime is drawn at the front.
    */
-  static readonly DRAW_ORDER_LIFETIME: _GDNativeEnums.GPUParticles3D.DrawOrder;
+  static readonly DRAW_ORDER_LIFETIME: GPUParticles3D.DrawOrder;
   /**
    * Particles are drawn in reverse order of remaining lifetime. In other words, the particle with the lowest lifetime is drawn at the front.
    */
-  static readonly DRAW_ORDER_REVERSE_LIFETIME: _GDNativeEnums.GPUParticles3D.DrawOrder;
+  static readonly DRAW_ORDER_REVERSE_LIFETIME: GPUParticles3D.DrawOrder;
   /** Particles are drawn in order of depth. */
-  static readonly DRAW_ORDER_VIEW_DEPTH: _GDNativeEnums.GPUParticles3D.DrawOrder;
+  static readonly DRAW_ORDER_VIEW_DEPTH: GPUParticles3D.DrawOrder;
   // enum EmitFlags
   /** Particle starts at the specified position. */
-  static readonly EMIT_FLAG_POSITION: _GDNativeEnums.GPUParticles3D.EmitFlags;
+  static readonly EMIT_FLAG_POSITION: GPUParticles3D.EmitFlags;
   /** Particle starts with specified rotation and scale. */
-  static readonly EMIT_FLAG_ROTATION_SCALE: _GDNativeEnums.GPUParticles3D.EmitFlags;
+  static readonly EMIT_FLAG_ROTATION_SCALE: GPUParticles3D.EmitFlags;
   /** Particle starts with the specified velocity vector, which defines the emission direction and speed. */
-  static readonly EMIT_FLAG_VELOCITY: _GDNativeEnums.GPUParticles3D.EmitFlags;
+  static readonly EMIT_FLAG_VELOCITY: GPUParticles3D.EmitFlags;
   /** Particle starts with specified color. */
-  static readonly EMIT_FLAG_COLOR: _GDNativeEnums.GPUParticles3D.EmitFlags;
+  static readonly EMIT_FLAG_COLOR: GPUParticles3D.EmitFlags;
   /** Particle starts with specified `CUSTOM` data. */
-  static readonly EMIT_FLAG_CUSTOM: _GDNativeEnums.GPUParticles3D.EmitFlags;
+  static readonly EMIT_FLAG_CUSTOM: GPUParticles3D.EmitFlags;
   // enum TransformAlign
   /** Do not align particle transforms relative to the camera or velocity. */
-  static readonly TRANSFORM_ALIGN_DISABLED: _GDNativeEnums.GPUParticles3D.TransformAlign;
+  static readonly TRANSFORM_ALIGN_DISABLED: GPUParticles3D.TransformAlign;
   /** Align each particle's Z axis to face the camera. */
-  static readonly TRANSFORM_ALIGN_Z_BILLBOARD: _GDNativeEnums.GPUParticles3D.TransformAlign;
+  static readonly TRANSFORM_ALIGN_Z_BILLBOARD: GPUParticles3D.TransformAlign;
   /** Align each particle's Y axis to the velocity vector. */
-  static readonly TRANSFORM_ALIGN_Y_TO_VELOCITY: _GDNativeEnums.GPUParticles3D.TransformAlign;
+  static readonly TRANSFORM_ALIGN_Y_TO_VELOCITY: GPUParticles3D.TransformAlign;
   /** Align each particle's Z axis to face the camera and Y axis to the velocity vector. */
-  static readonly TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY: _GDNativeEnums.GPUParticles3D.TransformAlign;
+  static readonly TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY: GPUParticles3D.TransformAlign;
   /** Align each particle's Z axis to face the camera, while preserving a given axis (X or Y). */
-  static readonly TRANSFORM_ALIGN_LOCAL_BILLBOARD: _GDNativeEnums.GPUParticles3D.TransformAlign;
+  static readonly TRANSFORM_ALIGN_LOCAL_BILLBOARD: GPUParticles3D.TransformAlign;
   static readonly DrawOrder: typeof _GDNativeEnums.GPUParticles3D.DrawOrder;
   static readonly EmitFlags: typeof _GDNativeEnums.GPUParticles3D.EmitFlags;
   static readonly TransformAlign: typeof _GDNativeEnums.GPUParticles3D.TransformAlign;

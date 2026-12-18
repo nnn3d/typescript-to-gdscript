@@ -15,11 +15,11 @@ declare class AnimationMixer extends Node {
    * However, when blending with {@link Animation.UPDATE_CONTINUOUS} several results are considered. The {@link callback_mode_discrete} specify it explicitly. See also {@link AnimationCallbackModeDiscrete}.
    * To make the blended results look good, it is recommended to set this to {@link ANIMATION_CALLBACK_MODE_DISCRETE_FORCE_CONTINUOUS} to update every frame during blending. Other values exist for compatibility and they are fine if there is no blending, but not so, may produce artifacts.
    */
-  callback_mode_discrete: _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete;
+  callback_mode_discrete: AnimationMixer.AnimationCallbackModeDiscrete;
   /** The call mode used for "Call Method" tracks. */
-  callback_mode_method: _GDNativeEnums.AnimationMixer.AnimationCallbackModeMethod;
+  callback_mode_method: AnimationMixer.AnimationCallbackModeMethod;
   /** The process notification in which to update animations. */
-  callback_mode_process: _GDNativeEnums.AnimationMixer.AnimationCallbackModeProcess;
+  callback_mode_process: AnimationMixer.AnimationCallbackModeProcess;
   /**
    * If `true`, the blending uses the deterministic algorithm. The total weight is not normalized and the result is accumulated with an initial value (`0` or a `"RESET"` animation if present).
    * This means that if the total amount of blending is `0.0`, the result is equal to the `"RESET"` animation.
@@ -49,12 +49,12 @@ declare class AnimationMixer extends Node {
   is_active(): boolean;
   set_audio_max_polyphony(value: int): void;
   get_audio_max_polyphony(): int;
-  set_callback_mode_discrete(value: _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete): void;
-  get_callback_mode_discrete(): _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete;
-  set_callback_mode_method(value: _GDNativeEnums.AnimationMixer.AnimationCallbackModeMethod): void;
-  get_callback_mode_method(): _GDNativeEnums.AnimationMixer.AnimationCallbackModeMethod;
-  set_callback_mode_process(value: _GDNativeEnums.AnimationMixer.AnimationCallbackModeProcess): void;
-  get_callback_mode_process(): _GDNativeEnums.AnimationMixer.AnimationCallbackModeProcess;
+  set_callback_mode_discrete(value: AnimationMixer.AnimationCallbackModeDiscrete): void;
+  get_callback_mode_discrete(): AnimationMixer.AnimationCallbackModeDiscrete;
+  set_callback_mode_method(value: AnimationMixer.AnimationCallbackModeMethod): void;
+  get_callback_mode_method(): AnimationMixer.AnimationCallbackModeMethod;
+  set_callback_mode_process(value: AnimationMixer.AnimationCallbackModeProcess): void;
+  get_callback_mode_process(): AnimationMixer.AnimationCallbackModeProcess;
   set_deterministic(value: boolean): void;
   is_deterministic(): boolean;
   set_reset_on_save_enabled(value: boolean): void;
@@ -80,7 +80,7 @@ declare class AnimationMixer extends Node {
    * After this it will interpolate with current animation blending result during the playback process for the time specified by `duration`, working like a crossfade.
    * You can specify `trans_type` as the curve for the interpolation. For better results, it may be appropriate to specify {@link Tween.TRANS_LINEAR} for cases where the first key of the track begins with a non-zero value or where the key value does not change, and {@link Tween.TRANS_QUAD} for cases where the key value changes linearly.
    */
-  capture(name: string, duration: float, trans_type?: _GDNativeEnums.Tween.TransitionType, ease_type?: _GDNativeEnums.Tween.EaseType): void;
+  capture(name: string, duration: float, trans_type?: Tween.TransitionType, ease_type?: Tween.EaseType): void;
   /**
    * {@link AnimationMixer} caches animated nodes. It may not notice if a node disappears; {@link clear_caches} forces it to update the cache again.
    */
@@ -185,27 +185,27 @@ declare class AnimationMixer extends Node {
   /**
    * Process animation during physics frames (see {@link Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS}). This is especially useful when animating physics bodies.
    */
-  static readonly ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS: _GDNativeEnums.AnimationMixer.AnimationCallbackModeProcess;
+  static readonly ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS: AnimationMixer.AnimationCallbackModeProcess;
   /** Process animation during process frames (see {@link Node.NOTIFICATION_INTERNAL_PROCESS}). */
-  static readonly ANIMATION_CALLBACK_MODE_PROCESS_IDLE: _GDNativeEnums.AnimationMixer.AnimationCallbackModeProcess;
+  static readonly ANIMATION_CALLBACK_MODE_PROCESS_IDLE: AnimationMixer.AnimationCallbackModeProcess;
   /** Do not process animation. Use {@link advance} to process the animation manually. */
-  static readonly ANIMATION_CALLBACK_MODE_PROCESS_MANUAL: _GDNativeEnums.AnimationMixer.AnimationCallbackModeProcess;
+  static readonly ANIMATION_CALLBACK_MODE_PROCESS_MANUAL: AnimationMixer.AnimationCallbackModeProcess;
   // enum AnimationCallbackModeMethod
   /**
    * Batch method calls during the animation process, then do the calls after events are processed. This avoids bugs involving deleting nodes or modifying the AnimationPlayer while playing.
    */
-  static readonly ANIMATION_CALLBACK_MODE_METHOD_DEFERRED: _GDNativeEnums.AnimationMixer.AnimationCallbackModeMethod;
+  static readonly ANIMATION_CALLBACK_MODE_METHOD_DEFERRED: AnimationMixer.AnimationCallbackModeMethod;
   /** Make method calls immediately when reached in the animation. */
-  static readonly ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE: _GDNativeEnums.AnimationMixer.AnimationCallbackModeMethod;
+  static readonly ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE: AnimationMixer.AnimationCallbackModeMethod;
   // enum AnimationCallbackModeDiscrete
   /**
    * An {@link Animation.UPDATE_DISCRETE} track value takes precedence when blending {@link Animation.UPDATE_CONTINUOUS} or {@link Animation.UPDATE_CAPTURE} track values and {@link Animation.UPDATE_DISCRETE} track values.
    */
-  static readonly ANIMATION_CALLBACK_MODE_DISCRETE_DOMINANT: _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete;
+  static readonly ANIMATION_CALLBACK_MODE_DISCRETE_DOMINANT: AnimationMixer.AnimationCallbackModeDiscrete;
   /**
    * An {@link Animation.UPDATE_CONTINUOUS} or {@link Animation.UPDATE_CAPTURE} track value takes precedence when blending the {@link Animation.UPDATE_CONTINUOUS} or {@link Animation.UPDATE_CAPTURE} track values and the {@link Animation.UPDATE_DISCRETE} track values. This is the default behavior for {@link AnimationPlayer}.
    */
-  static readonly ANIMATION_CALLBACK_MODE_DISCRETE_RECESSIVE: _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete;
+  static readonly ANIMATION_CALLBACK_MODE_DISCRETE_RECESSIVE: AnimationMixer.AnimationCallbackModeDiscrete;
   /**
    * Always treat the {@link Animation.UPDATE_DISCRETE} track value as {@link Animation.UPDATE_CONTINUOUS} with {@link Animation.INTERPOLATION_NEAREST}. This is the default behavior for {@link AnimationTree}.
    * If a value track has un-interpolatable type key values, it is internally converted to use {@link ANIMATION_CALLBACK_MODE_DISCRETE_RECESSIVE} with {@link Animation.UPDATE_DISCRETE}.
@@ -222,7 +222,7 @@ declare class AnimationMixer extends Node {
    * It is same for arrays and vectors with them such as {@link @GlobalScope.TYPE_PACKED_INT32_ARRAY} or {@link @GlobalScope.TYPE_VECTOR2I}, they are treated as {@link @GlobalScope.TYPE_PACKED_FLOAT32_ARRAY} or {@link @GlobalScope.TYPE_VECTOR2}. Also note that for arrays, the size is also interpolated.
    * {@link @GlobalScope.TYPE_STRING} and {@link @GlobalScope.TYPE_STRING_NAME} are interpolated between character codes and lengths, but note that there is a difference in algorithm between interpolation between keys and interpolation by blending.
    */
-  static readonly ANIMATION_CALLBACK_MODE_DISCRETE_FORCE_CONTINUOUS: _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete;
+  static readonly ANIMATION_CALLBACK_MODE_DISCRETE_FORCE_CONTINUOUS: AnimationMixer.AnimationCallbackModeDiscrete;
   static readonly AnimationCallbackModeProcess: typeof _GDNativeEnums.AnimationMixer.AnimationCallbackModeProcess;
   static readonly AnimationCallbackModeMethod: typeof _GDNativeEnums.AnimationMixer.AnimationCallbackModeMethod;
   static readonly AnimationCallbackModeDiscrete: typeof _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete;

@@ -27,11 +27,11 @@ declare class TabContainer extends Container {
    */
   switch_on_drag_hover: boolean;
   /** The position at which tabs will be placed. */
-  tab_alignment: _GDNativeEnums.TabBar.AlignmentMode;
+  tab_alignment: TabBar.AlignmentMode;
   /** The focus access mode for the internal {@link TabBar} node. */
-  tab_focus_mode: _GDNativeEnums.Control.FocusMode;
+  tab_focus_mode: Control.FocusMode;
   /** The sizing strategy used to determine tab widths. */
-  tab_sizing: _GDNativeEnums.TabBar.SizingMode;
+  tab_sizing: TabBar.SizingMode;
   /**
    * If `true`, the tab at `index` is disabled.
    * **Note:** `index` is a value in the `0 .. get_tab_count() - 1` range.
@@ -53,7 +53,7 @@ declare class TabContainer extends Container {
    */
   'tab_{index}/title': string;
   /** The horizontal alignment of the tabs. */
-  tabs_position: _GDNativeEnums.TabContainer.TabPosition;
+  tabs_position: TabContainer.TabPosition;
   /**
    * {@link TabContainer}s with the same rearrange group ID will allow dragging the tabs between them. Enable drag with {@link drag_to_rearrange_enabled}.
    * Setting this to `-1` will disable rearranging between {@link TabContainer}s.
@@ -77,14 +77,14 @@ declare class TabContainer extends Container {
   get_drag_to_rearrange_enabled(): boolean;
   set_switch_on_drag_hover(value: boolean): void;
   get_switch_on_drag_hover(): boolean;
-  set_tab_alignment(value: _GDNativeEnums.TabBar.AlignmentMode): void;
-  get_tab_alignment(): _GDNativeEnums.TabBar.AlignmentMode;
-  set_tab_focus_mode(value: _GDNativeEnums.Control.FocusMode): void;
-  get_tab_focus_mode(): _GDNativeEnums.Control.FocusMode;
-  set_tab_sizing(value: _GDNativeEnums.TabBar.SizingMode): void;
-  get_tab_sizing(): _GDNativeEnums.TabBar.SizingMode;
-  set_tabs_position(value: _GDNativeEnums.TabContainer.TabPosition): void;
-  get_tabs_position(): _GDNativeEnums.TabContainer.TabPosition;
+  set_tab_alignment(value: TabBar.AlignmentMode): void;
+  get_tab_alignment(): TabBar.AlignmentMode;
+  set_tab_focus_mode(value: Control.FocusMode): void;
+  get_tab_focus_mode(): Control.FocusMode;
+  set_tab_sizing(value: TabBar.SizingMode): void;
+  get_tab_sizing(): TabBar.SizingMode;
+  set_tabs_position(value: TabContainer.TabPosition): void;
+  get_tabs_position(): TabContainer.TabPosition;
   set_tabs_rearrange_group(value: int): void;
   get_tabs_rearrange_group(): int;
   set_tabs_visible(value: boolean): void;
@@ -199,11 +199,11 @@ declare class TabContainer extends Container {
 
   // enum TabPosition
   /** Places the tab bar at the top. */
-  static readonly POSITION_TOP: _GDNativeEnums.TabContainer.TabPosition;
+  static readonly POSITION_TOP: TabContainer.TabPosition;
   /** Places the tab bar at the bottom. The tab bar's {@link StyleBox} will be flipped vertically. */
-  static readonly POSITION_BOTTOM: _GDNativeEnums.TabContainer.TabPosition;
+  static readonly POSITION_BOTTOM: TabContainer.TabPosition;
   /** Represents the size of the {@link TabPosition} enum. */
-  static readonly POSITION_MAX: _GDNativeEnums.TabContainer.TabPosition;
+  static readonly POSITION_MAX: TabContainer.TabPosition;
   static readonly TabPosition: typeof _GDNativeEnums.TabContainer.TabPosition;
   static readonly [__native_enum_qualifiers]: Record<"TabPosition" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

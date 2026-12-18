@@ -20,7 +20,7 @@ declare class SoftBody3D extends MeshInstance3D {
   /**
    * Defines the behavior in physics when {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}.
    */
-  disable_mode: _GDNativeEnums.SoftBody3D.DisableMode;
+  disable_mode: SoftBody3D.DisableMode;
   /**
    * The body's drag coefficient. Higher values increase this body's air resistance.
    * **Note:** This value is currently unused by Godot's default physics implementation.
@@ -57,8 +57,8 @@ declare class SoftBody3D extends MeshInstance3D {
   get_collision_mask(): int;
   set_damping_coefficient(value: float): void;
   get_damping_coefficient(): float;
-  set_disable_mode(value: _GDNativeEnums.SoftBody3D.DisableMode): void;
-  get_disable_mode(): _GDNativeEnums.SoftBody3D.DisableMode;
+  set_disable_mode(value: SoftBody3D.DisableMode): void;
+  get_disable_mode(): SoftBody3D.DisableMode;
   set_drag_coefficient(value: float): void;
   get_drag_coefficient(): float;
   set_linear_stiffness(value: float): void;
@@ -131,11 +131,11 @@ declare class SoftBody3D extends MeshInstance3D {
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, remove from the physics simulation to stop all physics interactions with this {@link SoftBody3D}.
    * Automatically re-added to the physics simulation when the {@link Node} is processed again.
    */
-  static readonly DISABLE_MODE_REMOVE: _GDNativeEnums.SoftBody3D.DisableMode;
+  static readonly DISABLE_MODE_REMOVE: SoftBody3D.DisableMode;
   /**
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, do not affect the physics simulation.
    */
-  static readonly DISABLE_MODE_KEEP_ACTIVE: _GDNativeEnums.SoftBody3D.DisableMode;
+  static readonly DISABLE_MODE_KEEP_ACTIVE: SoftBody3D.DisableMode;
   static readonly DisableMode: typeof _GDNativeEnums.SoftBody3D.DisableMode;
   static readonly [__native_enum_qualifiers]: Record<"DisableMode" | "ShadowCastingSetting" | "GIMode" | "LightmapScale" | "VisibilityRangeFadeMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

@@ -6,37 +6,37 @@ declare class TextLine extends RefCounted {
   /** Sets text alignment within the line as if the line was horizontal. */
   alignment: HorizontalAlignment;
   /** Text writing direction. */
-  direction: _GDNativeEnums.TextServer.Direction;
+  direction: TextServer.Direction;
   /** Ellipsis character used for text clipping. */
   ellipsis_char: string;
   /** Line alignment rules. For more info see {@link TextServer}. */
   flags: int;
   /** Text orientation. */
-  orientation: _GDNativeEnums.TextServer.Orientation;
+  orientation: TextServer.Orientation;
   /** If set to `true` text will display control characters. */
   preserve_control: boolean;
   /** If set to `true` text will display invalid characters. */
   preserve_invalid: boolean;
   /** The clipping behavior when the text exceeds the text line's set width. */
-  text_overrun_behavior: _GDNativeEnums.TextServer.OverrunBehavior;
+  text_overrun_behavior: TextServer.OverrunBehavior;
   /** Text line width. */
   width: float;
   set_horizontal_alignment(value: HorizontalAlignment): void;
   get_horizontal_alignment(): HorizontalAlignment;
-  set_direction(value: _GDNativeEnums.TextServer.Direction): void;
-  get_direction(): _GDNativeEnums.TextServer.Direction;
+  set_direction(value: TextServer.Direction): void;
+  get_direction(): TextServer.Direction;
   set_ellipsis_char(value: string | NodePath): void;
   get_ellipsis_char(): string;
   set_flags(value: int): void;
   get_flags(): int;
-  set_orientation(value: _GDNativeEnums.TextServer.Orientation): void;
-  get_orientation(): _GDNativeEnums.TextServer.Orientation;
+  set_orientation(value: TextServer.Orientation): void;
+  get_orientation(): TextServer.Orientation;
   set_preserve_control(value: boolean): void;
   get_preserve_control(): boolean;
   set_preserve_invalid(value: boolean): void;
   get_preserve_invalid(): boolean;
-  set_text_overrun_behavior(value: _GDNativeEnums.TextServer.OverrunBehavior): void;
-  get_text_overrun_behavior(): _GDNativeEnums.TextServer.OverrunBehavior;
+  set_text_overrun_behavior(value: TextServer.OverrunBehavior): void;
+  get_text_overrun_behavior(): TextServer.OverrunBehavior;
   set_width(value: float): void;
   get_width(): float;
 
@@ -59,7 +59,7 @@ declare class TextLine extends RefCounted {
   /** Duplicates this {@link TextLine}. */
   duplicate(): TextLine;
   /** Returns the text writing direction inferred by the BiDi algorithm. */
-  get_inferred_direction(): _GDNativeEnums.TextServer.Direction;
+  get_inferred_direction(): TextServer.Direction;
   /**
    * Returns the text ascent (number of pixels above the baseline for horizontal layout or to the left of baseline for vertical).
    */

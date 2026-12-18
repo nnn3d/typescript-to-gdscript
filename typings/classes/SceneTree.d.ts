@@ -265,20 +265,20 @@ declare class SceneTree extends MainLoop {
 
   // enum GroupCallFlags
   /** Call nodes within a group with no special behavior (default). */
-  static readonly GROUP_CALL_DEFAULT: _GDNativeEnums.SceneTree.GroupCallFlags;
+  static readonly GROUP_CALL_DEFAULT: SceneTree.GroupCallFlags;
   /**
    * Call nodes within a group in reverse tree hierarchy order (all nested children are called before their respective parent nodes).
    */
-  static readonly GROUP_CALL_REVERSE: _GDNativeEnums.SceneTree.GroupCallFlags;
+  static readonly GROUP_CALL_REVERSE: SceneTree.GroupCallFlags;
   /**
    * Call nodes within a group at the end of the current frame (can be either process or physics frame), similar to {@link Object.call_deferred}.
    */
-  static readonly GROUP_CALL_DEFERRED: _GDNativeEnums.SceneTree.GroupCallFlags;
+  static readonly GROUP_CALL_DEFERRED: SceneTree.GroupCallFlags;
   /**
    * Call nodes within a group only once, even if the call is executed many times in the same frame. Must be combined with {@link GROUP_CALL_DEFERRED} to work.
    * **Note:** Different arguments are not taken into account. Therefore, when the same call is executed with different arguments, only the first call will be performed.
    */
-  static readonly GROUP_CALL_UNIQUE: _GDNativeEnums.SceneTree.GroupCallFlags;
+  static readonly GROUP_CALL_UNIQUE: SceneTree.GroupCallFlags;
   static readonly GroupCallFlags: typeof _GDNativeEnums.SceneTree.GroupCallFlags;
   static readonly [__native_enum_qualifiers]: Record<"GroupCallFlags" | "ConnectFlags", true>;
 }

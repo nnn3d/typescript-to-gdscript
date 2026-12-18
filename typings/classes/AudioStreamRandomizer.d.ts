@@ -4,7 +4,7 @@
 /** Wraps a pool of audio streams with pitch and volume shifting. */
 declare class AudioStreamRandomizer extends AudioStream {
   /** Controls how this AudioStreamRandomizer picks which AudioStream to play next. */
-  playback_mode: _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
+  playback_mode: AudioStreamRandomizer.PlaybackMode;
   /**
    * The largest possible frequency multiplier of the random pitch variation. Pitch will be randomly chosen within a range of `1.0 / random_pitch` and `random_pitch`. A value of `1.0` means no variation. A value of `2.0` means pitch will be randomized between double and half.
    * **Note:** Setting this property also sets {@link random_pitch_semitones}.
@@ -31,8 +31,8 @@ declare class AudioStreamRandomizer extends AudioStream {
   'stream_{index}/weight': float;
   /** The number of streams in the stream pool. */
   streams_count: int;
-  set_playback_mode(value: _GDNativeEnums.AudioStreamRandomizer.PlaybackMode): void;
-  get_playback_mode(): _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
+  set_playback_mode(value: AudioStreamRandomizer.PlaybackMode): void;
+  get_playback_mode(): AudioStreamRandomizer.PlaybackMode;
   set_random_pitch(value: float): void;
   get_random_pitch(): float;
   set_random_pitch_semitones(value: float): void;
@@ -65,15 +65,15 @@ declare class AudioStreamRandomizer extends AudioStream {
   /**
    * Pick a stream at random according to the probability weights chosen for each stream, but avoid playing the same stream twice in a row whenever possible. If only 1 sound is present in the pool, the same sound will always play, effectively allowing repeats to occur.
    */
-  static readonly PLAYBACK_RANDOM_NO_REPEATS: _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
+  static readonly PLAYBACK_RANDOM_NO_REPEATS: AudioStreamRandomizer.PlaybackMode;
   /**
    * Pick a stream at random according to the probability weights chosen for each stream. If only 1 sound is present in the pool, the same sound will always play.
    */
-  static readonly PLAYBACK_RANDOM: _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
+  static readonly PLAYBACK_RANDOM: AudioStreamRandomizer.PlaybackMode;
   /**
    * Play streams in the order they appear in the stream pool. If only 1 sound is present in the pool, the same sound will always play.
    */
-  static readonly PLAYBACK_SEQUENTIAL: _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
+  static readonly PLAYBACK_SEQUENTIAL: AudioStreamRandomizer.PlaybackMode;
   static readonly PlaybackMode: typeof _GDNativeEnums.AudioStreamRandomizer.PlaybackMode;
   static readonly [__native_enum_qualifiers]: Record<"PlaybackMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

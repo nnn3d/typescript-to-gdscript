@@ -5,8 +5,8 @@
 declare class PopupMenu extends Popup {
   /** If `true`, allows navigating {@link PopupMenu} with letter keys. */
   allow_search: boolean;
-  canvas_item_default_texture_filter: _GDNativeEnums.Viewport.DefaultCanvasItemTextureFilter;
-  canvas_item_default_texture_repeat: _GDNativeEnums.Viewport.DefaultCanvasItemTextureRepeat;
+  canvas_item_default_texture_filter: Viewport.DefaultCanvasItemTextureFilter;
+  canvas_item_default_texture_repeat: Viewport.DefaultCanvasItemTextureRepeat;
   /** If `true`, hides the {@link PopupMenu} when a checkbox or radio button is selected. */
   hide_on_checkable_item_selection: boolean;
   /** If `true`, hides the {@link PopupMenu} when an item is selected. */
@@ -90,7 +90,7 @@ declare class PopupMenu extends Popup {
   /**
    * If set to one of the values of {@link NativeMenu.SystemMenus}, this {@link PopupMenu} is bound to the special system menu. Only one {@link PopupMenu} can be bound to each special menu at a time.
    */
-  system_menu_id: _GDNativeEnums.NativeMenu.SystemMenus;
+  system_menu_id: NativeMenu.SystemMenus;
   transparent: boolean;
   transparent_bg: boolean;
   set_allow_search(value: boolean): void;
@@ -119,8 +119,8 @@ declare class PopupMenu extends Popup {
   get_shrink_width(): boolean;
   set_submenu_popup_delay(value: float): void;
   get_submenu_popup_delay(): float;
-  set_system_menu(value: _GDNativeEnums.NativeMenu.SystemMenus): void;
-  get_system_menu(): _GDNativeEnums.NativeMenu.SystemMenus;
+  set_system_menu(value: NativeMenu.SystemMenus): void;
+  get_system_menu(): NativeMenu.SystemMenus;
 
   /**
    * Checks the provided `event` against the {@link PopupMenu}'s shortcuts and accelerators, and activates the first item with matching events. If `for_global_only` is `true`, only shortcuts and accelerators with `global` set to `true` will be called.
@@ -225,7 +225,7 @@ declare class PopupMenu extends Popup {
    */
   get_item_accelerator(index: int): Key;
   /** Returns the auto translate mode of the item at the given `index`. */
-  get_item_auto_translate_mode(index: int): _GDNativeEnums.Node.AutoTranslateMode;
+  get_item_auto_translate_mode(index: int): Node.AutoTranslateMode;
   /** Returns the icon of the item at the given `index`. */
   get_item_icon(index: int): Texture2D | null;
   /** Returns the maximum allowed width of the icon for the item at the given `index`. */
@@ -263,7 +263,7 @@ declare class PopupMenu extends Popup {
   /** Returns the text of the item at the given `index`. */
   get_item_text(index: int): string;
   /** Returns item's text base writing direction. */
-  get_item_text_direction(index: int): _GDNativeEnums.Control.TextDirection;
+  get_item_text_direction(index: int): Control.TextDirection;
   /** Returns the tooltip associated with the item at the given `index`. */
   get_item_tooltip(index: int): string;
   /**
@@ -332,7 +332,7 @@ declare class PopupMenu extends Popup {
    * Sets the auto translate mode of the item at the given `index`.
    * Items use {@link Node.AUTO_TRANSLATE_MODE_INHERIT} by default, which uses the same auto translate mode as the {@link PopupMenu} itself.
    */
-  set_item_auto_translate_mode(index: int, mode: _GDNativeEnums.Node.AutoTranslateMode): void;
+  set_item_auto_translate_mode(index: int, mode: Node.AutoTranslateMode): void;
   /** Sets the checkstate status of the item at the given `index`. */
   set_item_checked(index: int, checked: boolean): void;
   /**
@@ -391,7 +391,7 @@ declare class PopupMenu extends Popup {
   /** Sets the text of the item at the given `index`. */
   set_item_text(index: int, text: string | NodePath): void;
   /** Sets item's text base writing direction. */
-  set_item_text_direction(index: int, direction: _GDNativeEnums.Control.TextDirection): void;
+  set_item_text_direction(index: int, direction: Control.TextDirection): void;
   /** Sets the {@link String} tooltip of the item at the given `index`. */
   set_item_tooltip(index: int, tooltip: string | NodePath): void;
   /** Toggles the check state of the item at the given `index`. */

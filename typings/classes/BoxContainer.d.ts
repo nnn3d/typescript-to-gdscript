@@ -6,7 +6,7 @@ declare class BoxContainer extends Container {
   /**
    * The alignment of the container's children (must be one of {@link ALIGNMENT_BEGIN}, {@link ALIGNMENT_CENTER}, or {@link ALIGNMENT_END}).
    */
-  alignment: _GDNativeEnums.BoxContainer.AlignmentMode;
+  alignment: BoxContainer.AlignmentMode;
   /** If `true`, the {@link BoxContainer} will arrange its children in reverse order. */
   reverse_sort: boolean;
   /**
@@ -14,8 +14,8 @@ declare class BoxContainer extends Container {
    * Can't be changed when using {@link HBoxContainer} and {@link VBoxContainer}.
    */
   vertical: boolean;
-  set_alignment(value: _GDNativeEnums.BoxContainer.AlignmentMode): void;
-  get_alignment(): _GDNativeEnums.BoxContainer.AlignmentMode;
+  set_alignment(value: BoxContainer.AlignmentMode): void;
+  get_alignment(): BoxContainer.AlignmentMode;
   set_reverse_sort(value: boolean): void;
   is_reverse_sort(): boolean;
   set_vertical(value: boolean): void;
@@ -30,13 +30,13 @@ declare class BoxContainer extends Container {
   /**
    * The child controls will be arranged at the beginning of the container, i.e. top if orientation is vertical, left if orientation is horizontal (right for RTL layout).
    */
-  static readonly ALIGNMENT_BEGIN: _GDNativeEnums.BoxContainer.AlignmentMode;
+  static readonly ALIGNMENT_BEGIN: BoxContainer.AlignmentMode;
   /** The child controls will be centered in the container. */
-  static readonly ALIGNMENT_CENTER: _GDNativeEnums.BoxContainer.AlignmentMode;
+  static readonly ALIGNMENT_CENTER: BoxContainer.AlignmentMode;
   /**
    * The child controls will be arranged at the end of the container, i.e. bottom if orientation is vertical, right if orientation is horizontal (left for RTL layout).
    */
-  static readonly ALIGNMENT_END: _GDNativeEnums.BoxContainer.AlignmentMode;
+  static readonly ALIGNMENT_END: BoxContainer.AlignmentMode;
   static readonly AlignmentMode: typeof _GDNativeEnums.BoxContainer.AlignmentMode;
   static readonly [__native_enum_qualifiers]: Record<"AlignmentMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

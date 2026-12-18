@@ -32,7 +32,7 @@ declare class XRInterfaceExtension extends XRInterface {
   /** Returns a {@link PackedVector3Array} that represents the play areas boundaries (if applicable). */
   _get_play_area(): PackedVector3Array;
   /** Returns the play area mode that sets up our play area. */
-  _get_play_area_mode(): _GDNativeEnums.XRInterface.PlayAreaMode;
+  _get_play_area_mode(): XRInterface.PlayAreaMode;
   /** Returns the projection matrix for the given view as a {@link PackedFloat64Array}. */
   _get_projection_for_view(view: int, aspect: float, z_near: float, z_far: float): PackedFloat64Array;
   /**
@@ -50,7 +50,7 @@ declare class XRInterfaceExtension extends XRInterface {
   /** Returns a {@link Dictionary} with system information related to this interface. */
   _get_system_info(): Dictionary;
   /** Returns the current status of our tracking. */
-  _get_tracking_status(): _GDNativeEnums.XRInterface.TrackingStatus;
+  _get_tracking_status(): XRInterface.TrackingStatus;
   /** Returns a {@link Transform3D} for a given view. */
   _get_transform_for_view(view: int, cam_transform: Transform3D | Projection): Transform3D;
   /** Return velocity texture into which to render (if applicable). */
@@ -59,7 +59,7 @@ declare class XRInterfaceExtension extends XRInterface {
   _get_view_count(): int;
   _get_vrs_texture(): RID;
   /** Returns the format of the texture returned by {@link _get_vrs_texture}. */
-  _get_vrs_texture_format(): _GDNativeEnums.XRInterface.VRSTextureFormat;
+  _get_vrs_texture_format(): XRInterface.VRSTextureFormat;
   /** Initializes the interface, returns `true` on success. */
   _initialize(): boolean;
   /** Returns `true` if this interface has been initialized. */
@@ -81,9 +81,9 @@ declare class XRInterfaceExtension extends XRInterface {
   /** Enables anchor detection on this interface if supported. */
   _set_anchor_detection_is_enabled(enabled: boolean): void;
   /** Set the play area mode for this interface. */
-  _set_play_area_mode(mode: _GDNativeEnums.XRInterface.PlayAreaMode): boolean;
+  _set_play_area_mode(mode: XRInterface.PlayAreaMode): boolean;
   /** Returns `true` if this interface supports this play area mode. */
-  _supports_play_area_mode(mode: _GDNativeEnums.XRInterface.PlayAreaMode): boolean;
+  _supports_play_area_mode(mode: XRInterface.PlayAreaMode): boolean;
   /** Triggers a haptic pulse to be emitted on the specified tracker. */
   _trigger_haptic_pulse(action_name: string | NodePath, tracker_name: string, frequency: float, amplitude: float, duration_sec: float, delay_sec: float): void;
   /** Uninitialize the interface. */

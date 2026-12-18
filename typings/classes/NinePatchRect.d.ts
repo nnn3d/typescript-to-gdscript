@@ -4,12 +4,12 @@
 /** A control that displays a texture by keeping its corners intact, but tiling its edges and center. */
 declare class NinePatchRect extends Control {
   /** The stretch mode to use for horizontal stretching/tiling. */
-  axis_stretch_horizontal: _GDNativeEnums.NinePatchRect.AxisStretchMode;
+  axis_stretch_horizontal: NinePatchRect.AxisStretchMode;
   /** The stretch mode to use for vertical stretching/tiling. */
-  axis_stretch_vertical: _GDNativeEnums.NinePatchRect.AxisStretchMode;
+  axis_stretch_vertical: NinePatchRect.AxisStretchMode;
   /** If `true`, draw the panel's center. Else, only draw the 9-slice's borders. */
   draw_center: boolean;
-  mouse_filter: _GDNativeEnums.Control.MouseFilter;
+  mouse_filter: Control.MouseFilter;
   /**
    * The height of the 9-slice's bottom row. A margin of 16 means the 9-slice's bottom corners and side will have a height of 16 pixels. You can set all 4 margin values individually to create panels with non-uniform borders.
    */
@@ -32,10 +32,10 @@ declare class NinePatchRect extends Control {
   region_rect: Rect2;
   /** The node's texture resource. */
   texture: Texture2D | null;
-  set_h_axis_stretch_mode(value: _GDNativeEnums.NinePatchRect.AxisStretchMode): void;
-  get_h_axis_stretch_mode(): _GDNativeEnums.NinePatchRect.AxisStretchMode;
-  set_v_axis_stretch_mode(value: _GDNativeEnums.NinePatchRect.AxisStretchMode): void;
-  get_v_axis_stretch_mode(): _GDNativeEnums.NinePatchRect.AxisStretchMode;
+  set_h_axis_stretch_mode(value: NinePatchRect.AxisStretchMode): void;
+  get_h_axis_stretch_mode(): NinePatchRect.AxisStretchMode;
+  set_v_axis_stretch_mode(value: NinePatchRect.AxisStretchMode): void;
+  get_v_axis_stretch_mode(): NinePatchRect.AxisStretchMode;
   set_draw_center(value: boolean): void;
   is_draw_center_enabled(): boolean;
   set_region_rect(value: Rect2 | Rect2i): void;
@@ -53,15 +53,15 @@ declare class NinePatchRect extends Control {
 
   // enum AxisStretchMode
   /** Stretches the center texture across the NinePatchRect. This may cause the texture to be distorted. */
-  static readonly AXIS_STRETCH_MODE_STRETCH: _GDNativeEnums.NinePatchRect.AxisStretchMode;
+  static readonly AXIS_STRETCH_MODE_STRETCH: NinePatchRect.AxisStretchMode;
   /**
    * Repeats the center texture across the NinePatchRect. This won't cause any visible distortion. The texture must be seamless for this to work without displaying artifacts between edges.
    */
-  static readonly AXIS_STRETCH_MODE_TILE: _GDNativeEnums.NinePatchRect.AxisStretchMode;
+  static readonly AXIS_STRETCH_MODE_TILE: NinePatchRect.AxisStretchMode;
   /**
    * Repeats the center texture across the NinePatchRect, but will also stretch the texture to make sure each tile is visible in full. This may cause the texture to be distorted, but less than {@link AXIS_STRETCH_MODE_STRETCH}. The texture must be seamless for this to work without displaying artifacts between edges.
    */
-  static readonly AXIS_STRETCH_MODE_TILE_FIT: _GDNativeEnums.NinePatchRect.AxisStretchMode;
+  static readonly AXIS_STRETCH_MODE_TILE_FIT: NinePatchRect.AxisStretchMode;
   static readonly AxisStretchMode: typeof _GDNativeEnums.NinePatchRect.AxisStretchMode;
   static readonly [__native_enum_qualifiers]: Record<"AxisStretchMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

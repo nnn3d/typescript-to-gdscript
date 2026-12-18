@@ -4,27 +4,27 @@
 /** Linearly interpolates between two values within the visual shader graph. */
 declare class VisualShaderNodeMix extends VisualShaderNode {
   /** A type of operands and returned value. */
-  op_type: _GDNativeEnums.VisualShaderNodeMix.OpType;
-  set_op_type(value: _GDNativeEnums.VisualShaderNodeMix.OpType): void;
-  get_op_type(): _GDNativeEnums.VisualShaderNodeMix.OpType;
+  op_type: VisualShaderNodeMix.OpType;
+  set_op_type(value: VisualShaderNodeMix.OpType): void;
+  get_op_type(): VisualShaderNodeMix.OpType;
 
   // enum OpType
   /** A floating-point scalar. */
-  static readonly OP_TYPE_SCALAR: _GDNativeEnums.VisualShaderNodeMix.OpType;
+  static readonly OP_TYPE_SCALAR: VisualShaderNodeMix.OpType;
   /** A 2D vector type. */
-  static readonly OP_TYPE_VECTOR_2D: _GDNativeEnums.VisualShaderNodeMix.OpType;
+  static readonly OP_TYPE_VECTOR_2D: VisualShaderNodeMix.OpType;
   /** The `a` and `b` ports use a 2D vector type. The `weight` port uses a scalar type. */
-  static readonly OP_TYPE_VECTOR_2D_SCALAR: _GDNativeEnums.VisualShaderNodeMix.OpType;
+  static readonly OP_TYPE_VECTOR_2D_SCALAR: VisualShaderNodeMix.OpType;
   /** A 3D vector type. */
-  static readonly OP_TYPE_VECTOR_3D: _GDNativeEnums.VisualShaderNodeMix.OpType;
+  static readonly OP_TYPE_VECTOR_3D: VisualShaderNodeMix.OpType;
   /** The `a` and `b` ports use a 3D vector type. The `weight` port uses a scalar type. */
-  static readonly OP_TYPE_VECTOR_3D_SCALAR: _GDNativeEnums.VisualShaderNodeMix.OpType;
+  static readonly OP_TYPE_VECTOR_3D_SCALAR: VisualShaderNodeMix.OpType;
   /** A 4D vector type. */
-  static readonly OP_TYPE_VECTOR_4D: _GDNativeEnums.VisualShaderNodeMix.OpType;
+  static readonly OP_TYPE_VECTOR_4D: VisualShaderNodeMix.OpType;
   /** The `a` and `b` ports use a 4D vector type. The `weight` port uses a scalar type. */
-  static readonly OP_TYPE_VECTOR_4D_SCALAR: _GDNativeEnums.VisualShaderNodeMix.OpType;
+  static readonly OP_TYPE_VECTOR_4D_SCALAR: VisualShaderNodeMix.OpType;
   /** Represents the size of the {@link OpType} enum. */
-  static readonly OP_TYPE_MAX: _GDNativeEnums.VisualShaderNodeMix.OpType;
+  static readonly OP_TYPE_MAX: VisualShaderNodeMix.OpType;
   static readonly OpType: typeof _GDNativeEnums.VisualShaderNodeMix.OpType;
   static readonly [__native_enum_qualifiers]: Record<"OpType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

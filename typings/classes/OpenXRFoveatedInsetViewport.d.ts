@@ -4,7 +4,7 @@
 /** This viewport is used for rendering our foveated inset. */
 declare class OpenXRFoveatedInsetViewport extends SubViewport {
   process_priority: int;
-  render_target_update_mode: _GDNativeEnums.SubViewport.UpdateMode;
+  render_target_update_mode: SubViewport.UpdateMode;
 
   /** Returns the {@link XRCamera3D} node used for rendering the foveated inset. */
   get_xr_camera3d(): XRCamera3D | null;

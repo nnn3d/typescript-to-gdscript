@@ -9,7 +9,7 @@ declare class PhysicalBone3D extends PhysicsBody3D {
    */
   angular_damp: float;
   /** Defines how {@link angular_damp} is applied. */
-  angular_damp_mode: _GDNativeEnums.PhysicalBone3D.DampMode;
+  angular_damp_mode: PhysicalBone3D.DampMode;
   /** The PhysicalBone3D's rotational velocity in *radians* per second. */
   angular_velocity: Vector3;
   /** Sets the body's transform. */
@@ -39,14 +39,14 @@ declare class PhysicalBone3D extends PhysicsBody3D {
   /** Sets the joint's rotation in radians. */
   joint_rotation: Vector3;
   /** Sets the joint type. */
-  joint_type: _GDNativeEnums.PhysicalBone3D.JointType;
+  joint_type: PhysicalBone3D.JointType;
   /**
    * Damps the body's movement. By default, the body will use {@link ProjectSettings.physics/3d/default_linear_damp} or any value override set by an {@link Area3D} the body is in. Depending on {@link linear_damp_mode}, {@link linear_damp} may be added to or replace the body's damping value.
    * See {@link ProjectSettings.physics/3d/default_linear_damp} for more details about damping.
    */
   linear_damp: float;
   /** Defines how {@link linear_damp} is applied. */
-  linear_damp_mode: _GDNativeEnums.PhysicalBone3D.DampMode;
+  linear_damp_mode: PhysicalBone3D.DampMode;
   /**
    * The body's linear velocity in units per second. Can be used sporadically, but **don't set this every frame**, because physics may run in another thread and runs at a different granularity. Use {@link _integrate_forces} as your process loop for precise control of the body state.
    */
@@ -55,8 +55,8 @@ declare class PhysicalBone3D extends PhysicsBody3D {
   mass: float;
   set_angular_damp(value: float): void;
   get_angular_damp(): float;
-  set_angular_damp_mode(value: _GDNativeEnums.PhysicalBone3D.DampMode): void;
-  get_angular_damp_mode(): _GDNativeEnums.PhysicalBone3D.DampMode;
+  set_angular_damp_mode(value: PhysicalBone3D.DampMode): void;
+  get_angular_damp_mode(): PhysicalBone3D.DampMode;
   set_angular_velocity(value: Vector3 | Vector3i): void;
   get_angular_velocity(): Vector3;
   set_body_offset(value: Transform3D | Projection): void;
@@ -75,12 +75,12 @@ declare class PhysicalBone3D extends PhysicsBody3D {
   get_joint_offset(): Transform3D;
   set_joint_rotation(value: Vector3 | Vector3i): void;
   get_joint_rotation(): Vector3;
-  set_joint_type(value: _GDNativeEnums.PhysicalBone3D.JointType): void;
-  get_joint_type(): _GDNativeEnums.PhysicalBone3D.JointType;
+  set_joint_type(value: PhysicalBone3D.JointType): void;
+  get_joint_type(): PhysicalBone3D.JointType;
   set_linear_damp(value: float): void;
   get_linear_damp(): float;
-  set_linear_damp_mode(value: _GDNativeEnums.PhysicalBone3D.DampMode): void;
-  get_linear_damp_mode(): _GDNativeEnums.PhysicalBone3D.DampMode;
+  set_linear_damp_mode(value: PhysicalBone3D.DampMode): void;
+  get_linear_damp_mode(): PhysicalBone3D.DampMode;
   set_linear_velocity(value: Vector3 | Vector3i): void;
   get_linear_velocity(): Vector3;
   set_mass(value: float): void;
@@ -113,22 +113,22 @@ declare class PhysicalBone3D extends PhysicsBody3D {
 
   // enum DampMode
   /** In this mode, the body's damping value is added to any value set in areas or the default value. */
-  static readonly DAMP_MODE_COMBINE: _GDNativeEnums.PhysicalBone3D.DampMode;
+  static readonly DAMP_MODE_COMBINE: PhysicalBone3D.DampMode;
   /** In this mode, the body's damping value replaces any value set in areas or the default value. */
-  static readonly DAMP_MODE_REPLACE: _GDNativeEnums.PhysicalBone3D.DampMode;
+  static readonly DAMP_MODE_REPLACE: PhysicalBone3D.DampMode;
   // enum JointType
   /** No joint is applied to the PhysicsBone3D. */
-  static readonly JOINT_TYPE_NONE: _GDNativeEnums.PhysicalBone3D.JointType;
+  static readonly JOINT_TYPE_NONE: PhysicalBone3D.JointType;
   /** A pin joint is applied to the PhysicsBone3D. */
-  static readonly JOINT_TYPE_PIN: _GDNativeEnums.PhysicalBone3D.JointType;
+  static readonly JOINT_TYPE_PIN: PhysicalBone3D.JointType;
   /** A cone joint is applied to the PhysicsBone3D. */
-  static readonly JOINT_TYPE_CONE: _GDNativeEnums.PhysicalBone3D.JointType;
+  static readonly JOINT_TYPE_CONE: PhysicalBone3D.JointType;
   /** A hinge joint is applied to the PhysicsBone3D. */
-  static readonly JOINT_TYPE_HINGE: _GDNativeEnums.PhysicalBone3D.JointType;
+  static readonly JOINT_TYPE_HINGE: PhysicalBone3D.JointType;
   /** A slider joint is applied to the PhysicsBone3D. */
-  static readonly JOINT_TYPE_SLIDER: _GDNativeEnums.PhysicalBone3D.JointType;
+  static readonly JOINT_TYPE_SLIDER: PhysicalBone3D.JointType;
   /** A 6 degrees of freedom joint is applied to the PhysicsBone3D. */
-  static readonly JOINT_TYPE_6DOF: _GDNativeEnums.PhysicalBone3D.JointType;
+  static readonly JOINT_TYPE_6DOF: PhysicalBone3D.JointType;
   static readonly DampMode: typeof _GDNativeEnums.PhysicalBone3D.DampMode;
   static readonly JointType: typeof _GDNativeEnums.PhysicalBone3D.JointType;
   static readonly [__native_enum_qualifiers]: Record<"DampMode" | "JointType" | "DisableMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

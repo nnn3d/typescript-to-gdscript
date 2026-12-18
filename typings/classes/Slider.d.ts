@@ -5,7 +5,7 @@
 declare class Slider extends Range {
   /** If `true`, the slider can be interacted with. If `false`, the value can be changed only by code. */
   editable: boolean;
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   /** If `true`, the value can be changed using the mouse wheel. */
   scrollable: boolean;
   step: float;
@@ -16,7 +16,7 @@ declare class Slider extends Range {
   /** If `true`, the slider will display ticks for minimum and maximum values. */
   ticks_on_borders: boolean;
   /** Sets the position of the ticks. See {@link TickPosition} for details. */
-  ticks_position: _GDNativeEnums.Slider.TickPosition;
+  ticks_position: Slider.TickPosition;
   set_editable(value: boolean): void;
   is_editable(): boolean;
   set_scrollable(value: boolean): void;
@@ -25,8 +25,8 @@ declare class Slider extends Range {
   get_ticks(): int;
   set_ticks_on_borders(value: boolean): void;
   get_ticks_on_borders(): boolean;
-  set_ticks_position(value: _GDNativeEnums.Slider.TickPosition): void;
-  get_ticks_position(): _GDNativeEnums.Slider.TickPosition;
+  set_ticks_position(value: Slider.TickPosition): void;
+  get_ticks_position(): Slider.TickPosition;
 
   /**
    * Emitted when the grabber stops being dragged. If `value_changed` is `true`, {@link Range.value} is different from the value when the dragging was started.
@@ -39,13 +39,13 @@ declare class Slider extends Range {
 
   // enum TickPosition
   /** Places the ticks at the bottom of the {@link HSlider}, or right of the {@link VSlider}. */
-  static readonly TICK_POSITION_BOTTOM_RIGHT: _GDNativeEnums.Slider.TickPosition;
+  static readonly TICK_POSITION_BOTTOM_RIGHT: Slider.TickPosition;
   /** Places the ticks at the top of the {@link HSlider}, or left of the {@link VSlider}. */
-  static readonly TICK_POSITION_TOP_LEFT: _GDNativeEnums.Slider.TickPosition;
+  static readonly TICK_POSITION_TOP_LEFT: Slider.TickPosition;
   /** Places the ticks at the both sides of the slider. */
-  static readonly TICK_POSITION_BOTH: _GDNativeEnums.Slider.TickPosition;
+  static readonly TICK_POSITION_BOTH: Slider.TickPosition;
   /** Places the ticks at the center of the slider. */
-  static readonly TICK_POSITION_CENTER: _GDNativeEnums.Slider.TickPosition;
+  static readonly TICK_POSITION_CENTER: Slider.TickPosition;
   static readonly TickPosition: typeof _GDNativeEnums.Slider.TickPosition;
   static readonly [__native_enum_qualifiers]: Record<"TickPosition" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

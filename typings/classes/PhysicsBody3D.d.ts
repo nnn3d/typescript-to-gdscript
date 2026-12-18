@@ -19,7 +19,7 @@ declare class PhysicsBody3D extends CollisionObject3D {
   /** Adds a body to the list of bodies that this body can't collide with. */
   add_collision_exception_with(body: Node): void;
   /** Returns `true` if the specified linear or rotational `axis` is locked. */
-  get_axis_lock(axis: _GDNativeEnums.PhysicsServer3D.BodyAxis): boolean;
+  get_axis_lock(axis: PhysicsServer3D.BodyAxis): boolean;
   /** Returns an array of nodes that were added as collision exceptions for this body. */
   get_collision_exceptions(): Array<PhysicsBody3D>;
   /**
@@ -38,7 +38,7 @@ declare class PhysicsBody3D extends CollisionObject3D {
   /** Removes a body from the list of bodies that this body can't collide with. */
   remove_collision_exception_with(body: Node): void;
   /** Locks or unlocks the specified linear or rotational `axis` depending on the value of `lock`. */
-  set_axis_lock(axis: _GDNativeEnums.PhysicsServer3D.BodyAxis, lock: boolean): void;
+  set_axis_lock(axis: PhysicsServer3D.BodyAxis, lock: boolean): void;
   /**
    * Checks for collisions without moving the body. In order to be frame rate independent in {@link Node._physics_process} or {@link Node._process}, `motion` should be computed using `delta`.
    * Virtually sets the node's position, scale and rotation to that of the given {@link Transform3D}, then tries to move the body along the vector `motion`. Returns `true` if a collision would stop the body from moving along the whole path.

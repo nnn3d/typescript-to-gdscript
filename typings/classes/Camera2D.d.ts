@@ -4,7 +4,7 @@
 /** Camera node for 2D scenes. */
 declare class Camera2D extends Node2D {
   /** The Camera2D's anchor point. */
-  anchor_mode: _GDNativeEnums.Camera2D.AnchorMode;
+  anchor_mode: Camera2D.AnchorMode;
   /**
    * The custom {@link Viewport} node attached to the {@link Camera2D}. If `null` or not a {@link Viewport}, uses the default viewport instead.
    */
@@ -97,7 +97,7 @@ declare class Camera2D extends Node2D {
    */
   position_smoothing_speed: float;
   /** The camera's process callback. */
-  process_callback: _GDNativeEnums.Camera2D.Camera2DProcessCallback;
+  process_callback: Camera2D.Camera2DProcessCallback;
   /**
    * If `true`, the camera's view smoothly rotates, via asymptotic smoothing, to align with its target rotation at {@link rotation_smoothing_speed}.
    * **Note:** This property has no effect if {@link ignore_rotation} is `true`.
@@ -112,8 +112,8 @@ declare class Camera2D extends Node2D {
    * **Note:** {@link FontFile.oversampling} does *not* take {@link Camera2D} zoom into account. This means that zooming in/out will cause bitmap fonts and rasterized (non-MSDF) dynamic fonts to appear blurry or pixelated unless the font is part of a {@link CanvasLayer} that makes it ignore camera zoom. To ensure text remains crisp regardless of zoom, you can enable MSDF font rendering by enabling {@link ProjectSettings.gui/theme/default_font_multichannel_signed_distance_field} (applies to the default project font only), or enabling **Multichannel Signed Distance Field** in the import options of a DynamicFont for custom fonts. On system fonts, {@link SystemFont.multichannel_signed_distance_field} can be enabled in the inspector.
    */
   zoom: Vector2;
-  set_anchor_mode(value: _GDNativeEnums.Camera2D.AnchorMode): void;
-  get_anchor_mode(): _GDNativeEnums.Camera2D.AnchorMode;
+  set_anchor_mode(value: Camera2D.AnchorMode): void;
+  get_anchor_mode(): Camera2D.AnchorMode;
   set_custom_viewport(value: Node | null): void;
   get_custom_viewport(): Node | null;
   set_drag_horizontal_enabled(value: boolean): void;
@@ -144,8 +144,8 @@ declare class Camera2D extends Node2D {
   is_position_smoothing_enabled(): boolean;
   set_position_smoothing_speed(value: float): void;
   get_position_smoothing_speed(): float;
-  set_process_callback(value: _GDNativeEnums.Camera2D.Camera2DProcessCallback): void;
-  get_process_callback(): _GDNativeEnums.Camera2D.Camera2DProcessCallback;
+  set_process_callback(value: Camera2D.Camera2DProcessCallback): void;
+  get_process_callback(): Camera2D.Camera2DProcessCallback;
   set_rotation_smoothing_enabled(value: boolean): void;
   is_rotation_smoothing_enabled(): boolean;
   set_rotation_smoothing_speed(value: float): void;
@@ -203,14 +203,14 @@ declare class Camera2D extends Node2D {
 
   // enum AnchorMode
   /** The camera's position is fixed so that the top-left corner is always at the origin. */
-  static readonly ANCHOR_MODE_FIXED_TOP_LEFT: _GDNativeEnums.Camera2D.AnchorMode;
+  static readonly ANCHOR_MODE_FIXED_TOP_LEFT: Camera2D.AnchorMode;
   /** The camera's position takes into account vertical/horizontal offsets and the screen size. */
-  static readonly ANCHOR_MODE_DRAG_CENTER: _GDNativeEnums.Camera2D.AnchorMode;
+  static readonly ANCHOR_MODE_DRAG_CENTER: Camera2D.AnchorMode;
   // enum Camera2DProcessCallback
   /** The camera updates during physics frames (see {@link Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS}). */
-  static readonly CAMERA2D_PROCESS_PHYSICS: _GDNativeEnums.Camera2D.Camera2DProcessCallback;
+  static readonly CAMERA2D_PROCESS_PHYSICS: Camera2D.Camera2DProcessCallback;
   /** The camera updates during process frames (see {@link Node.NOTIFICATION_INTERNAL_PROCESS}). */
-  static readonly CAMERA2D_PROCESS_IDLE: _GDNativeEnums.Camera2D.Camera2DProcessCallback;
+  static readonly CAMERA2D_PROCESS_IDLE: Camera2D.Camera2DProcessCallback;
   static readonly AnchorMode: typeof _GDNativeEnums.Camera2D.AnchorMode;
   static readonly Camera2DProcessCallback: typeof _GDNativeEnums.Camera2D.Camera2DProcessCallback;
   static readonly [__native_enum_qualifiers]: Record<"AnchorMode" | "Camera2DProcessCallback" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

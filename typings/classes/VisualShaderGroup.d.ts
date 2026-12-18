@@ -51,7 +51,7 @@ declare class VisualShaderGroup extends Resource {
   /** Returns the name of the input port at the given `id`. */
   get_input_port_name(id: int): string;
   /** Returns the type of the input port at the given `id`. */
-  get_input_port_type(id: int): _GDNativeEnums.VisualShaderNode.PortType;
+  get_input_port_type(id: int): VisualShaderNode.PortType;
   /** Returns the shader node instance with the specified `id`. */
   get_node(id: int): VisualShaderNode | null;
   /** Returns the list of connected nodes. */
@@ -63,19 +63,19 @@ declare class VisualShaderGroup extends Resource {
   /** Returns the name of the output port at the given `id`. */
   get_output_port_name(id: int): string;
   /** Returns the type of the output port at the given `id`. */
-  get_output_port_type(id: int): _GDNativeEnums.VisualShaderNode.PortType;
+  get_output_port_type(id: int): VisualShaderNode.PortType;
   /** Returns the next valid node ID that can be added to the shader graph. */
   get_valid_node_id(): int;
   /**
    * Inserts an input port at the given `id` with the specified `type` and `name`.
    * Returns the validated port name, which may differ from `name` if a port with the same name already exists. Port names must be unique across both input and output ports.
    */
-  insert_input_port(id: int, type_: _GDNativeEnums.VisualShaderNode.PortType, name: string | NodePath): string;
+  insert_input_port(id: int, type_: VisualShaderNode.PortType, name: string | NodePath): string;
   /**
    * Inserts an output port at the given `id` with the specified `type` and `name`.
    * Returns the validated port name, which may differ from `name` if a port with the same name already exists. Port names must be unique across both input and output ports.
    */
-  insert_output_port(id: int, type_: _GDNativeEnums.VisualShaderNode.PortType, name: string | NodePath): string;
+  insert_output_port(id: int, type_: VisualShaderNode.PortType, name: string | NodePath): string;
   /** Returns `true` if the specified node and port connection exists. */
   is_node_connection(from_node: int, from_port: int, to_node: int, to_port: int): boolean;
   /**
@@ -97,13 +97,13 @@ declare class VisualShaderGroup extends Resource {
   /** Sets the name of the input port at the given `id`. */
   set_input_port_name(id: int, name: string | NodePath): void;
   /** Sets the type of the input port at the given `id`. */
-  set_input_port_type(id: int, type_: _GDNativeEnums.VisualShaderNode.PortType): void;
+  set_input_port_type(id: int, type_: VisualShaderNode.PortType): void;
   /** Sets the position of the specified node. */
   set_node_position(id: int, position: Vector2 | Vector2i): void;
   /** Sets the name of the output port at the given `id`. */
   set_output_port_name(id: int, name: string | NodePath): void;
   /** Sets the type of the output port at the given `id`. */
-  set_output_port_type(id: int, type_: _GDNativeEnums.VisualShaderNode.PortType): void;
+  set_output_port_type(id: int, type_: VisualShaderNode.PortType): void;
 }
 
 declare namespace VisualShaderGroup {

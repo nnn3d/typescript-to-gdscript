@@ -33,7 +33,7 @@ declare class IterateIK3D extends ChainIK3D {
   /** Returns the joint limitation at `joint` in the bone chain's joint list. */
   get_joint_limitation(index: int, joint: int): JointLimitation3D | null;
   /** Returns the joint limitation right axis at `joint` in the bone chain's joint list. */
-  get_joint_limitation_right_axis(index: int, joint: int): _GDNativeEnums.SkeletonModifier3D.SecondaryDirection;
+  get_joint_limitation_right_axis(index: int, joint: int): SkeletonModifier3D.SecondaryDirection;
   /**
    * Returns the joint limitation right axis vector at `joint` in the bone chain's joint list.
    * If {@link get_joint_limitation_right_axis} is {@link SkeletonModifier3D.SECONDARY_DIRECTION_NONE}, this method returns `Vector3(0, 0, 0)`.
@@ -48,7 +48,7 @@ declare class IterateIK3D extends ChainIK3D {
    */
   get_joint_limitation_rotation_offset(index: int, joint: int): Quaternion;
   /** Returns the rotation axis at `joint` in the bone chain's joint list. */
-  get_joint_rotation_axis(index: int, joint: int): _GDNativeEnums.SkeletonModifier3D.RotationAxis;
+  get_joint_rotation_axis(index: int, joint: int): SkeletonModifier3D.RotationAxis;
   /**
    * Returns the rotation axis vector for the specified joint in the bone chain. This vector represents the axis around which the joint can rotate. It is determined based on the rotation axis set for the joint.
    * If {@link get_joint_rotation_axis} is {@link SkeletonModifier3D.ROTATION_AXIS_ALL}, this method returns `Vector3(0, 0, 0)`.
@@ -63,7 +63,7 @@ declare class IterateIK3D extends ChainIK3D {
   /** Sets the joint limitation at `joint` in the bone chain's joint list. */
   set_joint_limitation(index: int, joint: int, limitation: JointLimitation3D): void;
   /** Sets the joint limitation right axis at `joint` in the bone chain's joint list. */
-  set_joint_limitation_right_axis(index: int, joint: int, direction: _GDNativeEnums.SkeletonModifier3D.SecondaryDirection): void;
+  set_joint_limitation_right_axis(index: int, joint: int, direction: SkeletonModifier3D.SecondaryDirection): void;
   /** Sets the optional joint limitation right axis vector at `joint` in the bone chain's joint list. */
   set_joint_limitation_right_axis_vector(index: int, joint: int, vector: Vector3 | Vector3i): void;
   /**
@@ -81,7 +81,7 @@ declare class IterateIK3D extends ChainIK3D {
    * **Note:** The rotation axis and the forward vector shouldn't be colinear to avoid unintended rotation since {@link ChainIK3D} does not factor in twisting forces.
    * **Note:** Since {@link IterateIK3D} never modifies the twist, the twist is not fixed by {@link set_joint_rotation_axis} even if {@link is_joint_using_rest_for_limitation} is `true`.
    */
-  set_joint_rotation_axis(index: int, joint: int, axis: _GDNativeEnums.SkeletonModifier3D.RotationAxis): void;
+  set_joint_rotation_axis(index: int, joint: int, axis: SkeletonModifier3D.RotationAxis): void;
   /**
    * Sets the rotation axis vector for the specified joint in the bone chain.
    * This vector is normalized by an internal process and represents the axis around which the bone chain can rotate.

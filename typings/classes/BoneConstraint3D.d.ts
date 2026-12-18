@@ -27,7 +27,7 @@ declare class BoneConstraint3D extends SkeletonModifier3D {
    */
   get_reference_node(index: int): NodePath;
   /** Returns the reference target type of the setting at `index`. See also {@link ReferenceType}. */
-  get_reference_type(index: int): _GDNativeEnums.BoneConstraint3D.ReferenceType;
+  get_reference_type(index: int): BoneConstraint3D.ReferenceType;
   /** Returns the number of settings in the modifier. */
   get_setting_count(): int;
   /** Sets the apply amount of the setting at `index` to `amount`. */
@@ -52,18 +52,18 @@ declare class BoneConstraint3D extends SkeletonModifier3D {
    */
   set_reference_node(index: int, node: NodePath | string): void;
   /** Sets the reference target type of the setting at `index` to `type`. See also {@link ReferenceType}. */
-  set_reference_type(index: int, type_: _GDNativeEnums.BoneConstraint3D.ReferenceType): void;
+  set_reference_type(index: int, type_: BoneConstraint3D.ReferenceType): void;
   /** Sets the number of settings in the modifier. */
   set_setting_count(count: int): void;
 
   // enum ReferenceType
   /** The reference target is a bone. In this case, the reference target space is local space. */
-  static readonly REFERENCE_TYPE_BONE: _GDNativeEnums.BoneConstraint3D.ReferenceType;
+  static readonly REFERENCE_TYPE_BONE: BoneConstraint3D.ReferenceType;
   /**
    * The reference target is a {@link Node3D}. In this case, the reference target space is model space.
    * In other words, the reference target's coordinates are treated as if it was placed directly under the {@link Skeleton3D} parent of the {@link BoneConstraint3D}.
    */
-  static readonly REFERENCE_TYPE_NODE: _GDNativeEnums.BoneConstraint3D.ReferenceType;
+  static readonly REFERENCE_TYPE_NODE: BoneConstraint3D.ReferenceType;
   static readonly ReferenceType: typeof _GDNativeEnums.BoneConstraint3D.ReferenceType;
   static readonly [__native_enum_qualifiers]: Record<"ReferenceType" | "BoneAxis" | "BoneDirection" | "SecondaryDirection" | "RotationAxis" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

@@ -7,7 +7,7 @@ declare class Label extends Control {
    * If set to something other than {@link TextServer.AUTOWRAP_OFF}, the text gets wrapped inside the node's bounding rectangle. If you resize the node, it will change its height automatically to show all the text.
    * **Note:** Labels with autowrapping enabled must have a custom maximum width configured to work correctly, either through the Label's own {@link Control.custom_maximum_size} or as a result of a propagated maximum size from a parent Control with {@link Control.propagate_maximum_size} enabled.
    */
-  autowrap_mode: _GDNativeEnums.TextServer.AutowrapMode;
+  autowrap_mode: TextServer.AutowrapMode;
   /**
    * Autowrap space trimming flags. See {@link TextServer.BREAK_TRIM_START_EDGE_SPACES} and {@link TextServer.BREAK_TRIM_END_EDGE_SPACES} for more info.
    */
@@ -44,7 +44,7 @@ declare class Label extends Control {
    * The minimum font size used when {@link resize_font_to_fit} is enabled. Also determines the minimum vertical size of this {@link Label}, potentially used by a parent {@link Container}. If {@link minimum_font_size} is greater than {@link maximum_font_size}, the minimum font size takes precedence.
    */
   minimum_font_size: int;
-  mouse_filter: _GDNativeEnums.Control.MouseFilter;
+  mouse_filter: Control.MouseFilter;
   /**
    * String used as a paragraph separator. Each paragraph is processed independently, in its own BiDi context.
    */
@@ -55,7 +55,7 @@ declare class Label extends Control {
   resize_font_to_fit: boolean;
   size_flags_vertical: int;
   /** Set BiDi algorithm override for the structured text. */
-  structured_text_bidi_override: _GDNativeEnums.TextServer.StructuredTextParser;
+  structured_text_bidi_override: TextServer.StructuredTextParser;
   /** Set additional options for BiDi override. */
   structured_text_bidi_override_options: Array<unknown>;
   /** Aligns text to the given tab-stops. */
@@ -63,9 +63,9 @@ declare class Label extends Control {
   /** The text to display on screen. */
   text: string;
   /** Base text writing direction. */
-  text_direction: _GDNativeEnums.Control.TextDirection;
+  text_direction: Control.TextDirection;
   /** The clipping behavior when the text exceeds the node's bounding rectangle. */
-  text_overrun_behavior: _GDNativeEnums.TextServer.OverrunBehavior;
+  text_overrun_behavior: TextServer.OverrunBehavior;
   /** If `true`, all the text displays as UPPERCASE. */
   uppercase: boolean;
   /** Controls the text's vertical alignment. Supports top, center, bottom, and fill. */
@@ -77,14 +77,14 @@ declare class Label extends Control {
    */
   visible_characters: int;
   /** The clipping behavior when {@link visible_characters} or {@link visible_ratio} is set. */
-  visible_characters_behavior: _GDNativeEnums.TextServer.VisibleCharactersBehavior;
+  visible_characters_behavior: TextServer.VisibleCharactersBehavior;
   /**
    * The fraction of characters to display, relative to the total number of characters (see {@link get_total_character_count}). If set to `1.0`, all characters are displayed. If set to `0.5`, only half of the characters will be displayed. This can be useful when animating the text appearing in a dialog box.
    * **Note:** Setting this property updates {@link visible_characters} accordingly.
    */
   visible_ratio: float;
-  set_autowrap_mode(value: _GDNativeEnums.TextServer.AutowrapMode): void;
-  get_autowrap_mode(): _GDNativeEnums.TextServer.AutowrapMode;
+  set_autowrap_mode(value: TextServer.AutowrapMode): void;
+  get_autowrap_mode(): TextServer.AutowrapMode;
   set_autowrap_trim_flags(value: int): void;
   get_autowrap_trim_flags(): int;
   set_clip_text(value: boolean): void;
@@ -111,26 +111,26 @@ declare class Label extends Control {
   get_paragraph_separator(): string;
   set_resize_font_to_fit(value: boolean): void;
   is_resize_font_to_fit_enabled(): boolean;
-  set_structured_text_bidi_override(value: _GDNativeEnums.TextServer.StructuredTextParser): void;
-  get_structured_text_bidi_override(): _GDNativeEnums.TextServer.StructuredTextParser;
+  set_structured_text_bidi_override(value: TextServer.StructuredTextParser): void;
+  get_structured_text_bidi_override(): TextServer.StructuredTextParser;
   set_structured_text_bidi_override_options(value: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): void;
   get_structured_text_bidi_override_options(): Array<unknown>;
   set_tab_stops(value: PackedFloat32Array | Array<unknown>): void;
   get_tab_stops(): PackedFloat32Array;
   set_text(value: string | NodePath): void;
   get_text(): string;
-  set_text_direction(value: _GDNativeEnums.Control.TextDirection): void;
-  get_text_direction(): _GDNativeEnums.Control.TextDirection;
-  set_text_overrun_behavior(value: _GDNativeEnums.TextServer.OverrunBehavior): void;
-  get_text_overrun_behavior(): _GDNativeEnums.TextServer.OverrunBehavior;
+  set_text_direction(value: Control.TextDirection): void;
+  get_text_direction(): Control.TextDirection;
+  set_text_overrun_behavior(value: TextServer.OverrunBehavior): void;
+  get_text_overrun_behavior(): TextServer.OverrunBehavior;
   set_uppercase(value: boolean): void;
   is_uppercase(): boolean;
   set_vertical_alignment(value: VerticalAlignment): void;
   get_vertical_alignment(): VerticalAlignment;
   set_visible_characters(value: int): void;
   get_visible_characters(): int;
-  set_visible_characters_behavior(value: _GDNativeEnums.TextServer.VisibleCharactersBehavior): void;
-  get_visible_characters_behavior(): _GDNativeEnums.TextServer.VisibleCharactersBehavior;
+  set_visible_characters_behavior(value: TextServer.VisibleCharactersBehavior): void;
+  get_visible_characters_behavior(): TextServer.VisibleCharactersBehavior;
   set_visible_ratio(value: float): void;
   get_visible_ratio(): float;
 

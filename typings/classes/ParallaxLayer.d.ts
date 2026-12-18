@@ -16,7 +16,7 @@ declare class ParallaxLayer extends Node2D {
   motion_offset: Vector2;
   /** Multiplies the ParallaxLayer's motion. If an axis is set to `0`, it will not scroll. */
   motion_scale: Vector2;
-  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
+  physics_interpolation_mode: Node.PhysicsInterpolationMode;
   set_mirroring(value: Vector2 | Vector2i): void;
   get_mirroring(): Vector2;
   set_motion_offset(value: Vector2 | Vector2i): void;

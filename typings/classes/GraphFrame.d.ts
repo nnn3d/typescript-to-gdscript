@@ -15,7 +15,7 @@ declare class GraphFrame extends GraphElement {
   autoshrink_margin: int;
   /** The margin inside the frame that can be used to drag the frame. */
   drag_margin: int;
-  mouse_filter: _GDNativeEnums.Control.MouseFilter;
+  mouse_filter: Control.MouseFilter;
   /** The color of the frame when {@link tint_color_enabled} is `true`. */
   tint_color: Color;
   /** If `true`, the tint color will be used to tint the frame. */

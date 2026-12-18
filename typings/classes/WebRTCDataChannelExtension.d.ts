@@ -12,13 +12,13 @@ declare class WebRTCDataChannelExtension extends WebRTCDataChannel {
   _get_max_retransmits(): int;
   _get_packet(r_buffer: int, r_buffer_size: int): Error;
   _get_protocol(): string;
-  _get_ready_state(): _GDNativeEnums.WebRTCDataChannel.ChannelState;
-  _get_write_mode(): _GDNativeEnums.WebRTCDataChannel.WriteMode;
+  _get_ready_state(): WebRTCDataChannel.ChannelState;
+  _get_write_mode(): WebRTCDataChannel.WriteMode;
   _is_negotiated(): boolean;
   _is_ordered(): boolean;
   _poll(): Error;
   _put_packet(buffer: int, buffer_size: int): Error;
-  _set_write_mode(write_mode: _GDNativeEnums.WebRTCDataChannel.WriteMode): void;
+  _set_write_mode(write_mode: WebRTCDataChannel.WriteMode): void;
   _was_string_packet(): boolean;
 }
 

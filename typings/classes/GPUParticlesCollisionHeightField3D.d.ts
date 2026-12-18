@@ -17,23 +17,23 @@ declare class GPUParticlesCollisionHeightField3D extends GPUParticlesCollision3D
   /**
    * Higher resolutions can represent small details more accurately in large scenes, at the cost of lower performance. If {@link update_mode} is {@link UPDATE_MODE_ALWAYS}, consider using the lowest resolution possible.
    */
-  resolution: _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution;
+  resolution: GPUParticlesCollisionHeightField3D.Resolution;
   /**
    * The collision heightmap's size in 3D units. To improve heightmap quality, {@link size} should be set as small as possible while covering the parts of the scene you need.
    */
   size: Vector3;
   /** The update policy to use for the generated heightmap. */
-  update_mode: _GDNativeEnums.GPUParticlesCollisionHeightField3D.UpdateMode;
+  update_mode: GPUParticlesCollisionHeightField3D.UpdateMode;
   set_follow_camera_enabled(value: boolean): void;
   is_follow_camera_enabled(): boolean;
   set_heightfield_mask(value: int): void;
   get_heightfield_mask(): int;
-  set_resolution(value: _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution): void;
-  get_resolution(): _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution;
+  set_resolution(value: GPUParticlesCollisionHeightField3D.Resolution): void;
+  get_resolution(): GPUParticlesCollisionHeightField3D.Resolution;
   set_size(value: Vector3 | Vector3i): void;
   get_size(): Vector3;
-  set_update_mode(value: _GDNativeEnums.GPUParticlesCollisionHeightField3D.UpdateMode): void;
-  get_update_mode(): _GDNativeEnums.GPUParticlesCollisionHeightField3D.UpdateMode;
+  set_update_mode(value: GPUParticlesCollisionHeightField3D.UpdateMode): void;
+  get_update_mode(): GPUParticlesCollisionHeightField3D.UpdateMode;
 
   /**
    * Returns `true` if the specified layer of the {@link heightfield_mask} is enabled, given a `layer_number` between `1` and `20`, inclusive.
@@ -48,30 +48,30 @@ declare class GPUParticlesCollisionHeightField3D extends GPUParticlesCollision3D
   /**
    * Generate a 256×256 heightmap. Intended for small-scale scenes, or larger scenes with no distant particles.
    */
-  static readonly RESOLUTION_256: _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution;
+  static readonly RESOLUTION_256: GPUParticlesCollisionHeightField3D.Resolution;
   /**
    * Generate a 512×512 heightmap. Intended for medium-scale scenes, or larger scenes with no distant particles.
    */
-  static readonly RESOLUTION_512: _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution;
+  static readonly RESOLUTION_512: GPUParticlesCollisionHeightField3D.Resolution;
   /** Generate a 1024×1024 heightmap. Intended for large scenes with distant particles. */
-  static readonly RESOLUTION_1024: _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution;
+  static readonly RESOLUTION_1024: GPUParticlesCollisionHeightField3D.Resolution;
   /** Generate a 2048×2048 heightmap. Intended for very large scenes with distant particles. */
-  static readonly RESOLUTION_2048: _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution;
+  static readonly RESOLUTION_2048: GPUParticlesCollisionHeightField3D.Resolution;
   /** Generate a 4096×4096 heightmap. Intended for huge scenes with distant particles. */
-  static readonly RESOLUTION_4096: _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution;
+  static readonly RESOLUTION_4096: GPUParticlesCollisionHeightField3D.Resolution;
   /** Generate a 8192×8192 heightmap. Intended for gigantic scenes with distant particles. */
-  static readonly RESOLUTION_8192: _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution;
+  static readonly RESOLUTION_8192: GPUParticlesCollisionHeightField3D.Resolution;
   /** Represents the size of the {@link Resolution} enum. */
-  static readonly RESOLUTION_MAX: _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution;
+  static readonly RESOLUTION_MAX: GPUParticlesCollisionHeightField3D.Resolution;
   // enum UpdateMode
   /**
    * Only update the heightmap when the {@link GPUParticlesCollisionHeightField3D} node is moved, or when the camera moves if {@link follow_camera_enabled} is `true`. An update can be forced by slightly moving the {@link GPUParticlesCollisionHeightField3D} in any direction, or by calling {@link RenderingServer.particles_collision_height_field_update}.
    */
-  static readonly UPDATE_MODE_WHEN_MOVED: _GDNativeEnums.GPUParticlesCollisionHeightField3D.UpdateMode;
+  static readonly UPDATE_MODE_WHEN_MOVED: GPUParticlesCollisionHeightField3D.UpdateMode;
   /**
    * Update the heightmap every frame. This has a significant performance cost. This update should only be used when geometry that particles can collide with changes significantly during gameplay.
    */
-  static readonly UPDATE_MODE_ALWAYS: _GDNativeEnums.GPUParticlesCollisionHeightField3D.UpdateMode;
+  static readonly UPDATE_MODE_ALWAYS: GPUParticlesCollisionHeightField3D.UpdateMode;
   static readonly Resolution: typeof _GDNativeEnums.GPUParticlesCollisionHeightField3D.Resolution;
   static readonly UpdateMode: typeof _GDNativeEnums.GPUParticlesCollisionHeightField3D.UpdateMode;
   static readonly [__native_enum_qualifiers]: Record<"Resolution" | "UpdateMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

@@ -25,7 +25,7 @@ declare class TouchScreenButton extends Node2D {
   /** The button's texture for the pressed state. */
   texture_pressed: Texture2D | null;
   /** The button's visibility mode. */
-  visibility_mode: _GDNativeEnums.TouchScreenButton.VisibilityMode;
+  visibility_mode: TouchScreenButton.VisibilityMode;
   set_action(value: string | NodePath): void;
   get_action(): string;
   set_bitmask(value: BitMap | null): void;
@@ -42,8 +42,8 @@ declare class TouchScreenButton extends Node2D {
   get_texture_normal(): Texture2D | null;
   set_texture_pressed(value: Texture2D | null): void;
   get_texture_pressed(): Texture2D | null;
-  set_visibility_mode(value: _GDNativeEnums.TouchScreenButton.VisibilityMode): void;
-  get_visibility_mode(): _GDNativeEnums.TouchScreenButton.VisibilityMode;
+  set_visibility_mode(value: TouchScreenButton.VisibilityMode): void;
+  get_visibility_mode(): TouchScreenButton.VisibilityMode;
 
   /** Returns `true` if this button is currently pressed. */
   is_pressed(): boolean;
@@ -55,9 +55,9 @@ declare class TouchScreenButton extends Node2D {
 
   // enum VisibilityMode
   /** Always visible. */
-  static readonly VISIBILITY_ALWAYS: _GDNativeEnums.TouchScreenButton.VisibilityMode;
+  static readonly VISIBILITY_ALWAYS: TouchScreenButton.VisibilityMode;
   /** Visible on touch screens only. */
-  static readonly VISIBILITY_TOUCHSCREEN_ONLY: _GDNativeEnums.TouchScreenButton.VisibilityMode;
+  static readonly VISIBILITY_TOUCHSCREEN_ONLY: TouchScreenButton.VisibilityMode;
   static readonly VisibilityMode: typeof _GDNativeEnums.TouchScreenButton.VisibilityMode;
   static readonly [__native_enum_qualifiers]: Record<"VisibilityMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

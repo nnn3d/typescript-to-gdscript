@@ -11,13 +11,13 @@ declare class MultiplayerPeer extends PacketPeer {
    */
   transfer_channel: int;
   /** The manner in which to send packets to the target peer. See the {@link set_target_peer} method. */
-  transfer_mode: _GDNativeEnums.MultiplayerPeer.TransferMode;
+  transfer_mode: MultiplayerPeer.TransferMode;
   set_refuse_new_connections(value: boolean): void;
   is_refusing_new_connections(): boolean;
   set_transfer_channel(value: int): void;
   get_transfer_channel(): int;
-  set_transfer_mode(value: _GDNativeEnums.MultiplayerPeer.TransferMode): void;
-  get_transfer_mode(): _GDNativeEnums.MultiplayerPeer.TransferMode;
+  set_transfer_mode(value: MultiplayerPeer.TransferMode): void;
+  get_transfer_mode(): MultiplayerPeer.TransferMode;
 
   /**
    * Immediately close the multiplayer peer returning to the state {@link CONNECTION_DISCONNECTED}. Connected peers will be dropped without emitting {@link peer_disconnected}.
@@ -30,7 +30,7 @@ declare class MultiplayerPeer extends PacketPeer {
   /** Returns a randomly generated integer that can be used as a network unique ID. */
   generate_unique_id(): int;
   /** Returns the current state of the connection. */
-  get_connection_status(): _GDNativeEnums.MultiplayerPeer.ConnectionStatus;
+  get_connection_status(): MultiplayerPeer.ConnectionStatus;
   /**
    * Returns the channel over which the next available packet was received. See {@link PacketPeer.get_available_packet_count}.
    */
@@ -38,7 +38,7 @@ declare class MultiplayerPeer extends PacketPeer {
   /**
    * Returns the transfer mode the remote peer used to send the next available packet. See {@link PacketPeer.get_available_packet_count}.
    */
-  get_packet_mode(): _GDNativeEnums.MultiplayerPeer.TransferMode;
+  get_packet_mode(): MultiplayerPeer.TransferMode;
   /**
    * Returns the ID of the {@link MultiplayerPeer} who sent the next available packet. See {@link PacketPeer.get_available_packet_count}.
    */
@@ -64,24 +64,24 @@ declare class MultiplayerPeer extends PacketPeer {
 
   // enum ConnectionStatus
   /** The MultiplayerPeer is disconnected. */
-  static readonly CONNECTION_DISCONNECTED: _GDNativeEnums.MultiplayerPeer.ConnectionStatus;
+  static readonly CONNECTION_DISCONNECTED: MultiplayerPeer.ConnectionStatus;
   /** The MultiplayerPeer is currently connecting to a server. */
-  static readonly CONNECTION_CONNECTING: _GDNativeEnums.MultiplayerPeer.ConnectionStatus;
+  static readonly CONNECTION_CONNECTING: MultiplayerPeer.ConnectionStatus;
   /** This MultiplayerPeer is connected. */
-  static readonly CONNECTION_CONNECTED: _GDNativeEnums.MultiplayerPeer.ConnectionStatus;
+  static readonly CONNECTION_CONNECTED: MultiplayerPeer.ConnectionStatus;
   // enum TransferMode
   /**
    * Packets are not acknowledged, no resend attempts are made for lost packets. Packets may arrive in any order. Potentially faster than {@link TRANSFER_MODE_UNRELIABLE_ORDERED}. Use for non-critical data, and always consider whether the order matters.
    */
-  static readonly TRANSFER_MODE_UNRELIABLE: _GDNativeEnums.MultiplayerPeer.TransferMode;
+  static readonly TRANSFER_MODE_UNRELIABLE: MultiplayerPeer.TransferMode;
   /**
    * Packets are not acknowledged, no resend attempts are made for lost packets. Packets are received in the order they were sent in. Potentially faster than {@link TRANSFER_MODE_RELIABLE}. Use for non-critical data or data that would be outdated if received late due to resend attempt(s) anyway, for example movement and positional data.
    */
-  static readonly TRANSFER_MODE_UNRELIABLE_ORDERED: _GDNativeEnums.MultiplayerPeer.TransferMode;
+  static readonly TRANSFER_MODE_UNRELIABLE_ORDERED: MultiplayerPeer.TransferMode;
   /**
    * Packets must be received and resend attempts should be made until the packets are acknowledged. Packets must be received in the order they were sent in. Most reliable transfer mode, but potentially the slowest due to the overhead. Use for critical data that must be transmitted and arrive in order, for example an ability being triggered or a chat message. Consider carefully if the information really is critical, and use sparingly.
    */
-  static readonly TRANSFER_MODE_RELIABLE: _GDNativeEnums.MultiplayerPeer.TransferMode;
+  static readonly TRANSFER_MODE_RELIABLE: MultiplayerPeer.TransferMode;
   static readonly ConnectionStatus: typeof _GDNativeEnums.MultiplayerPeer.ConnectionStatus;
   static readonly TransferMode: typeof _GDNativeEnums.MultiplayerPeer.TransferMode;
   static readonly [__native_enum_qualifiers]: Record<"ConnectionStatus" | "TransferMode" | "ConnectFlags", true>;

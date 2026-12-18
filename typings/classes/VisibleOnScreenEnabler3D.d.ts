@@ -6,23 +6,23 @@ declare class VisibleOnScreenEnabler3D extends VisibleOnScreenNotifier3D {
   /**
    * Determines how the target node is enabled. Corresponds to {@link Node.ProcessMode}. When the node is disabled, it always uses {@link Node.PROCESS_MODE_DISABLED}.
    */
-  enable_mode: _GDNativeEnums.VisibleOnScreenEnabler3D.EnableMode;
+  enable_mode: VisibleOnScreenEnabler3D.EnableMode;
   /**
    * The path to the target node, relative to the {@link VisibleOnScreenEnabler3D}. The target node is cached; it's only assigned when setting this property (if the {@link VisibleOnScreenEnabler3D} is inside the scene tree) and every time the {@link VisibleOnScreenEnabler3D} enters the scene tree. If the path is empty, no node will be affected. If the path is invalid, an error is also generated.
    */
   enable_node_path: NodePath;
-  set_enable_mode(value: _GDNativeEnums.VisibleOnScreenEnabler3D.EnableMode): void;
-  get_enable_mode(): _GDNativeEnums.VisibleOnScreenEnabler3D.EnableMode;
+  set_enable_mode(value: VisibleOnScreenEnabler3D.EnableMode): void;
+  get_enable_mode(): VisibleOnScreenEnabler3D.EnableMode;
   set_enable_node_path(value: NodePath | string): void;
   get_enable_node_path(): NodePath;
 
   // enum EnableMode
   /** Corresponds to {@link Node.PROCESS_MODE_INHERIT}. */
-  static readonly ENABLE_MODE_INHERIT: _GDNativeEnums.VisibleOnScreenEnabler3D.EnableMode;
+  static readonly ENABLE_MODE_INHERIT: VisibleOnScreenEnabler3D.EnableMode;
   /** Corresponds to {@link Node.PROCESS_MODE_ALWAYS}. */
-  static readonly ENABLE_MODE_ALWAYS: _GDNativeEnums.VisibleOnScreenEnabler3D.EnableMode;
+  static readonly ENABLE_MODE_ALWAYS: VisibleOnScreenEnabler3D.EnableMode;
   /** Corresponds to {@link Node.PROCESS_MODE_WHEN_PAUSED}. */
-  static readonly ENABLE_MODE_WHEN_PAUSED: _GDNativeEnums.VisibleOnScreenEnabler3D.EnableMode;
+  static readonly ENABLE_MODE_WHEN_PAUSED: VisibleOnScreenEnabler3D.EnableMode;
   static readonly EnableMode: typeof _GDNativeEnums.VisibleOnScreenEnabler3D.EnableMode;
   static readonly [__native_enum_qualifiers]: Record<"EnableMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

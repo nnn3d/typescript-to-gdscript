@@ -80,7 +80,7 @@ declare class WebSocketPeer extends PacketPeer {
    */
   get_current_outbound_buffered_amount(): int;
   /** Returns the ready state of the connection. */
-  get_ready_state(): _GDNativeEnums.WebSocketPeer.State;
+  get_ready_state(): WebSocketPeer.State;
   /**
    * Returns the URL requested by this peer. The URL is derived from the `url` passed to {@link connect_to_url} or from the HTTP headers when acting as server (i.e. when using {@link accept_stream}).
    */
@@ -96,7 +96,7 @@ declare class WebSocketPeer extends PacketPeer {
   /**
    * Sends the given `message` using the desired `write_mode`. When sending a {@link String}, prefer using {@link send_text}.
    */
-  send(message: PackedByteArray | Array<unknown>, write_mode?: _GDNativeEnums.WebSocketPeer.WriteMode): Error;
+  send(message: PackedByteArray | Array<unknown>, write_mode?: WebSocketPeer.WriteMode): Error;
   /**
    * Sends the given `message` using WebSocket text mode. Prefer this method over {@link PacketPeer.put_packet} when interacting with third-party text-based API (e.g. when using {@link JSON} formatted messages).
    */
@@ -113,22 +113,22 @@ declare class WebSocketPeer extends PacketPeer {
   /**
    * Specifies that WebSockets messages should be transferred as text payload (only valid UTF-8 is allowed).
    */
-  static readonly WRITE_MODE_TEXT: _GDNativeEnums.WebSocketPeer.WriteMode;
+  static readonly WRITE_MODE_TEXT: WebSocketPeer.WriteMode;
   /**
    * Specifies that WebSockets messages should be transferred as binary payload (any byte combination is allowed).
    */
-  static readonly WRITE_MODE_BINARY: _GDNativeEnums.WebSocketPeer.WriteMode;
+  static readonly WRITE_MODE_BINARY: WebSocketPeer.WriteMode;
   // enum State
   /** Socket has been created. The connection is not yet open. */
-  static readonly STATE_CONNECTING: _GDNativeEnums.WebSocketPeer.State;
+  static readonly STATE_CONNECTING: WebSocketPeer.State;
   /** The connection is open and ready to communicate. */
-  static readonly STATE_OPEN: _GDNativeEnums.WebSocketPeer.State;
+  static readonly STATE_OPEN: WebSocketPeer.State;
   /**
    * The connection is in the process of closing. This means a close request has been sent to the remote peer but confirmation has not been received.
    */
-  static readonly STATE_CLOSING: _GDNativeEnums.WebSocketPeer.State;
+  static readonly STATE_CLOSING: WebSocketPeer.State;
   /** The connection is closed or couldn't be opened. */
-  static readonly STATE_CLOSED: _GDNativeEnums.WebSocketPeer.State;
+  static readonly STATE_CLOSED: WebSocketPeer.State;
   static readonly WriteMode: typeof _GDNativeEnums.WebSocketPeer.WriteMode;
   static readonly State: typeof _GDNativeEnums.WebSocketPeer.State;
   static readonly [__native_enum_qualifiers]: Record<"WriteMode" | "State" | "ConnectFlags", true>;

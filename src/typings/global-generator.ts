@@ -9,8 +9,7 @@ import { gdOperatorSymbol } from '../converter/common/gd-ops.ts';
 
 // ─── Constants ───────────────────────────────────────────────────
 
-/** Classes to skip entirely (handled by gd-helpers.d.ts or TS builtins) */
-export const SKIP_CLASSES = new Set(['int', 'float', 'bool', 'Nil']);
+export { SKIP_CLASSES } from './type-mapping.ts';
 
 // ─── Global scope generators ─────────────────────────────────────
 
@@ -145,7 +144,7 @@ export function generateGDScriptDeclaration(cls: GodotClassXml, ctx: TypeContext
       lines.push(...emitJsDoc(method.description, ''));
       let seenOptional = false;
       const params = method.parameters.map((p) => {
-        const tsType = godotTypeToTs(p.type, ctx);
+        const tsType = godotTypeToTs(p.type, ctx, p);
         if (p.defaultValue !== undefined) seenOptional = true;
         const optional = seenOptional ? '?' : '';
         return `${sanitizeParamName(p.name)}${optional}: ${tsType}`;
@@ -179,7 +178,7 @@ export function generateGDScriptDeclaration(cls: GodotClassXml, ctx: TypeContext
         // Parameterized decorator: factory function returning decorator
         let seenOptional = false;
         const params = ann.parameters.map((p) => {
-          const tsType = godotTypeToTs(p.type, ctx);
+          const tsType = godotTypeToTs(p.type, ctx, p);
           if (p.defaultValue !== undefined) seenOptional = true;
           const optional = seenOptional ? '?' : '';
           return `${sanitizeParamName(p.name)}${optional}: ${tsType}`;

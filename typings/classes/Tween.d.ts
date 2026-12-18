@@ -36,7 +36,7 @@ declare class Tween extends RefCounted {
    * `duration` is the total time of the interpolation.
    * **Note:** If `duration` is equal to `0`, the method will always return the final value, regardless of `elapsed_time` provided.
    */
-  static interpolate_value(initial_value: unknown, delta_value: unknown, elapsed_time: float, duration: float, trans_type: _GDNativeEnums.Tween.TransitionType, ease_type: _GDNativeEnums.Tween.EaseType): unknown;
+  static interpolate_value(initial_value: unknown, delta_value: unknown, elapsed_time: float, duration: float, trans_type: Tween.TransitionType, ease_type: Tween.EaseType): unknown;
   /**
    * Returns whether the {@link Tween} is currently running, i.e. it wasn't paused and it's not finished.
    */
@@ -64,7 +64,7 @@ declare class Tween extends RefCounted {
    * Sets the default ease type for {@link PropertyTweener}s and {@link MethodTweener}s appended after this method.
    * Before this method is called, the default ease type is {@link EASE_IN_OUT}.
    */
-  set_ease(ease: _GDNativeEnums.Tween.EaseType): Tween;
+  set_ease(ease: Tween.EaseType): Tween;
   /**
    * If `ignore` is `true`, the tween will ignore {@link Engine.time_scale} and update with the real, elapsed time. This affects all {@link Tweener}s and their delays. Default value is `false`.
    */
@@ -84,19 +84,19 @@ declare class Tween extends RefCounted {
    * Determines the behavior of the {@link Tween} when the {@link SceneTree} is paused.
    * Default value is {@link TWEEN_PAUSE_BOUND}.
    */
-  set_pause_mode(mode: _GDNativeEnums.Tween.TweenPauseMode): Tween;
+  set_pause_mode(mode: Tween.TweenPauseMode): Tween;
   /**
    * Determines whether the {@link Tween} should run after process frames (see {@link Node._process}) or physics frames (see {@link Node._physics_process}).
    * Default value is {@link TWEEN_PROCESS_IDLE}.
    */
-  set_process_mode(mode: _GDNativeEnums.Tween.TweenProcessMode): Tween;
+  set_process_mode(mode: Tween.TweenProcessMode): Tween;
   /** Scales the speed of tweening. This affects all {@link Tweener}s and their delays. */
   set_speed_scale(speed: float): Tween;
   /**
    * Sets the default transition type for {@link PropertyTweener}s and {@link MethodTweener}s appended after this method.
    * Before this method is called, the default transition type is {@link TRANS_LINEAR}.
    */
-  set_trans(trans: _GDNativeEnums.Tween.TransitionType): Tween;
+  set_trans(trans: Tween.TransitionType): Tween;
   /**
    * Stops the tweening and resets the {@link Tween} to its initial state. This will not remove any appended {@link Tweener}s.
    * **Note:** This does *not* reset targets of {@link PropertyTweener}s to their values when the {@link Tween} first started.
@@ -169,52 +169,52 @@ declare class Tween extends RefCounted {
 
   // enum TweenProcessMode
   /** The {@link Tween} updates after each physics frame (see {@link Node._physics_process}). */
-  static readonly TWEEN_PROCESS_PHYSICS: _GDNativeEnums.Tween.TweenProcessMode;
+  static readonly TWEEN_PROCESS_PHYSICS: Tween.TweenProcessMode;
   /** The {@link Tween} updates after each process frame (see {@link Node._process}). */
-  static readonly TWEEN_PROCESS_IDLE: _GDNativeEnums.Tween.TweenProcessMode;
+  static readonly TWEEN_PROCESS_IDLE: Tween.TweenProcessMode;
   // enum TweenPauseMode
   /**
    * If the {@link Tween} has a bound node, it will process when that node can process (see {@link Node.process_mode}). Otherwise it's the same as {@link TWEEN_PAUSE_STOP}.
    */
-  static readonly TWEEN_PAUSE_BOUND: _GDNativeEnums.Tween.TweenPauseMode;
+  static readonly TWEEN_PAUSE_BOUND: Tween.TweenPauseMode;
   /** If {@link SceneTree} is paused, the {@link Tween} will also pause. */
-  static readonly TWEEN_PAUSE_STOP: _GDNativeEnums.Tween.TweenPauseMode;
+  static readonly TWEEN_PAUSE_STOP: Tween.TweenPauseMode;
   /** The {@link Tween} will process regardless of whether {@link SceneTree} is paused. */
-  static readonly TWEEN_PAUSE_PROCESS: _GDNativeEnums.Tween.TweenPauseMode;
+  static readonly TWEEN_PAUSE_PROCESS: Tween.TweenPauseMode;
   // enum TransitionType
   /** The animation is interpolated linearly. */
-  static readonly TRANS_LINEAR: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_LINEAR: Tween.TransitionType;
   /** The animation is interpolated using a sine function. */
-  static readonly TRANS_SINE: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_SINE: Tween.TransitionType;
   /** The animation is interpolated with a quintic (to the power of 5) function. */
-  static readonly TRANS_QUINT: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_QUINT: Tween.TransitionType;
   /** The animation is interpolated with a quartic (to the power of 4) function. */
-  static readonly TRANS_QUART: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_QUART: Tween.TransitionType;
   /** The animation is interpolated with a quadratic (to the power of 2) function. */
-  static readonly TRANS_QUAD: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_QUAD: Tween.TransitionType;
   /** The animation is interpolated with an exponential (to the power of x) function. */
-  static readonly TRANS_EXPO: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_EXPO: Tween.TransitionType;
   /** The animation is interpolated with elasticity, wiggling around the edges. */
-  static readonly TRANS_ELASTIC: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_ELASTIC: Tween.TransitionType;
   /** The animation is interpolated with a cubic (to the power of 3) function. */
-  static readonly TRANS_CUBIC: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_CUBIC: Tween.TransitionType;
   /** The animation is interpolated with a function using square roots. */
-  static readonly TRANS_CIRC: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_CIRC: Tween.TransitionType;
   /** The animation is interpolated by bouncing at the end. */
-  static readonly TRANS_BOUNCE: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_BOUNCE: Tween.TransitionType;
   /** The animation is interpolated backing out at ends. */
-  static readonly TRANS_BACK: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_BACK: Tween.TransitionType;
   /** The animation is interpolated like a spring towards the end. */
-  static readonly TRANS_SPRING: _GDNativeEnums.Tween.TransitionType;
+  static readonly TRANS_SPRING: Tween.TransitionType;
   // enum EaseType
   /** The interpolation starts slowly and speeds up towards the end. */
-  static readonly EASE_IN: _GDNativeEnums.Tween.EaseType;
+  static readonly EASE_IN: Tween.EaseType;
   /** The interpolation starts quickly and slows down towards the end. */
-  static readonly EASE_OUT: _GDNativeEnums.Tween.EaseType;
+  static readonly EASE_OUT: Tween.EaseType;
   /** A combination of {@link EASE_IN} and {@link EASE_OUT}. The interpolation is slowest at both ends. */
-  static readonly EASE_IN_OUT: _GDNativeEnums.Tween.EaseType;
+  static readonly EASE_IN_OUT: Tween.EaseType;
   /** A combination of {@link EASE_IN} and {@link EASE_OUT}. The interpolation is fastest at both ends. */
-  static readonly EASE_OUT_IN: _GDNativeEnums.Tween.EaseType;
+  static readonly EASE_OUT_IN: Tween.EaseType;
   static readonly TweenProcessMode: typeof _GDNativeEnums.Tween.TweenProcessMode;
   static readonly TweenPauseMode: typeof _GDNativeEnums.Tween.TweenPauseMode;
   static readonly TransitionType: typeof _GDNativeEnums.Tween.TransitionType;

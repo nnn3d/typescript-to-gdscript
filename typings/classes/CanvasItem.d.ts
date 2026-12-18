@@ -7,7 +7,7 @@ declare class CanvasItem extends Node {
    * The mode in which this node clips its children, acting as a mask.
    * **Note:** Clipping nodes cannot be nested or placed within a {@link CanvasGroup}. If an ancestor of this node clips its children or is a {@link CanvasGroup}, then this node's clip mode should be set to {@link CLIP_CHILDREN_DISABLED} to avoid unexpected behavior.
    */
-  clip_children: _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  clip_children: CanvasItem.ClipChildrenMode;
   /** The rendering layers in which this {@link CanvasItem} responds to {@link Light2D} nodes. */
   light_mask: int;
   /** The material applied to this {@link CanvasItem}. */
@@ -20,7 +20,7 @@ declare class CanvasItem extends Node {
    * If enabled, oversampling for this {@link CanvasItem} is automatically adjusted with scale. This makes fonts and {@link DPITexture} images automatically re-render to match the actual scale they are drawn at, for crisper visuals. This has a performance impact on the CPU every time the node's scale changes, so it is disabled by default.
    * **Note:** For {@link Control} nodes with {@link Control.offset_transform_enabled} set to `true`, scale-based oversampling is only effective if {@link Control.offset_transform_visual_only} is `false`. This ensures there is no performance overhead when using visual-only offset transforms (as often used in animations).
    */
-  oversampling_with_scale: _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  oversampling_with_scale: CanvasItem.OversamplingWithScale;
   /**
    * The color applied to this {@link CanvasItem}. This property does **not** affect child {@link CanvasItem}s, unlike {@link modulate} which affects both the node itself and its children.
    * **Note:** Internal children are also not affected by this property (see the `include_internal` parameter in {@link Node.add_child}). For built-in nodes this includes sliders in {@link ColorPicker}, and the tab bar in {@link TabContainer}.
@@ -29,12 +29,12 @@ declare class CanvasItem extends Node {
   /** If `true`, this node draws behind its parent. */
   show_behind_parent: boolean;
   /** The filtering mode used to render this {@link CanvasItem}'s texture(s). */
-  texture_filter: _GDNativeEnums.CanvasItem.TextureFilter;
+  texture_filter: CanvasItem.TextureFilter;
   /**
    * The repeating mode used to render this {@link CanvasItem}'s texture(s). It affects what happens when the texture is sampled outside its extents, for example by setting a {@link Sprite2D.region_rect} that is larger than the texture or assigning {@link Polygon2D} UV points outside the texture.
    * **Note:** {@link TextureRect} is not affected by {@link texture_repeat}, as it uses its own texture repeating implementation.
    */
-  texture_repeat: _GDNativeEnums.CanvasItem.TextureRepeat;
+  texture_repeat: CanvasItem.TextureRepeat;
   /**
    * If `true`, this {@link CanvasItem} will *not* inherit its transform from parent {@link CanvasItem}s. Its draw order will also be changed to make it draw on top of other {@link CanvasItem}s that do not have {@link top_level} set to `true`. The {@link CanvasItem} will effectively act as if it was placed as a child of a bare {@link Node}.
    */
@@ -68,24 +68,24 @@ declare class CanvasItem extends Node {
    * **Note:** The Z index does **not** affect the order in which {@link CanvasItem} nodes are processed, or the way input events are handled. This is especially important to keep in mind for {@link Control} nodes.
    */
   z_index: int;
-  set_clip_children_mode(value: _GDNativeEnums.CanvasItem.ClipChildrenMode): void;
-  get_clip_children_mode(): _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  set_clip_children_mode(value: CanvasItem.ClipChildrenMode): void;
+  get_clip_children_mode(): CanvasItem.ClipChildrenMode;
   set_light_mask(value: int): void;
   get_light_mask(): int;
   set_material(value: Material | null): void;
   get_material(): Material | null;
   set_modulate(value: Color): void;
   get_modulate(): Color;
-  set_oversampling_with_scale(value: _GDNativeEnums.CanvasItem.OversamplingWithScale): void;
-  get_oversampling_with_scale(): _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  set_oversampling_with_scale(value: CanvasItem.OversamplingWithScale): void;
+  get_oversampling_with_scale(): CanvasItem.OversamplingWithScale;
   set_self_modulate(value: Color): void;
   get_self_modulate(): Color;
   set_draw_behind_parent(value: boolean): void;
   is_draw_behind_parent_enabled(): boolean;
-  set_texture_filter(value: _GDNativeEnums.CanvasItem.TextureFilter): void;
-  get_texture_filter(): _GDNativeEnums.CanvasItem.TextureFilter;
-  set_texture_repeat(value: _GDNativeEnums.CanvasItem.TextureRepeat): void;
-  get_texture_repeat(): _GDNativeEnums.CanvasItem.TextureRepeat;
+  set_texture_filter(value: CanvasItem.TextureFilter): void;
+  get_texture_filter(): CanvasItem.TextureFilter;
+  set_texture_repeat(value: CanvasItem.TextureRepeat): void;
+  get_texture_repeat(): CanvasItem.TextureRepeat;
   set_as_top_level(value: boolean): void;
   is_set_as_top_level(): boolean;
   set_use_parent_material(value: boolean): void;
@@ -202,11 +202,11 @@ declare class CanvasItem extends Node {
   /**
    * Breaks `text` into lines and draws it using the specified `font` at the `pos` in local space. `pos.x` indicates the left side of the column of text (including the full `width` even if the text is narrower, and regardless of `alignment`); `pos.y` indicates the vertical position of the baseline of the first line of text. The text will have its color multiplied by `modulate`. If `width` is greater than or equal to 0, the text will be clipped if it exceeds the specified width. If `oversampling` is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
    */
-  draw_multiline_string(font: Font, pos: Vector2 | Vector2i, text: string | NodePath, alignment?: HorizontalAlignment, width?: float, font_size?: int, max_lines?: int, modulate?: Color, brk_flags?: int, justification_flags?: int, direction?: _GDNativeEnums.TextServer.Direction, orientation?: _GDNativeEnums.TextServer.Orientation, oversampling?: float): void;
+  draw_multiline_string(font: Font, pos: Vector2 | Vector2i, text: string | NodePath, alignment?: HorizontalAlignment, width?: float, font_size?: int, max_lines?: int, modulate?: Color, brk_flags?: int, justification_flags?: int, direction?: TextServer.Direction, orientation?: TextServer.Orientation, oversampling?: float): void;
   /**
    * Breaks `text` to the lines and draws text outline using the specified `font` at the `pos` in local space (top-left corner). The text will have its color multiplied by `modulate`. If `width` is greater than or equal to 0, the text will be clipped if it exceeds the specified width. If `oversampling` is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
    */
-  draw_multiline_string_outline(font: Font, pos: Vector2 | Vector2i, text: string | NodePath, alignment?: HorizontalAlignment, width?: float, font_size?: int, max_lines?: int, size?: int, modulate?: Color, brk_flags?: int, justification_flags?: int, direction?: _GDNativeEnums.TextServer.Direction, orientation?: _GDNativeEnums.TextServer.Orientation, oversampling?: float): void;
+  draw_multiline_string_outline(font: Font, pos: Vector2 | Vector2i, text: string | NodePath, alignment?: HorizontalAlignment, width?: float, font_size?: int, max_lines?: int, size?: int, modulate?: Color, brk_flags?: int, justification_flags?: int, direction?: TextServer.Direction, orientation?: TextServer.Orientation, oversampling?: float): void;
   /**
    * Draws a {@link MultiMesh} in 2D with the provided texture. See {@link MultiMeshInstance2D} for related documentation.
    * **Note:** Styleboxes, textures, and meshes stored only inside local variables should **not** be used with this method in GDScript, because the drawing operation doesn't begin immediately once this method is called. In GDScript, when the function with the local variables ends, the local variables get destroyed before the rendering takes place.
@@ -255,11 +255,11 @@ declare class CanvasItem extends Node {
    * **Example:** Draw "Hello world", using the project's default font:
    * See also {@link Font.draw_string}.
    */
-  draw_string(font: Font, pos: Vector2 | Vector2i, text: string | NodePath, alignment?: HorizontalAlignment, width?: float, font_size?: int, modulate?: Color, justification_flags?: int, direction?: _GDNativeEnums.TextServer.Direction, orientation?: _GDNativeEnums.TextServer.Orientation, oversampling?: float): void;
+  draw_string(font: Font, pos: Vector2 | Vector2i, text: string | NodePath, alignment?: HorizontalAlignment, width?: float, font_size?: int, modulate?: Color, justification_flags?: int, direction?: TextServer.Direction, orientation?: TextServer.Orientation, oversampling?: float): void;
   /**
    * Draws `text` outline using the specified `font` at the `pos` in local space (bottom-left corner using the baseline of the font). The text will have its color multiplied by `modulate`. If `width` is greater than or equal to 0, the text will be clipped if it exceeds the specified width. If `oversampling` is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
    */
-  draw_string_outline(font: Font, pos: Vector2 | Vector2i, text: string | NodePath, alignment?: HorizontalAlignment, width?: float, font_size?: int, size?: int, modulate?: Color, justification_flags?: int, direction?: _GDNativeEnums.TextServer.Direction, orientation?: _GDNativeEnums.TextServer.Orientation, oversampling?: float): void;
+  draw_string_outline(font: Font, pos: Vector2 | Vector2i, text: string | NodePath, alignment?: HorizontalAlignment, width?: float, font_size?: int, size?: int, modulate?: Color, justification_flags?: int, direction?: TextServer.Direction, orientation?: TextServer.Orientation, oversampling?: float): void;
   /**
    * Draws a styled rectangle. The `rect` is defined in local space.
    * **Note:** Styleboxes, textures, and meshes stored only inside local variables should **not** be used with this method in GDScript, because the drawing operation doesn't begin immediately once this method is called. In GDScript, when the function with the local variables ends, the local variables get destroyed before the rendering takes place.
@@ -420,76 +420,76 @@ declare class CanvasItem extends Node {
 
   // enum TextureFilter
   /** The {@link CanvasItem} will inherit the filter from its parent. */
-  static readonly TEXTURE_FILTER_PARENT_NODE: _GDNativeEnums.CanvasItem.TextureFilter;
+  static readonly TEXTURE_FILTER_PARENT_NODE: CanvasItem.TextureFilter;
   /**
    * The texture filter reads from the nearest pixel only. This makes the texture look pixelated from up close, and grainy from a distance (due to mipmaps not being sampled).
    */
-  static readonly TEXTURE_FILTER_NEAREST: _GDNativeEnums.CanvasItem.TextureFilter;
+  static readonly TEXTURE_FILTER_NEAREST: CanvasItem.TextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels. This makes the texture look smooth from up close, and grainy from a distance (due to mipmaps not being sampled).
    */
-  static readonly TEXTURE_FILTER_LINEAR: _GDNativeEnums.CanvasItem.TextureFilter;
+  static readonly TEXTURE_FILTER_LINEAR: CanvasItem.TextureFilter;
   /**
    * The texture filter reads from the nearest pixel and blends between the nearest 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`). This makes the texture look pixelated from up close, and smooth from a distance.
    * Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to {@link Camera2D} zoom or sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen pixels.
    */
-  static readonly TEXTURE_FILTER_NEAREST_WITH_MIPMAPS: _GDNativeEnums.CanvasItem.TextureFilter;
+  static readonly TEXTURE_FILTER_NEAREST_WITH_MIPMAPS: CanvasItem.TextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels and between the nearest 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`). This makes the texture look smooth from up close, and smooth from a distance.
    * Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to {@link Camera2D} zoom or sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen pixels.
    */
-  static readonly TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: _GDNativeEnums.CanvasItem.TextureFilter;
+  static readonly TEXTURE_FILTER_LINEAR_WITH_MIPMAPS: CanvasItem.TextureFilter;
   /**
    * The texture filter reads from the nearest pixel and blends between 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`) based on the angle between the surface and the camera view. This makes the texture look pixelated from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting {@link ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level}.
    * **Note:** This texture filter is rarely useful in 2D projects. {@link TEXTURE_FILTER_NEAREST_WITH_MIPMAPS} is usually more appropriate in this case.
    */
-  static readonly TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC: _GDNativeEnums.CanvasItem.TextureFilter;
+  static readonly TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC: CanvasItem.TextureFilter;
   /**
    * The texture filter blends between the nearest 4 pixels and blends between 2 mipmaps (or uses the nearest mipmap if {@link ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter} is `true`) based on the angle between the surface and the camera view. This makes the texture look smooth from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting {@link ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level}.
    * **Note:** This texture filter is rarely useful in 2D projects. {@link TEXTURE_FILTER_LINEAR_WITH_MIPMAPS} is usually more appropriate in this case.
    */
-  static readonly TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC: _GDNativeEnums.CanvasItem.TextureFilter;
+  static readonly TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC: CanvasItem.TextureFilter;
   /** Represents the size of the {@link TextureFilter} enum. */
-  static readonly TEXTURE_FILTER_MAX: _GDNativeEnums.CanvasItem.TextureFilter;
+  static readonly TEXTURE_FILTER_MAX: CanvasItem.TextureFilter;
   // enum TextureRepeat
   /** The {@link CanvasItem} will inherit the repeat mode from its parent. */
-  static readonly TEXTURE_REPEAT_PARENT_NODE: _GDNativeEnums.CanvasItem.TextureRepeat;
+  static readonly TEXTURE_REPEAT_PARENT_NODE: CanvasItem.TextureRepeat;
   /**
    * The texture does not repeat. Sampling the texture outside its extents will result in "stretching" of the edge pixels. You can avoid this by ensuring a 1-pixel fully transparent border on each side of the texture.
    */
-  static readonly TEXTURE_REPEAT_DISABLED: _GDNativeEnums.CanvasItem.TextureRepeat;
+  static readonly TEXTURE_REPEAT_DISABLED: CanvasItem.TextureRepeat;
   /** The texture repeats when exceeding the texture's size. */
-  static readonly TEXTURE_REPEAT_ENABLED: _GDNativeEnums.CanvasItem.TextureRepeat;
+  static readonly TEXTURE_REPEAT_ENABLED: CanvasItem.TextureRepeat;
   /**
    * The texture repeats when the exceeding the texture's size in a "2×2 tiled mode". Repeated textures at even positions are mirrored.
    */
-  static readonly TEXTURE_REPEAT_MIRROR: _GDNativeEnums.CanvasItem.TextureRepeat;
+  static readonly TEXTURE_REPEAT_MIRROR: CanvasItem.TextureRepeat;
   /** Represents the size of the {@link TextureRepeat} enum. */
-  static readonly TEXTURE_REPEAT_MAX: _GDNativeEnums.CanvasItem.TextureRepeat;
+  static readonly TEXTURE_REPEAT_MAX: CanvasItem.TextureRepeat;
   // enum ClipChildrenMode
   /** Children are drawn over this node and are not clipped. */
-  static readonly CLIP_CHILDREN_DISABLED: _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  static readonly CLIP_CHILDREN_DISABLED: CanvasItem.ClipChildrenMode;
   /**
    * This node is used as a mask and is **not** drawn. The mask is based on this node's alpha channel: Opaque pixels are kept, transparent pixels are discarded, and semi-transparent pixels are blended in according to their opacity. Children are clipped to this node's drawn area.
    */
-  static readonly CLIP_CHILDREN_ONLY: _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  static readonly CLIP_CHILDREN_ONLY: CanvasItem.ClipChildrenMode;
   /**
    * This node is used as a mask and is also drawn. The mask is based on this node's alpha channel: Opaque pixels are kept, transparent pixels are discarded, and semi-transparent pixels are blended in according to their opacity. Children are clipped to the parent's drawn area.
    */
-  static readonly CLIP_CHILDREN_AND_DRAW: _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  static readonly CLIP_CHILDREN_AND_DRAW: CanvasItem.ClipChildrenMode;
   /** Represents the size of the {@link ClipChildrenMode} enum. */
-  static readonly CLIP_CHILDREN_MAX: _GDNativeEnums.CanvasItem.ClipChildrenMode;
+  static readonly CLIP_CHILDREN_MAX: CanvasItem.ClipChildrenMode;
   // enum OversamplingWithScale
   /** The {@link CanvasItem} will inherit the oversampling mode from its parent. */
-  static readonly OVERSAMPLING_WITH_SCALE_PARENT_NODE: _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  static readonly OVERSAMPLING_WITH_SCALE_PARENT_NODE: CanvasItem.OversamplingWithScale;
   /**
    * The oversampling is not affected by {@link CanvasItem} scale, and is equal to the {@link Viewport} oversampling.
    */
-  static readonly OVERSAMPLING_WITH_SCALE_DISABLED: _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  static readonly OVERSAMPLING_WITH_SCALE_DISABLED: CanvasItem.OversamplingWithScale;
   /** The oversampling is a product of {@link CanvasItem} scale and {@link Viewport} oversampling. */
-  static readonly OVERSAMPLING_WITH_SCALE_ENABLED: _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  static readonly OVERSAMPLING_WITH_SCALE_ENABLED: CanvasItem.OversamplingWithScale;
   /** Represents the size of the {@link OversamplingWithScale} enum. */
-  static readonly OVERSAMPLING_WITH_SCALE_MAX: _GDNativeEnums.CanvasItem.OversamplingWithScale;
+  static readonly OVERSAMPLING_WITH_SCALE_MAX: CanvasItem.OversamplingWithScale;
   static readonly TextureFilter: typeof _GDNativeEnums.CanvasItem.TextureFilter;
   static readonly TextureRepeat: typeof _GDNativeEnums.CanvasItem.TextureRepeat;
   static readonly ClipChildrenMode: typeof _GDNativeEnums.CanvasItem.ClipChildrenMode;

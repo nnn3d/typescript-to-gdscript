@@ -46,13 +46,13 @@ declare class LightmapGI extends VisualInstance3D {
    */
   environment_custom_sky: Sky | null;
   /** The environment mode to use when baking lightmaps. */
-  environment_mode: _GDNativeEnums.LightmapGI.EnvironmentMode;
+  environment_mode: LightmapGI.EnvironmentMode;
   /**
    * The level of subdivision to use when automatically generating {@link LightmapProbe}s for dynamic object lighting. Higher values result in more accurate indirect lighting on dynamic objects, at the cost of longer bake times and larger file sizes.
    * **Note:** Automatically generated {@link LightmapProbe}s are not visible as nodes in the Scene tree dock, and cannot be modified this way after they are generated.
    * **Note:** Regardless of {@link generate_probes_subdiv}, direct lighting on dynamic objects is always applied using {@link Light3D} nodes in real-time.
    */
-  generate_probes_subdiv: _GDNativeEnums.LightmapGI.GenerateProbes;
+  generate_probes_subdiv: LightmapGI.GenerateProbes;
   /** If `true`, ignore environment lighting when baking lightmaps. */
   interior: boolean;
   /**
@@ -69,13 +69,13 @@ declare class LightmapGI extends VisualInstance3D {
    * To further speed up bake times, decrease {@link bounces}, disable {@link use_denoiser} and/or decrease {@link texel_scale}.
    * To further increase quality, enable {@link supersampling} and/or increase {@link texel_scale}.
    */
-  quality: _GDNativeEnums.LightmapGI.BakeQuality;
+  quality: LightmapGI.BakeQuality;
   /**
    * The shadowmasking policy to use for directional shadows on static objects that are baked with this {@link LightmapGI} instance.
    * Shadowmasking allows {@link DirectionalLight3D} nodes to cast shadows even outside the range defined by their {@link DirectionalLight3D.directional_shadow_max_distance} property. This is done by baking a texture that contains a shadowmap for the directional light, then using this texture according to the current shadowmask mode.
    * **Note:** The shadowmask texture is only created if {@link shadowmask_mode} is not {@link LightmapGIData.SHADOWMASK_MODE_NONE}. To see a difference, you need to bake lightmaps again after switching from {@link LightmapGIData.SHADOWMASK_MODE_NONE} to any other mode.
    */
-  shadowmask_mode: _GDNativeEnums.LightmapGIData.ShadowmaskMode;
+  shadowmask_mode: LightmapGIData.ShadowmaskMode;
   /**
    * The strength of the lightmap's approximated specular lobe. This helps make lightmapped scenes look closer to real-time lighting, which is particularly noticeable for lights that use the {@link Light3D.BAKE_STATIC} bake mode. Only effective if {@link directional} is `true`.
    * **Note:** The lightmap is only able to represent one light direction per texel, which means that the specular direction may appear to be incorrect in certain cases. This can manifest as specular lobes appearing to warp around as the camera moves.
@@ -126,20 +126,20 @@ declare class LightmapGI extends VisualInstance3D {
   get_environment_custom_energy(): float;
   set_environment_custom_sky(value: Sky | null): void;
   get_environment_custom_sky(): Sky | null;
-  set_environment_mode(value: _GDNativeEnums.LightmapGI.EnvironmentMode): void;
-  get_environment_mode(): _GDNativeEnums.LightmapGI.EnvironmentMode;
-  set_generate_probes(value: _GDNativeEnums.LightmapGI.GenerateProbes): void;
-  get_generate_probes(): _GDNativeEnums.LightmapGI.GenerateProbes;
+  set_environment_mode(value: LightmapGI.EnvironmentMode): void;
+  get_environment_mode(): LightmapGI.EnvironmentMode;
+  set_generate_probes(value: LightmapGI.GenerateProbes): void;
+  get_generate_probes(): LightmapGI.GenerateProbes;
   set_interior(value: boolean): void;
   is_interior(): boolean;
   set_light_data(value: LightmapGIData | null): void;
   get_light_data(): LightmapGIData | null;
   set_max_texture_size(value: int): void;
   get_max_texture_size(): int;
-  set_bake_quality(value: _GDNativeEnums.LightmapGI.BakeQuality): void;
-  get_bake_quality(): _GDNativeEnums.LightmapGI.BakeQuality;
-  set_shadowmask_mode(value: _GDNativeEnums.LightmapGIData.ShadowmaskMode): void;
-  get_shadowmask_mode(): _GDNativeEnums.LightmapGIData.ShadowmaskMode;
+  set_bake_quality(value: LightmapGI.BakeQuality): void;
+  get_bake_quality(): LightmapGI.BakeQuality;
+  set_shadowmask_mode(value: LightmapGIData.ShadowmaskMode): void;
+  get_shadowmask_mode(): LightmapGIData.ShadowmaskMode;
   set_specular_intensity(value: float): void;
   get_specular_intensity(): float;
   set_supersampling_enabled(value: boolean): void;
@@ -157,85 +157,85 @@ declare class LightmapGI extends VisualInstance3D {
   /**
    * Low bake quality (fastest bake times). The quality of this preset can be adjusted by changing {@link ProjectSettings.rendering/lightmapping/bake_quality/low_quality_ray_count} and {@link ProjectSettings.rendering/lightmapping/bake_quality/low_quality_probe_ray_count}.
    */
-  static readonly BAKE_QUALITY_LOW: _GDNativeEnums.LightmapGI.BakeQuality;
+  static readonly BAKE_QUALITY_LOW: LightmapGI.BakeQuality;
   /**
    * Medium bake quality (fast bake times). The quality of this preset can be adjusted by changing {@link ProjectSettings.rendering/lightmapping/bake_quality/medium_quality_ray_count} and {@link ProjectSettings.rendering/lightmapping/bake_quality/medium_quality_probe_ray_count}.
    */
-  static readonly BAKE_QUALITY_MEDIUM: _GDNativeEnums.LightmapGI.BakeQuality;
+  static readonly BAKE_QUALITY_MEDIUM: LightmapGI.BakeQuality;
   /**
    * High bake quality (slow bake times). The quality of this preset can be adjusted by changing {@link ProjectSettings.rendering/lightmapping/bake_quality/high_quality_ray_count} and {@link ProjectSettings.rendering/lightmapping/bake_quality/high_quality_probe_ray_count}.
    */
-  static readonly BAKE_QUALITY_HIGH: _GDNativeEnums.LightmapGI.BakeQuality;
+  static readonly BAKE_QUALITY_HIGH: LightmapGI.BakeQuality;
   /**
    * Highest bake quality (slowest bake times). The quality of this preset can be adjusted by changing {@link ProjectSettings.rendering/lightmapping/bake_quality/ultra_quality_ray_count} and {@link ProjectSettings.rendering/lightmapping/bake_quality/ultra_quality_probe_ray_count}.
    */
-  static readonly BAKE_QUALITY_ULTRA: _GDNativeEnums.LightmapGI.BakeQuality;
+  static readonly BAKE_QUALITY_ULTRA: LightmapGI.BakeQuality;
   // enum GenerateProbes
   /**
    * Don't generate additional lightmap probes for lighting dynamic objects. Probes will still be generated on each corner of the LightmapGI's bounds (8 probes total), so that interpolation works correctly when using additional {@link LightmapProbe} nodes.
    */
-  static readonly GENERATE_PROBES_DISABLED: _GDNativeEnums.LightmapGI.GenerateProbes;
+  static readonly GENERATE_PROBES_DISABLED: LightmapGI.GenerateProbes;
   /** Lowest level of subdivision (fastest bake times, smallest file sizes). */
-  static readonly GENERATE_PROBES_SUBDIV_4: _GDNativeEnums.LightmapGI.GenerateProbes;
+  static readonly GENERATE_PROBES_SUBDIV_4: LightmapGI.GenerateProbes;
   /** Low level of subdivision (fast bake times, small file sizes). */
-  static readonly GENERATE_PROBES_SUBDIV_8: _GDNativeEnums.LightmapGI.GenerateProbes;
+  static readonly GENERATE_PROBES_SUBDIV_8: LightmapGI.GenerateProbes;
   /** High level of subdivision (slow bake times, large file sizes). */
-  static readonly GENERATE_PROBES_SUBDIV_16: _GDNativeEnums.LightmapGI.GenerateProbes;
+  static readonly GENERATE_PROBES_SUBDIV_16: LightmapGI.GenerateProbes;
   /** Highest level of subdivision (slowest bake times, largest file sizes). */
-  static readonly GENERATE_PROBES_SUBDIV_32: _GDNativeEnums.LightmapGI.GenerateProbes;
+  static readonly GENERATE_PROBES_SUBDIV_32: LightmapGI.GenerateProbes;
   // enum BakeError
   /** Lightmap baking was successful. */
-  static readonly BAKE_ERROR_OK: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_OK: LightmapGI.BakeError;
   /** Lightmap baking failed because the root node for the edited scene could not be accessed. */
-  static readonly BAKE_ERROR_NO_SCENE_ROOT: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_NO_SCENE_ROOT: LightmapGI.BakeError;
   /** Lightmap baking failed as the lightmap data resource is embedded in a foreign resource. */
-  static readonly BAKE_ERROR_FOREIGN_DATA: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_FOREIGN_DATA: LightmapGI.BakeError;
   /** Lightmap baking failed as there is no lightmapper available in this Godot build. */
-  static readonly BAKE_ERROR_NO_LIGHTMAPPER: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_NO_LIGHTMAPPER: LightmapGI.BakeError;
   /** Lightmap baking failed as the {@link LightmapGIData} save path isn't configured in the resource. */
-  static readonly BAKE_ERROR_NO_SAVE_PATH: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_NO_SAVE_PATH: LightmapGI.BakeError;
   /**
    * Lightmap baking failed as there are no meshes whose {@link GeometryInstance3D.gi_mode} is {@link GeometryInstance3D.GI_MODE_STATIC} and with valid UV2 mapping in the current scene. You may need to select 3D scenes in the Import dock and change their global illumination mode accordingly.
    */
-  static readonly BAKE_ERROR_NO_MESHES: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_NO_MESHES: LightmapGI.BakeError;
   /**
    * Lightmap baking failed as the lightmapper failed to analyze some of the meshes marked as static for baking.
    */
-  static readonly BAKE_ERROR_MESHES_INVALID: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_MESHES_INVALID: LightmapGI.BakeError;
   /**
    * Lightmap baking failed as the resulting image couldn't be saved or imported by Godot after it was saved.
    */
-  static readonly BAKE_ERROR_CANT_CREATE_IMAGE: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_CANT_CREATE_IMAGE: LightmapGI.BakeError;
   /**
    * The user aborted the lightmap baking operation (typically by clicking the **Cancel** button in the progress dialog).
    */
-  static readonly BAKE_ERROR_USER_ABORTED: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_USER_ABORTED: LightmapGI.BakeError;
   /**
    * Lightmap baking failed as the maximum texture size is too small to fit some of the meshes marked for baking.
    */
-  static readonly BAKE_ERROR_TEXTURE_SIZE_TOO_SMALL: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_TEXTURE_SIZE_TOO_SMALL: LightmapGI.BakeError;
   /** Lightmap baking failed as the lightmap is too small. */
-  static readonly BAKE_ERROR_LIGHTMAP_TOO_SMALL: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_LIGHTMAP_TOO_SMALL: LightmapGI.BakeError;
   /** Lightmap baking failed as the lightmap was unable to fit into an atlas. */
-  static readonly BAKE_ERROR_ATLAS_TOO_SMALL: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_ATLAS_TOO_SMALL: LightmapGI.BakeError;
   /**
    * Lightmap baking failed as the baking process requires a texture larger than the maximum texture size supported by the rendering device. This can happen when {@link supersampling} is enabled with a high {@link supersampling_factor}.
    */
-  static readonly BAKE_ERROR_TEXTURE_EXCEEDS_DEVICE_LIMIT: _GDNativeEnums.LightmapGI.BakeError;
+  static readonly BAKE_ERROR_TEXTURE_EXCEEDS_DEVICE_LIMIT: LightmapGI.BakeError;
   // enum EnvironmentMode
   /** Ignore environment lighting when baking lightmaps. */
-  static readonly ENVIRONMENT_MODE_DISABLED: _GDNativeEnums.LightmapGI.EnvironmentMode;
+  static readonly ENVIRONMENT_MODE_DISABLED: LightmapGI.EnvironmentMode;
   /**
    * Use the scene's environment lighting when baking lightmaps.
    * **Note:** If baking lightmaps in a scene with no {@link WorldEnvironment} node, this will act like {@link ENVIRONMENT_MODE_DISABLED}. The editor's preview sky and sun is *not* taken into account by {@link LightmapGI} when baking lightmaps.
    */
-  static readonly ENVIRONMENT_MODE_SCENE: _GDNativeEnums.LightmapGI.EnvironmentMode;
+  static readonly ENVIRONMENT_MODE_SCENE: LightmapGI.EnvironmentMode;
   /** Use {@link environment_custom_sky} as a source of environment lighting when baking lightmaps. */
-  static readonly ENVIRONMENT_MODE_CUSTOM_SKY: _GDNativeEnums.LightmapGI.EnvironmentMode;
+  static readonly ENVIRONMENT_MODE_CUSTOM_SKY: LightmapGI.EnvironmentMode;
   /**
    * Use {@link environment_custom_color} multiplied by {@link environment_custom_energy} as a constant source of environment lighting when baking lightmaps.
    */
-  static readonly ENVIRONMENT_MODE_CUSTOM_COLOR: _GDNativeEnums.LightmapGI.EnvironmentMode;
+  static readonly ENVIRONMENT_MODE_CUSTOM_COLOR: LightmapGI.EnvironmentMode;
   static readonly BakeQuality: typeof _GDNativeEnums.LightmapGI.BakeQuality;
   static readonly GenerateProbes: typeof _GDNativeEnums.LightmapGI.GenerateProbes;
   static readonly BakeError: typeof _GDNativeEnums.LightmapGI.BakeError;

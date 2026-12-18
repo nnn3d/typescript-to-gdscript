@@ -16,7 +16,7 @@ declare class Control extends CanvasItem {
   /**
    * The mode with which a live region updates. A live region is a {@link Node} that is updated as a result of an external event when the user's focus may be elsewhere.
    */
-  accessibility_live: _GDNativeEnums.AccessibilityServer.AccessibilityLiveMode;
+  accessibility_live: AccessibilityServer.AccessibilityLiveMode;
   /** The human-readable node name that is reported to assistive apps. */
   accessibility_name: string;
   /**
@@ -57,11 +57,11 @@ declare class Control extends CanvasItem {
   /**
    * Determines which controls can be focused together with {@link focus_mode}. See {@link get_focus_mode_with_override}. Since the default behavior is {@link FOCUS_BEHAVIOR_INHERITED}, this can be used to prevent all children controls from getting focused.
    */
-  focus_behavior_recursive: _GDNativeEnums.Control.FocusBehaviorRecursive;
+  focus_behavior_recursive: Control.FocusBehaviorRecursive;
   /**
    * Determines which controls can be focused. Only one control can be focused at a time, and the focused control will receive keyboard, gamepad, and mouse events in {@link _gui_input}. Use {@link get_focus_mode_with_override} to determine if a control can grab focus, since {@link focus_behavior_recursive} also affects it. See also {@link grab_focus}.
    */
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   /**
    * Tells Godot which node it should give focus to if the user presses the down arrow on the keyboard or down on a gamepad by default. You can change the key by editing the {@link ProjectSettings.input/ui_down} input action. The node must be a {@link Control}. If this property is not set, Godot will give focus to the closest {@link Control} to the bottom of this one.
    */
@@ -93,15 +93,15 @@ declare class Control extends CanvasItem {
   /**
    * Controls the direction on the horizontal axis in which the control should grow or shrink if its horizontal size is changed.
    */
-  grow_horizontal: _GDNativeEnums.Control.GrowDirection;
+  grow_horizontal: Control.GrowDirection;
   /**
    * Controls the direction on the vertical axis in which the control should grow or shrink if its vertical size is changed.
    */
-  grow_vertical: _GDNativeEnums.Control.GrowDirection;
+  grow_vertical: Control.GrowDirection;
   /**
    * Controls layout direction and text writing direction. Right-to-left layouts are necessary for certain languages (e.g. Arabic and Hebrew). See also {@link is_layout_rtl}.
    */
-  layout_direction: _GDNativeEnums.Control.LayoutDirection;
+  layout_direction: Control.LayoutDirection;
   /**
    * If `true`, automatically converts code line numbers, list indices, {@link SpinBox} and {@link ProgressBar} values from the Western Arabic (0..9) to the numeral systems used in current locale.
    * **Note:** Numbers within the text are not automatically converted, it can be done manually, using {@link TextServer.format_number}.
@@ -110,16 +110,16 @@ declare class Control extends CanvasItem {
   /**
    * Determines which controls can receive mouse input together with {@link mouse_filter}. See {@link get_mouse_filter_with_override}. Since the default behavior is {@link MOUSE_BEHAVIOR_INHERITED}, this can be used to prevent all children controls from receiving mouse input.
    */
-  mouse_behavior_recursive: _GDNativeEnums.Control.MouseBehaviorRecursive;
+  mouse_behavior_recursive: Control.MouseBehaviorRecursive;
   /**
    * The default cursor shape for this control. Useful for Godot plugins and applications or games that use the system's mouse cursors.
    * **Note:** On Linux, shapes may vary depending on the cursor theme of the system.
    */
-  mouse_default_cursor_shape: _GDNativeEnums.Control.CursorShape;
+  mouse_default_cursor_shape: Control.CursorShape;
   /**
    * Determines which controls will be able to receive mouse button input events through {@link _gui_input} and the {@link mouse_entered}, and {@link mouse_exited} signals. Also determines how these events should be propagated. See the constants to learn what each does. Use {@link get_mouse_filter_with_override} to determine if a control can receive mouse input, since {@link mouse_behavior_recursive} also affects it.
    */
-  mouse_filter: _GDNativeEnums.Control.MouseFilter;
+  mouse_filter: Control.MouseFilter;
   /**
    * When enabled, scroll wheel events processed by {@link _gui_input} will be passed to the parent control even if {@link mouse_filter} is set to {@link MOUSE_FILTER_STOP}.
    * You should disable it on the root of your UI if you do not want scroll events to go to the {@link Node._unhandled_input} processing.
@@ -189,7 +189,7 @@ declare class Control extends CanvasItem {
    * Has no effect unless {@link offset_transform_enabled} is `true`.
    */
   offset_transform_visual_only: boolean;
-  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
+  physics_interpolation_mode: Node.PhysicsInterpolationMode;
   /**
    * By default, the node's pivot is its top-left corner. When you change its {@link rotation} or {@link scale}, it will rotate or scale around this pivot.
    * The actual offset is the combined value of this property and {@link pivot_offset_ratio}.
@@ -258,7 +258,7 @@ declare class Control extends CanvasItem {
    * Defines if tooltip text should automatically change to its translated version depending on the current locale. Uses the same auto translate mode as this control when set to {@link Node.AUTO_TRANSLATE_MODE_INHERIT}.
    * **Note:** Tooltips customized using {@link _make_custom_tooltip} do not use this auto translate mode automatically.
    */
-  tooltip_auto_translate_mode: _GDNativeEnums.Node.AutoTranslateMode;
+  tooltip_auto_translate_mode: Node.AutoTranslateMode;
   /**
    * The default tooltip text. The tooltip appears when the user's mouse cursor stays idle over this control for a few moments, provided that the {@link mouse_filter} property is not {@link MOUSE_FILTER_IGNORE}. The time required for the tooltip to appear can be changed with the {@link ProjectSettings.gui/timers/tooltip_delay_sec} setting.
    * This string is the default return value of {@link get_tooltip}. Override {@link _get_tooltip} to generate tooltip text dynamically. Override {@link _make_custom_tooltip} to customize the tooltip interface and behavior.
@@ -279,8 +279,8 @@ declare class Control extends CanvasItem {
   get_accessibility_flow_to_nodes(): Array<NodePath>;
   set_accessibility_labeled_by_nodes(value: Array<NodePath>): void;
   get_accessibility_labeled_by_nodes(): Array<NodePath>;
-  set_accessibility_live(value: _GDNativeEnums.AccessibilityServer.AccessibilityLiveMode): void;
-  get_accessibility_live(): _GDNativeEnums.AccessibilityServer.AccessibilityLiveMode;
+  set_accessibility_live(value: AccessibilityServer.AccessibilityLiveMode): void;
+  get_accessibility_live(): AccessibilityServer.AccessibilityLiveMode;
   set_accessibility_name(value: string | NodePath): void;
   get_accessibility_name(): string;
   _set_anchor(value: float): void;
@@ -295,30 +295,30 @@ declare class Control extends CanvasItem {
   get_custom_maximum_size(): Vector2;
   set_custom_minimum_size(value: Vector2 | Vector2i): void;
   get_custom_minimum_size(): Vector2;
-  set_focus_behavior_recursive(value: _GDNativeEnums.Control.FocusBehaviorRecursive): void;
-  get_focus_behavior_recursive(): _GDNativeEnums.Control.FocusBehaviorRecursive;
-  set_focus_mode(value: _GDNativeEnums.Control.FocusMode): void;
-  get_focus_mode(): _GDNativeEnums.Control.FocusMode;
+  set_focus_behavior_recursive(value: Control.FocusBehaviorRecursive): void;
+  get_focus_behavior_recursive(): Control.FocusBehaviorRecursive;
+  set_focus_mode(value: Control.FocusMode): void;
+  get_focus_mode(): Control.FocusMode;
   set_focus_next(value: NodePath | string): void;
   get_focus_next(): NodePath;
   set_focus_previous(value: NodePath | string): void;
   get_focus_previous(): NodePath;
   _set_global_position(value: Vector2 | Vector2i): void;
   get_global_position(): Vector2;
-  set_h_grow_direction(value: _GDNativeEnums.Control.GrowDirection): void;
-  get_h_grow_direction(): _GDNativeEnums.Control.GrowDirection;
-  set_v_grow_direction(value: _GDNativeEnums.Control.GrowDirection): void;
-  get_v_grow_direction(): _GDNativeEnums.Control.GrowDirection;
-  set_layout_direction(value: _GDNativeEnums.Control.LayoutDirection): void;
-  get_layout_direction(): _GDNativeEnums.Control.LayoutDirection;
+  set_h_grow_direction(value: Control.GrowDirection): void;
+  get_h_grow_direction(): Control.GrowDirection;
+  set_v_grow_direction(value: Control.GrowDirection): void;
+  get_v_grow_direction(): Control.GrowDirection;
+  set_layout_direction(value: Control.LayoutDirection): void;
+  get_layout_direction(): Control.LayoutDirection;
   set_localize_numeral_system(value: boolean): void;
   is_localizing_numeral_system(): boolean;
-  set_mouse_behavior_recursive(value: _GDNativeEnums.Control.MouseBehaviorRecursive): void;
-  get_mouse_behavior_recursive(): _GDNativeEnums.Control.MouseBehaviorRecursive;
-  set_default_cursor_shape(value: _GDNativeEnums.Control.CursorShape): void;
-  get_default_cursor_shape(): _GDNativeEnums.Control.CursorShape;
-  set_mouse_filter(value: _GDNativeEnums.Control.MouseFilter): void;
-  get_mouse_filter(): _GDNativeEnums.Control.MouseFilter;
+  set_mouse_behavior_recursive(value: Control.MouseBehaviorRecursive): void;
+  get_mouse_behavior_recursive(): Control.MouseBehaviorRecursive;
+  set_default_cursor_shape(value: Control.CursorShape): void;
+  get_default_cursor_shape(): Control.CursorShape;
+  set_mouse_filter(value: Control.MouseFilter): void;
+  get_mouse_filter(): Control.MouseFilter;
   set_force_pass_scroll_events(value: boolean): void;
   is_force_pass_scroll_events(): boolean;
   set_offset_transform_enabled(value: boolean): void;
@@ -365,8 +365,8 @@ declare class Control extends CanvasItem {
   get_theme(): Theme | null;
   set_theme_type_variation(value: string): void;
   get_theme_type_variation(): string;
-  set_tooltip_auto_translate_mode(value: _GDNativeEnums.Node.AutoTranslateMode): void;
-  get_tooltip_auto_translate_mode(): _GDNativeEnums.Node.AutoTranslateMode;
+  set_tooltip_auto_translate_mode(value: Node.AutoTranslateMode): void;
+  get_tooltip_auto_translate_mode(): Node.AutoTranslateMode;
   set_tooltip_text(value: string | NodePath): void;
   get_tooltip_text(): string;
   set_translation_context(value: string): void;
@@ -421,7 +421,7 @@ declare class Control extends CanvasItem {
   /**
    * Return the auto-translation mode at the given `at_position`. If not implemented, the {@link tooltip_auto_translate_mode} property will be used instead.
    */
-  _get_tooltip_auto_translate_mode_at(at_position: Vector2 | Vector2i): _GDNativeEnums.Node.AutoTranslateMode;
+  _get_tooltip_auto_translate_mode_at(at_position: Vector2 | Vector2i): Node.AutoTranslateMode;
   /**
    * Virtual method to be implemented by the user. Override this method to handle and accept inputs on UI elements. See also {@link accept_event}.
    * **Example:** Click on the control to print a message:
@@ -548,13 +548,13 @@ declare class Control extends CanvasItem {
    * Returns the mouse cursor shape for this control when hovered over `at_position` in local coordinates. For most controls, this is the same as {@link mouse_default_cursor_shape}, but some built-in controls implement more complex logic.
    * You can override {@link _get_cursor_shape} to implement custom behavior for this method.
    */
-  get_cursor_shape(at_position?: Vector2 | Vector2i): _GDNativeEnums.Control.CursorShape;
+  get_cursor_shape(at_position?: Vector2 | Vector2i): Control.CursorShape;
   /** Returns {@link offset_right} and {@link offset_bottom}. */
   get_end(): Vector2;
   /**
    * Returns the {@link focus_mode}, but takes the {@link focus_behavior_recursive} into account. If {@link focus_behavior_recursive} is set to {@link FOCUS_BEHAVIOR_DISABLED}, or it is set to {@link FOCUS_BEHAVIOR_INHERITED} and its ancestor is set to {@link FOCUS_BEHAVIOR_DISABLED}, then this returns {@link FOCUS_NONE}.
    */
-  get_focus_mode_with_override(): _GDNativeEnums.Control.FocusMode;
+  get_focus_mode_with_override(): Control.FocusMode;
   /**
    * Returns the focus neighbor for the specified {@link Side}. A getter method for {@link focus_neighbor_bottom}, {@link focus_neighbor_left}, {@link focus_neighbor_right} and {@link focus_neighbor_top}.
    * **Note:** To find the next {@link Control} on the specific {@link Side}, even if a neighbor is not assigned, use {@link find_valid_focus_neighbor}.
@@ -573,7 +573,7 @@ declare class Control extends CanvasItem {
   /**
    * Returns the {@link mouse_filter}, but takes the {@link mouse_behavior_recursive} into account. If {@link mouse_behavior_recursive} is set to {@link MOUSE_BEHAVIOR_DISABLED}, or it is set to {@link MOUSE_BEHAVIOR_INHERITED} and its ancestor is set to {@link MOUSE_BEHAVIOR_DISABLED}, then this returns {@link MOUSE_FILTER_IGNORE}.
    */
-  get_mouse_filter_with_override(): _GDNativeEnums.Control.MouseFilter;
+  get_mouse_filter_with_override(): Control.MouseFilter;
   /**
    * Returns the offset for the specified {@link Side}. A getter method for {@link offset_bottom}, {@link offset_left}, {@link offset_right} and {@link offset_top}.
    */
@@ -794,12 +794,12 @@ declare class Control extends CanvasItem {
   /**
    * Sets both anchor preset and offset preset. See {@link set_anchors_preset} and {@link set_offsets_preset}.
    */
-  set_anchors_and_offsets_preset(preset: _GDNativeEnums.Control.LayoutPreset, resize_mode?: _GDNativeEnums.Control.LayoutPresetMode, margin?: int): void;
+  set_anchors_and_offsets_preset(preset: Control.LayoutPreset, resize_mode?: Control.LayoutPresetMode, margin?: int): void;
   /**
    * Sets the anchors to a `preset` from {@link Control.LayoutPreset} enum. This is the code equivalent to using the Layout menu in the 2D editor.
    * If `keep_offsets` is `true`, control's position will also be updated.
    */
-  set_anchors_preset(preset: _GDNativeEnums.Control.LayoutPreset, keep_offsets?: boolean): void;
+  set_anchors_preset(preset: Control.LayoutPreset, keep_offsets?: boolean): void;
   /**
    * Sets {@link offset_left} and {@link offset_top} at the same time. Equivalent of changing {@link position}.
    */
@@ -836,7 +836,7 @@ declare class Control extends CanvasItem {
    * Use parameter `resize_mode` with constants from {@link Control.LayoutPresetMode} to better determine the resulting size of the {@link Control}. Constant size will be ignored if used with presets that change size, e.g. {@link PRESET_LEFT_WIDE}.
    * Use parameter `margin` to determine the gap between the {@link Control} and the edges.
    */
-  set_offsets_preset(preset: _GDNativeEnums.Control.LayoutPreset, resize_mode?: _GDNativeEnums.Control.LayoutPresetMode, margin?: int): void;
+  set_offsets_preset(preset: Control.LayoutPreset, resize_mode?: Control.LayoutPresetMode, margin?: int): void;
   /**
    * Sets the {@link position} to given `position`.
    * If `keep_offsets` is `true`, control's anchors will be updated instead of offsets.
@@ -894,174 +894,174 @@ declare class Control extends CanvasItem {
 
   // enum FocusMode
   /** The node cannot grab focus. Use with {@link focus_mode}. */
-  static readonly FOCUS_NONE: _GDNativeEnums.Control.FocusMode;
+  static readonly FOCUS_NONE: Control.FocusMode;
   /** The node can only grab focus on mouse clicks. Use with {@link focus_mode}. */
-  static readonly FOCUS_CLICK: _GDNativeEnums.Control.FocusMode;
+  static readonly FOCUS_CLICK: Control.FocusMode;
   /**
    * The node can grab focus on mouse click, using the arrows and the Tab keys on the keyboard, or using the D-pad buttons on a gamepad. Use with {@link focus_mode}.
    */
-  static readonly FOCUS_ALL: _GDNativeEnums.Control.FocusMode;
+  static readonly FOCUS_ALL: Control.FocusMode;
   /** The node can grab focus only when screen reader is active. Use with {@link focus_mode}. */
-  static readonly FOCUS_ACCESSIBILITY: _GDNativeEnums.Control.FocusMode;
+  static readonly FOCUS_ACCESSIBILITY: Control.FocusMode;
   // enum FocusBehaviorRecursive
   /**
    * Inherits the {@link focus_behavior_recursive} from the parent control. If there is no parent control, this is the same as {@link FOCUS_BEHAVIOR_ENABLED}.
    */
-  static readonly FOCUS_BEHAVIOR_INHERITED: _GDNativeEnums.Control.FocusBehaviorRecursive;
+  static readonly FOCUS_BEHAVIOR_INHERITED: Control.FocusBehaviorRecursive;
   /**
    * Prevents the control from getting focused. {@link get_focus_mode_with_override} will return {@link FOCUS_NONE}.
    */
-  static readonly FOCUS_BEHAVIOR_DISABLED: _GDNativeEnums.Control.FocusBehaviorRecursive;
+  static readonly FOCUS_BEHAVIOR_DISABLED: Control.FocusBehaviorRecursive;
   /**
    * Allows the control to be focused, depending on the {@link focus_mode}. This can be used to ignore the parent's {@link focus_behavior_recursive}. {@link get_focus_mode_with_override} will return the {@link focus_mode}.
    */
-  static readonly FOCUS_BEHAVIOR_ENABLED: _GDNativeEnums.Control.FocusBehaviorRecursive;
+  static readonly FOCUS_BEHAVIOR_ENABLED: Control.FocusBehaviorRecursive;
   // enum MouseBehaviorRecursive
   /**
    * Inherits the {@link mouse_behavior_recursive} from the parent control. If there is no parent control, this is the same as {@link MOUSE_BEHAVIOR_ENABLED}.
    */
-  static readonly MOUSE_BEHAVIOR_INHERITED: _GDNativeEnums.Control.MouseBehaviorRecursive;
+  static readonly MOUSE_BEHAVIOR_INHERITED: Control.MouseBehaviorRecursive;
   /**
    * Prevents the control from receiving mouse input. {@link get_mouse_filter_with_override} will return {@link MOUSE_FILTER_IGNORE}.
    */
-  static readonly MOUSE_BEHAVIOR_DISABLED: _GDNativeEnums.Control.MouseBehaviorRecursive;
+  static readonly MOUSE_BEHAVIOR_DISABLED: Control.MouseBehaviorRecursive;
   /**
    * Allows the control to receive mouse input, depending on the {@link mouse_filter}. This can be used to ignore the parent's {@link mouse_behavior_recursive}. {@link get_mouse_filter_with_override} will return the {@link mouse_filter}.
    */
-  static readonly MOUSE_BEHAVIOR_ENABLED: _GDNativeEnums.Control.MouseBehaviorRecursive;
+  static readonly MOUSE_BEHAVIOR_ENABLED: Control.MouseBehaviorRecursive;
   // enum CursorShape
   /**
    * Show the system's arrow mouse cursor when the user hovers the node. Use with {@link mouse_default_cursor_shape}.
    */
-  static readonly CURSOR_ARROW: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_ARROW: Control.CursorShape;
   /**
    * Show the system's I-beam mouse cursor when the user hovers the node. The I-beam pointer has a shape similar to "I". It tells the user they can highlight or insert text.
    */
-  static readonly CURSOR_IBEAM: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_IBEAM: Control.CursorShape;
   /** Show the system's pointing hand mouse cursor when the user hovers the node. */
-  static readonly CURSOR_POINTING_HAND: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_POINTING_HAND: Control.CursorShape;
   /** Show the system's cross mouse cursor when the user hovers the node. */
-  static readonly CURSOR_CROSS: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_CROSS: Control.CursorShape;
   /** Show the system's wait mouse cursor when the user hovers the node. Often an hourglass. */
-  static readonly CURSOR_WAIT: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_WAIT: Control.CursorShape;
   /**
    * Show the system's busy mouse cursor when the user hovers the node. Often an arrow with a small hourglass.
    */
-  static readonly CURSOR_BUSY: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_BUSY: Control.CursorShape;
   /**
    * Show the system's drag mouse cursor, often a closed fist or a cross symbol, when the user hovers the node. It tells the user they're currently dragging an item, like a node in the Scene dock.
    */
-  static readonly CURSOR_DRAG: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_DRAG: Control.CursorShape;
   /**
    * Show the system's drop mouse cursor when the user hovers the node. It can be an open hand. It tells the user they can drop an item they're currently grabbing, like a node in the Scene dock.
    */
-  static readonly CURSOR_CAN_DROP: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_CAN_DROP: Control.CursorShape;
   /** Show the system's forbidden mouse cursor when the user hovers the node. Often a crossed circle. */
-  static readonly CURSOR_FORBIDDEN: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_FORBIDDEN: Control.CursorShape;
   /**
    * Show the system's vertical resize mouse cursor when the user hovers the node. A double-headed vertical arrow. It tells the user they can resize the window or the panel vertically.
    */
-  static readonly CURSOR_VSIZE: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_VSIZE: Control.CursorShape;
   /**
    * Show the system's horizontal resize mouse cursor when the user hovers the node. A double-headed horizontal arrow. It tells the user they can resize the window or the panel horizontally.
    */
-  static readonly CURSOR_HSIZE: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_HSIZE: Control.CursorShape;
   /**
    * Show the system's window resize mouse cursor when the user hovers the node. The cursor is a double-headed arrow that goes from the bottom left to the top right. It tells the user they can resize the window or the panel both horizontally and vertically.
    */
-  static readonly CURSOR_BDIAGSIZE: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_BDIAGSIZE: Control.CursorShape;
   /**
    * Show the system's window resize mouse cursor when the user hovers the node. The cursor is a double-headed arrow that goes from the top left to the bottom right, the opposite of {@link CURSOR_BDIAGSIZE}. It tells the user they can resize the window or the panel both horizontally and vertically.
    */
-  static readonly CURSOR_FDIAGSIZE: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_FDIAGSIZE: Control.CursorShape;
   /**
    * Show the system's move mouse cursor when the user hovers the node. It shows 2 double-headed arrows at a 90 degree angle. It tells the user they can move a UI element freely.
    */
-  static readonly CURSOR_MOVE: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_MOVE: Control.CursorShape;
   /**
    * Show the system's vertical split mouse cursor when the user hovers the node. On Windows, it's the same as {@link CURSOR_VSIZE}.
    */
-  static readonly CURSOR_VSPLIT: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_VSPLIT: Control.CursorShape;
   /**
    * Show the system's horizontal split mouse cursor when the user hovers the node. On Windows, it's the same as {@link CURSOR_HSIZE}.
    */
-  static readonly CURSOR_HSPLIT: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_HSPLIT: Control.CursorShape;
   /** Show the system's help mouse cursor when the user hovers the node, a question mark. */
-  static readonly CURSOR_HELP: _GDNativeEnums.Control.CursorShape;
+  static readonly CURSOR_HELP: Control.CursorShape;
   // enum LayoutPreset
   /**
    * Snap all 4 anchors to the top-left of the parent control's bounds. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_TOP_LEFT: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_TOP_LEFT: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the top-right of the parent control's bounds. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_TOP_RIGHT: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_TOP_RIGHT: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the bottom-left of the parent control's bounds. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_BOTTOM_LEFT: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_BOTTOM_LEFT: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the bottom-right of the parent control's bounds. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_BOTTOM_RIGHT: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_BOTTOM_RIGHT: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the center of the left edge of the parent control's bounds. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_CENTER_LEFT: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_CENTER_LEFT: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the center of the top edge of the parent control's bounds. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_CENTER_TOP: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_CENTER_TOP: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the center of the right edge of the parent control's bounds. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_CENTER_RIGHT: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_CENTER_RIGHT: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the center of the bottom edge of the parent control's bounds. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_CENTER_BOTTOM: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_CENTER_BOTTOM: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the center of the parent control's bounds. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_CENTER: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_CENTER: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the left edge of the parent control. The left offset becomes relative to the left edge and the top offset relative to the top left corner of the node's parent. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_LEFT_WIDE: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_LEFT_WIDE: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the top edge of the parent control. The left offset becomes relative to the top left corner, the top offset relative to the top edge, and the right offset relative to the top right corner of the node's parent. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_TOP_WIDE: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_TOP_WIDE: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the right edge of the parent control. The right offset becomes relative to the right edge and the top offset relative to the top right corner of the node's parent. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_RIGHT_WIDE: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_RIGHT_WIDE: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the bottom edge of the parent control. The left offset becomes relative to the bottom left corner, the bottom offset relative to the bottom edge, and the right offset relative to the bottom right corner of the node's parent. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_BOTTOM_WIDE: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_BOTTOM_WIDE: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to a vertical line that cuts the parent control in half. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_VCENTER_WIDE: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_VCENTER_WIDE: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to a horizontal line that cuts the parent control in half. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_HCENTER_WIDE: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_HCENTER_WIDE: Control.LayoutPreset;
   /**
    * Snap all 4 anchors to the respective corners of the parent control. Set all 4 offsets to 0 after you applied this preset and the {@link Control} will fit its parent control. Use with {@link set_anchors_preset}.
    */
-  static readonly PRESET_FULL_RECT: _GDNativeEnums.Control.LayoutPreset;
+  static readonly PRESET_FULL_RECT: Control.LayoutPreset;
   // enum LayoutPresetMode
   /** The control will be resized to its minimum size. */
-  static readonly PRESET_MODE_MINSIZE: _GDNativeEnums.Control.LayoutPresetMode;
+  static readonly PRESET_MODE_MINSIZE: Control.LayoutPresetMode;
   /** The control's width will not change. */
-  static readonly PRESET_MODE_KEEP_WIDTH: _GDNativeEnums.Control.LayoutPresetMode;
+  static readonly PRESET_MODE_KEEP_WIDTH: Control.LayoutPresetMode;
   /** The control's height will not change. */
-  static readonly PRESET_MODE_KEEP_HEIGHT: _GDNativeEnums.Control.LayoutPresetMode;
+  static readonly PRESET_MODE_KEEP_HEIGHT: Control.LayoutPresetMode;
   /** The control's size will not change. */
-  static readonly PRESET_MODE_KEEP_SIZE: _GDNativeEnums.Control.LayoutPresetMode;
+  static readonly PRESET_MODE_KEEP_SIZE: Control.LayoutPresetMode;
   // enum SizeFlags
   /**
    * Tells the parent {@link Container} to align the node with its start, either the top or the left edge. It is mutually exclusive with {@link SIZE_FILL} and other shrink size flags, but can be used with {@link SIZE_EXPAND} in some containers. Use with {@link size_flags_horizontal} and {@link size_flags_vertical}.
@@ -1098,66 +1098,66 @@ declare class Control extends CanvasItem {
   /**
    * The control will receive mouse movement input events and mouse button input events if clicked on through {@link _gui_input}. The control will also receive the {@link mouse_entered} and {@link mouse_exited} signals. These events are automatically marked as handled, and they will not propagate further to other controls. This also results in blocking signals in other controls.
    */
-  static readonly MOUSE_FILTER_STOP: _GDNativeEnums.Control.MouseFilter;
+  static readonly MOUSE_FILTER_STOP: Control.MouseFilter;
   /**
    * The control will receive mouse movement input events and mouse button input events if clicked on through {@link _gui_input}. The control will also receive the {@link mouse_entered} and {@link mouse_exited} signals.
    * If this control does not handle the event, the event will propagate up to its parent control if it has one. The event is bubbled up the node hierarchy until it reaches a non-{@link CanvasItem}, a control with {@link MOUSE_FILTER_STOP}, or a {@link CanvasItem} with {@link CanvasItem.top_level} enabled. This will allow signals to fire in all controls it reaches. If no control handled it, the event will be passed to {@link Node._shortcut_input} for further processing.
    */
-  static readonly MOUSE_FILTER_PASS: _GDNativeEnums.Control.MouseFilter;
+  static readonly MOUSE_FILTER_PASS: Control.MouseFilter;
   /**
    * The control will not receive any mouse movement input events nor mouse button input events through {@link _gui_input}. The control will also not receive the {@link mouse_entered} nor {@link mouse_exited} signals. This will not block other controls from receiving these events or firing the signals. Ignored events will not be handled automatically. If a child has {@link MOUSE_FILTER_PASS} and an event was passed to this control, the event will further propagate up to the control's parent.
    * **Note:** If the control has received {@link mouse_entered} but not {@link mouse_exited}, changing the {@link mouse_filter} to {@link MOUSE_FILTER_IGNORE} will cause {@link mouse_exited} to be emitted.
    */
-  static readonly MOUSE_FILTER_IGNORE: _GDNativeEnums.Control.MouseFilter;
+  static readonly MOUSE_FILTER_IGNORE: Control.MouseFilter;
   // enum GrowDirection
   /**
    * The control will grow/shrink to the left or top if its size is changed to be larger/smaller than its current size on the respective axis.
    */
-  static readonly GROW_DIRECTION_BEGIN: _GDNativeEnums.Control.GrowDirection;
+  static readonly GROW_DIRECTION_BEGIN: Control.GrowDirection;
   /**
    * The control will grow/shrink to the right or bottom if its size is changed to be larger/smaller than its current size on the respective axis.
    */
-  static readonly GROW_DIRECTION_END: _GDNativeEnums.Control.GrowDirection;
+  static readonly GROW_DIRECTION_END: Control.GrowDirection;
   /**
    * The control will grow/shrink in both directions equally if its size is changed to be larger/smaller than its current size.
    */
-  static readonly GROW_DIRECTION_BOTH: _GDNativeEnums.Control.GrowDirection;
+  static readonly GROW_DIRECTION_BOTH: Control.GrowDirection;
   // enum Anchor
   /**
    * Snaps one of the 4 anchor's sides to the origin of the node's `Rect`, in the top left. Use it with one of the `anchor_*` member variables, like {@link anchor_left}. To change all 4 anchors at once, use {@link set_anchors_preset}.
    */
-  static readonly ANCHOR_BEGIN: _GDNativeEnums.Control.Anchor;
+  static readonly ANCHOR_BEGIN: Control.Anchor;
   /**
    * Snaps one of the 4 anchor's sides to the end of the node's `Rect`, in the bottom right. Use it with one of the `anchor_*` member variables, like {@link anchor_left}. To change all 4 anchors at once, use {@link set_anchors_preset}.
    */
-  static readonly ANCHOR_END: _GDNativeEnums.Control.Anchor;
+  static readonly ANCHOR_END: Control.Anchor;
   // enum LayoutDirection
   /** Automatic layout direction, determined from the parent control layout direction. */
-  static readonly LAYOUT_DIRECTION_INHERITED: _GDNativeEnums.Control.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_INHERITED: Control.LayoutDirection;
   /**
    * Automatic layout direction, determined from the current locale. Right-to-left layout direction is automatically used for languages that require it such as Arabic and Hebrew, but only if a valid translation file is loaded for the given language (unless said language is configured as a fallback in {@link ProjectSettings.internationalization/locale/fallback}). For all other languages (or if no valid translation file is found by Godot), left-to-right layout direction is used. If using {@link TextServerFallback} ({@link ProjectSettings.internationalization/rendering/text_driver}), left-to-right layout direction is always used regardless of the language. Right-to-left layout direction can also be forced using {@link ProjectSettings.internationalization/rendering/force_right_to_left_layout_direction}.
    */
-  static readonly LAYOUT_DIRECTION_APPLICATION_LOCALE: _GDNativeEnums.Control.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_APPLICATION_LOCALE: Control.LayoutDirection;
   /** Left-to-right layout direction. */
-  static readonly LAYOUT_DIRECTION_LTR: _GDNativeEnums.Control.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_LTR: Control.LayoutDirection;
   /** Right-to-left layout direction. */
-  static readonly LAYOUT_DIRECTION_RTL: _GDNativeEnums.Control.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_RTL: Control.LayoutDirection;
   /**
    * Automatic layout direction, determined from the system locale. Right-to-left layout direction is automatically used for languages that require it such as Arabic and Hebrew, but only if a valid translation file is loaded for the given language. For all other languages (or if no valid translation file is found by Godot), left-to-right layout direction is used. If using {@link TextServerFallback} ({@link ProjectSettings.internationalization/rendering/text_driver}), left-to-right layout direction is always used regardless of the language.
    */
-  static readonly LAYOUT_DIRECTION_SYSTEM_LOCALE: _GDNativeEnums.Control.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_SYSTEM_LOCALE: Control.LayoutDirection;
   /** Represents the size of the {@link LayoutDirection} enum. */
-  static readonly LAYOUT_DIRECTION_MAX: _GDNativeEnums.Control.LayoutDirection;
-  static readonly LAYOUT_DIRECTION_LOCALE: _GDNativeEnums.Control.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_MAX: Control.LayoutDirection;
+  static readonly LAYOUT_DIRECTION_LOCALE: Control.LayoutDirection;
   // enum TextDirection
   /** Text writing direction is the same as layout direction. */
-  static readonly TEXT_DIRECTION_INHERITED: _GDNativeEnums.Control.TextDirection;
+  static readonly TEXT_DIRECTION_INHERITED: Control.TextDirection;
   /** Automatic text writing direction, determined from the current locale and text content. */
-  static readonly TEXT_DIRECTION_AUTO: _GDNativeEnums.Control.TextDirection;
+  static readonly TEXT_DIRECTION_AUTO: Control.TextDirection;
   /** Left-to-right text writing direction. */
-  static readonly TEXT_DIRECTION_LTR: _GDNativeEnums.Control.TextDirection;
+  static readonly TEXT_DIRECTION_LTR: Control.TextDirection;
   /** Right-to-left text writing direction. */
-  static readonly TEXT_DIRECTION_RTL: _GDNativeEnums.Control.TextDirection;
+  static readonly TEXT_DIRECTION_RTL: Control.TextDirection;
   static readonly FocusMode: typeof _GDNativeEnums.Control.FocusMode;
   static readonly FocusBehaviorRecursive: typeof _GDNativeEnums.Control.FocusBehaviorRecursive;
   static readonly MouseBehaviorRecursive: typeof _GDNativeEnums.Control.MouseBehaviorRecursive;

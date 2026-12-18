@@ -9,7 +9,7 @@ declare class AnimationTree extends AnimationMixer {
   advance_expression_base_node: NodePath;
   /** The path to the {@link AnimationPlayer} used for animating. */
   anim_player: NodePath;
-  callback_mode_discrete: _GDNativeEnums.AnimationMixer.AnimationCallbackModeDiscrete;
+  callback_mode_discrete: AnimationMixer.AnimationCallbackModeDiscrete;
   deterministic: boolean;
   /** The root animation node of this {@link AnimationTree}. See {@link AnimationRootNode}. */
   tree_root: AnimationRootNode | null;
@@ -21,17 +21,17 @@ declare class AnimationTree extends AnimationMixer {
   get_tree_root(): AnimationRootNode | null;
 
   /** Returns the process notification in which to update animations. */
-  get_process_callback(): _GDNativeEnums.AnimationTree.AnimationProcessCallback;
+  get_process_callback(): AnimationTree.AnimationProcessCallback;
   /** Sets the process notification in which to update animations. */
-  set_process_callback(mode: _GDNativeEnums.AnimationTree.AnimationProcessCallback): void;
+  set_process_callback(mode: AnimationTree.AnimationProcessCallback): void;
 
   /** Emitted when the {@link anim_player} is changed. */
   animation_player_changed: Signal<[]>;
 
   // enum AnimationProcessCallback
-  static readonly ANIMATION_PROCESS_PHYSICS: _GDNativeEnums.AnimationTree.AnimationProcessCallback;
-  static readonly ANIMATION_PROCESS_IDLE: _GDNativeEnums.AnimationTree.AnimationProcessCallback;
-  static readonly ANIMATION_PROCESS_MANUAL: _GDNativeEnums.AnimationTree.AnimationProcessCallback;
+  static readonly ANIMATION_PROCESS_PHYSICS: AnimationTree.AnimationProcessCallback;
+  static readonly ANIMATION_PROCESS_IDLE: AnimationTree.AnimationProcessCallback;
+  static readonly ANIMATION_PROCESS_MANUAL: AnimationTree.AnimationProcessCallback;
   static readonly AnimationProcessCallback: typeof _GDNativeEnums.AnimationTree.AnimationProcessCallback;
   static readonly [__native_enum_qualifiers]: Record<"AnimationProcessCallback" | "AnimationCallbackModeProcess" | "AnimationCallbackModeMethod" | "AnimationCallbackModeDiscrete" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

@@ -6,7 +6,7 @@ declare class RDPipelineRasterizationState extends RefCounted {
   /**
    * The cull mode to use when drawing polygons, which determines whether front faces or backfaces are hidden.
    */
-  cull_mode: _GDNativeEnums.RenderingDevice.PolygonCullMode;
+  cull_mode: RenderingDevice.PolygonCullMode;
   /**
    * A limit for how much each depth value can be offset. If negative, it serves as a minimum value, but if positive, it serves as a maximum value.
    */
@@ -28,7 +28,7 @@ declare class RDPipelineRasterizationState extends RefCounted {
    */
   enable_depth_clamp: boolean;
   /** The winding order to use to determine which face of a triangle is considered its front face. */
-  front_face: _GDNativeEnums.RenderingDevice.PolygonFrontFace;
+  front_face: RenderingDevice.PolygonFrontFace;
   /**
    * The line width to use when drawing lines (in pixels). Thick lines may not be supported on all hardware.
    */
@@ -39,8 +39,8 @@ declare class RDPipelineRasterizationState extends RefCounted {
   patch_control_points: int;
   /** If `true`, performs wireframe rendering for triangles instead of flat or textured rendering. */
   wireframe: boolean;
-  set_cull_mode(value: _GDNativeEnums.RenderingDevice.PolygonCullMode): void;
-  get_cull_mode(): _GDNativeEnums.RenderingDevice.PolygonCullMode;
+  set_cull_mode(value: RenderingDevice.PolygonCullMode): void;
+  get_cull_mode(): RenderingDevice.PolygonCullMode;
   set_depth_bias_clamp(value: float): void;
   get_depth_bias_clamp(): float;
   set_depth_bias_constant_factor(value: float): void;
@@ -53,8 +53,8 @@ declare class RDPipelineRasterizationState extends RefCounted {
   get_discard_primitives(): boolean;
   set_enable_depth_clamp(value: boolean): void;
   get_enable_depth_clamp(): boolean;
-  set_front_face(value: _GDNativeEnums.RenderingDevice.PolygonFrontFace): void;
-  get_front_face(): _GDNativeEnums.RenderingDevice.PolygonFrontFace;
+  set_front_face(value: RenderingDevice.PolygonFrontFace): void;
+  get_front_face(): RenderingDevice.PolygonFrontFace;
   set_line_width(value: float): void;
   get_line_width(): float;
   set_patch_control_points(value: int): void;

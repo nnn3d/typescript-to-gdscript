@@ -5,7 +5,7 @@
 declare class MenuBar extends Control {
   /** Flat {@link MenuBar} don't display item decoration. */
   flat: boolean;
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   /**
    * Language code used for line-breaking and text shaping algorithms. If left empty, the current locale is used instead.
    */
@@ -25,7 +25,7 @@ declare class MenuBar extends Control {
    */
   switch_on_hover: boolean;
   /** Base text writing direction. */
-  text_direction: _GDNativeEnums.Control.TextDirection;
+  text_direction: Control.TextDirection;
   set_flat(value: boolean): void;
   is_flat(): boolean;
   set_language(value: string | NodePath): void;
@@ -36,8 +36,8 @@ declare class MenuBar extends Control {
   get_start_index(): int;
   set_switch_on_hover(value: boolean): void;
   is_switch_on_hover(): boolean;
-  set_text_direction(value: _GDNativeEnums.Control.TextDirection): void;
-  get_text_direction(): _GDNativeEnums.Control.TextDirection;
+  set_text_direction(value: Control.TextDirection): void;
+  get_text_direction(): Control.TextDirection;
 
   /** Returns number of menu items. */
   get_menu_count(): int;

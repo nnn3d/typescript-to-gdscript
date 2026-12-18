@@ -4,7 +4,7 @@
 /** A node that allows rerouting a connection within the visual shader graph. */
 declare class VisualShaderNodeReroute extends VisualShaderNode {
   /** Returns the port type of the reroute node. */
-  get_port_type(): _GDNativeEnums.VisualShaderNode.PortType;
+  get_port_type(): VisualShaderNode.PortType;
 }
 
 declare namespace VisualShaderNodeReroute {

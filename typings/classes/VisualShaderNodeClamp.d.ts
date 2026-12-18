@@ -4,25 +4,25 @@
 /** Clamps a value within the visual shader graph. */
 declare class VisualShaderNodeClamp extends VisualShaderNode {
   /** A type of operands and returned value. */
-  op_type: _GDNativeEnums.VisualShaderNodeClamp.OpType;
-  set_op_type(value: _GDNativeEnums.VisualShaderNodeClamp.OpType): void;
-  get_op_type(): _GDNativeEnums.VisualShaderNodeClamp.OpType;
+  op_type: VisualShaderNodeClamp.OpType;
+  set_op_type(value: VisualShaderNodeClamp.OpType): void;
+  get_op_type(): VisualShaderNodeClamp.OpType;
 
   // enum OpType
   /** A floating-point scalar. */
-  static readonly OP_TYPE_FLOAT: _GDNativeEnums.VisualShaderNodeClamp.OpType;
+  static readonly OP_TYPE_FLOAT: VisualShaderNodeClamp.OpType;
   /** An integer scalar. */
-  static readonly OP_TYPE_INT: _GDNativeEnums.VisualShaderNodeClamp.OpType;
+  static readonly OP_TYPE_INT: VisualShaderNodeClamp.OpType;
   /** An unsigned integer scalar. */
-  static readonly OP_TYPE_UINT: _GDNativeEnums.VisualShaderNodeClamp.OpType;
+  static readonly OP_TYPE_UINT: VisualShaderNodeClamp.OpType;
   /** A 2D vector type. */
-  static readonly OP_TYPE_VECTOR_2D: _GDNativeEnums.VisualShaderNodeClamp.OpType;
+  static readonly OP_TYPE_VECTOR_2D: VisualShaderNodeClamp.OpType;
   /** A 3D vector type. */
-  static readonly OP_TYPE_VECTOR_3D: _GDNativeEnums.VisualShaderNodeClamp.OpType;
+  static readonly OP_TYPE_VECTOR_3D: VisualShaderNodeClamp.OpType;
   /** A 4D vector type. */
-  static readonly OP_TYPE_VECTOR_4D: _GDNativeEnums.VisualShaderNodeClamp.OpType;
+  static readonly OP_TYPE_VECTOR_4D: VisualShaderNodeClamp.OpType;
   /** Represents the size of the {@link OpType} enum. */
-  static readonly OP_TYPE_MAX: _GDNativeEnums.VisualShaderNodeClamp.OpType;
+  static readonly OP_TYPE_MAX: VisualShaderNodeClamp.OpType;
   static readonly OpType: typeof _GDNativeEnums.VisualShaderNodeClamp.OpType;
   static readonly [__native_enum_qualifiers]: Record<"OpType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

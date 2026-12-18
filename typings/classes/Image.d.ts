@@ -42,35 +42,35 @@ declare class Image extends Resource {
    * The `profile` lets the user pick whether the compression should prioritize quality or a smaller size. Only ASTC compression uses this currently.
    * **Note:** {@link compress} is only supported in editor builds. When run in an exported project, this method always returns {@link ERR_UNAVAILABLE}.
    */
-  compress(mode: _GDNativeEnums.Image.CompressMode, source?: _GDNativeEnums.Image.CompressSource, profile?: _GDNativeEnums.Image.CompressProfile): Error;
+  compress(mode: Image.CompressMode, source?: Image.CompressSource, profile?: Image.CompressProfile): Error;
   /**
    * Compresses the image with a VRAM-compressed format to use less memory. Can not directly access pixel data while the image is compressed. Returns error if the chosen compression mode is not available.
    * This is an alternative to {@link compress} that lets the user supply the channels used in order for the compressor to pick the best DXT, ETC2, and ASTC formats. For other formats (non DXT, ETC2, or ASTC), this argument is ignored.
    * The `profile` lets the user pick whether the compression should prioritize quality or a smaller size. Only ASTC compression uses this currently.
    * **Note:** {@link compress_from_channels} is only supported in editor builds. When run in an exported project, this method always returns {@link ERR_UNAVAILABLE}.
    */
-  compress_from_channels(mode: _GDNativeEnums.Image.CompressMode, channels: _GDNativeEnums.Image.UsedChannels, profile?: _GDNativeEnums.Image.CompressProfile): Error;
+  compress_from_channels(mode: Image.CompressMode, channels: Image.UsedChannels, profile?: Image.CompressProfile): Error;
   /**
    * Compute image metrics on the current image and the compared image. This can be used to calculate the similarity between two images.
    * The dictionary contains `max`, `mean`, `mean_squared`, `root_mean_squared` and `peak_snr`.
    */
   compute_image_metrics(compared_image: Image, use_luma: boolean): Dictionary;
   /** Converts this image's format to the given `format`. */
-  convert(format: _GDNativeEnums.Image.Format): void;
+  convert(format: Image.Format): void;
   /** Copies `src` image to this image. */
   copy_from(src: Image): void;
   /**
    * Creates an empty image of the given size and format. If `use_mipmaps` is `true`, generates mipmaps for this image (see {@link generate_mipmaps}).
    */
-  static create(width: int, height: int, use_mipmaps: boolean, format: _GDNativeEnums.Image.Format): Image;
+  static create(width: int, height: int, use_mipmaps: boolean, format: Image.Format): Image;
   /**
    * Creates an empty image of the given size and format. If `use_mipmaps` is `true`, generates mipmaps for this image (see {@link generate_mipmaps}).
    */
-  static create_empty(width: int, height: int, use_mipmaps: boolean, format: _GDNativeEnums.Image.Format): Image;
+  static create_empty(width: int, height: int, use_mipmaps: boolean, format: Image.Format): Image;
   /**
    * Creates a new image of the given size and format. Fills the image with the given raw data. If `use_mipmaps` is `true`, loads the mipmaps for this image from `data`. See {@link generate_mipmaps}.
    */
-  static create_from_data(width: int, height: int, use_mipmaps: boolean, format: _GDNativeEnums.Image.Format, data: PackedByteArray | Array<unknown>): Image;
+  static create_from_data(width: int, height: int, use_mipmaps: boolean, format: Image.Format, data: PackedByteArray | Array<unknown>): Image;
   /**
    * Crops the image to the given `width` and `height`. If the specified size is larger than the current size, the extra area is filled with black pixels.
    */
@@ -82,11 +82,11 @@ declare class Image extends Resource {
   /**
    * Returns {@link ALPHA_BLEND} if the image has data for alpha values. Returns {@link ALPHA_BIT} if all the alpha values are stored in a single bit. Returns {@link ALPHA_NONE} if no data for alpha values is found.
    */
-  detect_alpha(): _GDNativeEnums.Image.AlphaMode;
+  detect_alpha(): Image.AlphaMode;
   /**
    * Returns the color channels used by this image. If the image is compressed, the original `source` must be specified.
    */
-  detect_used_channels(source?: _GDNativeEnums.Image.CompressSource): _GDNativeEnums.Image.UsedChannels;
+  detect_used_channels(source?: Image.CompressSource): Image.UsedChannels;
   /** Fills the image with `color`. */
   fill(color: Color): void;
   /** Fills `rect` with `color`. */
@@ -109,7 +109,7 @@ declare class Image extends Resource {
   /** Returns size (in bytes) of the image's raw data. */
   get_data_size(): int;
   /** Returns this image's format. */
-  get_format(): _GDNativeEnums.Image.Format;
+  get_format(): Image.Format;
   /** Returns the image's height. */
   get_height(): int;
   /**
@@ -215,11 +215,11 @@ declare class Image extends Resource {
    * Resizes the image to the given `width` and `height`. New pixels are calculated using the `interpolation` mode defined via {@link Interpolation} constants.
    * **Note:** If the image's format is {@link FORMAT_RGBA4444}, {@link FORMAT_RGB565}, or {@link FORMAT_RGBE9995}, it will be temporarily converted to either {@link FORMAT_RGBA8} or {@link FORMAT_RGBAH}. This can affect the quality of the resized image.
    */
-  resize(width: int, height: int, interpolation?: _GDNativeEnums.Image.Interpolation): void;
+  resize(width: int, height: int, interpolation?: Image.Interpolation): void;
   /**
    * Resizes the image to the nearest power of 2 for the width and height. If `square` is `true`, sets width and height to be the same. New pixels are calculated using the `interpolation` mode defined via {@link Interpolation} constants.
    */
-  resize_to_po2(square?: boolean, interpolation?: _GDNativeEnums.Image.Interpolation): void;
+  resize_to_po2(square?: boolean, interpolation?: Image.Interpolation): void;
   /**
    * Converts a standard linear RGBE (Red Green Blue Exponent) image to an image that uses nonlinear sRGB encoding.
    */
@@ -275,7 +275,7 @@ declare class Image extends Resource {
    */
   save_webp_to_buffer(lossy?: boolean, quality?: float): PackedByteArray;
   /** Overwrites data of an existing {@link Image}. Non-static equivalent of {@link create_from_data}. */
-  set_data(width: int, height: int, use_mipmaps: boolean, format: _GDNativeEnums.Image.Format, data: PackedByteArray | Array<unknown>): void;
+  set_data(width: int, height: int, use_mipmaps: boolean, format: Image.Format, data: PackedByteArray | Array<unknown>): void;
   /**
    * Sets the {@link Color} of the pixel at `(x, y)` to `color`.
    * This is the same as {@link set_pixelv}, but with a two integer arguments instead of a {@link Vector2i} argument.
@@ -300,217 +300,217 @@ declare class Image extends Resource {
 
   // enum Format
   /** Texture format with a single 8-bit depth representing luminance. */
-  static readonly FORMAT_L8: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_L8: Image.Format;
   /** OpenGL texture format with two values, luminance and alpha each stored with 8 bits. */
-  static readonly FORMAT_LA8: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_LA8: Image.Format;
   /** OpenGL texture format `RED` with a single component and a bitdepth of 8. */
-  static readonly FORMAT_R8: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_R8: Image.Format;
   /** OpenGL texture format `RG` with two components and a bitdepth of 8 for each. */
-  static readonly FORMAT_RG8: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RG8: Image.Format;
   /**
    * OpenGL texture format `RGB` with three components, each with a bitdepth of 8.
    * **Note:** When creating an {@link ImageTexture}, a nonlinear sRGB to linear encoding conversion is performed.
    */
-  static readonly FORMAT_RGB8: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGB8: Image.Format;
   /**
    * OpenGL texture format `RGBA` with four components, each with a bitdepth of 8.
    * **Note:** When creating an {@link ImageTexture}, a nonlinear sRGB to linear encoding conversion is performed.
    */
-  static readonly FORMAT_RGBA8: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGBA8: Image.Format;
   /** OpenGL texture format `RGBA` with four components, each with a bitdepth of 4. */
-  static readonly FORMAT_RGBA4444: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGBA4444: Image.Format;
   /**
    * OpenGL texture format `RGB` with three components. Red and blue have a bitdepth of 5, and green has a bitdepth of 6.
    */
-  static readonly FORMAT_RGB565: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGB565: Image.Format;
   /** OpenGL texture format `GL_R32F` where there's one component, a 32-bit floating-point value. */
-  static readonly FORMAT_RF: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RF: Image.Format;
   /**
    * OpenGL texture format `GL_RG32F` where there are two components, each a 32-bit floating-point values.
    */
-  static readonly FORMAT_RGF: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGF: Image.Format;
   /**
    * OpenGL texture format `GL_RGB32F` where there are three components, each a 32-bit floating-point values.
    */
-  static readonly FORMAT_RGBF: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGBF: Image.Format;
   /**
    * OpenGL texture format `GL_RGBA32F` where there are four components, each a 32-bit floating-point values.
    */
-  static readonly FORMAT_RGBAF: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGBAF: Image.Format;
   /**
    * OpenGL texture format `GL_R16F` where there's one component, a 16-bit "half-precision" floating-point value.
    */
-  static readonly FORMAT_RH: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RH: Image.Format;
   /**
    * OpenGL texture format `GL_RG16F` where there are two components, each a 16-bit "half-precision" floating-point value.
    */
-  static readonly FORMAT_RGH: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGH: Image.Format;
   /**
    * OpenGL texture format `GL_RGB16F` where there are three components, each a 16-bit "half-precision" floating-point value.
    */
-  static readonly FORMAT_RGBH: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGBH: Image.Format;
   /**
    * OpenGL texture format `GL_RGBA16F` where there are four components, each a 16-bit "half-precision" floating-point value.
    */
-  static readonly FORMAT_RGBAH: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGBAH: Image.Format;
   /**
    * A special OpenGL texture format where the three color components have 9 bits of precision and all three share a single 5-bit exponent.
    */
-  static readonly FORMAT_RGBE9995: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGBE9995: Image.Format;
   /**
    * The S3TC (https://en.wikipedia.org/wiki/S3_Texture_Compression) texture format that uses Block Compression 1, and is the smallest variation of S3TC, only providing 1 bit of alpha and color data being premultiplied with alpha.
    * **Note:** When creating an {@link ImageTexture}, a nonlinear sRGB to linear encoding conversion is performed.
    */
-  static readonly FORMAT_DXT1: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_DXT1: Image.Format;
   /**
    * The S3TC (https://en.wikipedia.org/wiki/S3_Texture_Compression) texture format that uses Block Compression 2, and color data is interpreted as not having been premultiplied by alpha. Well suited for images with sharp alpha transitions between translucent and opaque areas.
    * **Note:** When creating an {@link ImageTexture}, a nonlinear sRGB to linear encoding conversion is performed.
    */
-  static readonly FORMAT_DXT3: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_DXT3: Image.Format;
   /**
    * The S3TC (https://en.wikipedia.org/wiki/S3_Texture_Compression) texture format also known as Block Compression 3 or BC3 that contains 64 bits of alpha channel data followed by 64 bits of DXT1-encoded color data. Color data is not premultiplied by alpha, same as DXT3. DXT5 generally produces superior results for transparent gradients compared to DXT3.
    * **Note:** When creating an {@link ImageTexture}, a nonlinear sRGB to linear encoding conversion is performed.
    */
-  static readonly FORMAT_DXT5: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_DXT5: Image.Format;
   /**
    * Texture format that uses Red Green Texture Compression (https://www.khronos.org/opengl/wiki/Red_Green_Texture_Compression), normalizing the red channel data using the same compression algorithm that DXT5 uses for the alpha channel.
    */
-  static readonly FORMAT_RGTC_R: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGTC_R: Image.Format;
   /**
    * Texture format that uses Red Green Texture Compression (https://www.khronos.org/opengl/wiki/Red_Green_Texture_Compression), normalizing the red and green channel data using the same compression algorithm that DXT5 uses for the alpha channel.
    */
-  static readonly FORMAT_RGTC_RG: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGTC_RG: Image.Format;
   /**
    * Texture format that uses BPTC (https://www.khronos.org/opengl/wiki/BPTC_Texture_Compression) compression with unsigned normalized RGBA components.
    * **Note:** When creating an {@link ImageTexture}, a nonlinear sRGB to linear encoding conversion is performed.
    */
-  static readonly FORMAT_BPTC_RGBA: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_BPTC_RGBA: Image.Format;
   /**
    * Texture format that uses BPTC (https://www.khronos.org/opengl/wiki/BPTC_Texture_Compression) compression with signed floating-point RGB components.
    */
-  static readonly FORMAT_BPTC_RGBF: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_BPTC_RGBF: Image.Format;
   /**
    * Texture format that uses BPTC (https://www.khronos.org/opengl/wiki/BPTC_Texture_Compression) compression with unsigned floating-point RGB components.
    */
-  static readonly FORMAT_BPTC_RGBFU: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_BPTC_RGBFU: Image.Format;
   /**
    * Ericsson Texture Compression format 1 (https://en.wikipedia.org/wiki/Ericsson_Texture_Compression#ETC1), also referred to as "ETC1", and is part of the OpenGL ES graphics standard. This format cannot store an alpha channel.
    */
-  static readonly FORMAT_ETC: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ETC: Image.Format;
   /**
    * Ericsson Texture Compression format 2 (https://en.wikipedia.org/wiki/Ericsson_Texture_Compression#ETC2_and_EAC) (`R11_EAC` variant), which provides one channel of unsigned data.
    */
-  static readonly FORMAT_ETC2_R11: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ETC2_R11: Image.Format;
   /**
    * Ericsson Texture Compression format 2 (https://en.wikipedia.org/wiki/Ericsson_Texture_Compression#ETC2_and_EAC) (`SIGNED_R11_EAC` variant), which provides one channel of signed data.
    */
-  static readonly FORMAT_ETC2_R11S: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ETC2_R11S: Image.Format;
   /**
    * Ericsson Texture Compression format 2 (https://en.wikipedia.org/wiki/Ericsson_Texture_Compression#ETC2_and_EAC) (`RG11_EAC` variant), which provides two channels of unsigned data.
    */
-  static readonly FORMAT_ETC2_RG11: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ETC2_RG11: Image.Format;
   /**
    * Ericsson Texture Compression format 2 (https://en.wikipedia.org/wiki/Ericsson_Texture_Compression#ETC2_and_EAC) (`SIGNED_RG11_EAC` variant), which provides two channels of signed data.
    */
-  static readonly FORMAT_ETC2_RG11S: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ETC2_RG11S: Image.Format;
   /**
    * Ericsson Texture Compression format 2 (https://en.wikipedia.org/wiki/Ericsson_Texture_Compression#ETC2_and_EAC) (`RGB8` variant), which is a follow-up of ETC1 and compresses RGB888 data.
    * **Note:** When creating an {@link ImageTexture}, a nonlinear sRGB to linear encoding conversion is performed.
    */
-  static readonly FORMAT_ETC2_RGB8: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ETC2_RGB8: Image.Format;
   /**
    * Ericsson Texture Compression format 2 (https://en.wikipedia.org/wiki/Ericsson_Texture_Compression#ETC2_and_EAC) (`RGBA8`variant), which compresses RGBA8888 data with full alpha support.
    * **Note:** When creating an {@link ImageTexture}, a nonlinear sRGB to linear encoding conversion is performed.
    */
-  static readonly FORMAT_ETC2_RGBA8: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ETC2_RGBA8: Image.Format;
   /**
    * Ericsson Texture Compression format 2 (https://en.wikipedia.org/wiki/Ericsson_Texture_Compression#ETC2_and_EAC) (`RGB8_PUNCHTHROUGH_ALPHA1` variant), which compresses RGBA data to make alpha either fully transparent or fully opaque.
    * **Note:** When creating an {@link ImageTexture}, a nonlinear sRGB to linear encoding conversion is performed.
    */
-  static readonly FORMAT_ETC2_RGB8A1: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ETC2_RGB8A1: Image.Format;
   /**
    * Ericsson Texture Compression format 2 (https://en.wikipedia.org/wiki/Ericsson_Texture_Compression#ETC2_and_EAC) (`RGBA8` variant), which compresses RA data and interprets it as two channels (red and green). See also {@link FORMAT_ETC2_RGBA8}.
    */
-  static readonly FORMAT_ETC2_RA_AS_RG: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ETC2_RA_AS_RG: Image.Format;
   /**
    * The S3TC (https://en.wikipedia.org/wiki/S3_Texture_Compression) texture format also known as Block Compression 3 or BC3, which compresses RA data and interprets it as two channels (red and green). See also {@link FORMAT_DXT5}.
    */
-  static readonly FORMAT_DXT5_RA_AS_RG: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_DXT5_RA_AS_RG: Image.Format;
   /**
    * Adaptive Scalable Texture Compression (https://en.wikipedia.org/wiki/Adaptive_scalable_texture_compression). This implements the 4×4 (high quality) mode.
    */
-  static readonly FORMAT_ASTC_4x4: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ASTC_4x4: Image.Format;
   /** Same format as {@link FORMAT_ASTC_4x4}, but with the hint to let the GPU know it is used for HDR. */
-  static readonly FORMAT_ASTC_4x4_HDR: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ASTC_4x4_HDR: Image.Format;
   /**
    * Adaptive Scalable Texture Compression (https://en.wikipedia.org/wiki/Adaptive_scalable_texture_compression). This implements the 8×8 (low quality) mode.
    */
-  static readonly FORMAT_ASTC_8x8: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ASTC_8x8: Image.Format;
   /** Same format as {@link FORMAT_ASTC_8x8}, but with the hint to let the GPU know it is used for HDR. */
-  static readonly FORMAT_ASTC_8x8_HDR: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ASTC_8x8_HDR: Image.Format;
   /**
    * OpenGL texture format `GL_R16` where there's one component, a 16-bit unsigned normalized integer value. Since the value is normalized, each component is clamped between `0.0` and `1.0` (inclusive).
    * **Note:** Due to limited hardware support, it is mainly recommended to be used on desktop or console devices. It may be unsupported on mobile or web, and will consequently be converted to {@link FORMAT_RF}.
    */
-  static readonly FORMAT_R16: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_R16: Image.Format;
   /**
    * OpenGL texture format `GL_RG16` where there are two components, each a 16-bit unsigned normalized integer value. Since the value is normalized, each component is clamped between `0.0` and `1.0` (inclusive).
    * **Note:** Due to limited hardware support, it is mainly recommended to be used on desktop or console devices. It may be unsupported on mobile or web, and will consequently be converted to {@link FORMAT_RGF}.
    */
-  static readonly FORMAT_RG16: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RG16: Image.Format;
   /**
    * OpenGL texture format `GL_RGB16` where there are three components, each a 16-bit unsigned normalized integer value. Since the value is normalized, each component is clamped between `0.0` and `1.0` (inclusive).
    * **Note:** Due to limited hardware support, it is mainly recommended to be used on desktop or console devices. It may be unsupported on mobile or web, and will consequently be converted to {@link FORMAT_RGBF}.
    */
-  static readonly FORMAT_RGB16: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGB16: Image.Format;
   /**
    * OpenGL texture format `GL_RGBA16` where there are four components, each a 16-bit unsigned normalized integer value. Since the value is normalized, each component is clamped between `0.0` and `1.0` (inclusive).
    * **Note:** Due to limited hardware support, it is mainly recommended to be used on desktop or console devices. It may be unsupported on mobile or web, and will consequently be converted to {@link FORMAT_RGBAF}.
    */
-  static readonly FORMAT_RGBA16: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGBA16: Image.Format;
   /**
    * OpenGL texture format `GL_R16UI` where there's one component, a 16-bit unsigned integer value. Each component is clamped between `0` and `65535` (inclusive).
    * **Note:** When used in a shader, the texture requires usage of `usampler` samplers. Additionally, it only supports nearest-neighbor filtering under the Compatibility renderer.
    * **Note:** When sampling using {@link Image.get_pixel}, returned {@link Color}s have to be divided by `65535` to get the correct color value.
    */
-  static readonly FORMAT_R16I: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_R16I: Image.Format;
   /**
    * OpenGL texture format `GL_RG16UI` where there are two components, each a 16-bit unsigned integer value. Each component is clamped between `0` and `65535` (inclusive).
    * **Note:** When used in a shader, the texture requires usage of `usampler` samplers. Additionally, it only supports nearest-neighbor filtering under the Compatibility renderer.
    * **Note:** When sampling using {@link Image.get_pixel}, returned {@link Color}s have to be divided by `65535` to get the correct color value.
    */
-  static readonly FORMAT_RG16I: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RG16I: Image.Format;
   /**
    * OpenGL texture format `GL_RGB16UI` where there are three components, each a 16-bit unsigned integer value. Each component is clamped between `0` and `65535` (inclusive).
    * **Note:** When used in a shader, the texture requires usage of `usampler` samplers. Additionally, it only supports nearest-neighbor filtering under the Compatibility renderer.
    * **Note:** When sampling using {@link Image.get_pixel}, returned {@link Color}s have to be divided by `65535` to get the correct color value.
    */
-  static readonly FORMAT_RGB16I: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGB16I: Image.Format;
   /**
    * OpenGL texture format `GL_RGBA16UI` where there are four components, each a 16-bit unsigned integer value. Each component is clamped between `0` and `65535` (inclusive).
    * **Note:** When used in a shader, the texture requires usage of `usampler` samplers. Additionally, it only supports nearest-neighbor filtering under the Compatibility renderer.
    * **Note:** When sampling using {@link Image.get_pixel}, returned {@link Color}s have to be divided by `65535` to get the correct color value.
    */
-  static readonly FORMAT_RGBA16I: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_RGBA16I: Image.Format;
   /**
    * Adaptive Scalable Texture Compression (https://en.wikipedia.org/wiki/Adaptive_scalable_texture_compression). This implements the 6×6 (medium quality) mode.
    */
-  static readonly FORMAT_ASTC_6x6: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ASTC_6x6: Image.Format;
   /** Same format as {@link FORMAT_ASTC_6x6}, but with the hint to let the GPU know it is used for HDR. */
-  static readonly FORMAT_ASTC_6x6_HDR: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_ASTC_6x6_HDR: Image.Format;
   /** Represents the size of the {@link Format} enum. */
-  static readonly FORMAT_MAX: _GDNativeEnums.Image.Format;
+  static readonly FORMAT_MAX: Image.Format;
   // enum Interpolation
   /** Performs nearest-neighbor interpolation. If the image is resized, it will be pixelated. */
-  static readonly INTERPOLATE_NEAREST: _GDNativeEnums.Image.Interpolation;
+  static readonly INTERPOLATE_NEAREST: Image.Interpolation;
   /**
    * Performs bilinear interpolation. If the image is resized, it will be blurry. This mode is faster than {@link INTERPOLATE_CUBIC}, but it results in lower quality.
    */
-  static readonly INTERPOLATE_BILINEAR: _GDNativeEnums.Image.Interpolation;
+  static readonly INTERPOLATE_BILINEAR: Image.Interpolation;
   /**
    * Performs cubic interpolation. If the image is resized, it will be blurry. This mode often gives better results compared to {@link INTERPOLATE_BILINEAR}, at the cost of being slower.
    */
-  static readonly INTERPOLATE_CUBIC: _GDNativeEnums.Image.Interpolation;
+  static readonly INTERPOLATE_CUBIC: Image.Interpolation;
   /**
    * Performs bilinear separately on the two most-suited mipmap levels, then linearly interpolates between them.
    * It's slower than {@link INTERPOLATE_BILINEAR}, but produces higher-quality results with far fewer aliasing artifacts.
@@ -518,73 +518,73 @@ declare class Image extends Resource {
    * **Note:** If you intend to scale multiple copies of the original image, it's better to call {@link generate_mipmaps} on it in advance, to avoid wasting processing power in generating them again and again.
    * On the other hand, if the image already has mipmaps, they will be used, and a new set will be generated for the resulting image.
    */
-  static readonly INTERPOLATE_TRILINEAR: _GDNativeEnums.Image.Interpolation;
+  static readonly INTERPOLATE_TRILINEAR: Image.Interpolation;
   /**
    * Performs Lanczos interpolation. This is the slowest image resizing mode, but it typically gives the best results, especially when downscaling images.
    */
-  static readonly INTERPOLATE_LANCZOS: _GDNativeEnums.Image.Interpolation;
+  static readonly INTERPOLATE_LANCZOS: Image.Interpolation;
   // enum AlphaMode
   /** Image is fully opaque. It does not store alpha data. */
-  static readonly ALPHA_NONE: _GDNativeEnums.Image.AlphaMode;
+  static readonly ALPHA_NONE: Image.AlphaMode;
   /** Image stores either fully opaque or fully transparent pixels. Also known as punchthrough alpha. */
-  static readonly ALPHA_BIT: _GDNativeEnums.Image.AlphaMode;
+  static readonly ALPHA_BIT: Image.AlphaMode;
   /** Image stores alpha data with values varying between `0.0` and `1.0`. */
-  static readonly ALPHA_BLEND: _GDNativeEnums.Image.AlphaMode;
+  static readonly ALPHA_BLEND: Image.AlphaMode;
   // enum CompressMode
   /** Use S3TC compression. */
-  static readonly COMPRESS_S3TC: _GDNativeEnums.Image.CompressMode;
+  static readonly COMPRESS_S3TC: Image.CompressMode;
   /** Use ETC compression. */
-  static readonly COMPRESS_ETC: _GDNativeEnums.Image.CompressMode;
+  static readonly COMPRESS_ETC: Image.CompressMode;
   /** Use ETC2 compression. */
-  static readonly COMPRESS_ETC2: _GDNativeEnums.Image.CompressMode;
+  static readonly COMPRESS_ETC2: Image.CompressMode;
   /** Use BPTC compression. */
-  static readonly COMPRESS_BPTC: _GDNativeEnums.Image.CompressMode;
+  static readonly COMPRESS_BPTC: Image.CompressMode;
   /** Use ASTC compression. */
-  static readonly COMPRESS_ASTC: _GDNativeEnums.Image.CompressMode;
+  static readonly COMPRESS_ASTC: Image.CompressMode;
   /** Represents the size of the {@link CompressMode} enum. */
-  static readonly COMPRESS_MAX: _GDNativeEnums.Image.CompressMode;
+  static readonly COMPRESS_MAX: Image.CompressMode;
   // enum UsedChannels
   /** The image only uses one channel for luminance (grayscale). */
-  static readonly USED_CHANNELS_L: _GDNativeEnums.Image.UsedChannels;
+  static readonly USED_CHANNELS_L: Image.UsedChannels;
   /** The image uses two channels for luminance and alpha, respectively. */
-  static readonly USED_CHANNELS_LA: _GDNativeEnums.Image.UsedChannels;
+  static readonly USED_CHANNELS_LA: Image.UsedChannels;
   /** The image only uses the red channel. */
-  static readonly USED_CHANNELS_R: _GDNativeEnums.Image.UsedChannels;
+  static readonly USED_CHANNELS_R: Image.UsedChannels;
   /** The image uses two channels for red and green. */
-  static readonly USED_CHANNELS_RG: _GDNativeEnums.Image.UsedChannels;
+  static readonly USED_CHANNELS_RG: Image.UsedChannels;
   /** The image uses three channels for red, green, and blue. */
-  static readonly USED_CHANNELS_RGB: _GDNativeEnums.Image.UsedChannels;
+  static readonly USED_CHANNELS_RGB: Image.UsedChannels;
   /** The image uses four channels for red, green, blue, and alpha. */
-  static readonly USED_CHANNELS_RGBA: _GDNativeEnums.Image.UsedChannels;
+  static readonly USED_CHANNELS_RGBA: Image.UsedChannels;
   // enum CompressSource
   /** Source texture (before compression) is a regular texture. Default for all textures. */
-  static readonly COMPRESS_SOURCE_GENERIC: _GDNativeEnums.Image.CompressSource;
+  static readonly COMPRESS_SOURCE_GENERIC: Image.CompressSource;
   /** Source texture (before compression) uses nonlinear sRGB encoding. */
-  static readonly COMPRESS_SOURCE_SRGB: _GDNativeEnums.Image.CompressSource;
+  static readonly COMPRESS_SOURCE_SRGB: Image.CompressSource;
   /**
    * Source texture (before compression) is a normal texture (e.g. it can be compressed into two channels).
    */
-  static readonly COMPRESS_SOURCE_NORMAL: _GDNativeEnums.Image.CompressSource;
+  static readonly COMPRESS_SOURCE_NORMAL: Image.CompressSource;
   // enum CompressProfile
   /**
    * Automatically adjusts the quality level based on the number of unique color channels present in the image. For ASTC, this corresponds to picking 8×8 when only one channel is detected (R, L), 6×6 when two channels are detected (RG, LA), and 4×4 in all other cases.
    */
-  static readonly COMPRESS_PROFILE_AUTOMATIC: _GDNativeEnums.Image.CompressProfile;
+  static readonly COMPRESS_PROFILE_AUTOMATIC: Image.CompressProfile;
   /** Prioritizes highest quality over compression. For ASTC, this corresponds to using a 4×4 block size. */
-  static readonly COMPRESS_PROFILE_MAX_QUALITY: _GDNativeEnums.Image.CompressProfile;
+  static readonly COMPRESS_PROFILE_MAX_QUALITY: Image.CompressProfile;
   /** Prioritizes some compression over quality. For ASTC, this corresponds to using a 6×6 block size. */
-  static readonly COMPRESS_PROFILE_COMPRESSED: _GDNativeEnums.Image.CompressProfile;
+  static readonly COMPRESS_PROFILE_COMPRESSED: Image.CompressProfile;
   /**
    * Prioritizes highest compression over quality. For ASTC, this corresponds to using an 8×8 block size.
    */
-  static readonly COMPRESS_PROFILE_MAX_COMPRESSION: _GDNativeEnums.Image.CompressProfile;
+  static readonly COMPRESS_PROFILE_MAX_COMPRESSION: Image.CompressProfile;
   /** Represents the size of the {@link CompressProfile} enum. */
-  static readonly COMPRESS_PROFILE_MAX: _GDNativeEnums.Image.CompressProfile;
+  static readonly COMPRESS_PROFILE_MAX: Image.CompressProfile;
   // enum ASTCFormat
   /** Hint to indicate that the high quality 4×4 ASTC compression format should be used. */
-  static readonly ASTC_FORMAT_4x4: _GDNativeEnums.Image.ASTCFormat;
+  static readonly ASTC_FORMAT_4x4: Image.ASTCFormat;
   /** Hint to indicate that the low quality 8×8 ASTC compression format should be used. */
-  static readonly ASTC_FORMAT_8x8: _GDNativeEnums.Image.ASTCFormat;
+  static readonly ASTC_FORMAT_8x8: Image.ASTCFormat;
   static readonly Format: typeof _GDNativeEnums.Image.Format;
   static readonly Interpolation: typeof _GDNativeEnums.Image.Interpolation;
   static readonly AlphaMode: typeof _GDNativeEnums.Image.AlphaMode;

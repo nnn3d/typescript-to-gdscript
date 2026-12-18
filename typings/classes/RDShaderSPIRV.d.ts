@@ -69,19 +69,19 @@ declare class RDShaderSPIRV extends Resource {
   /**
    * Equivalent to getting one of {@link bytecode_compute}, {@link bytecode_fragment}, {@link bytecode_tesselation_control}, {@link bytecode_tesselation_evaluation}, {@link bytecode_vertex}.
    */
-  get_stage_bytecode(stage: _GDNativeEnums.RenderingDevice.ShaderStage): PackedByteArray;
+  get_stage_bytecode(stage: RenderingDevice.ShaderStage): PackedByteArray;
   /**
    * Returns the compilation error message for the given shader `stage`. Equivalent to getting one of {@link compile_error_compute}, {@link compile_error_fragment}, {@link compile_error_tesselation_control}, {@link compile_error_tesselation_evaluation}, {@link compile_error_vertex}.
    */
-  get_stage_compile_error(stage: _GDNativeEnums.RenderingDevice.ShaderStage): string;
+  get_stage_compile_error(stage: RenderingDevice.ShaderStage): string;
   /**
    * Sets the SPIR-V `bytecode` for the given shader `stage`. Equivalent to setting one of {@link bytecode_compute}, {@link bytecode_fragment}, {@link bytecode_tesselation_control}, {@link bytecode_tesselation_evaluation}, {@link bytecode_vertex}.
    */
-  set_stage_bytecode(stage: _GDNativeEnums.RenderingDevice.ShaderStage, bytecode: PackedByteArray | Array<unknown>): void;
+  set_stage_bytecode(stage: RenderingDevice.ShaderStage, bytecode: PackedByteArray | Array<unknown>): void;
   /**
    * Sets the compilation error message for the given shader `stage` to `compile_error`. Equivalent to setting one of {@link compile_error_compute}, {@link compile_error_fragment}, {@link compile_error_tesselation_control}, {@link compile_error_tesselation_evaluation}, {@link compile_error_vertex}.
    */
-  set_stage_compile_error(stage: _GDNativeEnums.RenderingDevice.ShaderStage, compile_error: string | NodePath): void;
+  set_stage_compile_error(stage: RenderingDevice.ShaderStage, compile_error: string | NodePath): void;
 }
 
 declare namespace RDShaderSPIRV {

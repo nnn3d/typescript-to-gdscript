@@ -50,15 +50,15 @@ declare class AnimationNode extends Resource {
    * Blends an animation by `blend` amount (name must be valid in the linked {@link AnimationPlayer}). A `time` and `delta` may be passed, as well as whether `seeked` happened.
    * A `looped_flag` is used by internal processing immediately after the loop.
    */
-  blend_animation(animation: string, time: float, delta: float, seeked: boolean, is_external_seeking: boolean, blend: float, looped_flag?: _GDNativeEnums.Animation.LoopedFlag): void;
+  blend_animation(animation: string, time: float, delta: float, seeked: boolean, is_external_seeking: boolean, blend: float, looped_flag?: Animation.LoopedFlag): void;
   /**
    * Blends an input. This is only useful for animation nodes created for an {@link AnimationNodeBlendTree}. The `time` parameter is a relative delta, unless `seek` is `true`, in which case it is absolute. A filter mode may be optionally passed.
    */
-  blend_input(input_index: int, time: float, seek: boolean, is_external_seeking: boolean, blend: float, filter?: _GDNativeEnums.AnimationNode.FilterAction, sync?: boolean, test_only?: boolean): float;
+  blend_input(input_index: int, time: float, seek: boolean, is_external_seeking: boolean, blend: float, filter?: AnimationNode.FilterAction, sync?: boolean, test_only?: boolean): float;
   /**
    * Blend another animation node (in case this animation node contains child animation nodes). This function is only useful if you inherit from {@link AnimationRootNode} instead, otherwise editors will not display your animation node for addition.
    */
-  blend_node(name: string, node: AnimationNode, time: float, seek: boolean, is_external_seeking: boolean, blend: float, filter?: _GDNativeEnums.AnimationNode.FilterAction, sync?: boolean, test_only?: boolean): float;
+  blend_node(name: string, node: AnimationNode, time: float, seek: boolean, is_external_seeking: boolean, blend: float, filter?: AnimationNode.FilterAction, sync?: boolean, test_only?: boolean): float;
   /** Returns the input index which corresponds to `name`. If not found, returns `-1`. */
   find_input(name: string | NodePath): int;
   /**
@@ -110,13 +110,13 @@ declare class AnimationNode extends Resource {
 
   // enum FilterAction
   /** Do not use filtering. */
-  static readonly FILTER_IGNORE: _GDNativeEnums.AnimationNode.FilterAction;
+  static readonly FILTER_IGNORE: AnimationNode.FilterAction;
   /** Paths matching the filter will be allowed to pass. */
-  static readonly FILTER_PASS: _GDNativeEnums.AnimationNode.FilterAction;
+  static readonly FILTER_PASS: AnimationNode.FilterAction;
   /** Paths matching the filter will be discarded. */
-  static readonly FILTER_STOP: _GDNativeEnums.AnimationNode.FilterAction;
+  static readonly FILTER_STOP: AnimationNode.FilterAction;
   /** Paths matching the filter will be blended (by the blend value). */
-  static readonly FILTER_BLEND: _GDNativeEnums.AnimationNode.FilterAction;
+  static readonly FILTER_BLEND: AnimationNode.FilterAction;
   static readonly FilterAction: typeof _GDNativeEnums.AnimationNode.FilterAction;
   static readonly [__native_enum_qualifiers]: Record<"FilterAction" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

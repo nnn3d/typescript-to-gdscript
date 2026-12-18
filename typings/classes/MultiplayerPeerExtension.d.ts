@@ -14,7 +14,7 @@ declare class MultiplayerPeerExtension extends MultiplayerPeer {
   /**
    * Called when the connection status is requested on the {@link MultiplayerPeer} (see {@link MultiplayerPeer.get_connection_status}).
    */
-  _get_connection_status(): _GDNativeEnums.MultiplayerPeer.ConnectionStatus;
+  _get_connection_status(): MultiplayerPeer.ConnectionStatus;
   /** Called when the maximum allowed packet size (in bytes) is requested by the {@link MultiplayerAPI}. */
   _get_max_packet_size(): int;
   /**
@@ -28,7 +28,7 @@ declare class MultiplayerPeerExtension extends MultiplayerPeer {
   /**
    * Called to get the transfer mode the remote peer used to send the next available packet. See {@link MultiplayerPeer.get_packet_mode}.
    */
-  _get_packet_mode(): _GDNativeEnums.MultiplayerPeer.TransferMode;
+  _get_packet_mode(): MultiplayerPeer.TransferMode;
   /**
    * Called when the ID of the {@link MultiplayerPeer} who sent the most recent packet is requested (see {@link MultiplayerPeer.get_packet_peer}).
    */
@@ -44,7 +44,7 @@ declare class MultiplayerPeerExtension extends MultiplayerPeer {
   /**
    * Called when the transfer mode to use is read on this {@link MultiplayerPeer} (see {@link MultiplayerPeer.transfer_mode}).
    */
-  _get_transfer_mode(): _GDNativeEnums.MultiplayerPeer.TransferMode;
+  _get_transfer_mode(): MultiplayerPeer.TransferMode;
   /**
    * Called when the unique ID of this {@link MultiplayerPeer} is requested (see {@link MultiplayerPeer.get_unique_id}). The value must be between `1` and `2147483647`.
    */
@@ -86,7 +86,7 @@ declare class MultiplayerPeerExtension extends MultiplayerPeer {
   /**
    * Called when the transfer mode is set on this {@link MultiplayerPeer} (see {@link MultiplayerPeer.transfer_mode}).
    */
-  _set_transfer_mode(mode: _GDNativeEnums.MultiplayerPeer.TransferMode): void;
+  _set_transfer_mode(mode: MultiplayerPeer.TransferMode): void;
 }
 
 declare namespace MultiplayerPeerExtension {

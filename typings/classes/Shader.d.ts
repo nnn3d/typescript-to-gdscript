@@ -15,7 +15,7 @@ declare class Shader extends Resource {
    */
   get_default_texture_parameter(name: string, index?: int): Texture | null;
   /** Returns the shader mode for the shader. */
-  get_mode(): _GDNativeEnums.Shader.Mode;
+  get_mode(): Shader.Mode;
   /**
    * Returns the list of shader uniforms that can be assigned to a {@link ShaderMaterial}, for use with {@link ShaderMaterial.set_shader_parameter} and {@link ShaderMaterial.get_shader_parameter}. The parameters returned are contained in dictionaries in a similar format to the ones returned by {@link Object.get_property_list}.
    * If argument `get_groups` is `true`, parameter grouping hints are also included in the list.
@@ -38,17 +38,17 @@ declare class Shader extends Resource {
 
   // enum Mode
   /** Mode used to draw all 3D objects. */
-  static readonly MODE_SPATIAL: _GDNativeEnums.Shader.Mode;
+  static readonly MODE_SPATIAL: Shader.Mode;
   /** Mode used to draw all 2D objects. */
-  static readonly MODE_CANVAS_ITEM: _GDNativeEnums.Shader.Mode;
+  static readonly MODE_CANVAS_ITEM: Shader.Mode;
   /** Mode used to calculate particle information on a per-particle basis. Not used for drawing. */
-  static readonly MODE_PARTICLES: _GDNativeEnums.Shader.Mode;
+  static readonly MODE_PARTICLES: Shader.Mode;
   /** Mode used for drawing skies. Only works with shaders attached to {@link Sky} objects. */
-  static readonly MODE_SKY: _GDNativeEnums.Shader.Mode;
+  static readonly MODE_SKY: Shader.Mode;
   /** Mode used for setting the color and density of volumetric fog effect. */
-  static readonly MODE_FOG: _GDNativeEnums.Shader.Mode;
+  static readonly MODE_FOG: Shader.Mode;
   /** Mode used for drawing to DrawableTexture resources via blit calls. */
-  static readonly MODE_TEXTURE_BLIT: _GDNativeEnums.Shader.Mode;
+  static readonly MODE_TEXTURE_BLIT: Shader.Mode;
   static readonly Mode: typeof _GDNativeEnums.Shader.Mode;
   static readonly [__native_enum_qualifiers]: Record<"Mode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

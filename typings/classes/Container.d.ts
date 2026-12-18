@@ -7,7 +7,7 @@ declare class Container extends Control {
    * If `true`, this container is marked as a region for accessibility. Use {@link Control.accessibility_name} to give the region a descriptive name. Screen readers can navigate between regions using landmark navigation.
    */
   accessibility_region: boolean;
-  mouse_filter: _GDNativeEnums.Control.MouseFilter;
+  mouse_filter: Control.MouseFilter;
   propagate_maximum_size: boolean;
   set_accessibility_region(value: boolean): void;
   is_accessibility_region(): boolean;

@@ -28,41 +28,41 @@ declare class HingeJoint3D extends Joint3D {
   'params/bias': float;
 
   /** Returns the value of the specified flag. */
-  get_flag(flag: _GDNativeEnums.HingeJoint3D.Flag): boolean;
+  get_flag(flag: HingeJoint3D.Flag): boolean;
   /** Returns the value of the specified parameter. */
-  get_param(param: _GDNativeEnums.HingeJoint3D.Param): float;
+  get_param(param: HingeJoint3D.Param): float;
   /** If `true`, enables the specified flag. */
-  set_flag(flag: _GDNativeEnums.HingeJoint3D.Flag, enabled: boolean): void;
+  set_flag(flag: HingeJoint3D.Flag, enabled: boolean): void;
   /** Sets the value of the specified parameter. */
-  set_param(param: _GDNativeEnums.HingeJoint3D.Param, value: float): void;
+  set_param(param: HingeJoint3D.Param, value: float): void;
 
   // enum Param
   /** The speed with which the two bodies get pulled together when they move in different directions. */
-  static readonly PARAM_BIAS: _GDNativeEnums.HingeJoint3D.Param;
+  static readonly PARAM_BIAS: HingeJoint3D.Param;
   /** The maximum rotation. Only active if {@link angular_limit/enable} is `true`. */
-  static readonly PARAM_LIMIT_UPPER: _GDNativeEnums.HingeJoint3D.Param;
+  static readonly PARAM_LIMIT_UPPER: HingeJoint3D.Param;
   /** The minimum rotation. Only active if {@link angular_limit/enable} is `true`. */
-  static readonly PARAM_LIMIT_LOWER: _GDNativeEnums.HingeJoint3D.Param;
+  static readonly PARAM_LIMIT_LOWER: HingeJoint3D.Param;
   /** The speed with which the rotation across the axis perpendicular to the hinge gets corrected. */
-  static readonly PARAM_LIMIT_BIAS: _GDNativeEnums.HingeJoint3D.Param;
-  static readonly PARAM_LIMIT_SOFTNESS: _GDNativeEnums.HingeJoint3D.Param;
+  static readonly PARAM_LIMIT_BIAS: HingeJoint3D.Param;
+  static readonly PARAM_LIMIT_SOFTNESS: HingeJoint3D.Param;
   /** The lower this value, the more the rotation gets slowed down. */
-  static readonly PARAM_LIMIT_RELAXATION: _GDNativeEnums.HingeJoint3D.Param;
+  static readonly PARAM_LIMIT_RELAXATION: HingeJoint3D.Param;
   /** Target speed for the motor. */
-  static readonly PARAM_MOTOR_TARGET_VELOCITY: _GDNativeEnums.HingeJoint3D.Param;
+  static readonly PARAM_MOTOR_TARGET_VELOCITY: HingeJoint3D.Param;
   /** Maximum acceleration for the motor. */
-  static readonly PARAM_MOTOR_MAX_IMPULSE: _GDNativeEnums.HingeJoint3D.Param;
+  static readonly PARAM_MOTOR_MAX_IMPULSE: HingeJoint3D.Param;
   /** Represents the size of the {@link Param} enum. */
-  static readonly PARAM_MAX: _GDNativeEnums.HingeJoint3D.Param;
+  static readonly PARAM_MAX: HingeJoint3D.Param;
   // enum Flag
   /**
    * If `true`, the hinges maximum and minimum rotation, defined by {@link angular_limit/lower} and {@link angular_limit/upper} has effects.
    */
-  static readonly FLAG_USE_LIMIT: _GDNativeEnums.HingeJoint3D.Flag;
+  static readonly FLAG_USE_LIMIT: HingeJoint3D.Flag;
   /** When activated, a motor turns the hinge. */
-  static readonly FLAG_ENABLE_MOTOR: _GDNativeEnums.HingeJoint3D.Flag;
+  static readonly FLAG_ENABLE_MOTOR: HingeJoint3D.Flag;
   /** Represents the size of the {@link Flag} enum. */
-  static readonly FLAG_MAX: _GDNativeEnums.HingeJoint3D.Flag;
+  static readonly FLAG_MAX: HingeJoint3D.Flag;
   static readonly Param: typeof _GDNativeEnums.HingeJoint3D.Param;
   static readonly Flag: typeof _GDNativeEnums.HingeJoint3D.Flag;
   static readonly [__native_enum_qualifiers]: Record<"Param" | "Flag" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

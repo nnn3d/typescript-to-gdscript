@@ -4,17 +4,17 @@
 /** Object for storing the queries plane alignment result data. */
 declare class OpenXRSpatialComponentPlaneAlignmentList extends OpenXRSpatialComponentData {
   /** Returns the plane alignment for the parent entity at this `index`. */
-  get_plane_alignment(index: int): _GDNativeEnums.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
+  get_plane_alignment(index: int): OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
 
   // enum PlaneAlignment
   /** Plane is facing upward. */
-  static readonly PLANE_ALIGNMENT_HORIZONTAL_UPWARD: _GDNativeEnums.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
+  static readonly PLANE_ALIGNMENT_HORIZONTAL_UPWARD: OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
   /** Plane is facing downwards. */
-  static readonly PLANE_ALIGNMENT_HORIZONTAL_DOWNWARD: _GDNativeEnums.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
+  static readonly PLANE_ALIGNMENT_HORIZONTAL_DOWNWARD: OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
   /** Plane is vertically aligned. */
-  static readonly PLANE_ALIGNMENT_VERTICAL: _GDNativeEnums.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
+  static readonly PLANE_ALIGNMENT_VERTICAL: OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
   /** Plane has an arbitrary alignment. */
-  static readonly PLANE_ALIGNMENT_ARBITRARY: _GDNativeEnums.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
+  static readonly PLANE_ALIGNMENT_ARBITRARY: OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
   static readonly PlaneAlignment: typeof _GDNativeEnums.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
   static readonly [__native_enum_qualifiers]: Record<"PlaneAlignment" | "ConnectFlags", true>;
 }

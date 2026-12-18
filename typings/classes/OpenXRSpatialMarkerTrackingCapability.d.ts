@@ -11,7 +11,7 @@ declare class OpenXRSpatialMarkerTrackingCapability extends OpenXRExtensionWrapp
    */
   do_entity_update(spatial_context: RID, component_data: Array<OpenXRSpatialComponentData>, next_snapshot_create?: OpenXRStructureBase, next_snapshot_query?: OpenXRStructureBase): void;
   /** Returns the state of the built-in tracking system. */
-  get_built_in_tracking_state(): _GDNativeEnums.OpenXRSpatialEntityExtension.TrackingState;
+  get_built_in_tracking_state(): OpenXRSpatialEntityExtension.TrackingState;
   /** Returns `true` if April tag marker tracking is supported by the current device. */
   is_april_tag_supported(): boolean;
   /** Returns `true` if ArUco marker tracking is supported by the current device. */

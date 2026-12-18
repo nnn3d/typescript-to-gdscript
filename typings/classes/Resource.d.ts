@@ -65,7 +65,7 @@ declare class Resource extends RefCounted {
   /**
    * Duplicates this resource, deeply, like {@link duplicate} when passing `true`, with extra control over how subresources are handled.
    */
-  duplicate_deep(deep_subresources_mode?: _GDNativeEnums.Resource.DeepDuplicateMode): Resource | null;
+  duplicate_deep(deep_subresources_mode?: Resource.DeepDuplicateMode): Resource | null;
   /**
    * Emits the {@link changed} signal. This method is called automatically for some built-in resources.
    * **Note:** For custom resources, it's recommended to call this method whenever a meaningful change occurs, such as a modified property. This ensures that custom {@link Object}s depending on the resource are properly updated.
@@ -124,13 +124,13 @@ declare class Resource extends RefCounted {
   /**
    * No subresources at all are duplicated. This is useful even in a deep duplication to have all the arrays and dictionaries duplicated but still pointing to the original resources.
    */
-  static readonly DEEP_DUPLICATE_NONE: _GDNativeEnums.Resource.DeepDuplicateMode;
+  static readonly DEEP_DUPLICATE_NONE: Resource.DeepDuplicateMode;
   /** Only subresources without a path or with a scene-local path will be duplicated. */
-  static readonly DEEP_DUPLICATE_INTERNAL: _GDNativeEnums.Resource.DeepDuplicateMode;
+  static readonly DEEP_DUPLICATE_INTERNAL: Resource.DeepDuplicateMode;
   /**
    * Every subresource found will be duplicated, even if it has a non-local path. In other words, even potentially big resources stored separately will be duplicated.
    */
-  static readonly DEEP_DUPLICATE_ALL: _GDNativeEnums.Resource.DeepDuplicateMode;
+  static readonly DEEP_DUPLICATE_ALL: Resource.DeepDuplicateMode;
   static readonly DeepDuplicateMode: typeof _GDNativeEnums.Resource.DeepDuplicateMode;
   static readonly [__native_enum_qualifiers]: Record<"DeepDuplicateMode" | "ConnectFlags", true>;
 }

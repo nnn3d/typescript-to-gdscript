@@ -4,41 +4,41 @@
 /** A vector operator to be used within the visual shader graph. */
 declare class VisualShaderNodeVectorOp extends VisualShaderNodeVectorBase {
   /** The operator to be used. */
-  operator: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
-  set_operator(value: _GDNativeEnums.VisualShaderNodeVectorOp.Operator): void;
-  get_operator(): _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  operator: VisualShaderNodeVectorOp.Operator;
+  set_operator(value: VisualShaderNodeVectorOp.Operator): void;
+  get_operator(): VisualShaderNodeVectorOp.Operator;
 
   // enum Operator
   /** Adds two vectors. */
-  static readonly OP_ADD: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_ADD: VisualShaderNodeVectorOp.Operator;
   /** Subtracts a vector from a vector. */
-  static readonly OP_SUB: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_SUB: VisualShaderNodeVectorOp.Operator;
   /** Multiplies two vectors. */
-  static readonly OP_MUL: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_MUL: VisualShaderNodeVectorOp.Operator;
   /** Divides vector by vector. */
-  static readonly OP_DIV: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_DIV: VisualShaderNodeVectorOp.Operator;
   /** Returns the remainder of the two vectors. */
-  static readonly OP_MOD: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_MOD: VisualShaderNodeVectorOp.Operator;
   /**
    * Returns the value of the first parameter raised to the power of the second, for each component of the vectors.
    */
-  static readonly OP_POW: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_POW: VisualShaderNodeVectorOp.Operator;
   /** Returns the greater of two values, for each component of the vectors. */
-  static readonly OP_MAX: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_MAX: VisualShaderNodeVectorOp.Operator;
   /** Returns the lesser of two values, for each component of the vectors. */
-  static readonly OP_MIN: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_MIN: VisualShaderNodeVectorOp.Operator;
   /** Calculates the cross product of two vectors. */
-  static readonly OP_CROSS: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_CROSS: VisualShaderNodeVectorOp.Operator;
   /** Returns the arc-tangent of the parameters. */
-  static readonly OP_ATAN2: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_ATAN2: VisualShaderNodeVectorOp.Operator;
   /**
    * Returns the vector that points in the direction of reflection. `a` is incident vector and `b` is the normal vector.
    */
-  static readonly OP_REFLECT: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_REFLECT: VisualShaderNodeVectorOp.Operator;
   /** Vector step operator. Returns `0.0` if `a` is smaller than `b` and `1.0` otherwise. */
-  static readonly OP_STEP: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_STEP: VisualShaderNodeVectorOp.Operator;
   /** Represents the size of the {@link Operator} enum. */
-  static readonly OP_ENUM_SIZE: _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
+  static readonly OP_ENUM_SIZE: VisualShaderNodeVectorOp.Operator;
   static readonly Operator: typeof _GDNativeEnums.VisualShaderNodeVectorOp.Operator;
   static readonly [__native_enum_qualifiers]: Record<"Operator" | "OpType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

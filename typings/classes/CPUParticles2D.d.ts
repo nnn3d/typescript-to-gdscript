@@ -59,7 +59,7 @@ declare class CPUParticles2D extends Node2D {
   /** Unit vector specifying the particles' emission direction. */
   direction: Vector2;
   /** Particle draw order. */
-  draw_order: _GDNativeEnums.CPUParticles2D.DrawOrder;
+  draw_order: CPUParticles2D.DrawOrder;
   /**
    * Sets the {@link Color}s to modulate particles by when using {@link EMISSION_SHAPE_POINTS} or {@link EMISSION_SHAPE_DIRECTED_POINTS}.
    */
@@ -79,7 +79,7 @@ declare class CPUParticles2D extends Node2D {
   /** The ring's outer radius if {@link emission_shape} is set to {@link EMISSION_SHAPE_RING}. */
   emission_ring_radius: float;
   /** Particles will be emitted inside this region. */
-  emission_shape: _GDNativeEnums.CPUParticles2D.EmissionShape;
+  emission_shape: CPUParticles2D.EmissionShape;
   /** The sphere's radius if {@link emission_shape} is set to {@link EMISSION_SHAPE_SPHERE}. */
   emission_sphere_radius: float;
   /**
@@ -142,7 +142,7 @@ declare class CPUParticles2D extends Node2D {
   orbit_velocity_min: float;
   /** Align Y axis of particle with the direction of its velocity. */
   particle_flag_align_y: boolean;
-  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
+  physics_interpolation_mode: Node.PhysicsInterpolationMode;
   /** Particle system starts as if it had already run for this many seconds. */
   preprocess: float;
   /**
@@ -211,8 +211,8 @@ declare class CPUParticles2D extends Node2D {
   get_color_ramp(): Gradient | null;
   set_direction(value: Vector2 | Vector2i): void;
   get_direction(): Vector2;
-  set_draw_order(value: _GDNativeEnums.CPUParticles2D.DrawOrder): void;
-  get_draw_order(): _GDNativeEnums.CPUParticles2D.DrawOrder;
+  set_draw_order(value: CPUParticles2D.DrawOrder): void;
+  get_draw_order(): CPUParticles2D.DrawOrder;
   set_emission_colors(value: PackedColorArray | Array<unknown>): void;
   get_emission_colors(): PackedColorArray;
   set_emission_normals(value: PackedVector2Array | Array<unknown>): void;
@@ -225,8 +225,8 @@ declare class CPUParticles2D extends Node2D {
   get_emission_ring_inner_radius(): float;
   set_emission_ring_radius(value: float): void;
   get_emission_ring_radius(): float;
-  set_emission_shape(value: _GDNativeEnums.CPUParticles2D.EmissionShape): void;
-  get_emission_shape(): _GDNativeEnums.CPUParticles2D.EmissionShape;
+  set_emission_shape(value: CPUParticles2D.EmissionShape): void;
+  get_emission_shape(): CPUParticles2D.EmissionShape;
   set_emission_sphere_radius(value: float): void;
   get_emission_sphere_radius(): float;
   set_emitting(value: boolean): void;
@@ -273,13 +273,13 @@ declare class CPUParticles2D extends Node2D {
    */
   convert_from_particles(particles: Node): void;
   /** Returns the {@link Curve} of the parameter specified by {@link Parameter}. */
-  get_param_curve(param: _GDNativeEnums.CPUParticles2D.Parameter): Curve | null;
+  get_param_curve(param: CPUParticles2D.Parameter): Curve | null;
   /** Returns the maximum value range for the given parameter. */
-  get_param_max(param: _GDNativeEnums.CPUParticles2D.Parameter): float;
+  get_param_max(param: CPUParticles2D.Parameter): float;
   /** Returns the minimum value range for the given parameter. */
-  get_param_min(param: _GDNativeEnums.CPUParticles2D.Parameter): float;
+  get_param_min(param: CPUParticles2D.Parameter): float;
   /** Returns the enabled state of the given particle flag. */
-  get_particle_flag(particle_flag: _GDNativeEnums.CPUParticles2D.ParticleFlags): boolean;
+  get_particle_flag(particle_flag: CPUParticles2D.ParticleFlags): boolean;
   /**
    * Requests the particles to process for extra process time during a single frame.
    * `process_time` defines the time that the particles will process while emitting is on. `process_time_residual` defines the time that particles will process with emitting turned off for the simulation. When combined with {@link speed_scale} set to `0.0`, this is useful to be able to seek a particle system timeline.
@@ -293,13 +293,13 @@ declare class CPUParticles2D extends Node2D {
   /**
    * Sets the {@link Curve} of the parameter specified by {@link Parameter}. Should be a unit {@link Curve}.
    */
-  set_param_curve(param: _GDNativeEnums.CPUParticles2D.Parameter, curve: Curve): void;
+  set_param_curve(param: CPUParticles2D.Parameter, curve: Curve): void;
   /** Sets the maximum value for the given parameter. */
-  set_param_max(param: _GDNativeEnums.CPUParticles2D.Parameter, value: float): void;
+  set_param_max(param: CPUParticles2D.Parameter, value: float): void;
   /** Sets the minimum value for the given parameter. */
-  set_param_min(param: _GDNativeEnums.CPUParticles2D.Parameter, value: float): void;
+  set_param_min(param: CPUParticles2D.Parameter, value: float): void;
   /** Enables or disables the given particle flag. */
-  set_particle_flag(particle_flag: _GDNativeEnums.CPUParticles2D.ParticleFlags, enable: boolean): void;
+  set_particle_flag(particle_flag: CPUParticles2D.ParticleFlags, enable: boolean): void;
 
   /**
    * Emitted when all active particles have finished processing. When {@link one_shot} is disabled, particles will process continuously, so this is never emitted.
@@ -308,92 +308,92 @@ declare class CPUParticles2D extends Node2D {
 
   // enum DrawOrder
   /** Particles are drawn in the order emitted. */
-  static readonly DRAW_ORDER_INDEX: _GDNativeEnums.CPUParticles2D.DrawOrder;
+  static readonly DRAW_ORDER_INDEX: CPUParticles2D.DrawOrder;
   /**
    * Particles are drawn in order of remaining lifetime. In other words, the particle with the highest lifetime is drawn at the front.
    */
-  static readonly DRAW_ORDER_LIFETIME: _GDNativeEnums.CPUParticles2D.DrawOrder;
+  static readonly DRAW_ORDER_LIFETIME: CPUParticles2D.DrawOrder;
   // enum Parameter
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set initial velocity properties.
    */
-  static readonly PARAM_INITIAL_LINEAR_VELOCITY: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_INITIAL_LINEAR_VELOCITY: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set angular velocity properties.
    */
-  static readonly PARAM_ANGULAR_VELOCITY: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_ANGULAR_VELOCITY: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set orbital velocity properties.
    */
-  static readonly PARAM_ORBIT_VELOCITY: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_ORBIT_VELOCITY: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set linear acceleration properties.
    */
-  static readonly PARAM_LINEAR_ACCEL: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_LINEAR_ACCEL: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set radial acceleration properties.
    */
-  static readonly PARAM_RADIAL_ACCEL: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_RADIAL_ACCEL: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set tangential acceleration properties.
    */
-  static readonly PARAM_TANGENTIAL_ACCEL: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_TANGENTIAL_ACCEL: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set damping properties.
    */
-  static readonly PARAM_DAMPING: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_DAMPING: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set angle properties.
    */
-  static readonly PARAM_ANGLE: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_ANGLE: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set scale properties.
    */
-  static readonly PARAM_SCALE: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_SCALE: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set hue variation properties.
    */
-  static readonly PARAM_HUE_VARIATION: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_HUE_VARIATION: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set animation speed properties.
    */
-  static readonly PARAM_ANIM_SPEED: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_ANIM_SPEED: CPUParticles2D.Parameter;
   /**
    * Use with {@link set_param_min}, {@link set_param_max}, and {@link set_param_curve} to set animation offset properties.
    */
-  static readonly PARAM_ANIM_OFFSET: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_ANIM_OFFSET: CPUParticles2D.Parameter;
   /** Represents the size of the {@link Parameter} enum. */
-  static readonly PARAM_MAX: _GDNativeEnums.CPUParticles2D.Parameter;
+  static readonly PARAM_MAX: CPUParticles2D.Parameter;
   // enum ParticleFlags
   /** Use with {@link set_particle_flag} to set {@link particle_flag_align_y}. */
-  static readonly PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY: _GDNativeEnums.CPUParticles2D.ParticleFlags;
+  static readonly PARTICLE_FLAG_ALIGN_Y_TO_VELOCITY: CPUParticles2D.ParticleFlags;
   /** Present for consistency with 3D particle nodes, not used in 2D. */
-  static readonly PARTICLE_FLAG_ROTATE_Y: _GDNativeEnums.CPUParticles2D.ParticleFlags;
+  static readonly PARTICLE_FLAG_ROTATE_Y: CPUParticles2D.ParticleFlags;
   /** Present for consistency with 3D particle nodes, not used in 2D. */
-  static readonly PARTICLE_FLAG_DISABLE_Z: _GDNativeEnums.CPUParticles2D.ParticleFlags;
+  static readonly PARTICLE_FLAG_DISABLE_Z: CPUParticles2D.ParticleFlags;
   /** Represents the size of the {@link ParticleFlags} enum. */
-  static readonly PARTICLE_FLAG_MAX: _GDNativeEnums.CPUParticles2D.ParticleFlags;
+  static readonly PARTICLE_FLAG_MAX: CPUParticles2D.ParticleFlags;
   // enum EmissionShape
   /** All particles will be emitted from a single point. */
-  static readonly EMISSION_SHAPE_POINT: _GDNativeEnums.CPUParticles2D.EmissionShape;
+  static readonly EMISSION_SHAPE_POINT: CPUParticles2D.EmissionShape;
   /** Particles will be emitted in the volume of a sphere flattened to two dimensions. */
-  static readonly EMISSION_SHAPE_SPHERE: _GDNativeEnums.CPUParticles2D.EmissionShape;
+  static readonly EMISSION_SHAPE_SPHERE: CPUParticles2D.EmissionShape;
   /** Particles will be emitted on the surface of a sphere flattened to two dimensions. */
-  static readonly EMISSION_SHAPE_SPHERE_SURFACE: _GDNativeEnums.CPUParticles2D.EmissionShape;
+  static readonly EMISSION_SHAPE_SPHERE_SURFACE: CPUParticles2D.EmissionShape;
   /** Particles will be emitted in the area of a rectangle. */
-  static readonly EMISSION_SHAPE_RECTANGLE: _GDNativeEnums.CPUParticles2D.EmissionShape;
+  static readonly EMISSION_SHAPE_RECTANGLE: CPUParticles2D.EmissionShape;
   /**
    * Particles will be emitted at a position chosen randomly among {@link emission_points}. Particle color will be modulated by {@link emission_colors}.
    */
-  static readonly EMISSION_SHAPE_POINTS: _GDNativeEnums.CPUParticles2D.EmissionShape;
+  static readonly EMISSION_SHAPE_POINTS: CPUParticles2D.EmissionShape;
   /**
    * Particles will be emitted at a position chosen randomly among {@link emission_points}. Particle velocity and rotation will be set based on {@link emission_normals}. Particle color will be modulated by {@link emission_colors}.
    */
-  static readonly EMISSION_SHAPE_DIRECTED_POINTS: _GDNativeEnums.CPUParticles2D.EmissionShape;
+  static readonly EMISSION_SHAPE_DIRECTED_POINTS: CPUParticles2D.EmissionShape;
   /** Particles will be emitted in the area of a ring parameterized by its outer and inner radius. */
-  static readonly EMISSION_SHAPE_RING: _GDNativeEnums.CPUParticles2D.EmissionShape;
+  static readonly EMISSION_SHAPE_RING: CPUParticles2D.EmissionShape;
   /** Represents the size of the {@link EmissionShape} enum. */
-  static readonly EMISSION_SHAPE_MAX: _GDNativeEnums.CPUParticles2D.EmissionShape;
+  static readonly EMISSION_SHAPE_MAX: CPUParticles2D.EmissionShape;
   static readonly DrawOrder: typeof _GDNativeEnums.CPUParticles2D.DrawOrder;
   static readonly Parameter: typeof _GDNativeEnums.CPUParticles2D.Parameter;
   static readonly ParticleFlags: typeof _GDNativeEnums.CPUParticles2D.ParticleFlags;

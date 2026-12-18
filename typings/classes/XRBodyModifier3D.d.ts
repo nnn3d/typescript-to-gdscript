@@ -10,13 +10,13 @@ declare class XRBodyModifier3D extends SkeletonModifier3D {
   /** Specifies the body parts to update. */
   body_update: int;
   /** Specifies the type of updates to perform on the bones. */
-  bone_update: _GDNativeEnums.XRBodyModifier3D.BoneUpdate;
+  bone_update: XRBodyModifier3D.BoneUpdate;
   set_body_tracker(value: string): void;
   get_body_tracker(): string;
   set_body_update(value: int): void;
   get_body_update(): int;
-  set_bone_update(value: _GDNativeEnums.XRBodyModifier3D.BoneUpdate): void;
-  get_bone_update(): _GDNativeEnums.XRBodyModifier3D.BoneUpdate;
+  set_bone_update(value: XRBodyModifier3D.BoneUpdate): void;
+  get_bone_update(): XRBodyModifier3D.BoneUpdate;
 
   // enum BodyUpdate
   /** The skeleton's upper body joints are updated. */
@@ -27,11 +27,11 @@ declare class XRBodyModifier3D extends SkeletonModifier3D {
   static readonly BODY_UPDATE_HANDS: int;
   // enum BoneUpdate
   /** The skeleton's bones are fully updated (both position and rotation) to match the tracked bones. */
-  static readonly BONE_UPDATE_FULL: _GDNativeEnums.XRBodyModifier3D.BoneUpdate;
+  static readonly BONE_UPDATE_FULL: XRBodyModifier3D.BoneUpdate;
   /** The skeleton's bones are only rotated to align with the tracked bones, preserving bone length. */
-  static readonly BONE_UPDATE_ROTATION_ONLY: _GDNativeEnums.XRBodyModifier3D.BoneUpdate;
+  static readonly BONE_UPDATE_ROTATION_ONLY: XRBodyModifier3D.BoneUpdate;
   /** Represents the size of the {@link BoneUpdate} enum. */
-  static readonly BONE_UPDATE_MAX: _GDNativeEnums.XRBodyModifier3D.BoneUpdate;
+  static readonly BONE_UPDATE_MAX: XRBodyModifier3D.BoneUpdate;
   static readonly BodyUpdate: typeof _GDNativeEnums.XRBodyModifier3D.BodyUpdate;
   static readonly BoneUpdate: typeof _GDNativeEnums.XRBodyModifier3D.BoneUpdate;
   static readonly [__native_enum_qualifiers]: Record<"BodyUpdate" | "BoneUpdate" | "BoneAxis" | "BoneDirection" | "SecondaryDirection" | "RotationAxis" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

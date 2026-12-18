@@ -78,7 +78,7 @@ declare class SceneMultiplayer extends MultiplayerAPI {
   /**
    * Sends the given raw `bytes` to a specific peer identified by `id` (see {@link MultiplayerPeer.set_target_peer}). Default ID is `0`, i.e. broadcast to all peers.
    */
-  send_bytes(bytes: PackedByteArray | Array<unknown>, id?: int, mode?: _GDNativeEnums.MultiplayerPeer.TransferMode, channel?: int): Error;
+  send_bytes(bytes: PackedByteArray | Array<unknown>, id?: int, mode?: MultiplayerPeer.TransferMode, channel?: int): Error;
 
   /**
    * Emitted when this MultiplayerAPI's {@link MultiplayerAPI.multiplayer_peer} connects to a new peer and a valid {@link auth_callback} is set. In this case, the {@link MultiplayerAPI.peer_connected} will not be emitted until {@link complete_auth} is called with given peer `id`. While in this state, the peer will not be included in the list returned by {@link MultiplayerAPI.get_peers} (but in the one returned by {@link get_authenticating_peers}), and only authentication data will be sent or received. See {@link send_auth} for sending authentication data.

@@ -31,7 +31,7 @@ declare class Material extends Resource {
   /**
    * Only exposed for the purpose of overriding. You cannot call this function directly. Used internally by various editor tools.
    */
-  _get_shader_mode(): _GDNativeEnums.Shader.Mode;
+  _get_shader_mode(): Shader.Mode;
   /**
    * Only exposed for the purpose of overriding. You cannot call this function directly. Used internally by various editor tools. Used to access the RID of the {@link Material}'s {@link Shader}.
    */

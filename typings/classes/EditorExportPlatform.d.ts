@@ -6,7 +6,7 @@
  */
 declare class EditorExportPlatform extends RefCounted {
   /** Adds a message to the export log that will be displayed when exporting ends. */
-  add_message(type_: _GDNativeEnums.EditorExportPlatform.ExportMessageType, category: string | NodePath, message: string | NodePath): void;
+  add_message(type_: EditorExportPlatform.ExportMessageType, category: string | NodePath, message: string | NodePath): void;
   /** Clears the export log. */
   clear_messages(): void;
   /** Create a new preset for this platform. */
@@ -60,13 +60,13 @@ declare class EditorExportPlatform extends RefCounted {
   /** Returns the text for the message with the given `index`. */
   get_message_text(index: int): string;
   /** Returns the type for the message with the given `index`. */
-  get_message_type(index: int): _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  get_message_type(index: int): EditorExportPlatform.ExportMessageType;
   /**
    * Returns the name of the export operating system handled by this {@link EditorExportPlatform} class, as a friendly string. Possible return values are `Windows`, `Linux`, `macOS`, `Android`, `iOS`, and `Web`.
    */
   get_os_name(): string;
   /** Returns most severe message type currently present in the export log. */
-  get_worst_message_type(): _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  get_worst_message_type(): EditorExportPlatform.ExportMessageType;
   /**
    * Saves PCK archive and returns {@link Dictionary} with the following keys: `result: Error`, `so_files: Array` (array of the shared/static objects which contains dictionaries with the following keys: `path: String`, `tags: PackedStringArray`, and `target_folder: String`).
    * If `embed` is `true`, PCK content is appended to the end of `path` file and return {@link Dictionary} additionally include following keys: `embedded_start: int` (embedded PCK offset) and `embedded_size: int` (embedded PCK size).
@@ -97,13 +97,13 @@ declare class EditorExportPlatform extends RefCounted {
 
   // enum ExportMessageType
   /** Invalid message type used as the default value when no type is specified. */
-  static readonly EXPORT_MESSAGE_NONE: _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  static readonly EXPORT_MESSAGE_NONE: EditorExportPlatform.ExportMessageType;
   /** Message type for informational messages that have no effect on the export. */
-  static readonly EXPORT_MESSAGE_INFO: _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  static readonly EXPORT_MESSAGE_INFO: EditorExportPlatform.ExportMessageType;
   /** Message type for warning messages that should be addressed but still allow to complete the export. */
-  static readonly EXPORT_MESSAGE_WARNING: _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  static readonly EXPORT_MESSAGE_WARNING: EditorExportPlatform.ExportMessageType;
   /** Message type for error messages that must be addressed and fail the export. */
-  static readonly EXPORT_MESSAGE_ERROR: _GDNativeEnums.EditorExportPlatform.ExportMessageType;
+  static readonly EXPORT_MESSAGE_ERROR: EditorExportPlatform.ExportMessageType;
   // enum DebugFlags
   /**
    * Flag is set if the remotely debugged project is expected to use the remote file system. If set, {@link gen_export_flags} will append `--remote-fs` and `--remote-fs-password` (if {@link EditorSettings.filesystem/file_server/password} is defined) command line arguments to the returned list.

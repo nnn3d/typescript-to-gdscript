@@ -128,7 +128,7 @@ declare interface NavigationServer3D extends GodotObject {
    */
   get_maps(): Array<RID>;
   /** Returns information about the current state of the NavigationServer. */
-  get_process_info(process_info: _GDNativeEnums.NavigationServer3D.ProcessInfo): int;
+  get_process_info(process_info: NavigationServer3D.ProcessInfo): int;
   /** Returns `true` when the provided navigation mesh is being baked on a background thread. */
   is_baking_navigation_mesh(navigation_mesh: NavigationMesh): boolean;
   /** Create a new link between two positions on a map. */
@@ -469,31 +469,31 @@ declare interface NavigationServer3D extends GodotObject {
 
   // enum ProcessInfo
   /** Constant to get the number of active navigation maps. */
-  readonly INFO_ACTIVE_MAPS: _GDNativeEnums.NavigationServer3D.ProcessInfo;
+  readonly INFO_ACTIVE_MAPS: NavigationServer3D.ProcessInfo;
   /** Constant to get the number of active navigation regions. */
-  readonly INFO_REGION_COUNT: _GDNativeEnums.NavigationServer3D.ProcessInfo;
+  readonly INFO_REGION_COUNT: NavigationServer3D.ProcessInfo;
   /** Constant to get the number of active navigation agents processing avoidance. */
-  readonly INFO_AGENT_COUNT: _GDNativeEnums.NavigationServer3D.ProcessInfo;
+  readonly INFO_AGENT_COUNT: NavigationServer3D.ProcessInfo;
   /** Constant to get the number of active navigation links. */
-  readonly INFO_LINK_COUNT: _GDNativeEnums.NavigationServer3D.ProcessInfo;
+  readonly INFO_LINK_COUNT: NavigationServer3D.ProcessInfo;
   /** Constant to get the number of navigation mesh polygons. */
-  readonly INFO_POLYGON_COUNT: _GDNativeEnums.NavigationServer3D.ProcessInfo;
+  readonly INFO_POLYGON_COUNT: NavigationServer3D.ProcessInfo;
   /** Constant to get the number of navigation mesh polygon edges. */
-  readonly INFO_EDGE_COUNT: _GDNativeEnums.NavigationServer3D.ProcessInfo;
+  readonly INFO_EDGE_COUNT: NavigationServer3D.ProcessInfo;
   /**
    * Constant to get the number of navigation mesh polygon edges that were merged due to edge key overlap.
    */
-  readonly INFO_EDGE_MERGE_COUNT: _GDNativeEnums.NavigationServer3D.ProcessInfo;
+  readonly INFO_EDGE_MERGE_COUNT: NavigationServer3D.ProcessInfo;
   /**
    * Constant to get the number of navigation mesh polygon edges that are considered connected by edge proximity.
    */
-  readonly INFO_EDGE_CONNECTION_COUNT: _GDNativeEnums.NavigationServer3D.ProcessInfo;
+  readonly INFO_EDGE_CONNECTION_COUNT: NavigationServer3D.ProcessInfo;
   /**
    * Constant to get the number of navigation mesh polygon edges that could not be merged but may be still connected by edge proximity or with links.
    */
-  readonly INFO_EDGE_FREE_COUNT: _GDNativeEnums.NavigationServer3D.ProcessInfo;
+  readonly INFO_EDGE_FREE_COUNT: NavigationServer3D.ProcessInfo;
   /** Constant to get the number of active navigation obstacles. */
-  readonly INFO_OBSTACLE_COUNT: _GDNativeEnums.NavigationServer3D.ProcessInfo;
+  readonly INFO_OBSTACLE_COUNT: NavigationServer3D.ProcessInfo;
 }
 declare const NavigationServer3D: NavigationServer3D & {
   readonly ProcessInfo: typeof _GDNativeEnums.NavigationServer3D.ProcessInfo;

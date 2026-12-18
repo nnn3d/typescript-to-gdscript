@@ -7,7 +7,7 @@ declare class ModifierBoneTarget3D extends SkeletonModifier3D {
   bone: int;
   /** The name of the attached bone. */
   bone_name: string;
-  physics_interpolation_mode: _GDNativeEnums.Node.PhysicsInterpolationMode;
+  physics_interpolation_mode: Node.PhysicsInterpolationMode;
   set_bone(value: int): void;
   get_bone(): int;
   set_bone_name(value: string | NodePath): void;

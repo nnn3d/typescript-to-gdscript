@@ -6,13 +6,13 @@ declare class OpenXRPlaneTracker extends OpenXRSpatialEntityTracker {
   /** The bounding size of the plane. This is a 2D size. */
   bounds_size: Vector2;
   /** The main alignment in space of this plane. */
-  plane_alignment: _GDNativeEnums.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
+  plane_alignment: OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
   /** The semantic label for this plane. */
   plane_label: string;
   set_bounds_size(value: Vector2 | Vector2i): void;
   get_bounds_size(): Vector2;
-  set_plane_alignment(value: _GDNativeEnums.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment): void;
-  get_plane_alignment(): _GDNativeEnums.OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
+  set_plane_alignment(value: OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment): void;
+  get_plane_alignment(): OpenXRSpatialComponentPlaneAlignmentList.PlaneAlignment;
   set_plane_label(value: string | NodePath): void;
   get_plane_label(): string;
 

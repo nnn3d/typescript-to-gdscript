@@ -29,7 +29,7 @@ declare class MultiMesh extends Resource {
    * When using low physics tick rates (typically below 20) or high rates of object rotation, you may get better results from the high quality setting.
    * **Note:** Fast quality does not equate to low quality. Except in the special cases mentioned above, the quality should be comparable to high quality.
    */
-  physics_interpolation_quality: _GDNativeEnums.MultiMesh.PhysicsInterpolationQuality;
+  physics_interpolation_quality: MultiMesh.PhysicsInterpolationQuality;
   /**
    * Array containing each {@link Transform2D} value used by all instances of this mesh, as a {@link PackedVector2Array}. Each transform is divided into 3 {@link Vector2} values corresponding to the transforms' `x`, `y`, and `origin`.
    */
@@ -39,7 +39,7 @@ declare class MultiMesh extends Resource {
    */
   transform_array: PackedVector3Array;
   /** Format of transform used to transform mesh, either 2D or 3D. */
-  transform_format: _GDNativeEnums.MultiMesh.TransformFormat;
+  transform_format: MultiMesh.TransformFormat;
   /**
    * If `true`, the {@link MultiMesh} will use color data (see {@link set_instance_color}). Can only be set when {@link instance_count} is `0` or less. This means that you need to call this method before setting the instance count, or temporarily reset it to `0`.
    */
@@ -64,14 +64,14 @@ declare class MultiMesh extends Resource {
   get_instance_count(): int;
   set_mesh(value: Mesh | null): void;
   get_mesh(): Mesh | null;
-  set_physics_interpolation_quality(value: _GDNativeEnums.MultiMesh.PhysicsInterpolationQuality): void;
-  get_physics_interpolation_quality(): _GDNativeEnums.MultiMesh.PhysicsInterpolationQuality;
+  set_physics_interpolation_quality(value: MultiMesh.PhysicsInterpolationQuality): void;
+  get_physics_interpolation_quality(): MultiMesh.PhysicsInterpolationQuality;
   _set_transform_2d_array(value: PackedVector2Array | Array<unknown>): void;
   _get_transform_2d_array(): PackedVector2Array;
   _set_transform_array(value: PackedVector3Array | Array<unknown>): void;
   _get_transform_array(): PackedVector3Array;
-  set_transform_format(value: _GDNativeEnums.MultiMesh.TransformFormat): void;
-  get_transform_format(): _GDNativeEnums.MultiMesh.TransformFormat;
+  set_transform_format(value: MultiMesh.TransformFormat): void;
+  get_transform_format(): MultiMesh.TransformFormat;
   set_use_colors(value: boolean): void;
   is_using_colors(): boolean;
   set_use_custom_data(value: boolean): void;
@@ -125,16 +125,16 @@ declare class MultiMesh extends Resource {
 
   // enum TransformFormat
   /** Use this when using 2D transforms. */
-  static readonly TRANSFORM_2D: _GDNativeEnums.MultiMesh.TransformFormat;
+  static readonly TRANSFORM_2D: MultiMesh.TransformFormat;
   /** Use this when using 3D transforms. */
-  static readonly TRANSFORM_3D: _GDNativeEnums.MultiMesh.TransformFormat;
+  static readonly TRANSFORM_3D: MultiMesh.TransformFormat;
   // enum PhysicsInterpolationQuality
   /** Always interpolate using Basis lerping, which can produce warping artifacts in some situations. */
-  static readonly INTERP_QUALITY_FAST: _GDNativeEnums.MultiMesh.PhysicsInterpolationQuality;
+  static readonly INTERP_QUALITY_FAST: MultiMesh.PhysicsInterpolationQuality;
   /**
    * Attempt to interpolate using Basis slerping (spherical linear interpolation) where possible, otherwise fall back to lerping.
    */
-  static readonly INTERP_QUALITY_HIGH: _GDNativeEnums.MultiMesh.PhysicsInterpolationQuality;
+  static readonly INTERP_QUALITY_HIGH: MultiMesh.PhysicsInterpolationQuality;
   static readonly TransformFormat: typeof _GDNativeEnums.MultiMesh.TransformFormat;
   static readonly PhysicsInterpolationQuality: typeof _GDNativeEnums.MultiMesh.PhysicsInterpolationQuality;
   static readonly [__native_enum_qualifiers]: Record<"TransformFormat" | "PhysicsInterpolationQuality" | "DeepDuplicateMode" | "ConnectFlags", true>;

@@ -10,11 +10,11 @@ declare class ResourceImporter extends RefCounted {
 
   // enum ImportOrder
   /** The default import order. */
-  static readonly IMPORT_ORDER_DEFAULT: _GDNativeEnums.ResourceImporter.ImportOrder;
+  static readonly IMPORT_ORDER_DEFAULT: ResourceImporter.ImportOrder;
   /**
    * The import order for scenes, which ensures scenes are imported *after* all other core resources such as textures. Custom importers should generally have an import order lower than `100` to avoid issues when importing scenes that rely on custom resources.
    */
-  static readonly IMPORT_ORDER_SCENE: _GDNativeEnums.ResourceImporter.ImportOrder;
+  static readonly IMPORT_ORDER_SCENE: ResourceImporter.ImportOrder;
   static readonly ImportOrder: typeof _GDNativeEnums.ResourceImporter.ImportOrder;
   static readonly [__native_enum_qualifiers]: Record<"ImportOrder" | "ConnectFlags", true>;
 }

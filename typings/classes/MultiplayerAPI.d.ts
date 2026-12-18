@@ -81,15 +81,15 @@ declare class MultiplayerAPI extends RefCounted {
   /**
    * Used with {@link Node.rpc_config} to disable a method or property for all RPC calls, making it unavailable. Default for all methods.
    */
-  static readonly RPC_MODE_DISABLED: _GDNativeEnums.MultiplayerAPI.RPCMode;
+  static readonly RPC_MODE_DISABLED: MultiplayerAPI.RPCMode;
   /**
    * Used with {@link Node.rpc_config} to set a method to be callable remotely by any peer. Analogous to the `@rpc("any_peer")` annotation. Calls are accepted from all remote peers, no matter if they are node's authority or not.
    */
-  static readonly RPC_MODE_ANY_PEER: _GDNativeEnums.MultiplayerAPI.RPCMode;
+  static readonly RPC_MODE_ANY_PEER: MultiplayerAPI.RPCMode;
   /**
    * Used with {@link Node.rpc_config} to set a method to be callable remotely only by the current multiplayer authority (which is the server by default). Analogous to the `@rpc("authority")` annotation. See {@link Node.set_multiplayer_authority}.
    */
-  static readonly RPC_MODE_AUTHORITY: _GDNativeEnums.MultiplayerAPI.RPCMode;
+  static readonly RPC_MODE_AUTHORITY: MultiplayerAPI.RPCMode;
   static readonly RPCMode: typeof _GDNativeEnums.MultiplayerAPI.RPCMode;
   static readonly [__native_enum_qualifiers]: Record<"RPCMode" | "ConnectFlags", true>;
 }

@@ -15,7 +15,7 @@ declare class AudioEffectDistortion extends AudioEffect {
    */
   keep_hf_hz: float;
   /** Distortion type. Changes the nonlinear function used to distort the waveform. See {@link Mode}. */
-  mode: _GDNativeEnums.AudioEffectDistortion.Mode;
+  mode: AudioEffectDistortion.Mode;
   /** Gain after the effect, in dB. Value can range from -80 to 24. */
   post_gain: float;
   /** Gain before the effect, in dB. Value can range from -60 to 60. */
@@ -24,8 +24,8 @@ declare class AudioEffectDistortion extends AudioEffect {
   get_drive(): float;
   set_keep_hf_hz(value: float): void;
   get_keep_hf_hz(): float;
-  set_mode(value: _GDNativeEnums.AudioEffectDistortion.Mode): void;
-  get_mode(): _GDNativeEnums.AudioEffectDistortion.Mode;
+  set_mode(value: AudioEffectDistortion.Mode): void;
+  get_mode(): AudioEffectDistortion.Mode;
   set_post_gain(value: float): void;
   get_post_gain(): float;
   set_pre_gain(value: float): void;
@@ -35,23 +35,23 @@ declare class AudioEffectDistortion extends AudioEffect {
   /**
    * Flattens the waveform at 0 dB in a sharp manner. {@link drive} increases amplitude of samples exponentially. This mode functions as a hard clipper if {@link drive} is set to 0, and is the only mode that clips audio signals at 0 dB.
    */
-  static readonly MODE_CLIP: _GDNativeEnums.AudioEffectDistortion.Mode;
+  static readonly MODE_CLIP: AudioEffectDistortion.Mode;
   /**
    * Flattens the waveform in a smooth manner, following an arctangent curve. The audio decreases in volume, before flattening peaks to `PI * 4.0` (linear value), if it was normalized beforehand.
    */
-  static readonly MODE_ATAN: _GDNativeEnums.AudioEffectDistortion.Mode;
+  static readonly MODE_ATAN: AudioEffectDistortion.Mode;
   /**
    * Decreases audio bit depth to achieve a low-resolution audio signal, going from 16-bit to 2-bit. Can be used to emulate the sound of early digital audio devices.
    */
-  static readonly MODE_LOFI: _GDNativeEnums.AudioEffectDistortion.Mode;
+  static readonly MODE_LOFI: AudioEffectDistortion.Mode;
   /**
    * Emulates the warm distortion produced by a field effect transistor, which is commonly used in solid-state musical instrument amplifiers. {@link drive} has no effect in this mode.
    */
-  static readonly MODE_OVERDRIVE: _GDNativeEnums.AudioEffectDistortion.Mode;
+  static readonly MODE_OVERDRIVE: AudioEffectDistortion.Mode;
   /**
    * Flattens the waveform in a smooth manner, until it reaches a sharp peak at `drive = 1`, following a generic absolute sigmoid function.
    */
-  static readonly MODE_WAVESHAPE: _GDNativeEnums.AudioEffectDistortion.Mode;
+  static readonly MODE_WAVESHAPE: AudioEffectDistortion.Mode;
   static readonly Mode: typeof _GDNativeEnums.AudioEffectDistortion.Mode;
   static readonly [__native_enum_qualifiers]: Record<"Mode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

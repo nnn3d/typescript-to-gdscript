@@ -3,7 +3,7 @@
 
 /** A button that brings up a dropdown with selectable options when pressed. */
 declare class OptionButton extends Button {
-  action_mode: _GDNativeEnums.BaseButton.ActionMode;
+  action_mode: BaseButton.ActionMode;
   alignment: HorizontalAlignment;
   /** If `true`, the currently selected item can be selected again. */
   allow_reselect: boolean;
@@ -93,7 +93,7 @@ declare class OptionButton extends Button {
   /** Clears all the items in the {@link OptionButton}. */
   clear(): void;
   /** Returns the auto translate mode of the item at index `idx`. */
-  get_item_auto_translate_mode(idx: int): _GDNativeEnums.Node.AutoTranslateMode;
+  get_item_auto_translate_mode(idx: int): Node.AutoTranslateMode;
   /** Returns the icon of the item at index `idx`. */
   get_item_icon(idx: int): Texture2D | null;
   /** Returns the ID of the item at index `idx`. */
@@ -145,7 +145,7 @@ declare class OptionButton extends Button {
    * Sets the auto translate mode of the item at index `idx`.
    * Items use {@link Node.AUTO_TRANSLATE_MODE_INHERIT} by default, which uses the same auto translate mode as the {@link OptionButton} itself.
    */
-  set_item_auto_translate_mode(idx: int, mode: _GDNativeEnums.Node.AutoTranslateMode): void;
+  set_item_auto_translate_mode(idx: int, mode: Node.AutoTranslateMode): void;
   /**
    * Sets whether the item at index `idx` is disabled.
    * Disabled items are drawn differently in the dropdown and are not selectable by the user. If the current selected item is set as disabled, it will remain selected.

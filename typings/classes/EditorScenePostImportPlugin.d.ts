@@ -46,14 +46,14 @@ declare class EditorScenePostImportPlugin extends RefCounted {
   get_option_value(name: string): unknown;
 
   // enum InternalImportCategory
-  static readonly INTERNAL_IMPORT_CATEGORY_NODE: _GDNativeEnums.EditorScenePostImportPlugin.InternalImportCategory;
-  static readonly INTERNAL_IMPORT_CATEGORY_MESH_3D_NODE: _GDNativeEnums.EditorScenePostImportPlugin.InternalImportCategory;
-  static readonly INTERNAL_IMPORT_CATEGORY_MESH: _GDNativeEnums.EditorScenePostImportPlugin.InternalImportCategory;
-  static readonly INTERNAL_IMPORT_CATEGORY_MATERIAL: _GDNativeEnums.EditorScenePostImportPlugin.InternalImportCategory;
-  static readonly INTERNAL_IMPORT_CATEGORY_ANIMATION: _GDNativeEnums.EditorScenePostImportPlugin.InternalImportCategory;
-  static readonly INTERNAL_IMPORT_CATEGORY_ANIMATION_NODE: _GDNativeEnums.EditorScenePostImportPlugin.InternalImportCategory;
-  static readonly INTERNAL_IMPORT_CATEGORY_SKELETON_3D_NODE: _GDNativeEnums.EditorScenePostImportPlugin.InternalImportCategory;
-  static readonly INTERNAL_IMPORT_CATEGORY_MAX: _GDNativeEnums.EditorScenePostImportPlugin.InternalImportCategory;
+  static readonly INTERNAL_IMPORT_CATEGORY_NODE: EditorScenePostImportPlugin.InternalImportCategory;
+  static readonly INTERNAL_IMPORT_CATEGORY_MESH_3D_NODE: EditorScenePostImportPlugin.InternalImportCategory;
+  static readonly INTERNAL_IMPORT_CATEGORY_MESH: EditorScenePostImportPlugin.InternalImportCategory;
+  static readonly INTERNAL_IMPORT_CATEGORY_MATERIAL: EditorScenePostImportPlugin.InternalImportCategory;
+  static readonly INTERNAL_IMPORT_CATEGORY_ANIMATION: EditorScenePostImportPlugin.InternalImportCategory;
+  static readonly INTERNAL_IMPORT_CATEGORY_ANIMATION_NODE: EditorScenePostImportPlugin.InternalImportCategory;
+  static readonly INTERNAL_IMPORT_CATEGORY_SKELETON_3D_NODE: EditorScenePostImportPlugin.InternalImportCategory;
+  static readonly INTERNAL_IMPORT_CATEGORY_MAX: EditorScenePostImportPlugin.InternalImportCategory;
   static readonly InternalImportCategory: typeof _GDNativeEnums.EditorScenePostImportPlugin.InternalImportCategory;
   static readonly [__native_enum_qualifiers]: Record<"InternalImportCategory" | "ConnectFlags", true>;
 }

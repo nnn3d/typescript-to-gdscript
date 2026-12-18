@@ -60,7 +60,7 @@ declare class Curve extends Resource {
   /**
    * Adds a point to the curve. For each side, if the `*_mode` is {@link TANGENT_LINEAR}, the `*_tangent` angle (in degrees) uses the slope of the curve halfway to the adjacent point. Allows custom assignments to the `*_tangent` angle if `*_mode` is set to {@link TANGENT_FREE}.
    */
-  add_point(position: Vector2 | Vector2i, left_tangent?: float, right_tangent?: float, left_mode?: _GDNativeEnums.Curve.TangentMode, right_mode?: _GDNativeEnums.Curve.TangentMode): int;
+  add_point(position: Vector2 | Vector2i, left_tangent?: float, right_tangent?: float, left_mode?: Curve.TangentMode, right_mode?: Curve.TangentMode): int;
   /** Recomputes the baked cache of points for the curve. */
   bake(): void;
   /**
@@ -72,13 +72,13 @@ declare class Curve extends Resource {
   /** Returns the difference between {@link min_domain} and {@link max_domain}. */
   get_domain_range(): float;
   /** Returns the left {@link TangentMode} for the point at `index`. */
-  get_point_left_mode(index: int): _GDNativeEnums.Curve.TangentMode;
+  get_point_left_mode(index: int): Curve.TangentMode;
   /** Returns the left tangent angle (in degrees) for the point at `index`. */
   get_point_left_tangent(index: int): float;
   /** Returns the curve coordinates for the point at `index`. */
   get_point_position(index: int): Vector2;
   /** Returns the right {@link TangentMode} for the point at `index`. */
-  get_point_right_mode(index: int): _GDNativeEnums.Curve.TangentMode;
+  get_point_right_mode(index: int): Curve.TangentMode;
   /** Returns the right tangent angle (in degrees) for the point at `index`. */
   get_point_right_tangent(index: int): float;
   /** Returns the difference between {@link min_value} and {@link max_value}. */
@@ -92,13 +92,13 @@ declare class Curve extends Resource {
    */
   sample_baked(offset: float): float;
   /** Sets the left {@link TangentMode} for the point at `index` to `mode`. */
-  set_point_left_mode(index: int, mode: _GDNativeEnums.Curve.TangentMode): void;
+  set_point_left_mode(index: int, mode: Curve.TangentMode): void;
   /** Sets the left tangent angle for the point at `index` to `tangent`. */
   set_point_left_tangent(index: int, tangent: float): void;
   /** Assigns the horizontal position `offset` to the point at `index`. */
   set_point_offset(index: int, offset: float): int;
   /** Sets the right {@link TangentMode} for the point at `index` to `mode`. */
-  set_point_right_mode(index: int, mode: _GDNativeEnums.Curve.TangentMode): void;
+  set_point_right_mode(index: int, mode: Curve.TangentMode): void;
   /** Sets the right tangent angle for the point at `index` to `tangent`. */
   set_point_right_tangent(index: int, tangent: float): void;
   /** Assigns the vertical position `y` to the point at `index`. */
@@ -111,13 +111,13 @@ declare class Curve extends Resource {
 
   // enum TangentMode
   /** The tangent on this side of the point is user-defined. */
-  static readonly TANGENT_FREE: _GDNativeEnums.Curve.TangentMode;
+  static readonly TANGENT_FREE: Curve.TangentMode;
   /**
    * The curve calculates the tangent on this side of the point as the slope halfway towards the adjacent point.
    */
-  static readonly TANGENT_LINEAR: _GDNativeEnums.Curve.TangentMode;
+  static readonly TANGENT_LINEAR: Curve.TangentMode;
   /** The total number of available tangent modes. */
-  static readonly TANGENT_MODE_COUNT: _GDNativeEnums.Curve.TangentMode;
+  static readonly TANGENT_MODE_COUNT: Curve.TangentMode;
   static readonly TangentMode: typeof _GDNativeEnums.Curve.TangentMode;
   static readonly [__native_enum_qualifiers]: Record<"TangentMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

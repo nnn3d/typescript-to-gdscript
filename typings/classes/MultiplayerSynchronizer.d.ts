@@ -23,7 +23,7 @@ declare class MultiplayerSynchronizer extends Node {
    */
   root_path: NodePath;
   /** Specifies when visibility filters are updated. */
-  visibility_update_mode: _GDNativeEnums.MultiplayerSynchronizer.VisibilityUpdateMode;
+  visibility_update_mode: MultiplayerSynchronizer.VisibilityUpdateMode;
   set_delta_interval(value: float): void;
   get_delta_interval(): float;
   set_visibility_public(value: boolean): void;
@@ -34,8 +34,8 @@ declare class MultiplayerSynchronizer extends Node {
   get_replication_interval(): float;
   set_root_path(value: NodePath | string): void;
   get_root_path(): NodePath;
-  set_visibility_update_mode(value: _GDNativeEnums.MultiplayerSynchronizer.VisibilityUpdateMode): void;
-  get_visibility_update_mode(): _GDNativeEnums.MultiplayerSynchronizer.VisibilityUpdateMode;
+  set_visibility_update_mode(value: MultiplayerSynchronizer.VisibilityUpdateMode): void;
+  get_visibility_update_mode(): MultiplayerSynchronizer.VisibilityUpdateMode;
 
   /**
    * Adds a peer visibility filter for this synchronizer.
@@ -70,15 +70,15 @@ declare class MultiplayerSynchronizer extends Node {
   /**
    * Visibility filters are updated during process frames (see {@link Node.NOTIFICATION_INTERNAL_PROCESS}).
    */
-  static readonly VISIBILITY_PROCESS_IDLE: _GDNativeEnums.MultiplayerSynchronizer.VisibilityUpdateMode;
+  static readonly VISIBILITY_PROCESS_IDLE: MultiplayerSynchronizer.VisibilityUpdateMode;
   /**
    * Visibility filters are updated during physics frames (see {@link Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS}).
    */
-  static readonly VISIBILITY_PROCESS_PHYSICS: _GDNativeEnums.MultiplayerSynchronizer.VisibilityUpdateMode;
+  static readonly VISIBILITY_PROCESS_PHYSICS: MultiplayerSynchronizer.VisibilityUpdateMode;
   /**
    * Visibility filters are not updated automatically, and must be updated manually by calling {@link update_visibility}.
    */
-  static readonly VISIBILITY_PROCESS_NONE: _GDNativeEnums.MultiplayerSynchronizer.VisibilityUpdateMode;
+  static readonly VISIBILITY_PROCESS_NONE: MultiplayerSynchronizer.VisibilityUpdateMode;
   static readonly VisibilityUpdateMode: typeof _GDNativeEnums.MultiplayerSynchronizer.VisibilityUpdateMode;
   static readonly [__native_enum_qualifiers]: Record<"VisibilityUpdateMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

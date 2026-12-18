@@ -68,9 +68,9 @@ declare class NavigationMesh extends Resource {
    */
   geometry_collision_mask: int;
   /** Determines which type of nodes will be parsed as geometry. */
-  geometry_parsed_geometry_type: _GDNativeEnums.NavigationMesh.ParsedGeometryType;
+  geometry_parsed_geometry_type: NavigationMesh.ParsedGeometryType;
   /** The source of the geometry used when baking. */
-  geometry_source_geometry_mode: _GDNativeEnums.NavigationMesh.SourceGeometryMode;
+  geometry_source_geometry_mode: NavigationMesh.SourceGeometryMode;
   /**
    * The name of the group to scan for geometry.
    * Only used when {@link geometry_source_geometry_mode} is {@link SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN} or {@link SOURCE_GEOMETRY_GROUPS_EXPLICIT}.
@@ -87,7 +87,7 @@ declare class NavigationMesh extends Resource {
    */
   region_min_size: float;
   /** Partitioning algorithm for creating the navigation mesh polys. */
-  sample_partition_type: _GDNativeEnums.NavigationMesh.SamplePartitionType;
+  sample_partition_type: NavigationMesh.SamplePartitionType;
   /**
    * The maximum number of vertices allowed for polygons generated during the contour to polygon conversion process.
    */
@@ -126,18 +126,18 @@ declare class NavigationMesh extends Resource {
   get_filter_walkable_low_height_spans(): boolean;
   set_collision_mask(value: int): void;
   get_collision_mask(): int;
-  set_parsed_geometry_type(value: _GDNativeEnums.NavigationMesh.ParsedGeometryType): void;
-  get_parsed_geometry_type(): _GDNativeEnums.NavigationMesh.ParsedGeometryType;
-  set_source_geometry_mode(value: _GDNativeEnums.NavigationMesh.SourceGeometryMode): void;
-  get_source_geometry_mode(): _GDNativeEnums.NavigationMesh.SourceGeometryMode;
+  set_parsed_geometry_type(value: NavigationMesh.ParsedGeometryType): void;
+  get_parsed_geometry_type(): NavigationMesh.ParsedGeometryType;
+  set_source_geometry_mode(value: NavigationMesh.SourceGeometryMode): void;
+  get_source_geometry_mode(): NavigationMesh.SourceGeometryMode;
   set_source_group_name(value: string): void;
   get_source_group_name(): string;
   set_region_merge_size(value: float): void;
   get_region_merge_size(): float;
   set_region_min_size(value: float): void;
   get_region_min_size(): float;
-  set_sample_partition_type(value: _GDNativeEnums.NavigationMesh.SamplePartitionType): void;
-  get_sample_partition_type(): _GDNativeEnums.NavigationMesh.SamplePartitionType;
+  set_sample_partition_type(value: NavigationMesh.SamplePartitionType): void;
+  get_sample_partition_type(): NavigationMesh.SamplePartitionType;
   set_vertices_per_polygon(value: float): void;
   get_vertices_per_polygon(): float;
 
@@ -173,37 +173,37 @@ declare class NavigationMesh extends Resource {
   /**
    * Watershed partitioning. Generally the best choice if you precompute the navigation mesh, use this if you have large open areas.
    */
-  static readonly SAMPLE_PARTITION_WATERSHED: _GDNativeEnums.NavigationMesh.SamplePartitionType;
+  static readonly SAMPLE_PARTITION_WATERSHED: NavigationMesh.SamplePartitionType;
   /** Monotone partitioning. Use this if you want fast navigation mesh generation. */
-  static readonly SAMPLE_PARTITION_MONOTONE: _GDNativeEnums.NavigationMesh.SamplePartitionType;
+  static readonly SAMPLE_PARTITION_MONOTONE: NavigationMesh.SamplePartitionType;
   /** Layer partitioning. Good choice to use for tiled navigation mesh with medium and small sized tiles. */
-  static readonly SAMPLE_PARTITION_LAYERS: _GDNativeEnums.NavigationMesh.SamplePartitionType;
+  static readonly SAMPLE_PARTITION_LAYERS: NavigationMesh.SamplePartitionType;
   /** Represents the size of the {@link SamplePartitionType} enum. */
-  static readonly SAMPLE_PARTITION_MAX: _GDNativeEnums.NavigationMesh.SamplePartitionType;
+  static readonly SAMPLE_PARTITION_MAX: NavigationMesh.SamplePartitionType;
   // enum ParsedGeometryType
   /**
    * Parses mesh instances as geometry. This includes {@link MeshInstance3D}, {@link CSGShape3D}, and {@link GridMap} nodes.
    */
-  static readonly PARSED_GEOMETRY_MESH_INSTANCES: _GDNativeEnums.NavigationMesh.ParsedGeometryType;
+  static readonly PARSED_GEOMETRY_MESH_INSTANCES: NavigationMesh.ParsedGeometryType;
   /**
    * Parses {@link StaticBody3D} colliders as geometry. The collider should be in any of the layers specified by {@link geometry_collision_mask}.
    */
-  static readonly PARSED_GEOMETRY_STATIC_COLLIDERS: _GDNativeEnums.NavigationMesh.ParsedGeometryType;
+  static readonly PARSED_GEOMETRY_STATIC_COLLIDERS: NavigationMesh.ParsedGeometryType;
   /** Both {@link PARSED_GEOMETRY_MESH_INSTANCES} and {@link PARSED_GEOMETRY_STATIC_COLLIDERS}. */
-  static readonly PARSED_GEOMETRY_BOTH: _GDNativeEnums.NavigationMesh.ParsedGeometryType;
+  static readonly PARSED_GEOMETRY_BOTH: NavigationMesh.ParsedGeometryType;
   /** Represents the size of the {@link ParsedGeometryType} enum. */
-  static readonly PARSED_GEOMETRY_MAX: _GDNativeEnums.NavigationMesh.ParsedGeometryType;
+  static readonly PARSED_GEOMETRY_MAX: NavigationMesh.ParsedGeometryType;
   // enum SourceGeometryMode
   /** Scans the child nodes of the root node recursively for geometry. */
-  static readonly SOURCE_GEOMETRY_ROOT_NODE_CHILDREN: _GDNativeEnums.NavigationMesh.SourceGeometryMode;
+  static readonly SOURCE_GEOMETRY_ROOT_NODE_CHILDREN: NavigationMesh.SourceGeometryMode;
   /**
    * Scans nodes in a group and their child nodes recursively for geometry. The group is specified by {@link geometry_source_group_name}.
    */
-  static readonly SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN: _GDNativeEnums.NavigationMesh.SourceGeometryMode;
+  static readonly SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN: NavigationMesh.SourceGeometryMode;
   /** Uses nodes in a group for geometry. The group is specified by {@link geometry_source_group_name}. */
-  static readonly SOURCE_GEOMETRY_GROUPS_EXPLICIT: _GDNativeEnums.NavigationMesh.SourceGeometryMode;
+  static readonly SOURCE_GEOMETRY_GROUPS_EXPLICIT: NavigationMesh.SourceGeometryMode;
   /** Represents the size of the {@link SourceGeometryMode} enum. */
-  static readonly SOURCE_GEOMETRY_MAX: _GDNativeEnums.NavigationMesh.SourceGeometryMode;
+  static readonly SOURCE_GEOMETRY_MAX: NavigationMesh.SourceGeometryMode;
   static readonly SamplePartitionType: typeof _GDNativeEnums.NavigationMesh.SamplePartitionType;
   static readonly ParsedGeometryType: typeof _GDNativeEnums.NavigationMesh.ParsedGeometryType;
   static readonly SourceGeometryMode: typeof _GDNativeEnums.NavigationMesh.SourceGeometryMode;

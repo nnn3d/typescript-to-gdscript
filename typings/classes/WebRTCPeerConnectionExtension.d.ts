@@ -6,9 +6,9 @@ declare class WebRTCPeerConnectionExtension extends WebRTCPeerConnection {
   _close(): void;
   _create_data_channel(label: string | NodePath, config: Dictionary): WebRTCDataChannel | null;
   _create_offer(): Error;
-  _get_connection_state(): _GDNativeEnums.WebRTCPeerConnection.ConnectionState;
-  _get_gathering_state(): _GDNativeEnums.WebRTCPeerConnection.GatheringState;
-  _get_signaling_state(): _GDNativeEnums.WebRTCPeerConnection.SignalingState;
+  _get_connection_state(): WebRTCPeerConnection.ConnectionState;
+  _get_gathering_state(): WebRTCPeerConnection.GatheringState;
+  _get_signaling_state(): WebRTCPeerConnection.SignalingState;
   _initialize(config: Dictionary): Error;
   _poll(): Error;
   _set_local_description(type_: string | NodePath, sdp: string | NodePath): Error;

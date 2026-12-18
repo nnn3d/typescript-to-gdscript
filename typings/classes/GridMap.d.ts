@@ -41,7 +41,7 @@ declare class GridMap extends Node3D {
   /**
    * Show or hide the {@link GridMap}'s collision shapes. If set to {@link DEBUG_VISIBILITY_MODE_DEFAULT}, this depends on the show collision debug settings.
    */
-  collision_visibility_mode: _GDNativeEnums.GridMap.DebugVisibilityMode;
+  collision_visibility_mode: GridMap.DebugVisibilityMode;
   /**
    * The {@link Color} used for rendering octant debug visuals when {@link debug_show_octants} is enabled.
    */
@@ -72,8 +72,8 @@ declare class GridMap extends Node3D {
   get_collision_mask(): int;
   set_collision_priority(value: float): void;
   get_collision_priority(): float;
-  set_collision_visibility_mode(value: _GDNativeEnums.GridMap.DebugVisibilityMode): void;
-  get_collision_visibility_mode(): _GDNativeEnums.GridMap.DebugVisibilityMode;
+  set_collision_visibility_mode(value: GridMap.DebugVisibilityMode): void;
+  get_collision_visibility_mode(): GridMap.DebugVisibilityMode;
   set_debug_octant_color(value: Color): void;
   get_debug_octant_color(): Color;
   set_debug_show_octants(value: boolean): void;
@@ -202,11 +202,11 @@ declare class GridMap extends Node3D {
   /**
    * Hide the collisions debug shapes in the editor, and use the debug settings to determine their visibility in game (i.e. {@link SceneTree.debug_collisions_hint} or {@link SceneTree.debug_navigation_hint}).
    */
-  static readonly DEBUG_VISIBILITY_MODE_DEFAULT: _GDNativeEnums.GridMap.DebugVisibilityMode;
+  static readonly DEBUG_VISIBILITY_MODE_DEFAULT: GridMap.DebugVisibilityMode;
   /** Always show the collisions debug shapes. */
-  static readonly DEBUG_VISIBILITY_MODE_FORCE_SHOW: _GDNativeEnums.GridMap.DebugVisibilityMode;
+  static readonly DEBUG_VISIBILITY_MODE_FORCE_SHOW: GridMap.DebugVisibilityMode;
   /** Always hide the collisions debug shapes. */
-  static readonly DEBUG_VISIBILITY_MODE_FORCE_HIDE: _GDNativeEnums.GridMap.DebugVisibilityMode;
+  static readonly DEBUG_VISIBILITY_MODE_FORCE_HIDE: GridMap.DebugVisibilityMode;
   static readonly DebugVisibilityMode: typeof _GDNativeEnums.GridMap.DebugVisibilityMode;
   static readonly [__native_enum_qualifiers]: Record<"DebugVisibilityMode" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 

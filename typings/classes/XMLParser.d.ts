@@ -36,7 +36,7 @@ declare class XMLParser extends RefCounted {
    */
   get_node_offset(): int;
   /** Returns the type of the current node. Compare with {@link NodeType} constants. */
-  get_node_type(): _GDNativeEnums.XMLParser.NodeType;
+  get_node_type(): XMLParser.NodeType;
   /** Returns `true` if the currently parsed element has an attribute with the `name`. */
   has_attribute(name: string | NodePath): boolean;
   /** Returns `true` if the currently parsed element is empty, e.g. `<element />`. */
@@ -58,19 +58,19 @@ declare class XMLParser extends RefCounted {
 
   // enum NodeType
   /** There's no node (no file or buffer opened). */
-  static readonly NODE_NONE: _GDNativeEnums.XMLParser.NodeType;
+  static readonly NODE_NONE: XMLParser.NodeType;
   /** An element node type, also known as a tag, e.g. `<title>`. */
-  static readonly NODE_ELEMENT: _GDNativeEnums.XMLParser.NodeType;
+  static readonly NODE_ELEMENT: XMLParser.NodeType;
   /** An end of element node type, e.g. `</title>`. */
-  static readonly NODE_ELEMENT_END: _GDNativeEnums.XMLParser.NodeType;
+  static readonly NODE_ELEMENT_END: XMLParser.NodeType;
   /** A text node type, i.e. text that is not inside an element. This includes whitespace. */
-  static readonly NODE_TEXT: _GDNativeEnums.XMLParser.NodeType;
+  static readonly NODE_TEXT: XMLParser.NodeType;
   /** A comment node type, e.g. `<!--A comment-->`. */
-  static readonly NODE_COMMENT: _GDNativeEnums.XMLParser.NodeType;
+  static readonly NODE_COMMENT: XMLParser.NodeType;
   /** A node type for CDATA (Character Data) sections, e.g. `<![CDATA[CDATA section]]>`. */
-  static readonly NODE_CDATA: _GDNativeEnums.XMLParser.NodeType;
+  static readonly NODE_CDATA: XMLParser.NodeType;
   /** An unknown node type. */
-  static readonly NODE_UNKNOWN: _GDNativeEnums.XMLParser.NodeType;
+  static readonly NODE_UNKNOWN: XMLParser.NodeType;
   static readonly NodeType: typeof _GDNativeEnums.XMLParser.NodeType;
   static readonly [__native_enum_qualifiers]: Record<"NodeType" | "ConnectFlags", true>;
 }

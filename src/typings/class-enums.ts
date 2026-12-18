@@ -1,9 +1,11 @@
+import { SKIP_CLASSES, sanitizeClassName } from './type-mapping.ts';
 import type { GodotClassXml } from './xml-parser.ts';
 
 export const NATIVE_ENUM_NAMESPACE = '_GDNativeEnums';
 
 export interface ClassEnumType {
   name: string;
+  typeName: string;
   isBitfield: boolean;
 }
 
@@ -30,8 +32,15 @@ export function collectClassEnumTypes(
       cls.constants.filter((c) => c.isBitfield).map((c) => c.enumName),
     );
     for (const group of cls.enums) {
+      const enumName = enumIdentifier(group.name);
+      const name = `${enumNamespace(cls.name)}.${enumName}`;
+      // `SKIP_CLASSES` emit no public declaration or `declare namespace`, so keep the internal enum name.
+      const typeName = SKIP_CLASSES.has(cls.name)
+        ? name
+        : `${sanitizeClassName(cls.name)}.${enumName}`;
       types.set(`${cls.name}.${group.name}`, {
-        name: `${enumNamespace(cls.name)}.${enumIdentifier(group.name)}`,
+        name,
+        typeName,
         isBitfield: bitfields.has(group.name),
       });
     }

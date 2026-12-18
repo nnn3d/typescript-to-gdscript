@@ -9,7 +9,7 @@ declare class Skeleton3D extends Node3D {
    */
   animate_physical_bones: boolean;
   /** Sets the processing timing for the Modifier. */
-  modifier_callback_mode_process: _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
+  modifier_callback_mode_process: Skeleton3D.ModifierCallbackModeProcess;
   /**
    * Multiplies the 3D position track animation.
    * **Note:** Unless this value is `1.0`, the key value in animation will not match the actual position value.
@@ -21,8 +21,8 @@ declare class Skeleton3D extends Node3D {
   show_rest_only: boolean;
   set_animate_physical_bones(value: boolean): void;
   get_animate_physical_bones(): boolean;
-  set_modifier_callback_mode_process(value: _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess): void;
-  get_modifier_callback_mode_process(): _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
+  set_modifier_callback_mode_process(value: Skeleton3D.ModifierCallbackModeProcess): void;
+  get_modifier_callback_mode_process(): Skeleton3D.ModifierCallbackModeProcess;
   set_motion_scale(value: float): void;
   get_motion_scale(): float;
   set_show_rest_only(value: boolean): void;
@@ -218,13 +218,13 @@ declare class Skeleton3D extends Node3D {
   /**
    * Set a flag to process modification during physics frames (see {@link Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS}).
    */
-  static readonly MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS: _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
+  static readonly MODIFIER_CALLBACK_MODE_PROCESS_PHYSICS: Skeleton3D.ModifierCallbackModeProcess;
   /**
    * Set a flag to process modification during process frames (see {@link Node.NOTIFICATION_INTERNAL_PROCESS}).
    */
-  static readonly MODIFIER_CALLBACK_MODE_PROCESS_IDLE: _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
+  static readonly MODIFIER_CALLBACK_MODE_PROCESS_IDLE: Skeleton3D.ModifierCallbackModeProcess;
   /** Do not process modification. Use {@link advance} to process the modification manually. */
-  static readonly MODIFIER_CALLBACK_MODE_PROCESS_MANUAL: _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
+  static readonly MODIFIER_CALLBACK_MODE_PROCESS_MANUAL: Skeleton3D.ModifierCallbackModeProcess;
   static readonly ModifierCallbackModeProcess: typeof _GDNativeEnums.Skeleton3D.ModifierCallbackModeProcess;
   static readonly [__native_enum_qualifiers]: Record<"ModifierCallbackModeProcess" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 

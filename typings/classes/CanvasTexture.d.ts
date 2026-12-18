@@ -24,9 +24,9 @@ declare class CanvasTexture extends Texture2D {
    */
   specular_texture: Texture2D | null;
   /** The texture filtering mode to use when drawing this {@link CanvasTexture}. */
-  texture_filter: _GDNativeEnums.CanvasItem.TextureFilter;
+  texture_filter: CanvasItem.TextureFilter;
   /** The texture repeat mode to use when drawing this {@link CanvasTexture}. */
-  texture_repeat: _GDNativeEnums.CanvasItem.TextureRepeat;
+  texture_repeat: CanvasItem.TextureRepeat;
   set_diffuse_texture(value: Texture2D | null): void;
   get_diffuse_texture(): Texture2D | null;
   set_normal_texture(value: Texture2D | null): void;
@@ -37,10 +37,10 @@ declare class CanvasTexture extends Texture2D {
   get_specular_shininess(): float;
   set_specular_texture(value: Texture2D | null): void;
   get_specular_texture(): Texture2D | null;
-  set_texture_filter(value: _GDNativeEnums.CanvasItem.TextureFilter): void;
-  get_texture_filter(): _GDNativeEnums.CanvasItem.TextureFilter;
-  set_texture_repeat(value: _GDNativeEnums.CanvasItem.TextureRepeat): void;
-  get_texture_repeat(): _GDNativeEnums.CanvasItem.TextureRepeat;
+  set_texture_filter(value: CanvasItem.TextureFilter): void;
+  get_texture_filter(): CanvasItem.TextureFilter;
+  set_texture_repeat(value: CanvasItem.TextureRepeat): void;
+  get_texture_repeat(): CanvasItem.TextureRepeat;
 }
 
 declare namespace CanvasTexture {

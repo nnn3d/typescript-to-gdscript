@@ -4,27 +4,27 @@
 /** Calculates a Step function within the visual shader graph. */
 declare class VisualShaderNodeStep extends VisualShaderNode {
   /** A type of operands and returned value. */
-  op_type: _GDNativeEnums.VisualShaderNodeStep.OpType;
-  set_op_type(value: _GDNativeEnums.VisualShaderNodeStep.OpType): void;
-  get_op_type(): _GDNativeEnums.VisualShaderNodeStep.OpType;
+  op_type: VisualShaderNodeStep.OpType;
+  set_op_type(value: VisualShaderNodeStep.OpType): void;
+  get_op_type(): VisualShaderNodeStep.OpType;
 
   // enum OpType
   /** A floating-point scalar type. */
-  static readonly OP_TYPE_SCALAR: _GDNativeEnums.VisualShaderNodeStep.OpType;
+  static readonly OP_TYPE_SCALAR: VisualShaderNodeStep.OpType;
   /** A 2D vector type. */
-  static readonly OP_TYPE_VECTOR_2D: _GDNativeEnums.VisualShaderNodeStep.OpType;
+  static readonly OP_TYPE_VECTOR_2D: VisualShaderNodeStep.OpType;
   /** The `x` port uses a 2D vector type, while the `edge` port uses a floating-point scalar type. */
-  static readonly OP_TYPE_VECTOR_2D_SCALAR: _GDNativeEnums.VisualShaderNodeStep.OpType;
+  static readonly OP_TYPE_VECTOR_2D_SCALAR: VisualShaderNodeStep.OpType;
   /** A 3D vector type. */
-  static readonly OP_TYPE_VECTOR_3D: _GDNativeEnums.VisualShaderNodeStep.OpType;
+  static readonly OP_TYPE_VECTOR_3D: VisualShaderNodeStep.OpType;
   /** The `x` port uses a 3D vector type, while the `edge` port uses a floating-point scalar type. */
-  static readonly OP_TYPE_VECTOR_3D_SCALAR: _GDNativeEnums.VisualShaderNodeStep.OpType;
+  static readonly OP_TYPE_VECTOR_3D_SCALAR: VisualShaderNodeStep.OpType;
   /** A 4D vector type. */
-  static readonly OP_TYPE_VECTOR_4D: _GDNativeEnums.VisualShaderNodeStep.OpType;
+  static readonly OP_TYPE_VECTOR_4D: VisualShaderNodeStep.OpType;
   /** The `a` and `b` ports use a 4D vector type. The `weight` port uses a scalar type. */
-  static readonly OP_TYPE_VECTOR_4D_SCALAR: _GDNativeEnums.VisualShaderNodeStep.OpType;
+  static readonly OP_TYPE_VECTOR_4D_SCALAR: VisualShaderNodeStep.OpType;
   /** Represents the size of the {@link OpType} enum. */
-  static readonly OP_TYPE_MAX: _GDNativeEnums.VisualShaderNodeStep.OpType;
+  static readonly OP_TYPE_MAX: VisualShaderNodeStep.OpType;
   static readonly OpType: typeof _GDNativeEnums.VisualShaderNodeStep.OpType;
   static readonly [__native_enum_qualifiers]: Record<"OpType" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

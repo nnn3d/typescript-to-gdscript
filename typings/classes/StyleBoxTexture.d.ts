@@ -4,9 +4,9 @@
 /** A texture-based nine-patch {@link StyleBox}. */
 declare class StyleBoxTexture extends StyleBox {
   /** Controls how the stylebox's texture will be stretched or tiled horizontally. */
-  axis_stretch_horizontal: _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
+  axis_stretch_horizontal: StyleBoxTexture.AxisStretchMode;
   /** Controls how the stylebox's texture will be stretched or tiled vertically. */
-  axis_stretch_vertical: _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
+  axis_stretch_vertical: StyleBoxTexture.AxisStretchMode;
   /** If `true`, the nine-patch texture's center tile will be drawn. */
   draw_center: boolean;
   /**
@@ -59,10 +59,10 @@ declare class StyleBoxTexture extends StyleBox {
    * This is also the value used as fallback for {@link StyleBox.content_margin_top} if it is negative.
    */
   texture_margin_top: float;
-  set_h_axis_stretch_mode(value: _GDNativeEnums.StyleBoxTexture.AxisStretchMode): void;
-  get_h_axis_stretch_mode(): _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
-  set_v_axis_stretch_mode(value: _GDNativeEnums.StyleBoxTexture.AxisStretchMode): void;
-  get_v_axis_stretch_mode(): _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
+  set_h_axis_stretch_mode(value: StyleBoxTexture.AxisStretchMode): void;
+  get_h_axis_stretch_mode(): StyleBoxTexture.AxisStretchMode;
+  set_v_axis_stretch_mode(value: StyleBoxTexture.AxisStretchMode): void;
+  get_v_axis_stretch_mode(): StyleBoxTexture.AxisStretchMode;
   set_draw_center(value: boolean): void;
   is_draw_center_enabled(): boolean;
   set_modulate(value: Color): void;
@@ -89,13 +89,13 @@ declare class StyleBoxTexture extends StyleBox {
   /**
    * Stretch the stylebox's texture. This results in visible distortion unless the texture size matches the stylebox's size perfectly.
    */
-  static readonly AXIS_STRETCH_MODE_STRETCH: _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
+  static readonly AXIS_STRETCH_MODE_STRETCH: StyleBoxTexture.AxisStretchMode;
   /** Repeats the stylebox's texture to match the stylebox's size according to the nine-patch system. */
-  static readonly AXIS_STRETCH_MODE_TILE: _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
+  static readonly AXIS_STRETCH_MODE_TILE: StyleBoxTexture.AxisStretchMode;
   /**
    * Repeats the stylebox's texture to match the stylebox's size according to the nine-patch system. Unlike {@link AXIS_STRETCH_MODE_TILE}, the texture may be slightly stretched to make the nine-patch texture tile seamlessly.
    */
-  static readonly AXIS_STRETCH_MODE_TILE_FIT: _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
+  static readonly AXIS_STRETCH_MODE_TILE_FIT: StyleBoxTexture.AxisStretchMode;
   static readonly AxisStretchMode: typeof _GDNativeEnums.StyleBoxTexture.AxisStretchMode;
   static readonly [__native_enum_qualifiers]: Record<"AxisStretchMode" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

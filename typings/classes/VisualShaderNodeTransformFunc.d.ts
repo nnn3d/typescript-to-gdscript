@@ -4,17 +4,17 @@
 /** Computes a {@link Transform3D} function within the visual shader graph. */
 declare class VisualShaderNodeTransformFunc extends VisualShaderNode {
   /** The function to be computed. */
-  function: _GDNativeEnums.VisualShaderNodeTransformFunc.Function;
-  set_function(value: _GDNativeEnums.VisualShaderNodeTransformFunc.Function): void;
-  get_function(): _GDNativeEnums.VisualShaderNodeTransformFunc.Function;
+  function: VisualShaderNodeTransformFunc.Function;
+  set_function(value: VisualShaderNodeTransformFunc.Function): void;
+  get_function(): VisualShaderNodeTransformFunc.Function;
 
   // enum Function
   /** Perform the inverse operation on the {@link Transform3D} matrix. */
-  static readonly FUNC_INVERSE: _GDNativeEnums.VisualShaderNodeTransformFunc.Function;
+  static readonly FUNC_INVERSE: VisualShaderNodeTransformFunc.Function;
   /** Perform the transpose operation on the {@link Transform3D} matrix. */
-  static readonly FUNC_TRANSPOSE: _GDNativeEnums.VisualShaderNodeTransformFunc.Function;
+  static readonly FUNC_TRANSPOSE: VisualShaderNodeTransformFunc.Function;
   /** Represents the size of the {@link Function} enum. */
-  static readonly FUNC_MAX: _GDNativeEnums.VisualShaderNodeTransformFunc.Function;
+  static readonly FUNC_MAX: VisualShaderNodeTransformFunc.Function;
   static readonly Function: typeof _GDNativeEnums.VisualShaderNodeTransformFunc.Function;
   static readonly [__native_enum_qualifiers]: Record<"Function" | "PortType" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

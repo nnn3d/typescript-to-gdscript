@@ -25,15 +25,15 @@ declare class WebRTCPeerConnection extends RefCounted {
    */
   create_offer(): Error;
   /** Returns the connection state. */
-  get_connection_state(): _GDNativeEnums.WebRTCPeerConnection.ConnectionState;
+  get_connection_state(): WebRTCPeerConnection.ConnectionState;
   /**
    * Returns the ICE {@link GatheringState} of the connection. This lets you detect, for example, when collection of ICE candidates has finished.
    */
-  get_gathering_state(): _GDNativeEnums.WebRTCPeerConnection.GatheringState;
+  get_gathering_state(): WebRTCPeerConnection.GatheringState;
   /**
    * Returns the signaling state on the local end of the connection while connecting or reconnecting to another peer.
    */
-  get_signaling_state(): _GDNativeEnums.WebRTCPeerConnection.SignalingState;
+  get_signaling_state(): WebRTCPeerConnection.SignalingState;
   /**
    * Re-initialize this peer connection, closing any previously active connection, and going back to state {@link STATE_NEW}. A dictionary of `configuration` options can be passed to configure the peer connection.
    * Valid `configuration` options are:
@@ -75,49 +75,49 @@ declare class WebRTCPeerConnection extends RefCounted {
 
   // enum ConnectionState
   /** The connection is new, data channels and an offer can be created in this state. */
-  static readonly STATE_NEW: _GDNativeEnums.WebRTCPeerConnection.ConnectionState;
+  static readonly STATE_NEW: WebRTCPeerConnection.ConnectionState;
   /** The peer is connecting, ICE is in progress, none of the transports has failed. */
-  static readonly STATE_CONNECTING: _GDNativeEnums.WebRTCPeerConnection.ConnectionState;
+  static readonly STATE_CONNECTING: WebRTCPeerConnection.ConnectionState;
   /** The peer is connected, all ICE transports are connected. */
-  static readonly STATE_CONNECTED: _GDNativeEnums.WebRTCPeerConnection.ConnectionState;
+  static readonly STATE_CONNECTED: WebRTCPeerConnection.ConnectionState;
   /** At least one ICE transport is disconnected. */
-  static readonly STATE_DISCONNECTED: _GDNativeEnums.WebRTCPeerConnection.ConnectionState;
+  static readonly STATE_DISCONNECTED: WebRTCPeerConnection.ConnectionState;
   /** One or more of the ICE transports failed. */
-  static readonly STATE_FAILED: _GDNativeEnums.WebRTCPeerConnection.ConnectionState;
+  static readonly STATE_FAILED: WebRTCPeerConnection.ConnectionState;
   /** The peer connection is closed (after calling {@link close} for example). */
-  static readonly STATE_CLOSED: _GDNativeEnums.WebRTCPeerConnection.ConnectionState;
+  static readonly STATE_CLOSED: WebRTCPeerConnection.ConnectionState;
   // enum GatheringState
   /** The peer connection was just created and hasn't done any networking yet. */
-  static readonly GATHERING_STATE_NEW: _GDNativeEnums.WebRTCPeerConnection.GatheringState;
+  static readonly GATHERING_STATE_NEW: WebRTCPeerConnection.GatheringState;
   /** The ICE agent is in the process of gathering candidates for the connection. */
-  static readonly GATHERING_STATE_GATHERING: _GDNativeEnums.WebRTCPeerConnection.GatheringState;
+  static readonly GATHERING_STATE_GATHERING: WebRTCPeerConnection.GatheringState;
   /**
    * The ICE agent has finished gathering candidates. If something happens that requires collecting new candidates, such as a new interface being added or the addition of a new ICE server, the state will revert to gathering to gather those candidates.
    */
-  static readonly GATHERING_STATE_COMPLETE: _GDNativeEnums.WebRTCPeerConnection.GatheringState;
+  static readonly GATHERING_STATE_COMPLETE: WebRTCPeerConnection.GatheringState;
   // enum SignalingState
   /**
    * There is no ongoing exchange of offer and answer underway. This may mean that the {@link WebRTCPeerConnection} is new ({@link STATE_NEW}) or that negotiation is complete and a connection has been established ({@link STATE_CONNECTED}).
    */
-  static readonly SIGNALING_STATE_STABLE: _GDNativeEnums.WebRTCPeerConnection.SignalingState;
+  static readonly SIGNALING_STATE_STABLE: WebRTCPeerConnection.SignalingState;
   /**
    * The local peer has called {@link set_local_description}, passing in SDP representing an offer (usually created by calling {@link create_offer}), and the offer has been applied successfully.
    */
-  static readonly SIGNALING_STATE_HAVE_LOCAL_OFFER: _GDNativeEnums.WebRTCPeerConnection.SignalingState;
+  static readonly SIGNALING_STATE_HAVE_LOCAL_OFFER: WebRTCPeerConnection.SignalingState;
   /**
    * The remote peer has created an offer and used the signaling server to deliver it to the local peer, which has set the offer as the remote description by calling {@link set_remote_description}.
    */
-  static readonly SIGNALING_STATE_HAVE_REMOTE_OFFER: _GDNativeEnums.WebRTCPeerConnection.SignalingState;
+  static readonly SIGNALING_STATE_HAVE_REMOTE_OFFER: WebRTCPeerConnection.SignalingState;
   /**
    * The offer sent by the remote peer has been applied and an answer has been created and applied by calling {@link set_local_description}. This provisional answer describes the supported media formats and so forth, but may not have a complete set of ICE candidates included. Further candidates will be delivered separately later.
    */
-  static readonly SIGNALING_STATE_HAVE_LOCAL_PRANSWER: _GDNativeEnums.WebRTCPeerConnection.SignalingState;
+  static readonly SIGNALING_STATE_HAVE_LOCAL_PRANSWER: WebRTCPeerConnection.SignalingState;
   /**
    * A provisional answer has been received and successfully applied in response to an offer previously sent and established by calling {@link set_local_description}.
    */
-  static readonly SIGNALING_STATE_HAVE_REMOTE_PRANSWER: _GDNativeEnums.WebRTCPeerConnection.SignalingState;
+  static readonly SIGNALING_STATE_HAVE_REMOTE_PRANSWER: WebRTCPeerConnection.SignalingState;
   /** The {@link WebRTCPeerConnection} has been closed. */
-  static readonly SIGNALING_STATE_CLOSED: _GDNativeEnums.WebRTCPeerConnection.SignalingState;
+  static readonly SIGNALING_STATE_CLOSED: WebRTCPeerConnection.SignalingState;
   static readonly ConnectionState: typeof _GDNativeEnums.WebRTCPeerConnection.ConnectionState;
   static readonly GatheringState: typeof _GDNativeEnums.WebRTCPeerConnection.GatheringState;
   static readonly SignalingState: typeof _GDNativeEnums.WebRTCPeerConnection.SignalingState;

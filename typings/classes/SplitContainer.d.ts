@@ -28,7 +28,7 @@ declare class SplitContainer extends Container {
   /**
    * Determines the dragger's visibility. This property does not determine whether dragging is enabled or not. Use {@link dragging_enabled} for that.
    */
-  dragger_visibility: _GDNativeEnums.SplitContainer.DraggerVisibility;
+  dragger_visibility: SplitContainer.DraggerVisibility;
   /** Enables or disables split dragging. */
   dragging_enabled: boolean;
   /** The first element of {@link split_offsets}. */
@@ -60,8 +60,8 @@ declare class SplitContainer extends Container {
   get_drag_area_offset(): int;
   set_drag_nested_intersections(value: boolean): void;
   is_dragging_nested_intersections(): boolean;
-  set_dragger_visibility(value: _GDNativeEnums.SplitContainer.DraggerVisibility): void;
-  get_dragger_visibility(): _GDNativeEnums.SplitContainer.DraggerVisibility;
+  set_dragger_visibility(value: SplitContainer.DraggerVisibility): void;
+  get_dragger_visibility(): SplitContainer.DraggerVisibility;
   set_dragging_enabled(value: boolean): void;
   is_dragging_enabled(): boolean;
   set_split_offset(value: int): void;
@@ -103,14 +103,14 @@ declare class SplitContainer extends Container {
    * The size of the grabber icon determines the minimum .
    * The dragger icon is automatically hidden if the length of the grabber icon is longer than the split bar.
    */
-  static readonly DRAGGER_VISIBLE: _GDNativeEnums.SplitContainer.DraggerVisibility;
+  static readonly DRAGGER_VISIBLE: SplitContainer.DraggerVisibility;
   /**
    * The split dragger icon is never visible regardless of the value of .
    * The size of the grabber icon determines the minimum .
    */
-  static readonly DRAGGER_HIDDEN: _GDNativeEnums.SplitContainer.DraggerVisibility;
+  static readonly DRAGGER_HIDDEN: SplitContainer.DraggerVisibility;
   /** The split dragger icon is not visible, and the split bar is collapsed to zero thickness. */
-  static readonly DRAGGER_HIDDEN_COLLAPSED: _GDNativeEnums.SplitContainer.DraggerVisibility;
+  static readonly DRAGGER_HIDDEN_COLLAPSED: SplitContainer.DraggerVisibility;
   static readonly DraggerVisibility: typeof _GDNativeEnums.SplitContainer.DraggerVisibility;
   static readonly [__native_enum_qualifiers]: Record<"DraggerVisibility" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

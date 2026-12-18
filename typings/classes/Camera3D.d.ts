@@ -23,7 +23,7 @@ declare class Camera3D extends Node3D {
    * If not {@link DOPPLER_TRACKING_DISABLED}, this camera will simulate the Doppler effect (https://en.wikipedia.org/wiki/Doppler_effect) for objects changed in particular `_process` methods.
    * **Note:** The Doppler effect will only be heard on {@link AudioStreamPlayer3D}s if {@link AudioStreamPlayer3D.doppler_tracking} is not set to {@link AudioStreamPlayer3D.DOPPLER_TRACKING_DISABLED}.
    */
-  doppler_tracking: _GDNativeEnums.Camera3D.DopplerTracking;
+  doppler_tracking: Camera3D.DopplerTracking;
   /** The {@link Environment} to use for this camera. */
   environment: Environment | null;
   /**
@@ -49,7 +49,7 @@ declare class Camera3D extends Node3D {
   /**
    * The axis to lock during {@link fov}/{@link size} adjustments. Can be either {@link KEEP_WIDTH} or {@link KEEP_HEIGHT}.
    */
-  keep_aspect: _GDNativeEnums.Camera3D.KeepAspect;
+  keep_aspect: Camera3D.KeepAspect;
   /**
    * The distance to the near culling boundary for this camera relative to its local Z axis. Lower values allow the camera to see objects more up close to its origin, at the cost of lower precision across the *entire* range. Values lower than the default can lead to increased Z-fighting.
    */
@@ -57,7 +57,7 @@ declare class Camera3D extends Node3D {
   /**
    * The camera's projection mode. In {@link PROJECTION_PERSPECTIVE} mode, objects' Z distance from the camera's local space scales their perceived size.
    */
-  projection: _GDNativeEnums.Camera3D.ProjectionType;
+  projection: Camera3D.ProjectionType;
   /**
    * The camera's size in meters measured as the diameter of the width or height, depending on {@link keep_aspect}. Only applicable in orthogonal and frustum modes.
    */
@@ -72,8 +72,8 @@ declare class Camera3D extends Node3D {
   get_cull_mask(): int;
   set_current(value: boolean): void;
   is_current(): boolean;
-  set_doppler_tracking(value: _GDNativeEnums.Camera3D.DopplerTracking): void;
-  get_doppler_tracking(): _GDNativeEnums.Camera3D.DopplerTracking;
+  set_doppler_tracking(value: Camera3D.DopplerTracking): void;
+  get_doppler_tracking(): Camera3D.DopplerTracking;
   set_environment(value: Environment | null): void;
   get_environment(): Environment | null;
   set_far(value: float): void;
@@ -84,12 +84,12 @@ declare class Camera3D extends Node3D {
   get_frustum_offset(): Vector2;
   set_h_offset(value: float): void;
   get_h_offset(): float;
-  set_keep_aspect_mode(value: _GDNativeEnums.Camera3D.KeepAspect): void;
-  get_keep_aspect_mode(): _GDNativeEnums.Camera3D.KeepAspect;
+  set_keep_aspect_mode(value: Camera3D.KeepAspect): void;
+  get_keep_aspect_mode(): Camera3D.KeepAspect;
   set_near(value: float): void;
   get_near(): float;
-  set_projection(value: _GDNativeEnums.Camera3D.ProjectionType): void;
-  get_projection(): _GDNativeEnums.Camera3D.ProjectionType;
+  set_projection(value: Camera3D.ProjectionType): void;
+  get_projection(): Camera3D.ProjectionType;
   set_size(value: float): void;
   get_size(): float;
   set_v_offset(value: float): void;
@@ -175,35 +175,35 @@ declare class Camera3D extends Node3D {
 
   // enum ProjectionType
   /** Perspective projection. Objects on the screen becomes smaller when they are far away. */
-  static readonly PROJECTION_PERSPECTIVE: _GDNativeEnums.Camera3D.ProjectionType;
+  static readonly PROJECTION_PERSPECTIVE: Camera3D.ProjectionType;
   /**
    * Orthogonal projection, also known as orthographic projection. Objects remain the same size on the screen no matter how far away they are.
    */
-  static readonly PROJECTION_ORTHOGONAL: _GDNativeEnums.Camera3D.ProjectionType;
+  static readonly PROJECTION_ORTHOGONAL: Camera3D.ProjectionType;
   /**
    * Frustum projection. This mode allows adjusting {@link frustum_offset} to create "tilted frustum" effects.
    */
-  static readonly PROJECTION_FRUSTUM: _GDNativeEnums.Camera3D.ProjectionType;
+  static readonly PROJECTION_FRUSTUM: Camera3D.ProjectionType;
   // enum KeepAspect
   /**
    * Preserves the horizontal aspect ratio; also known as Vert- scaling. This is usually the best option for projects running in portrait mode, as taller aspect ratios will benefit from a wider vertical FOV.
    */
-  static readonly KEEP_WIDTH: _GDNativeEnums.Camera3D.KeepAspect;
+  static readonly KEEP_WIDTH: Camera3D.KeepAspect;
   /**
    * Preserves the vertical aspect ratio; also known as Hor+ scaling. This is usually the best option for projects running in landscape mode, as wider aspect ratios will automatically benefit from a wider horizontal FOV.
    */
-  static readonly KEEP_HEIGHT: _GDNativeEnums.Camera3D.KeepAspect;
+  static readonly KEEP_HEIGHT: Camera3D.KeepAspect;
   // enum DopplerTracking
   /** Disables Doppler effect (https://en.wikipedia.org/wiki/Doppler_effect) simulation (default). */
-  static readonly DOPPLER_TRACKING_DISABLED: _GDNativeEnums.Camera3D.DopplerTracking;
+  static readonly DOPPLER_TRACKING_DISABLED: Camera3D.DopplerTracking;
   /**
    * Simulate Doppler effect (https://en.wikipedia.org/wiki/Doppler_effect) by tracking positions of objects that are changed in `_process`. Changes in the relative velocity of this camera compared to those objects affect how audio is perceived (changing the audio's {@link AudioStreamPlayer3D.pitch_scale}).
    */
-  static readonly DOPPLER_TRACKING_IDLE_STEP: _GDNativeEnums.Camera3D.DopplerTracking;
+  static readonly DOPPLER_TRACKING_IDLE_STEP: Camera3D.DopplerTracking;
   /**
    * Simulate Doppler effect (https://en.wikipedia.org/wiki/Doppler_effect) by tracking positions of objects that are changed in `_physics_process`. Changes in the relative velocity of this camera compared to those objects affect how audio is perceived (changing the audio's {@link AudioStreamPlayer3D.pitch_scale}).
    */
-  static readonly DOPPLER_TRACKING_PHYSICS_STEP: _GDNativeEnums.Camera3D.DopplerTracking;
+  static readonly DOPPLER_TRACKING_PHYSICS_STEP: Camera3D.DopplerTracking;
   static readonly ProjectionType: typeof _GDNativeEnums.Camera3D.ProjectionType;
   static readonly KeepAspect: typeof _GDNativeEnums.Camera3D.KeepAspect;
   static readonly DopplerTracking: typeof _GDNativeEnums.Camera3D.DopplerTracking;

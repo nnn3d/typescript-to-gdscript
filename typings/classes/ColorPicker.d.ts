@@ -10,7 +10,7 @@ declare class ColorPicker extends VBoxContainer {
   /** The currently selected color. */
   color: Color;
   /** The currently selected color mode. */
-  color_mode: _GDNativeEnums.ColorPicker.ColorModeType;
+  color_mode: ColorPicker.ColorModeType;
   /** If `true`, the color mode buttons are visible. */
   color_modes_visible: boolean;
   /**
@@ -26,7 +26,7 @@ declare class ColorPicker extends VBoxContainer {
   /** If `true`, the hex color code input field is visible. */
   hex_visible: boolean;
   /** The shape of the color space view. */
-  picker_shape: _GDNativeEnums.ColorPicker.PickerShapeType;
+  picker_shape: ColorPicker.PickerShapeType;
   /** If `true`, the Swatches and Recent Colors presets are visible. */
   presets_visible: boolean;
   /** If `true`, the color sampler and color preview are visible. */
@@ -37,8 +37,8 @@ declare class ColorPicker extends VBoxContainer {
   are_swatches_enabled(): boolean;
   set_pick_color(value: Color): void;
   get_pick_color(): Color;
-  set_color_mode(value: _GDNativeEnums.ColorPicker.ColorModeType): void;
-  get_color_mode(): _GDNativeEnums.ColorPicker.ColorModeType;
+  set_color_mode(value: ColorPicker.ColorModeType): void;
+  get_color_mode(): ColorPicker.ColorModeType;
   set_modes_visible(value: boolean): void;
   are_modes_visible(): boolean;
   set_deferred_mode(value: boolean): void;
@@ -49,8 +49,8 @@ declare class ColorPicker extends VBoxContainer {
   is_editing_intensity(): boolean;
   set_hex_visible(value: boolean): void;
   is_hex_visible(): boolean;
-  set_picker_shape(value: _GDNativeEnums.ColorPicker.PickerShapeType): void;
-  get_picker_shape(): _GDNativeEnums.ColorPicker.PickerShapeType;
+  set_picker_shape(value: ColorPicker.PickerShapeType): void;
+  get_picker_shape(): ColorPicker.PickerShapeType;
   set_presets_visible(value: boolean): void;
   are_presets_visible(): boolean;
   set_sampler_visible(value: boolean): void;
@@ -86,35 +86,35 @@ declare class ColorPicker extends VBoxContainer {
 
   // enum ColorModeType
   /** Allows editing the color with Red/Green/Blue sliders in sRGB color space. */
-  static readonly MODE_RGB: _GDNativeEnums.ColorPicker.ColorModeType;
+  static readonly MODE_RGB: ColorPicker.ColorModeType;
   /** Allows editing the color with Hue/Saturation/Value sliders. */
-  static readonly MODE_HSV: _GDNativeEnums.ColorPicker.ColorModeType;
-  static readonly MODE_RAW: _GDNativeEnums.ColorPicker.ColorModeType;
+  static readonly MODE_HSV: ColorPicker.ColorModeType;
+  static readonly MODE_RAW: ColorPicker.ColorModeType;
   /** Allows editing the color with Red/Green/Blue sliders in linear color space. */
-  static readonly MODE_LINEAR: _GDNativeEnums.ColorPicker.ColorModeType;
+  static readonly MODE_LINEAR: ColorPicker.ColorModeType;
   /**
    * Allows editing the color with Hue/Saturation/Lightness sliders.
    * OKHSL is a new color space similar to HSL but that better match perception by leveraging the Oklab color space which is designed to be simple to use, while doing a good job at predicting perceived lightness, chroma and hue.
    * Okhsv and Okhsl color spaces (https://bottosson.github.io/posts/colorpicker/)
    */
-  static readonly MODE_OKHSL: _GDNativeEnums.ColorPicker.ColorModeType;
+  static readonly MODE_OKHSL: ColorPicker.ColorModeType;
   // enum PickerShapeType
   /** HSV Color Model rectangle color space. */
-  static readonly SHAPE_HSV_RECTANGLE: _GDNativeEnums.ColorPicker.PickerShapeType;
+  static readonly SHAPE_HSV_RECTANGLE: ColorPicker.PickerShapeType;
   /** HSV Color Model rectangle color space with a wheel. */
-  static readonly SHAPE_HSV_WHEEL: _GDNativeEnums.ColorPicker.PickerShapeType;
+  static readonly SHAPE_HSV_WHEEL: ColorPicker.PickerShapeType;
   /** HSV Color Model circle color space. Use Saturation as a radius. */
-  static readonly SHAPE_VHS_CIRCLE: _GDNativeEnums.ColorPicker.PickerShapeType;
+  static readonly SHAPE_VHS_CIRCLE: ColorPicker.PickerShapeType;
   /** HSL OK Color Model circle color space. */
-  static readonly SHAPE_OKHSL_CIRCLE: _GDNativeEnums.ColorPicker.PickerShapeType;
+  static readonly SHAPE_OKHSL_CIRCLE: ColorPicker.PickerShapeType;
   /**
    * The color space shape and the shape select button are hidden. Can't be selected from the shapes popup.
    */
-  static readonly SHAPE_NONE: _GDNativeEnums.ColorPicker.PickerShapeType;
+  static readonly SHAPE_NONE: ColorPicker.PickerShapeType;
   /** OKHSL Color Model rectangle with constant lightness. */
-  static readonly SHAPE_OK_HS_RECTANGLE: _GDNativeEnums.ColorPicker.PickerShapeType;
+  static readonly SHAPE_OK_HS_RECTANGLE: ColorPicker.PickerShapeType;
   /** OKHSL Color Model rectangle with constant saturation. */
-  static readonly SHAPE_OK_HL_RECTANGLE: _GDNativeEnums.ColorPicker.PickerShapeType;
+  static readonly SHAPE_OK_HL_RECTANGLE: ColorPicker.PickerShapeType;
   static readonly ColorModeType: typeof _GDNativeEnums.ColorPicker.ColorModeType;
   static readonly PickerShapeType: typeof _GDNativeEnums.ColorPicker.PickerShapeType;
   static readonly [__native_enum_qualifiers]: Record<"ColorModeType" | "PickerShapeType" | "AlignmentMode" | "FocusMode" | "FocusBehaviorRecursive" | "MouseBehaviorRecursive" | "CursorShape" | "LayoutPreset" | "LayoutPresetMode" | "SizeFlags" | "MouseFilter" | "GrowDirection" | "Anchor" | "LayoutDirection" | "TextDirection" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

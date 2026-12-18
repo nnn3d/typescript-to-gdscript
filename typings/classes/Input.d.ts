@@ -16,7 +16,7 @@ declare interface Input extends GodotObject {
    */
   ignore_joypad_on_unfocused_application: boolean;
   /** Controls the mouse mode. */
-  mouse_mode: _GDNativeEnums.Input.MouseMode;
+  mouse_mode: Input.MouseMode;
   /**
    * If `true`, similar input events sent by the operating system are accumulated. When input accumulation is enabled, all input events generated during a frame will be merged and emitted when the frame is done rendering. Therefore, this limits the number of input method calls per second to the rendering FPS.
    * Input accumulation can be disabled to get slightly more precise/reactive input at the cost of increased CPU usage. In applications where drawing freehand lines is required, input accumulation should generally be disabled while the user is drawing the line to get results that closely follow the actual input.
@@ -29,8 +29,8 @@ declare interface Input extends GodotObject {
   is_emulating_touch_from_mouse(): boolean;
   set_ignore_joypad_on_unfocused_application(value: boolean): void;
   is_ignoring_joypad_on_unfocused_application(): boolean;
-  set_mouse_mode(value: _GDNativeEnums.Input.MouseMode): void;
-  get_mouse_mode(): _GDNativeEnums.Input.MouseMode;
+  set_mouse_mode(value: Input.MouseMode): void;
+  get_mouse_mode(): Input.MouseMode;
   set_use_accumulated_input(value: boolean): void;
   is_using_accumulated_input(): boolean;
 
@@ -86,7 +86,7 @@ declare interface Input extends GodotObject {
    */
   get_connected_joypads(): Array<int>;
   /** Returns the currently assigned cursor shape. */
-  get_current_cursor_shape(): _GDNativeEnums.Input.CursorShape;
+  get_current_cursor_shape(): Input.CursorShape;
   /**
    * Returns the device's orientation as a {@link Quaternion}, using hardware-level sensor fusion for stable, drift-free results. If the device does not support orientation sensing, the method returns {@link Quaternion.IDENTITY}.
    * The returned quaternion represents the rotation from the device coordinate frame to the world coordinate frame. In portrait mode, the device's coordinate system is: X right, Y up, Z towards viewer.
@@ -374,13 +374,13 @@ declare interface Input extends GodotObject {
    * **Note:** The **Lossless**, **Lossy** or **Uncompressed** compression modes are recommended. The **Video RAM** compression mode can be used, but it will be decompressed on the CPU, which means loading times are slowed down and no memory is saved compared to lossless modes.
    * **Note:** On the web platform, the maximum allowed cursor image size is 128×128. Cursor images larger than 32×32 will also only be displayed if the mouse cursor image is entirely located within the page for security reasons (https://chromestatus.com/feature/5825971391299584).
    */
-  set_custom_mouse_cursor(image: Resource, shape?: _GDNativeEnums.Input.CursorShape, hotspot?: Vector2 | Vector2i): void;
+  set_custom_mouse_cursor(image: Resource, shape?: Input.CursorShape, hotspot?: Vector2 | Vector2i): void;
   /**
    * Sets the default cursor shape to be used in the viewport instead of {@link CURSOR_ARROW}.
    * **Note:** If you want to change the default cursor shape for {@link Control}'s nodes, use {@link Control.mouse_default_cursor_shape} instead.
    * **Note:** This method generates an {@link InputEventMouseMotion} to update cursor immediately.
    */
-  set_default_cursor_shape(shape?: _GDNativeEnums.Input.CursorShape): void;
+  set_default_cursor_shape(shape?: Input.CursorShape): void;
   /**
    * Sets the device orientation quaternion. Can be used for debugging on devices without a hardware sensor, for example in an editor on a PC.
    * **Note:** This value can be immediately overwritten by the hardware sensor value on Android and iOS.
@@ -484,79 +484,79 @@ declare interface Input extends GodotObject {
 
   // enum MouseMode
   /** Makes the mouse cursor visible if it is hidden. */
-  readonly MOUSE_MODE_VISIBLE: _GDNativeEnums.Input.MouseMode;
+  readonly MOUSE_MODE_VISIBLE: Input.MouseMode;
   /** Makes the mouse cursor hidden if it is visible. */
-  readonly MOUSE_MODE_HIDDEN: _GDNativeEnums.Input.MouseMode;
+  readonly MOUSE_MODE_HIDDEN: Input.MouseMode;
   /**
    * Captures the mouse. The mouse will be hidden and its position locked at the center of the window manager's window.
    * **Note:** If you want to process the mouse's movement in this mode, you need to use {@link InputEventMouseMotion.relative} or {@link InputEventMouseMotion.screen_relative}.
    * **Note:** Even when captured, the mouse cursor is still able to press buttons if they overlap with the center of the window.
    */
-  readonly MOUSE_MODE_CAPTURED: _GDNativeEnums.Input.MouseMode;
+  readonly MOUSE_MODE_CAPTURED: Input.MouseMode;
   /** Confines the mouse cursor to the game window, and make it visible. */
-  readonly MOUSE_MODE_CONFINED: _GDNativeEnums.Input.MouseMode;
+  readonly MOUSE_MODE_CONFINED: Input.MouseMode;
   /** Confines the mouse cursor to the game window, and make it hidden. */
-  readonly MOUSE_MODE_CONFINED_HIDDEN: _GDNativeEnums.Input.MouseMode;
+  readonly MOUSE_MODE_CONFINED_HIDDEN: Input.MouseMode;
   /** Max value of the {@link MouseMode}. */
-  readonly MOUSE_MODE_MAX: _GDNativeEnums.Input.MouseMode;
+  readonly MOUSE_MODE_MAX: Input.MouseMode;
   // enum CursorShape
   /** Arrow cursor. Standard, default pointing cursor. */
-  readonly CURSOR_ARROW: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_ARROW: Input.CursorShape;
   /** I-beam cursor. Usually used to show where the text cursor will appear when the mouse is clicked. */
-  readonly CURSOR_IBEAM: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_IBEAM: Input.CursorShape;
   /**
    * Pointing hand cursor. Usually used to indicate the pointer is over a link or other interactable item.
    */
-  readonly CURSOR_POINTING_HAND: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_POINTING_HAND: Input.CursorShape;
   /**
    * Cross cursor. Typically appears over regions in which a drawing operation can be performed or for selections.
    */
-  readonly CURSOR_CROSS: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_CROSS: Input.CursorShape;
   /**
    * Wait cursor. Indicates that the application is busy performing an operation, and that it cannot be used during the operation (e.g. something is blocking its main thread).
    */
-  readonly CURSOR_WAIT: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_WAIT: Input.CursorShape;
   /**
    * Busy cursor. Indicates that the application is busy performing an operation, and that it is still usable during the operation.
    */
-  readonly CURSOR_BUSY: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_BUSY: Input.CursorShape;
   /**
    * Drag cursor. Usually displayed when dragging something.
    * **Note:** Windows lacks a dragging cursor, so {@link CURSOR_DRAG} is the same as {@link CURSOR_MOVE} for this platform.
    */
-  readonly CURSOR_DRAG: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_DRAG: Input.CursorShape;
   /**
    * Can drop cursor. Usually displayed when dragging something to indicate that it can be dropped at the current position.
    */
-  readonly CURSOR_CAN_DROP: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_CAN_DROP: Input.CursorShape;
   /**
    * Forbidden cursor. Indicates that the current action is forbidden (for example, when dragging something) or that the control at a position is disabled.
    */
-  readonly CURSOR_FORBIDDEN: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_FORBIDDEN: Input.CursorShape;
   /**
    * Vertical resize mouse cursor. A double-headed vertical arrow. It tells the user they can resize the window or the panel vertically.
    */
-  readonly CURSOR_VSIZE: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_VSIZE: Input.CursorShape;
   /**
    * Horizontal resize mouse cursor. A double-headed horizontal arrow. It tells the user they can resize the window or the panel horizontally.
    */
-  readonly CURSOR_HSIZE: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_HSIZE: Input.CursorShape;
   /**
    * Window resize mouse cursor. The cursor is a double-headed arrow that goes from the bottom left to the top right. It tells the user they can resize the window or the panel both horizontally and vertically.
    */
-  readonly CURSOR_BDIAGSIZE: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_BDIAGSIZE: Input.CursorShape;
   /**
    * Window resize mouse cursor. The cursor is a double-headed arrow that goes from the top left to the bottom right, the opposite of {@link CURSOR_BDIAGSIZE}. It tells the user they can resize the window or the panel both horizontally and vertically.
    */
-  readonly CURSOR_FDIAGSIZE: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_FDIAGSIZE: Input.CursorShape;
   /** Move cursor. Indicates that something can be moved. */
-  readonly CURSOR_MOVE: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_MOVE: Input.CursorShape;
   /** Vertical split mouse cursor. On Windows, it's the same as {@link CURSOR_VSIZE}. */
-  readonly CURSOR_VSPLIT: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_VSPLIT: Input.CursorShape;
   /** Horizontal split mouse cursor. On Windows, it's the same as {@link CURSOR_HSIZE}. */
-  readonly CURSOR_HSPLIT: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_HSPLIT: Input.CursorShape;
   /** Help cursor. Usually a question mark. */
-  readonly CURSOR_HELP: _GDNativeEnums.Input.CursorShape;
+  readonly CURSOR_HELP: Input.CursorShape;
 }
 declare const Input: Input & {
   readonly MouseMode: typeof _GDNativeEnums.Input.MouseMode;

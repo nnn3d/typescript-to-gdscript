@@ -29,16 +29,16 @@ declare class NavigationPolygon extends Resource {
    */
   parsed_collision_mask: int;
   /** Determines which type of nodes will be parsed as geometry. */
-  parsed_geometry_type: _GDNativeEnums.NavigationPolygon.ParsedGeometryType;
+  parsed_geometry_type: NavigationPolygon.ParsedGeometryType;
   /** Partitioning algorithm for creating the navigation mesh polys. */
-  sample_partition_type: _GDNativeEnums.NavigationPolygon.SamplePartitionType;
+  sample_partition_type: NavigationPolygon.SamplePartitionType;
   /**
    * The group name of nodes that should be parsed for baking source geometry.
    * Only used when {@link source_geometry_mode} is {@link SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN} or {@link SOURCE_GEOMETRY_GROUPS_EXPLICIT}.
    */
   source_geometry_group_name: string;
   /** The source of the geometry used when baking. */
-  source_geometry_mode: _GDNativeEnums.NavigationPolygon.SourceGeometryMode;
+  source_geometry_mode: NavigationPolygon.SourceGeometryMode;
   set_agent_radius(value: float): void;
   get_agent_radius(): float;
   set_baking_rect(value: Rect2 | Rect2i): void;
@@ -51,14 +51,14 @@ declare class NavigationPolygon extends Resource {
   get_cell_size(): float;
   set_parsed_collision_mask(value: int): void;
   get_parsed_collision_mask(): int;
-  set_parsed_geometry_type(value: _GDNativeEnums.NavigationPolygon.ParsedGeometryType): void;
-  get_parsed_geometry_type(): _GDNativeEnums.NavigationPolygon.ParsedGeometryType;
-  set_sample_partition_type(value: _GDNativeEnums.NavigationPolygon.SamplePartitionType): void;
-  get_sample_partition_type(): _GDNativeEnums.NavigationPolygon.SamplePartitionType;
+  set_parsed_geometry_type(value: NavigationPolygon.ParsedGeometryType): void;
+  get_parsed_geometry_type(): NavigationPolygon.ParsedGeometryType;
+  set_sample_partition_type(value: NavigationPolygon.SamplePartitionType): void;
+  get_sample_partition_type(): NavigationPolygon.SamplePartitionType;
   set_source_geometry_group_name(value: string): void;
   get_source_geometry_group_name(): string;
-  set_source_geometry_mode(value: _GDNativeEnums.NavigationPolygon.SourceGeometryMode): void;
-  get_source_geometry_mode(): _GDNativeEnums.NavigationPolygon.SourceGeometryMode;
+  set_source_geometry_mode(value: NavigationPolygon.SourceGeometryMode): void;
+  get_source_geometry_mode(): NavigationPolygon.SourceGeometryMode;
 
   /**
    * Appends a {@link PackedVector2Array} that contains the vertices of an outline to the internal array that contains all the outlines.
@@ -117,36 +117,36 @@ declare class NavigationPolygon extends Resource {
 
   // enum SamplePartitionType
   /** Convex partitioning that results in a navigation mesh with convex polygons. */
-  static readonly SAMPLE_PARTITION_CONVEX_PARTITION: _GDNativeEnums.NavigationPolygon.SamplePartitionType;
+  static readonly SAMPLE_PARTITION_CONVEX_PARTITION: NavigationPolygon.SamplePartitionType;
   /** Triangulation partitioning that results in a navigation mesh with triangle polygons. */
-  static readonly SAMPLE_PARTITION_TRIANGULATE: _GDNativeEnums.NavigationPolygon.SamplePartitionType;
+  static readonly SAMPLE_PARTITION_TRIANGULATE: NavigationPolygon.SamplePartitionType;
   /** Represents the size of the {@link SamplePartitionType} enum. */
-  static readonly SAMPLE_PARTITION_MAX: _GDNativeEnums.NavigationPolygon.SamplePartitionType;
+  static readonly SAMPLE_PARTITION_MAX: NavigationPolygon.SamplePartitionType;
   // enum ParsedGeometryType
   /**
    * Parses mesh instances as obstruction geometry. This includes {@link Polygon2D}, {@link MeshInstance2D}, {@link MultiMeshInstance2D}, and {@link TileMap} nodes.
    * Meshes are only parsed when they use a 2D vertices surface format.
    */
-  static readonly PARSED_GEOMETRY_MESH_INSTANCES: _GDNativeEnums.NavigationPolygon.ParsedGeometryType;
+  static readonly PARSED_GEOMETRY_MESH_INSTANCES: NavigationPolygon.ParsedGeometryType;
   /**
    * Parses {@link StaticBody2D} and {@link TileMap} colliders as obstruction geometry. The collider should be in any of the layers specified by {@link parsed_collision_mask}.
    */
-  static readonly PARSED_GEOMETRY_STATIC_COLLIDERS: _GDNativeEnums.NavigationPolygon.ParsedGeometryType;
+  static readonly PARSED_GEOMETRY_STATIC_COLLIDERS: NavigationPolygon.ParsedGeometryType;
   /** Both {@link PARSED_GEOMETRY_MESH_INSTANCES} and {@link PARSED_GEOMETRY_STATIC_COLLIDERS}. */
-  static readonly PARSED_GEOMETRY_BOTH: _GDNativeEnums.NavigationPolygon.ParsedGeometryType;
+  static readonly PARSED_GEOMETRY_BOTH: NavigationPolygon.ParsedGeometryType;
   /** Represents the size of the {@link ParsedGeometryType} enum. */
-  static readonly PARSED_GEOMETRY_MAX: _GDNativeEnums.NavigationPolygon.ParsedGeometryType;
+  static readonly PARSED_GEOMETRY_MAX: NavigationPolygon.ParsedGeometryType;
   // enum SourceGeometryMode
   /** Scans the child nodes of the root node recursively for geometry. */
-  static readonly SOURCE_GEOMETRY_ROOT_NODE_CHILDREN: _GDNativeEnums.NavigationPolygon.SourceGeometryMode;
+  static readonly SOURCE_GEOMETRY_ROOT_NODE_CHILDREN: NavigationPolygon.SourceGeometryMode;
   /**
    * Scans nodes in a group and their child nodes recursively for geometry. The group is specified by {@link source_geometry_group_name}.
    */
-  static readonly SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN: _GDNativeEnums.NavigationPolygon.SourceGeometryMode;
+  static readonly SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN: NavigationPolygon.SourceGeometryMode;
   /** Uses nodes in a group for geometry. The group is specified by {@link source_geometry_group_name}. */
-  static readonly SOURCE_GEOMETRY_GROUPS_EXPLICIT: _GDNativeEnums.NavigationPolygon.SourceGeometryMode;
+  static readonly SOURCE_GEOMETRY_GROUPS_EXPLICIT: NavigationPolygon.SourceGeometryMode;
   /** Represents the size of the {@link SourceGeometryMode} enum. */
-  static readonly SOURCE_GEOMETRY_MAX: _GDNativeEnums.NavigationPolygon.SourceGeometryMode;
+  static readonly SOURCE_GEOMETRY_MAX: NavigationPolygon.SourceGeometryMode;
   static readonly SamplePartitionType: typeof _GDNativeEnums.NavigationPolygon.SamplePartitionType;
   static readonly ParsedGeometryType: typeof _GDNativeEnums.NavigationPolygon.ParsedGeometryType;
   static readonly SourceGeometryMode: typeof _GDNativeEnums.NavigationPolygon.SourceGeometryMode;

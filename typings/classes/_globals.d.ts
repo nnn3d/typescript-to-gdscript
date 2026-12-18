@@ -1949,7 +1949,7 @@ declare function char(code: int): string;
 /**
  * Converts `what` to `type` in the best way possible. The `type` uses the {@link Variant.Type} values.
  */
-declare function convert(what: unknown, type_: int): unknown;
+declare function convert(what: unknown, type_: Variant.Type): unknown;
 /**
  * Converts a `dictionary` (created with {@link inst_to_dict}) back to an Object instance. Can be useful for deserializing.
  */
@@ -2073,7 +2073,7 @@ declare function export_color_no_alpha(target: any, context: any): void;
  * Allows you to set a custom hint, hint string, and usage flags for the exported property. Note that there's no validation done in GDScript, it will just pass the parameters to the editor.
  * **Note:** Regardless of the `usage` value, the {@link PROPERTY_USAGE_SCRIPT_VARIABLE} flag is always added, as with any explicitly declared script variable.
  */
-declare function export_custom(hint: int, hint_string: string, usage?: int): (target: any, context: any) => void;
+declare function export_custom(hint: PropertyHint, hint_string: string, usage?: int): (target: any, context: any) => void;
 /**
  * Export a {@link String}, {@link Array}[lb]{@link String}[rb], or {@link PackedStringArray} property as a path to a directory. The path will be limited to the project folder and its subfolders. See  to allow picking from the entire filesystem.
  * See also {@link PROPERTY_HINT_DIR}.

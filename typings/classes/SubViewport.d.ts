@@ -7,9 +7,9 @@ declare class SubViewport extends Viewport {
    * The clear mode when the sub-viewport is used as a render target.
    * **Note:** This property is intended for 2D usage.
    */
-  render_target_clear_mode: _GDNativeEnums.SubViewport.ClearMode;
+  render_target_clear_mode: SubViewport.ClearMode;
   /** The update mode when the sub-viewport is used as a render target. */
-  render_target_update_mode: _GDNativeEnums.SubViewport.UpdateMode;
+  render_target_update_mode: SubViewport.UpdateMode;
   /**
    * The width and height of the sub-viewport. Must be set to a value greater than or equal to 2 pixels on both dimensions. Otherwise, nothing will be displayed.
    * **Note:** If the parent node is a {@link SubViewportContainer} and its {@link SubViewportContainer.stretch} is `true`, the viewport size cannot be changed manually.
@@ -23,10 +23,10 @@ declare class SubViewport extends Viewport {
   size_2d_override_stretch: boolean;
   /** The number of view layers we are rendering to. Set this to `2` to enable stereo rendering. */
   view_count: int;
-  set_clear_mode(value: _GDNativeEnums.SubViewport.ClearMode): void;
-  get_clear_mode(): _GDNativeEnums.SubViewport.ClearMode;
-  set_update_mode(value: _GDNativeEnums.SubViewport.UpdateMode): void;
-  get_update_mode(): _GDNativeEnums.SubViewport.UpdateMode;
+  set_clear_mode(value: SubViewport.ClearMode): void;
+  get_clear_mode(): SubViewport.ClearMode;
+  set_update_mode(value: SubViewport.UpdateMode): void;
+  get_update_mode(): SubViewport.UpdateMode;
   set_size(value: Vector2i | Vector2): void;
   get_size(): Vector2i;
   set_size_2d_override(value: Vector2i | Vector2): void;
@@ -38,22 +38,22 @@ declare class SubViewport extends Viewport {
 
   // enum ClearMode
   /** Always clear the render target before drawing. */
-  static readonly CLEAR_MODE_ALWAYS: _GDNativeEnums.SubViewport.ClearMode;
+  static readonly CLEAR_MODE_ALWAYS: SubViewport.ClearMode;
   /** Never clear the render target. */
-  static readonly CLEAR_MODE_NEVER: _GDNativeEnums.SubViewport.ClearMode;
+  static readonly CLEAR_MODE_NEVER: SubViewport.ClearMode;
   /** Clear the render target on the next frame, then switch to {@link CLEAR_MODE_NEVER}. */
-  static readonly CLEAR_MODE_ONCE: _GDNativeEnums.SubViewport.ClearMode;
+  static readonly CLEAR_MODE_ONCE: SubViewport.ClearMode;
   // enum UpdateMode
   /** Do not update the render target. */
-  static readonly UPDATE_DISABLED: _GDNativeEnums.SubViewport.UpdateMode;
+  static readonly UPDATE_DISABLED: SubViewport.UpdateMode;
   /** Update the render target once, then switch to {@link UPDATE_DISABLED}. */
-  static readonly UPDATE_ONCE: _GDNativeEnums.SubViewport.UpdateMode;
+  static readonly UPDATE_ONCE: SubViewport.UpdateMode;
   /** Update the render target only when it is visible. This is the default value. */
-  static readonly UPDATE_WHEN_VISIBLE: _GDNativeEnums.SubViewport.UpdateMode;
+  static readonly UPDATE_WHEN_VISIBLE: SubViewport.UpdateMode;
   /** Update the render target only when its parent is visible. */
-  static readonly UPDATE_WHEN_PARENT_VISIBLE: _GDNativeEnums.SubViewport.UpdateMode;
+  static readonly UPDATE_WHEN_PARENT_VISIBLE: SubViewport.UpdateMode;
   /** Always update the render target. */
-  static readonly UPDATE_ALWAYS: _GDNativeEnums.SubViewport.UpdateMode;
+  static readonly UPDATE_ALWAYS: SubViewport.UpdateMode;
   static readonly ClearMode: typeof _GDNativeEnums.SubViewport.ClearMode;
   static readonly UpdateMode: typeof _GDNativeEnums.SubViewport.UpdateMode;
   static readonly [__native_enum_qualifiers]: Record<"ClearMode" | "UpdateMode" | "PositionalShadowAtlasQuadrantSubdiv" | "Scaling3DMode" | "MSAA" | "AnisotropicFiltering" | "ScreenSpaceAA" | "RenderInfo" | "RenderInfoType" | "DebugDraw" | "DefaultCanvasItemTextureFilter" | "DefaultCanvasItemTextureRepeat" | "SDFOversize" | "SDFScale" | "VRSMode" | "VRSUpdateMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;

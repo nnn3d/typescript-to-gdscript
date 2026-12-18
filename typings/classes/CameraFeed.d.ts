@@ -24,17 +24,17 @@ declare class CameraFeed extends RefCounted {
   /** Override this method to set the format of the camera feed. */
   _set_format(index: int, parameters: Dictionary): boolean;
   /** Returns feed image data type. */
-  get_datatype(): _GDNativeEnums.CameraFeed.FeedDataType;
+  get_datatype(): CameraFeed.FeedDataType;
   /** Returns the unique ID for this feed. */
   get_id(): int;
   /** Returns the camera's name. */
   get_name(): string;
   /** Returns the position of camera on the device. */
-  get_position(): _GDNativeEnums.CameraFeed.FeedPosition;
+  get_position(): CameraFeed.FeedPosition;
   /**
    * Returns the texture backend ID (usable by some external libraries that need a handle to a texture to write data).
    */
-  get_texture_tex_id(feed_image_type: _GDNativeEnums.CameraServer.FeedImage): int;
+  get_texture_tex_id(feed_image_type: CameraServer.FeedImage): int;
   /** Sets the feed as external feed provided by another library. */
   set_external(width: int, height: int): void;
   /**
@@ -47,7 +47,7 @@ declare class CameraFeed extends RefCounted {
   /** Sets the camera's name. */
   set_name(name: string | NodePath): void;
   /** Sets the position of this camera. */
-  set_position(position: _GDNativeEnums.CameraFeed.FeedPosition): void;
+  set_position(position: CameraFeed.FeedPosition): void;
   /** Sets RGB image for this feed. */
   set_rgb_image(rgb_image: Image): void;
   /** Sets YCbCr image for this feed. */
@@ -62,22 +62,22 @@ declare class CameraFeed extends RefCounted {
 
   // enum FeedDataType
   /** No image set for the feed. */
-  static readonly FEED_NOIMAGE: _GDNativeEnums.CameraFeed.FeedDataType;
+  static readonly FEED_NOIMAGE: CameraFeed.FeedDataType;
   /** Feed supplies RGB images. */
-  static readonly FEED_RGB: _GDNativeEnums.CameraFeed.FeedDataType;
+  static readonly FEED_RGB: CameraFeed.FeedDataType;
   /** Feed supplies YCbCr images that need to be converted to RGB. */
-  static readonly FEED_YCBCR: _GDNativeEnums.CameraFeed.FeedDataType;
+  static readonly FEED_YCBCR: CameraFeed.FeedDataType;
   /** Feed supplies separate Y and CbCr images that need to be combined and converted to RGB. */
-  static readonly FEED_YCBCR_SEP: _GDNativeEnums.CameraFeed.FeedDataType;
+  static readonly FEED_YCBCR_SEP: CameraFeed.FeedDataType;
   /** Feed supplies external image. */
-  static readonly FEED_EXTERNAL: _GDNativeEnums.CameraFeed.FeedDataType;
+  static readonly FEED_EXTERNAL: CameraFeed.FeedDataType;
   // enum FeedPosition
   /** Unspecified position. */
-  static readonly FEED_UNSPECIFIED: _GDNativeEnums.CameraFeed.FeedPosition;
+  static readonly FEED_UNSPECIFIED: CameraFeed.FeedPosition;
   /** Camera is mounted at the front of the device. */
-  static readonly FEED_FRONT: _GDNativeEnums.CameraFeed.FeedPosition;
+  static readonly FEED_FRONT: CameraFeed.FeedPosition;
   /** Camera is mounted at the back of the device. */
-  static readonly FEED_BACK: _GDNativeEnums.CameraFeed.FeedPosition;
+  static readonly FEED_BACK: CameraFeed.FeedPosition;
   static readonly FeedDataType: typeof _GDNativeEnums.CameraFeed.FeedDataType;
   static readonly FeedPosition: typeof _GDNativeEnums.CameraFeed.FeedPosition;
   static readonly [__native_enum_qualifiers]: Record<"FeedDataType" | "FeedPosition" | "ConnectFlags", true>;

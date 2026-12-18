@@ -270,11 +270,11 @@ declare interface Vector3Constructor {
 
   // enum Axis
   /** Enumerated value for the X axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_X: _GDNativeEnums.Vector3.Axis;
+  readonly AXIS_X: Vector3.Axis;
   /** Enumerated value for the Y axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Y: _GDNativeEnums.Vector3.Axis;
+  readonly AXIS_Y: Vector3.Axis;
   /** Enumerated value for the Z axis. Returned by {@link max_axis_index} and {@link min_axis_index}. */
-  readonly AXIS_Z: _GDNativeEnums.Vector3.Axis;
+  readonly AXIS_Z: Vector3.Axis;
   readonly Axis: typeof _GDNativeEnums.Vector3.Axis;
 
   /** Zero vector, a vector with all components set to `0`. */

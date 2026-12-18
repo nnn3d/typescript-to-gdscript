@@ -18,23 +18,23 @@ declare class AudioStreamGenerator extends AudioStream {
   /**
    * Mixing rate mode. If set to {@link MIX_RATE_CUSTOM}, {@link mix_rate} is used, otherwise current {@link AudioServer} mixing rate is used.
    */
-  mix_rate_mode: _GDNativeEnums.AudioStreamGenerator.AudioStreamGeneratorMixRate;
+  mix_rate_mode: AudioStreamGenerator.AudioStreamGeneratorMixRate;
   set_buffer_length(value: float): void;
   get_buffer_length(): float;
   set_mix_rate(value: float): void;
   get_mix_rate(): float;
-  set_mix_rate_mode(value: _GDNativeEnums.AudioStreamGenerator.AudioStreamGeneratorMixRate): void;
-  get_mix_rate_mode(): _GDNativeEnums.AudioStreamGenerator.AudioStreamGeneratorMixRate;
+  set_mix_rate_mode(value: AudioStreamGenerator.AudioStreamGeneratorMixRate): void;
+  get_mix_rate_mode(): AudioStreamGenerator.AudioStreamGeneratorMixRate;
 
   // enum AudioStreamGeneratorMixRate
   /** Current {@link AudioServer} output mixing rate. */
-  static readonly MIX_RATE_OUTPUT: _GDNativeEnums.AudioStreamGenerator.AudioStreamGeneratorMixRate;
+  static readonly MIX_RATE_OUTPUT: AudioStreamGenerator.AudioStreamGeneratorMixRate;
   /** Current {@link AudioServer} input mixing rate. */
-  static readonly MIX_RATE_INPUT: _GDNativeEnums.AudioStreamGenerator.AudioStreamGeneratorMixRate;
+  static readonly MIX_RATE_INPUT: AudioStreamGenerator.AudioStreamGeneratorMixRate;
   /** Custom mixing rate, specified by {@link mix_rate}. */
-  static readonly MIX_RATE_CUSTOM: _GDNativeEnums.AudioStreamGenerator.AudioStreamGeneratorMixRate;
+  static readonly MIX_RATE_CUSTOM: AudioStreamGenerator.AudioStreamGeneratorMixRate;
   /** Maximum value for the mixing rate mode enum. */
-  static readonly MIX_RATE_MAX: _GDNativeEnums.AudioStreamGenerator.AudioStreamGeneratorMixRate;
+  static readonly MIX_RATE_MAX: AudioStreamGenerator.AudioStreamGeneratorMixRate;
   static readonly AudioStreamGeneratorMixRate: typeof _GDNativeEnums.AudioStreamGenerator.AudioStreamGeneratorMixRate;
   static readonly [__native_enum_qualifiers]: Record<"AudioStreamGeneratorMixRate" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }

@@ -20,7 +20,7 @@ declare class CollisionObject2D extends Node2D {
   /**
    * Defines the behavior in physics when {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}.
    */
-  disable_mode: _GDNativeEnums.CollisionObject2D.DisableMode;
+  disable_mode: CollisionObject2D.DisableMode;
   /**
    * If `true`, this object is pickable. A pickable object can detect the mouse pointer entering/leaving, and if the mouse is inside it, report input events. Requires at least one {@link collision_layer} bit to be set.
    */
@@ -31,8 +31,8 @@ declare class CollisionObject2D extends Node2D {
   get_collision_mask(): int;
   set_collision_priority(value: float): void;
   get_collision_priority(): float;
-  set_disable_mode(value: _GDNativeEnums.CollisionObject2D.DisableMode): void;
-  get_disable_mode(): _GDNativeEnums.CollisionObject2D.DisableMode;
+  set_disable_mode(value: CollisionObject2D.DisableMode): void;
+  get_disable_mode(): CollisionObject2D.DisableMode;
   set_pickable(value: boolean): void;
   is_pickable(): boolean;
 
@@ -160,16 +160,16 @@ declare class CollisionObject2D extends Node2D {
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, remove from the physics simulation to stop all physics interactions with this {@link CollisionObject2D}.
    * Automatically re-added to the physics simulation when the {@link Node} is processed again.
    */
-  static readonly DISABLE_MODE_REMOVE: _GDNativeEnums.CollisionObject2D.DisableMode;
+  static readonly DISABLE_MODE_REMOVE: CollisionObject2D.DisableMode;
   /**
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, make the body static. Doesn't affect {@link Area2D}. {@link PhysicsBody2D} can't be affected by forces or other bodies while static.
    * Automatically set {@link PhysicsBody2D} back to its original mode when the {@link Node} is processed again.
    */
-  static readonly DISABLE_MODE_MAKE_STATIC: _GDNativeEnums.CollisionObject2D.DisableMode;
+  static readonly DISABLE_MODE_MAKE_STATIC: CollisionObject2D.DisableMode;
   /**
    * When {@link Node.process_mode} is set to {@link Node.PROCESS_MODE_DISABLED}, do not affect the physics simulation.
    */
-  static readonly DISABLE_MODE_KEEP_ACTIVE: _GDNativeEnums.CollisionObject2D.DisableMode;
+  static readonly DISABLE_MODE_KEEP_ACTIVE: CollisionObject2D.DisableMode;
   static readonly DisableMode: typeof _GDNativeEnums.CollisionObject2D.DisableMode;
   static readonly [__native_enum_qualifiers]: Record<"DisableMode" | "TextureFilter" | "TextureRepeat" | "ClipChildrenMode" | "OversamplingWithScale" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

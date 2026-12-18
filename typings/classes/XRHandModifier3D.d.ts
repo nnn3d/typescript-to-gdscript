@@ -4,23 +4,23 @@
 /** A node for driving hand meshes from {@link XRHandTracker} data. */
 declare class XRHandModifier3D extends SkeletonModifier3D {
   /** Specifies the type of updates to perform on the bones. */
-  bone_update: _GDNativeEnums.XRHandModifier3D.BoneUpdate;
+  bone_update: XRHandModifier3D.BoneUpdate;
   /**
    * The name of the {@link XRHandTracker} registered with {@link XRServer} to obtain the hand tracking data from.
    */
   hand_tracker: string;
-  set_bone_update(value: _GDNativeEnums.XRHandModifier3D.BoneUpdate): void;
-  get_bone_update(): _GDNativeEnums.XRHandModifier3D.BoneUpdate;
+  set_bone_update(value: XRHandModifier3D.BoneUpdate): void;
+  get_bone_update(): XRHandModifier3D.BoneUpdate;
   set_hand_tracker(value: string): void;
   get_hand_tracker(): string;
 
   // enum BoneUpdate
   /** The skeleton's bones are fully updated (both position and rotation) to match the tracked bones. */
-  static readonly BONE_UPDATE_FULL: _GDNativeEnums.XRHandModifier3D.BoneUpdate;
+  static readonly BONE_UPDATE_FULL: XRHandModifier3D.BoneUpdate;
   /** The skeleton's bones are only rotated to align with the tracked bones, preserving bone length. */
-  static readonly BONE_UPDATE_ROTATION_ONLY: _GDNativeEnums.XRHandModifier3D.BoneUpdate;
+  static readonly BONE_UPDATE_ROTATION_ONLY: XRHandModifier3D.BoneUpdate;
   /** Represents the size of the {@link BoneUpdate} enum. */
-  static readonly BONE_UPDATE_MAX: _GDNativeEnums.XRHandModifier3D.BoneUpdate;
+  static readonly BONE_UPDATE_MAX: XRHandModifier3D.BoneUpdate;
   static readonly BoneUpdate: typeof _GDNativeEnums.XRHandModifier3D.BoneUpdate;
   static readonly [__native_enum_qualifiers]: Record<"BoneUpdate" | "BoneAxis" | "BoneDirection" | "SecondaryDirection" | "RotationAxis" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

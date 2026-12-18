@@ -6,7 +6,7 @@ declare class TextMesh extends PrimitiveMesh {
   /**
    * If set to something other than {@link TextServer.AUTOWRAP_OFF}, the text gets wrapped inside the node's bounding rectangle. If you resize the node, it will change its height automatically to show all the text.
    */
-  autowrap_mode: _GDNativeEnums.TextServer.AutowrapMode;
+  autowrap_mode: TextServer.AutowrapMode;
   /**
    * Step (in pixels) used to approximate Bézier curves. Lower values result in smoother curves, but is slower to generate and render. Consider adjusting this according to the font size and the typical viewing distance.
    * **Note:** Changing this property will regenerate the mesh, which is a slow operation, especially with large font sizes and long texts.
@@ -48,7 +48,7 @@ declare class TextMesh extends PrimitiveMesh {
    */
   pixel_size: float;
   /** Set BiDi algorithm override for the structured text. */
-  structured_text_bidi_override: _GDNativeEnums.TextServer.StructuredTextParser;
+  structured_text_bidi_override: TextServer.StructuredTextParser;
   /** Set additional options for BiDi override. */
   structured_text_bidi_override_options: Array<unknown>;
   /**
@@ -57,15 +57,15 @@ declare class TextMesh extends PrimitiveMesh {
    */
   text: string;
   /** Base text writing direction. */
-  text_direction: _GDNativeEnums.TextServer.Direction;
+  text_direction: TextServer.Direction;
   /** If `true`, all the text displays as UPPERCASE. */
   uppercase: boolean;
   /** Controls the text's vertical alignment. Supports top, center, and bottom. */
   vertical_alignment: VerticalAlignment;
   /** Text width (in pixels), used for fill alignment. */
   width: float;
-  set_autowrap_mode(value: _GDNativeEnums.TextServer.AutowrapMode): void;
-  get_autowrap_mode(): _GDNativeEnums.TextServer.AutowrapMode;
+  set_autowrap_mode(value: TextServer.AutowrapMode): void;
+  get_autowrap_mode(): TextServer.AutowrapMode;
   set_curve_step(value: float): void;
   get_curve_step(): float;
   set_depth(value: float): void;
@@ -86,14 +86,14 @@ declare class TextMesh extends PrimitiveMesh {
   get_offset(): Vector2;
   set_pixel_size(value: float): void;
   get_pixel_size(): float;
-  set_structured_text_bidi_override(value: _GDNativeEnums.TextServer.StructuredTextParser): void;
-  get_structured_text_bidi_override(): _GDNativeEnums.TextServer.StructuredTextParser;
+  set_structured_text_bidi_override(value: TextServer.StructuredTextParser): void;
+  get_structured_text_bidi_override(): TextServer.StructuredTextParser;
   set_structured_text_bidi_override_options(value: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): void;
   get_structured_text_bidi_override_options(): Array<unknown>;
   set_text(value: string | NodePath): void;
   get_text(): string;
-  set_text_direction(value: _GDNativeEnums.TextServer.Direction): void;
-  get_text_direction(): _GDNativeEnums.TextServer.Direction;
+  set_text_direction(value: TextServer.Direction): void;
+  get_text_direction(): TextServer.Direction;
   set_uppercase(value: boolean): void;
   is_uppercase(): boolean;
   set_vertical_alignment(value: VerticalAlignment): void;

@@ -20,7 +20,7 @@ declare class Timer extends Node {
    */
   paused: boolean;
   /** Specifies when the timer is updated during the main loop. */
-  process_callback: _GDNativeEnums.Timer.TimerProcessCallback;
+  process_callback: Timer.TimerProcessCallback;
   /**
    * The timer's remaining time in seconds. This is always `0` if the timer is stopped.
    * **Note:** This property is read-only and cannot be modified. It is based on {@link wait_time}.
@@ -39,8 +39,8 @@ declare class Timer extends Node {
   is_one_shot(): boolean;
   set_paused(value: boolean): void;
   is_paused(): boolean;
-  set_timer_process_callback(value: _GDNativeEnums.Timer.TimerProcessCallback): void;
-  get_timer_process_callback(): _GDNativeEnums.Timer.TimerProcessCallback;
+  set_timer_process_callback(value: Timer.TimerProcessCallback): void;
+  get_timer_process_callback(): Timer.TimerProcessCallback;
   get_time_left(): float;
   set_wait_time(value: float): void;
   get_wait_time(): float;
@@ -65,9 +65,9 @@ declare class Timer extends Node {
   /**
    * Update the timer every physics process frame (see {@link Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS}).
    */
-  static readonly TIMER_PROCESS_PHYSICS: _GDNativeEnums.Timer.TimerProcessCallback;
+  static readonly TIMER_PROCESS_PHYSICS: Timer.TimerProcessCallback;
   /** Update the timer every process (rendered) frame (see {@link Node.NOTIFICATION_INTERNAL_PROCESS}). */
-  static readonly TIMER_PROCESS_IDLE: _GDNativeEnums.Timer.TimerProcessCallback;
+  static readonly TIMER_PROCESS_IDLE: Timer.TimerProcessCallback;
   static readonly TimerProcessCallback: typeof _GDNativeEnums.Timer.TimerProcessCallback;
   static readonly [__native_enum_qualifiers]: Record<"TimerProcessCallback" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

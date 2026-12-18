@@ -10,7 +10,7 @@ declare class ChainIK3D extends IKModifier3D {
   /**
    * Returns the tail direction of the end bone of the bone chain when {@link is_end_bone_extended} is `true`.
    */
-  get_end_bone_direction(index: int): _GDNativeEnums.SkeletonModifier3D.BoneDirection;
+  get_end_bone_direction(index: int): SkeletonModifier3D.BoneDirection;
   /** Returns the end bone tail length of the bone chain when {@link is_end_bone_extended} is `true`. */
   get_end_bone_length(index: int): float;
   /** Returns the end bone name of the bone chain. */
@@ -30,7 +30,7 @@ declare class ChainIK3D extends IKModifier3D {
   /** Sets the end bone index of the bone chain. */
   set_end_bone(index: int, bone: int): void;
   /** Sets the end bone tail direction of the bone chain when {@link is_end_bone_extended} is `true`. */
-  set_end_bone_direction(index: int, bone_direction: _GDNativeEnums.SkeletonModifier3D.BoneDirection): void;
+  set_end_bone_direction(index: int, bone_direction: SkeletonModifier3D.BoneDirection): void;
   /** Sets the end bone tail length of the bone chain when {@link is_end_bone_extended} is `true`. */
   set_end_bone_length(index: int, length: float): void;
   /**

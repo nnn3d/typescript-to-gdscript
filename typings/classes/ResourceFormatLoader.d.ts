@@ -53,23 +53,23 @@ declare class ResourceFormatLoader extends RefCounted {
   /**
    * Neither the main resource (the one requested to be loaded) nor any of its subresources are retrieved from cache nor stored into it. Dependencies (external resources) are loaded with {@link CACHE_MODE_REUSE}.
    */
-  static readonly CACHE_MODE_IGNORE: _GDNativeEnums.ResourceFormatLoader.CacheMode;
+  static readonly CACHE_MODE_IGNORE: ResourceFormatLoader.CacheMode;
   /**
    * The main resource (the one requested to be loaded), its subresources, and its dependencies (external resources) are retrieved from cache if present, instead of loaded. Those not cached are loaded and then stored into the cache. The same rules are propagated recursively down the tree of dependencies (external resources).
    */
-  static readonly CACHE_MODE_REUSE: _GDNativeEnums.ResourceFormatLoader.CacheMode;
+  static readonly CACHE_MODE_REUSE: ResourceFormatLoader.CacheMode;
   /**
    * Like {@link CACHE_MODE_REUSE}, but the cache is checked for the main resource (the one requested to be loaded) as well as for each of its subresources. Those already in the cache, as long as the loaded and cached types match, have their data refreshed from storage into the already existing instances. Otherwise, they are recreated as completely new objects.
    */
-  static readonly CACHE_MODE_REPLACE: _GDNativeEnums.ResourceFormatLoader.CacheMode;
+  static readonly CACHE_MODE_REPLACE: ResourceFormatLoader.CacheMode;
   /**
    * Like {@link CACHE_MODE_IGNORE}, but propagated recursively down the tree of dependencies (external resources).
    */
-  static readonly CACHE_MODE_IGNORE_DEEP: _GDNativeEnums.ResourceFormatLoader.CacheMode;
+  static readonly CACHE_MODE_IGNORE_DEEP: ResourceFormatLoader.CacheMode;
   /**
    * Like {@link CACHE_MODE_REPLACE}, but propagated recursively down the tree of dependencies (external resources).
    */
-  static readonly CACHE_MODE_REPLACE_DEEP: _GDNativeEnums.ResourceFormatLoader.CacheMode;
+  static readonly CACHE_MODE_REPLACE_DEEP: ResourceFormatLoader.CacheMode;
   static readonly CacheMode: typeof _GDNativeEnums.ResourceFormatLoader.CacheMode;
   static readonly [__native_enum_qualifiers]: Record<"CacheMode" | "ConnectFlags", true>;
 }

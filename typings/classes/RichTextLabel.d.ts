@@ -7,7 +7,7 @@ declare class RichTextLabel extends Control {
    * If set to something other than {@link TextServer.AUTOWRAP_OFF}, the text gets wrapped inside the node's bounding rectangle.
    * **Note:** RichTextLabels with autowrapping and {@link fit_content} enabled must have a custom maximum width configured to work correctly, either through the RichTextLabel's own {@link Control.custom_maximum_size} or as a result of a propagated maximum size from a parent Control with {@link Control.propagate_maximum_size} enabled.
    */
-  autowrap_mode: _GDNativeEnums.TextServer.AutowrapMode;
+  autowrap_mode: TextServer.AutowrapMode;
   /**
    * Autowrap space trimming flags. See {@link TextServer.BREAK_TRIM_START_EDGE_SPACES} and {@link TextServer.BREAK_TRIM_END_EDGE_SPACES} for more info.
    */
@@ -34,7 +34,7 @@ declare class RichTextLabel extends Control {
    * **Note:** RichTextLabels with autowrapping and {@link fit_content} enabled must have a custom maximum width configured to work correctly, either through the RichTextLabel's own {@link Control.custom_maximum_size} or as a result of a propagated maximum size from a parent Control with {@link Control.propagate_maximum_size} enabled.
    */
   fit_content: boolean;
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   /** If `true`, the label underlines hint tags such as `[hint=description]{text}[/hint]`. */
   hint_underlined: boolean;
   /**
@@ -86,7 +86,7 @@ declare class RichTextLabel extends Control {
   /** If `true`, shortcut keys for context menu items are enabled, even if the context menu is disabled. */
   shortcut_keys_enabled: boolean;
   /** Set BiDi algorithm override for the structured text. */
-  structured_text_bidi_override: _GDNativeEnums.TextServer.StructuredTextParser;
+  structured_text_bidi_override: TextServer.StructuredTextParser;
   /** Set additional options for BiDi override. */
   structured_text_bidi_override_options: Array<unknown>;
   /**
@@ -101,7 +101,7 @@ declare class RichTextLabel extends Control {
    */
   text: string;
   /** Base text writing direction. */
-  text_direction: _GDNativeEnums.Control.TextDirection;
+  text_direction: Control.TextDirection;
   /** If `true`, text processing is done in a background thread. */
   threaded: boolean;
   /** Controls the text's vertical alignment. Supports top, center, bottom, and fill. */
@@ -113,14 +113,14 @@ declare class RichTextLabel extends Control {
    */
   visible_characters: int;
   /** The clipping behavior when {@link visible_characters} or {@link visible_ratio} is set. */
-  visible_characters_behavior: _GDNativeEnums.TextServer.VisibleCharactersBehavior;
+  visible_characters_behavior: TextServer.VisibleCharactersBehavior;
   /**
    * The fraction of characters to display, relative to the total number of characters (see {@link get_total_character_count}). If set to `1.0`, all characters are displayed. If set to `0.5`, only half of the characters are displayed. This can be useful when animating the text appearing in a dialog box.
    * **Note:** Setting this property updates {@link visible_characters} accordingly.
    */
   visible_ratio: float;
-  set_autowrap_mode(value: _GDNativeEnums.TextServer.AutowrapMode): void;
-  get_autowrap_mode(): _GDNativeEnums.TextServer.AutowrapMode;
+  set_autowrap_mode(value: TextServer.AutowrapMode): void;
+  get_autowrap_mode(): TextServer.AutowrapMode;
   set_autowrap_trim_flags(value: int): void;
   get_autowrap_trim_flags(): int;
   set_use_bbcode(value: boolean): void;
@@ -165,8 +165,8 @@ declare class RichTextLabel extends Control {
   is_selection_enabled(): boolean;
   set_shortcut_keys_enabled(value: boolean): void;
   is_shortcut_keys_enabled(): boolean;
-  set_structured_text_bidi_override(value: _GDNativeEnums.TextServer.StructuredTextParser): void;
-  get_structured_text_bidi_override(): _GDNativeEnums.TextServer.StructuredTextParser;
+  set_structured_text_bidi_override(value: TextServer.StructuredTextParser): void;
+  get_structured_text_bidi_override(): TextServer.StructuredTextParser;
   set_structured_text_bidi_override_options(value: Array<unknown> | PackedByteArray | PackedColorArray | PackedFloat32Array | PackedFloat64Array | PackedInt32Array | PackedInt64Array | PackedStringArray | PackedVector2Array | PackedVector3Array | PackedVector4Array): void;
   get_structured_text_bidi_override_options(): Array<unknown>;
   set_tab_size(value: int): void;
@@ -175,16 +175,16 @@ declare class RichTextLabel extends Control {
   get_tab_stops(): PackedFloat32Array;
   set_text(value: string | NodePath): void;
   get_text(): string;
-  set_text_direction(value: _GDNativeEnums.Control.TextDirection): void;
-  get_text_direction(): _GDNativeEnums.Control.TextDirection;
+  set_text_direction(value: Control.TextDirection): void;
+  get_text_direction(): Control.TextDirection;
   set_threaded(value: boolean): void;
   is_threaded(): boolean;
   set_vertical_alignment(value: VerticalAlignment): void;
   get_vertical_alignment(): VerticalAlignment;
   set_visible_characters(value: int): void;
   get_visible_characters(): int;
-  set_visible_characters_behavior(value: _GDNativeEnums.TextServer.VisibleCharactersBehavior): void;
-  get_visible_characters_behavior(): _GDNativeEnums.TextServer.VisibleCharactersBehavior;
+  set_visible_characters_behavior(value: TextServer.VisibleCharactersBehavior): void;
+  get_visible_characters_behavior(): TextServer.VisibleCharactersBehavior;
   set_visible_ratio(value: float): void;
   get_visible_ratio(): float;
 
@@ -203,7 +203,7 @@ declare class RichTextLabel extends Control {
    * Parameters `width_unit` and `height_unit` determine the units used to calculate the image width and height, respectively.
    * `alt_text` is used as the image description for assistive apps.
    */
-  add_image(image: Texture2D, width?: float, height?: float, color?: Color, inline_align?: InlineAlignment, region?: Rect2 | Rect2i, key?: unknown, pad?: boolean, tooltip?: string | NodePath, width_unit?: _GDNativeEnums.RichTextLabel.ImageUnit, height_unit?: _GDNativeEnums.RichTextLabel.ImageUnit, alt_text?: string | NodePath): void;
+  add_image(image: Texture2D, width?: float, height?: float, color?: Color, inline_align?: InlineAlignment, region?: Rect2 | Rect2i, key?: unknown, pad?: boolean, tooltip?: string | NodePath, width_unit?: RichTextLabel.ImageUnit, height_unit?: RichTextLabel.ImageUnit, alt_text?: string | NodePath): void;
   /** Adds raw non-BBCode-parsed text to the tag stack. */
   add_text(text: string | NodePath): void;
   /**
@@ -415,13 +415,13 @@ declare class RichTextLabel extends Control {
   /**
    * Adds `[ol]` or `[ul]` tag to the tag stack. Multiplies `level` by current {@link tab_size} to determine new margin length.
    */
-  push_list(level: int, type_: _GDNativeEnums.RichTextLabel.ListType, capitalize: boolean, bullet?: string | NodePath): void;
+  push_list(level: int, type_: RichTextLabel.ListType, capitalize: boolean, bullet?: string | NodePath): void;
   /**
    * Adds a meta tag to the tag stack. Similar to the BBCode `[url=something]{text}[/url]`, but supports non-{@link String} metadata types.
    * If {@link meta_underlined} is `true`, meta tags display an underline. This behavior can be customized with `underline_mode`.
    * **Note:** Meta tags do nothing by default when clicked. To assign behavior when clicked, connect {@link meta_clicked} to a function that is called when the meta tag is clicked.
    */
-  push_meta(data: unknown, underline_mode?: _GDNativeEnums.RichTextLabel.MetaUnderline, tooltip?: string | NodePath): void;
+  push_meta(data: unknown, underline_mode?: RichTextLabel.MetaUnderline, tooltip?: string | NodePath): void;
   /** Adds a `[font]` tag with a monospace font to the tag stack. */
   push_mono(): void;
   /** Adds a `[font]` tag with a normal font to the tag stack. */
@@ -431,7 +431,7 @@ declare class RichTextLabel extends Control {
   /** Adds a `[outline_size]` tag to the tag stack. Overrides default text outline size for its duration. */
   push_outline_size(outline_size: int): void;
   /** Adds a `[p]` tag to the tag stack. */
-  push_paragraph(alignment: HorizontalAlignment, base_direction?: _GDNativeEnums.Control.TextDirection, language?: string | NodePath, st_parser?: _GDNativeEnums.TextServer.StructuredTextParser, justification_flags?: int, tab_stops?: PackedFloat32Array | Array<unknown>): void;
+  push_paragraph(alignment: HorizontalAlignment, base_direction?: Control.TextDirection, language?: string | NodePath, st_parser?: TextServer.StructuredTextParser, justification_flags?: int, tab_stops?: PackedFloat32Array | Array<unknown>): void;
   /**
    * Adds a `[s]` tag to the tag stack. If `color`'s alpha value is `0.0`, the current font's color with its alpha multiplied by  is used.
    */
@@ -482,7 +482,7 @@ declare class RichTextLabel extends Control {
   /**
    * Updates the existing images with the key `key`. Only properties specified by `mask` bits are updated. See {@link add_image}.
    */
-  update_image(key: unknown, mask: int, image: Texture2D, width?: float, height?: float, color?: Color, inline_align?: InlineAlignment, region?: Rect2 | Rect2i, pad?: boolean, tooltip?: string | NodePath, width_unit?: _GDNativeEnums.RichTextLabel.ImageUnit, height_unit?: _GDNativeEnums.RichTextLabel.ImageUnit): void;
+  update_image(key: unknown, mask: int, image: Texture2D, width?: float, height?: float, color?: Color, inline_align?: InlineAlignment, region?: Rect2 | Rect2i, pad?: boolean, tooltip?: string | NodePath, width_unit?: RichTextLabel.ImageUnit, height_unit?: RichTextLabel.ImageUnit): void;
 
   /**
    * Triggered when the document is fully loaded.
@@ -501,29 +501,29 @@ declare class RichTextLabel extends Control {
 
   // enum ListType
   /** Each list item has a number marker. */
-  static readonly LIST_NUMBERS: _GDNativeEnums.RichTextLabel.ListType;
+  static readonly LIST_NUMBERS: RichTextLabel.ListType;
   /** Each list item has a letter marker. */
-  static readonly LIST_LETTERS: _GDNativeEnums.RichTextLabel.ListType;
+  static readonly LIST_LETTERS: RichTextLabel.ListType;
   /** Each list item has a Roman numeral marker. */
-  static readonly LIST_ROMAN: _GDNativeEnums.RichTextLabel.ListType;
+  static readonly LIST_ROMAN: RichTextLabel.ListType;
   /** Each list item has a filled circle marker. */
-  static readonly LIST_DOTS: _GDNativeEnums.RichTextLabel.ListType;
+  static readonly LIST_DOTS: RichTextLabel.ListType;
   // enum MenuItems
   /** Copies the selected text. */
-  static readonly MENU_COPY: _GDNativeEnums.RichTextLabel.MenuItems;
+  static readonly MENU_COPY: RichTextLabel.MenuItems;
   /** Selects the whole {@link RichTextLabel} text. */
-  static readonly MENU_SELECT_ALL: _GDNativeEnums.RichTextLabel.MenuItems;
+  static readonly MENU_SELECT_ALL: RichTextLabel.MenuItems;
   /** Represents the size of the {@link MenuItems} enum. */
-  static readonly MENU_MAX: _GDNativeEnums.RichTextLabel.MenuItems;
+  static readonly MENU_MAX: RichTextLabel.MenuItems;
   // enum MetaUnderline
   /** The meta tag does not display an underline, even if {@link meta_underlined} is `true`. */
-  static readonly META_UNDERLINE_NEVER: _GDNativeEnums.RichTextLabel.MetaUnderline;
+  static readonly META_UNDERLINE_NEVER: RichTextLabel.MetaUnderline;
   /** If {@link meta_underlined} is `true`, the meta tag always displays an underline. */
-  static readonly META_UNDERLINE_ALWAYS: _GDNativeEnums.RichTextLabel.MetaUnderline;
+  static readonly META_UNDERLINE_ALWAYS: RichTextLabel.MetaUnderline;
   /**
    * If {@link meta_underlined} is `true`, the meta tag displays an underline when hovered by the mouse cursor.
    */
-  static readonly META_UNDERLINE_ON_HOVER: _GDNativeEnums.RichTextLabel.MetaUnderline;
+  static readonly META_UNDERLINE_ON_HOVER: RichTextLabel.MetaUnderline;
   // enum ImageUpdateMask
   /** If this bit is set, {@link update_image} changes image texture. */
   static readonly UPDATE_TEXTURE: int;
@@ -554,11 +554,11 @@ declare class RichTextLabel extends Control {
   static readonly RESOURCE_ACCESS_NETWORK: int;
   // enum ImageUnit
   /** Image size is given in pixels. */
-  static readonly IMAGE_UNIT_PIXEL: _GDNativeEnums.RichTextLabel.ImageUnit;
+  static readonly IMAGE_UNIT_PIXEL: RichTextLabel.ImageUnit;
   /** Image size is given as a percentage of the {@link RichTextLabel}'s width. */
-  static readonly IMAGE_UNIT_PERCENT: _GDNativeEnums.RichTextLabel.ImageUnit;
+  static readonly IMAGE_UNIT_PERCENT: RichTextLabel.ImageUnit;
   /** Image size is given as a multiplier of the surrounding font size. */
-  static readonly IMAGE_UNIT_EM: _GDNativeEnums.RichTextLabel.ImageUnit;
+  static readonly IMAGE_UNIT_EM: RichTextLabel.ImageUnit;
   static readonly ListType: typeof _GDNativeEnums.RichTextLabel.ListType;
   static readonly MenuItems: typeof _GDNativeEnums.RichTextLabel.MenuItems;
   static readonly MetaUnderline: typeof _GDNativeEnums.RichTextLabel.MetaUnderline;

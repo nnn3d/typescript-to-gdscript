@@ -3,7 +3,7 @@
 
 /** A container that keeps its child controls within the area of a {@link StyleBox}. */
 declare class PanelContainer extends Container {
-  mouse_filter: _GDNativeEnums.Control.MouseFilter;
+  mouse_filter: Control.MouseFilter;
 }
 
 declare namespace PanelContainer {

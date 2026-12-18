@@ -16,7 +16,7 @@ declare class ENetConnection extends RefCounted {
    * **Note:** Most games' network design involve sending many small packets frequently (smaller than 4 KB each). If in doubt, it is recommended to keep the default compression algorithm as it works best on these small packets.
    * **Note:** The compression mode must be set to the same value on both the server and all its clients. Clients will fail to connect if the compression mode set on the client differs from the one set on the server.
    */
-  compress(mode: _GDNativeEnums.ENetConnection.CompressionMode): void;
+  compress(mode: ENetConnection.CompressionMode): void;
   /**
    * Initiates a connection to a foreign `address` using the specified `port` and allocating the requested `channels`. Optional `data` can be passed during connection in the form of a 32 bit integer.
    * **Note:** You must call either {@link create_host} or {@link create_host_bound} on both ends before calling this method.
@@ -55,7 +55,7 @@ declare class ENetConnection extends RefCounted {
    */
   get_peers(): Array<ENetPacketPeer>;
   /** Returns and resets host statistics. */
-  pop_statistic(statistic: _GDNativeEnums.ENetConnection.HostStatistic): float;
+  pop_statistic(statistic: ENetConnection.HostStatistic): float;
   /**
    * Configures the DTLS server to automatically drop new connections.
    * **Note:** This method is only relevant after calling {@link dtls_server_setup}.
@@ -78,51 +78,51 @@ declare class ENetConnection extends RefCounted {
   /**
    * No compression. This uses the most bandwidth, but has the upside of requiring the fewest CPU resources. This option may also be used to make network debugging using tools like Wireshark easier.
    */
-  static readonly COMPRESS_NONE: _GDNativeEnums.ENetConnection.CompressionMode;
+  static readonly COMPRESS_NONE: ENetConnection.CompressionMode;
   /**
    * ENet's built-in range encoding. Works well on small packets, but is not the most efficient algorithm on packets larger than 4 KB.
    */
-  static readonly COMPRESS_RANGE_CODER: _GDNativeEnums.ENetConnection.CompressionMode;
+  static readonly COMPRESS_RANGE_CODER: ENetConnection.CompressionMode;
   /**
    * FastLZ (https://fastlz.org/) compression. This option uses less CPU resources compared to {@link COMPRESS_ZLIB}, at the expense of using more bandwidth.
    */
-  static readonly COMPRESS_FASTLZ: _GDNativeEnums.ENetConnection.CompressionMode;
+  static readonly COMPRESS_FASTLZ: ENetConnection.CompressionMode;
   /**
    * Zlib (https://www.zlib.net/) compression. This option uses less bandwidth compared to {@link COMPRESS_FASTLZ}, at the expense of using more CPU resources.
    */
-  static readonly COMPRESS_ZLIB: _GDNativeEnums.ENetConnection.CompressionMode;
+  static readonly COMPRESS_ZLIB: ENetConnection.CompressionMode;
   /**
    * Zstandard (https://facebook.github.io/zstd/) compression. Note that this algorithm is not very efficient on packets smaller than 4 KB. Therefore, it's recommended to use other compression algorithms in most cases.
    */
-  static readonly COMPRESS_ZSTD: _GDNativeEnums.ENetConnection.CompressionMode;
+  static readonly COMPRESS_ZSTD: ENetConnection.CompressionMode;
   // enum EventType
   /**
    * An error occurred during {@link service}. You will likely need to {@link destroy} the host and recreate it.
    */
-  static readonly EVENT_ERROR: _GDNativeEnums.ENetConnection.EventType;
+  static readonly EVENT_ERROR: ENetConnection.EventType;
   /** No event occurred within the specified time limit. */
-  static readonly EVENT_NONE: _GDNativeEnums.ENetConnection.EventType;
+  static readonly EVENT_NONE: ENetConnection.EventType;
   /**
    * A connection request initiated by enet_host_connect has completed. The array will contain the peer which successfully connected.
    */
-  static readonly EVENT_CONNECT: _GDNativeEnums.ENetConnection.EventType;
+  static readonly EVENT_CONNECT: ENetConnection.EventType;
   /**
    * A peer has disconnected. This event is generated on a successful completion of a disconnect initiated by {@link ENetPacketPeer.peer_disconnect}, if a peer has timed out, or if a connection request initialized by {@link connect_to_host} has timed out. The array will contain the peer which disconnected. The data field contains user supplied data describing the disconnection, or 0, if none is available.
    */
-  static readonly EVENT_DISCONNECT: _GDNativeEnums.ENetConnection.EventType;
+  static readonly EVENT_DISCONNECT: ENetConnection.EventType;
   /**
    * A packet has been received from a peer. The array will contain the peer which sent the packet and the channel number upon which the packet was received. The received packet will be queued to the associated {@link ENetPacketPeer}.
    */
-  static readonly EVENT_RECEIVE: _GDNativeEnums.ENetConnection.EventType;
+  static readonly EVENT_RECEIVE: ENetConnection.EventType;
   // enum HostStatistic
   /** Total data sent. */
-  static readonly HOST_TOTAL_SENT_DATA: _GDNativeEnums.ENetConnection.HostStatistic;
+  static readonly HOST_TOTAL_SENT_DATA: ENetConnection.HostStatistic;
   /** Total UDP packets sent. */
-  static readonly HOST_TOTAL_SENT_PACKETS: _GDNativeEnums.ENetConnection.HostStatistic;
+  static readonly HOST_TOTAL_SENT_PACKETS: ENetConnection.HostStatistic;
   /** Total data received. */
-  static readonly HOST_TOTAL_RECEIVED_DATA: _GDNativeEnums.ENetConnection.HostStatistic;
+  static readonly HOST_TOTAL_RECEIVED_DATA: ENetConnection.HostStatistic;
   /** Total UDP packets received. */
-  static readonly HOST_TOTAL_RECEIVED_PACKETS: _GDNativeEnums.ENetConnection.HostStatistic;
+  static readonly HOST_TOTAL_RECEIVED_PACKETS: ENetConnection.HostStatistic;
   static readonly CompressionMode: typeof _GDNativeEnums.ENetConnection.CompressionMode;
   static readonly EventType: typeof _GDNativeEnums.ENetConnection.EventType;
   static readonly HostStatistic: typeof _GDNativeEnums.ENetConnection.HostStatistic;

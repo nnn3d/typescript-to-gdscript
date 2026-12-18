@@ -7,7 +7,7 @@ declare class FileDialog extends ConfirmationDialog {
    * The file system access scope.
    * **Warning:** In Web builds, FileDialog cannot access the host file system. In sandboxed Linux and macOS environments, {@link use_native_dialog} is automatically used to allow limited access to host file system.
    */
-  access: _GDNativeEnums.FileDialog.Access;
+  access: FileDialog.Access;
   /**
    * The current working directory of the file dialog.
    * **Note:** For native file dialogs, this property is only treated as a hint and may not be respected by specific OS implementations.
@@ -23,7 +23,7 @@ declare class FileDialog extends ConfirmationDialog {
   deleting_enabled: boolean;
   dialog_hide_on_ok: boolean;
   /** Display mode of the dialog's file list. */
-  display_mode: _GDNativeEnums.FileDialog.DisplayMode;
+  display_mode: FileDialog.DisplayMode;
   /** If `true`, shows the drive select dropdown next to the current path. */
   drive_selector_enabled: boolean;
   /** If `true`, shows the toggle favorite button and favorite list on the left side of the dialog. */
@@ -31,7 +31,7 @@ declare class FileDialog extends ConfirmationDialog {
   /** If `true`, shows the toggle file filter button. */
   file_filter_toggle_enabled: boolean;
   /** The dialog's open or save mode, which affects the selection behavior. */
-  file_mode: _GDNativeEnums.FileDialog.FileMode;
+  file_mode: FileDialog.FileMode;
   /** If `true`, shows the file sorting options button. */
   file_sort_options_enabled: boolean;
   /**
@@ -100,18 +100,18 @@ declare class FileDialog extends ConfirmationDialog {
    * **Note:** This property is ignored in {@link EditorFileDialog}.
    */
   use_native_dialog: boolean;
-  set_access(value: _GDNativeEnums.FileDialog.Access): void;
-  get_access(): _GDNativeEnums.FileDialog.Access;
+  set_access(value: FileDialog.Access): void;
+  get_access(): FileDialog.Access;
   set_current_dir(value: string | NodePath): void;
   get_current_dir(): string;
   set_current_file(value: string | NodePath): void;
   get_current_file(): string;
   set_current_path(value: string | NodePath): void;
   get_current_path(): string;
-  set_display_mode(value: _GDNativeEnums.FileDialog.DisplayMode): void;
-  get_display_mode(): _GDNativeEnums.FileDialog.DisplayMode;
-  set_file_mode(value: _GDNativeEnums.FileDialog.FileMode): void;
-  get_file_mode(): _GDNativeEnums.FileDialog.FileMode;
+  set_display_mode(value: FileDialog.DisplayMode): void;
+  get_display_mode(): FileDialog.DisplayMode;
+  set_file_mode(value: FileDialog.FileMode): void;
+  get_file_mode(): FileDialog.FileMode;
   set_filename_filter(value: string | NodePath): void;
   get_filename_filter(): string;
   set_filters(value: PackedStringArray | Array<unknown>): void;
@@ -182,7 +182,7 @@ declare class FileDialog extends ConfirmationDialog {
    */
   invalidate(): void;
   /** Returns `true` if the provided `flag` is enabled. */
-  is_customization_flag_enabled(flag: _GDNativeEnums.FileDialog.Customization): boolean;
+  is_customization_flag_enabled(flag: FileDialog.Customization): boolean;
   /**
    * Shows the {@link FileDialog} using the default size and position for file dialogs, and selects the file name if there is a current file.
    */
@@ -190,7 +190,7 @@ declare class FileDialog extends ConfirmationDialog {
   /**
    * Sets the specified customization `flag`, allowing to customize the features available in this {@link FileDialog}.
    */
-  set_customization_flag_enabled(flag: _GDNativeEnums.FileDialog.Customization, enabled: boolean): void;
+  set_customization_flag_enabled(flag: FileDialog.Customization, enabled: boolean): void;
   /**
    * Sets the list of favorite directories, which is shared by all {@link FileDialog} nodes. Useful to restore the list of favorites saved with {@link get_favorite_list}. This method can be called only from the main thread.
    * **Note:** {@link FileDialog} will update its internal {@link ItemList} of favorites when its visibility changes. Be sure to call this method earlier if you want your changes to have effect.
@@ -228,88 +228,88 @@ declare class FileDialog extends ConfirmationDialog {
 
   // enum FileMode
   /** The dialog allows selecting one, and only one file. */
-  static readonly FILE_MODE_OPEN_FILE: _GDNativeEnums.FileDialog.FileMode;
+  static readonly FILE_MODE_OPEN_FILE: FileDialog.FileMode;
   /** The dialog allows selecting multiple files. */
-  static readonly FILE_MODE_OPEN_FILES: _GDNativeEnums.FileDialog.FileMode;
+  static readonly FILE_MODE_OPEN_FILES: FileDialog.FileMode;
   /** The dialog only allows selecting a directory, disallowing the selection of any file. */
-  static readonly FILE_MODE_OPEN_DIR: _GDNativeEnums.FileDialog.FileMode;
+  static readonly FILE_MODE_OPEN_DIR: FileDialog.FileMode;
   /** The dialog allows selecting one file or directory. */
-  static readonly FILE_MODE_OPEN_ANY: _GDNativeEnums.FileDialog.FileMode;
+  static readonly FILE_MODE_OPEN_ANY: FileDialog.FileMode;
   /** The dialog will warn when a file exists. */
-  static readonly FILE_MODE_SAVE_FILE: _GDNativeEnums.FileDialog.FileMode;
+  static readonly FILE_MODE_SAVE_FILE: FileDialog.FileMode;
   // enum Access
   /** The dialog only allows accessing files under the {@link Resource} path (`res://`). */
-  static readonly ACCESS_RESOURCES: _GDNativeEnums.FileDialog.Access;
+  static readonly ACCESS_RESOURCES: FileDialog.Access;
   /** The dialog only allows accessing files under user data path (`user://`). */
-  static readonly ACCESS_USERDATA: _GDNativeEnums.FileDialog.Access;
+  static readonly ACCESS_USERDATA: FileDialog.Access;
   /** The dialog allows accessing files on the whole file system. */
-  static readonly ACCESS_FILESYSTEM: _GDNativeEnums.FileDialog.Access;
+  static readonly ACCESS_FILESYSTEM: FileDialog.Access;
   // enum DisplayMode
   /** The dialog displays files as a grid of thumbnails. Use  to adjust their size. */
-  static readonly DISPLAY_THUMBNAILS: _GDNativeEnums.FileDialog.DisplayMode;
+  static readonly DISPLAY_THUMBNAILS: FileDialog.DisplayMode;
   /** The dialog displays files as a list of filenames. */
-  static readonly DISPLAY_LIST: _GDNativeEnums.FileDialog.DisplayMode;
+  static readonly DISPLAY_LIST: FileDialog.DisplayMode;
   // enum Customization
   /**
    * If enabled, shows the toggle hidden files button.
    * Equivalent to {@link hidden_files_toggle_enabled}.
    */
-  static readonly CUSTOMIZATION_HIDDEN_FILES: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_HIDDEN_FILES: FileDialog.Customization;
   /**
    * If enabled, shows the button for creating new directories (when using {@link FILE_MODE_OPEN_DIR}, {@link FILE_MODE_OPEN_ANY}, or {@link FILE_MODE_SAVE_FILE}).
    * Equivalent to {@link folder_creation_enabled}.
    */
-  static readonly CUSTOMIZATION_CREATE_FOLDER: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_CREATE_FOLDER: FileDialog.Customization;
   /**
    * If enabled, shows the toggle file filter button.
    * Equivalent to {@link file_filter_toggle_enabled}.
    */
-  static readonly CUSTOMIZATION_FILE_FILTER: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_FILE_FILTER: FileDialog.Customization;
   /**
    * If enabled, shows the file sorting options button.
    * Equivalent to {@link file_sort_options_enabled}.
    */
-  static readonly CUSTOMIZATION_FILE_SORT: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_FILE_SORT: FileDialog.Customization;
   /**
    * If enabled, shows the toggle favorite button and favorite list on the left side of the dialog.
    * Equivalent to {@link favorites_enabled}.
    */
-  static readonly CUSTOMIZATION_FAVORITES: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_FAVORITES: FileDialog.Customization;
   /**
    * If enabled, shows the recent directories list on the left side of the dialog.
    * Equivalent to {@link recent_list_enabled}.
    */
-  static readonly CUSTOMIZATION_RECENT: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_RECENT: FileDialog.Customization;
   /**
    * If enabled, shows the layout switch buttons (list/thumbnails).
    * Equivalent to {@link layout_toggle_enabled}.
    */
-  static readonly CUSTOMIZATION_LAYOUT: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_LAYOUT: FileDialog.Customization;
   /**
    * If enabled, the {@link FileDialog} will warn the user before overwriting files in save mode.
    * Equivalent to {@link overwrite_warning_enabled}.
    */
-  static readonly CUSTOMIZATION_OVERWRITE_WARNING: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_OVERWRITE_WARNING: FileDialog.Customization;
   /**
    * If enabled, the context menu will show the "Delete" option, which allows moving files and folders to trash.
    * Equivalent to {@link deleting_enabled}.
    */
-  static readonly CUSTOMIZATION_DELETE: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_DELETE: FileDialog.Customization;
   /**
    * If enabled, shows the go back/forward buttons on the toolbar.
    * Equivalent to {@link navigation_buttons_enabled}.
    */
-  static readonly CUSTOMIZATION_NAVIGATION_BUTTONS: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_NAVIGATION_BUTTONS: FileDialog.Customization;
   /**
    * If enabled, shows the drive select dropdown next to the current path.
    * Equivalent to {@link drive_selector_enabled}.
    */
-  static readonly CUSTOMIZATION_DRIVE_SELECTOR: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_DRIVE_SELECTOR: FileDialog.Customization;
   /**
    * If enabled, shows the file extension filter dropdown next to the file name.
    * Equivalent to {@link filters_enabled}.
    */
-  static readonly CUSTOMIZATION_FILTERS: _GDNativeEnums.FileDialog.Customization;
+  static readonly CUSTOMIZATION_FILTERS: FileDialog.Customization;
   static readonly FileMode: typeof _GDNativeEnums.FileDialog.FileMode;
   static readonly Access: typeof _GDNativeEnums.FileDialog.Access;
   static readonly DisplayMode: typeof _GDNativeEnums.FileDialog.DisplayMode;

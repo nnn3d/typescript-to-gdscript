@@ -68,101 +68,101 @@ declare class SliderJoint3D extends Joint3D {
   'linear_ortho/softness': float;
 
   /** Returns the value of the given parameter. */
-  get_param(param: _GDNativeEnums.SliderJoint3D.Param): float;
+  get_param(param: SliderJoint3D.Param): float;
   /** Assigns `value` to the given parameter. */
-  set_param(param: _GDNativeEnums.SliderJoint3D.Param, value: float): void;
+  set_param(param: SliderJoint3D.Param, value: float): void;
 
   // enum Param
   /**
    * Constant for accessing {@link linear_limit/upper_distance}. The maximum difference between the pivot points on their X axis before damping happens.
    */
-  static readonly PARAM_LINEAR_LIMIT_UPPER: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_LIMIT_UPPER: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link linear_limit/lower_distance}. The minimum difference between the pivot points on their X axis before damping happens.
    */
-  static readonly PARAM_LINEAR_LIMIT_LOWER: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_LIMIT_LOWER: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link linear_limit/softness}. A factor applied to the movement across the slider axis once the limits get surpassed. The lower, the slower the movement.
    */
-  static readonly PARAM_LINEAR_LIMIT_SOFTNESS: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_LIMIT_SOFTNESS: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link linear_limit/restitution}. The amount of restitution once the limits are surpassed. The lower, the more velocity-energy gets lost.
    */
-  static readonly PARAM_LINEAR_LIMIT_RESTITUTION: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_LIMIT_RESTITUTION: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link linear_limit/damping}. The amount of damping once the slider limits are surpassed.
    */
-  static readonly PARAM_LINEAR_LIMIT_DAMPING: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_LIMIT_DAMPING: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link linear_motion/softness}. A factor applied to the movement across the slider axis as long as the slider is in the limits. The lower, the slower the movement.
    */
-  static readonly PARAM_LINEAR_MOTION_SOFTNESS: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_MOTION_SOFTNESS: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link linear_motion/restitution}. The amount of restitution inside the slider limits.
    */
-  static readonly PARAM_LINEAR_MOTION_RESTITUTION: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_MOTION_RESTITUTION: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link linear_motion/damping}. The amount of damping inside the slider limits.
    */
-  static readonly PARAM_LINEAR_MOTION_DAMPING: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_MOTION_DAMPING: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link linear_ortho/softness}. A factor applied to the movement across axes orthogonal to the slider.
    */
-  static readonly PARAM_LINEAR_ORTHOGONAL_SOFTNESS: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_ORTHOGONAL_SOFTNESS: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link linear_motion/restitution}. The amount of restitution when movement is across axes orthogonal to the slider.
    */
-  static readonly PARAM_LINEAR_ORTHOGONAL_RESTITUTION: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_ORTHOGONAL_RESTITUTION: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link linear_motion/damping}. The amount of damping when movement is across axes orthogonal to the slider.
    */
-  static readonly PARAM_LINEAR_ORTHOGONAL_DAMPING: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_LINEAR_ORTHOGONAL_DAMPING: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_limit/upper_angle}. The upper limit of rotation in the slider.
    */
-  static readonly PARAM_ANGULAR_LIMIT_UPPER: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_LIMIT_UPPER: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_limit/lower_angle}. The lower limit of rotation in the slider.
    */
-  static readonly PARAM_ANGULAR_LIMIT_LOWER: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_LIMIT_LOWER: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_limit/softness}. A factor applied to the all rotation once the limit is surpassed.
    */
-  static readonly PARAM_ANGULAR_LIMIT_SOFTNESS: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_LIMIT_SOFTNESS: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_limit/restitution}. The amount of restitution of the rotation when the limit is surpassed.
    */
-  static readonly PARAM_ANGULAR_LIMIT_RESTITUTION: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_LIMIT_RESTITUTION: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_limit/damping}. The amount of damping of the rotation when the limit is surpassed.
    */
-  static readonly PARAM_ANGULAR_LIMIT_DAMPING: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_LIMIT_DAMPING: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_motion/softness}. A factor applied to the all rotation in the limits.
    */
-  static readonly PARAM_ANGULAR_MOTION_SOFTNESS: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_MOTION_SOFTNESS: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_motion/restitution}. The amount of restitution of the rotation in the limits.
    */
-  static readonly PARAM_ANGULAR_MOTION_RESTITUTION: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_MOTION_RESTITUTION: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_motion/damping}. The amount of damping of the rotation in the limits.
    */
-  static readonly PARAM_ANGULAR_MOTION_DAMPING: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_MOTION_DAMPING: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_ortho/softness}. A factor applied to the all rotation across axes orthogonal to the slider.
    */
-  static readonly PARAM_ANGULAR_ORTHOGONAL_SOFTNESS: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_ORTHOGONAL_SOFTNESS: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_ortho/restitution}. The amount of restitution of the rotation across axes orthogonal to the slider.
    */
-  static readonly PARAM_ANGULAR_ORTHOGONAL_RESTITUTION: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_ORTHOGONAL_RESTITUTION: SliderJoint3D.Param;
   /**
    * Constant for accessing {@link angular_ortho/damping}. The amount of damping of the rotation across axes orthogonal to the slider.
    */
-  static readonly PARAM_ANGULAR_ORTHOGONAL_DAMPING: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_ANGULAR_ORTHOGONAL_DAMPING: SliderJoint3D.Param;
   /** Represents the size of the {@link Param} enum. */
-  static readonly PARAM_MAX: _GDNativeEnums.SliderJoint3D.Param;
+  static readonly PARAM_MAX: SliderJoint3D.Param;
   static readonly Param: typeof _GDNativeEnums.SliderJoint3D.Param;
   static readonly [__native_enum_qualifiers]: Record<"Param" | "RotationEditMode" | "ProcessMode" | "ProcessThreadGroup" | "ProcessThreadMessages" | "PhysicsInterpolationMode" | "DuplicateFlags" | "InternalMode" | "AutoTranslateMode" | "ConnectFlags", true>;
 }

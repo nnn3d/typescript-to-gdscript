@@ -37,7 +37,7 @@ declare class MobileVRInterface extends XRInterface {
    * **Note:** Mobile and Forward+ renderers only. Requires {@link Viewport.vrs_mode} to be set to {@link Viewport.VRS_XR}.
    */
   vrs_strength: float;
-  xr_play_area_mode: _GDNativeEnums.XRInterface.PlayAreaMode;
+  xr_play_area_mode: XRInterface.PlayAreaMode;
   set_display_to_lens(value: float): void;
   get_display_to_lens(): float;
   set_display_width(value: float): void;

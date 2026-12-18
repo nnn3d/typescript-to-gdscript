@@ -4,9 +4,9 @@
 /** A material for {@link CanvasItem}s. */
 declare class CanvasItemMaterial extends Material {
   /** The manner in which a material's rendering is applied to underlying textures. */
-  blend_mode: _GDNativeEnums.CanvasItemMaterial.BlendMode;
+  blend_mode: CanvasItemMaterial.BlendMode;
   /** The manner in which material reacts to lighting. */
-  light_mode: _GDNativeEnums.CanvasItemMaterial.LightMode;
+  light_mode: CanvasItemMaterial.LightMode;
   /**
    * The number of columns in the spritesheet assigned as {@link Texture2D} for a {@link GPUParticles2D} or {@link CPUParticles2D}.
    * **Note:** This property is only used and visible in the editor if {@link particles_animation} is `true`.
@@ -27,10 +27,10 @@ declare class CanvasItemMaterial extends Material {
    * This property (and other `particles_anim_*` properties that depend on it) has no effect on other types of nodes.
    */
   particles_animation: boolean;
-  set_blend_mode(value: _GDNativeEnums.CanvasItemMaterial.BlendMode): void;
-  get_blend_mode(): _GDNativeEnums.CanvasItemMaterial.BlendMode;
-  set_light_mode(value: _GDNativeEnums.CanvasItemMaterial.LightMode): void;
-  get_light_mode(): _GDNativeEnums.CanvasItemMaterial.LightMode;
+  set_blend_mode(value: CanvasItemMaterial.BlendMode): void;
+  get_blend_mode(): CanvasItemMaterial.BlendMode;
+  set_light_mode(value: CanvasItemMaterial.LightMode): void;
+  get_light_mode(): CanvasItemMaterial.LightMode;
   set_particles_anim_h_frames(value: int): void;
   get_particles_anim_h_frames(): int;
   set_particles_anim_loop(value: boolean): void;
@@ -42,22 +42,22 @@ declare class CanvasItemMaterial extends Material {
 
   // enum BlendMode
   /** Mix blending mode. Colors are assumed to be independent of the alpha (opacity) value. */
-  static readonly BLEND_MODE_MIX: _GDNativeEnums.CanvasItemMaterial.BlendMode;
+  static readonly BLEND_MODE_MIX: CanvasItemMaterial.BlendMode;
   /** Additive blending mode. */
-  static readonly BLEND_MODE_ADD: _GDNativeEnums.CanvasItemMaterial.BlendMode;
+  static readonly BLEND_MODE_ADD: CanvasItemMaterial.BlendMode;
   /** Subtractive blending mode. */
-  static readonly BLEND_MODE_SUB: _GDNativeEnums.CanvasItemMaterial.BlendMode;
+  static readonly BLEND_MODE_SUB: CanvasItemMaterial.BlendMode;
   /** Multiplicative blending mode. */
-  static readonly BLEND_MODE_MUL: _GDNativeEnums.CanvasItemMaterial.BlendMode;
+  static readonly BLEND_MODE_MUL: CanvasItemMaterial.BlendMode;
   /** Mix blending mode. Colors are assumed to be premultiplied by the alpha (opacity) value. */
-  static readonly BLEND_MODE_PREMULT_ALPHA: _GDNativeEnums.CanvasItemMaterial.BlendMode;
+  static readonly BLEND_MODE_PREMULT_ALPHA: CanvasItemMaterial.BlendMode;
   // enum LightMode
   /** Render the material using both light and non-light sensitive material properties. */
-  static readonly LIGHT_MODE_NORMAL: _GDNativeEnums.CanvasItemMaterial.LightMode;
+  static readonly LIGHT_MODE_NORMAL: CanvasItemMaterial.LightMode;
   /** Render the material as if there were no light. */
-  static readonly LIGHT_MODE_UNSHADED: _GDNativeEnums.CanvasItemMaterial.LightMode;
+  static readonly LIGHT_MODE_UNSHADED: CanvasItemMaterial.LightMode;
   /** Render the material as if there were only light. */
-  static readonly LIGHT_MODE_LIGHT_ONLY: _GDNativeEnums.CanvasItemMaterial.LightMode;
+  static readonly LIGHT_MODE_LIGHT_ONLY: CanvasItemMaterial.LightMode;
   static readonly BlendMode: typeof _GDNativeEnums.CanvasItemMaterial.BlendMode;
   static readonly LightMode: typeof _GDNativeEnums.CanvasItemMaterial.LightMode;
   static readonly [__native_enum_qualifiers]: Record<"BlendMode" | "LightMode" | "DeepDuplicateMode" | "ConnectFlags", true>;

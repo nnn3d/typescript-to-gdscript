@@ -93,97 +93,97 @@ declare class Mesh extends Resource {
 
   // enum PrimitiveType
   /** Render array as points (one vertex equals one point). */
-  static readonly PRIMITIVE_POINTS: _GDNativeEnums.Mesh.PrimitiveType;
+  static readonly PRIMITIVE_POINTS: Mesh.PrimitiveType;
   /** Render array as lines (every two vertices a line is created). */
-  static readonly PRIMITIVE_LINES: _GDNativeEnums.Mesh.PrimitiveType;
+  static readonly PRIMITIVE_LINES: Mesh.PrimitiveType;
   /** Render array as line strip. */
-  static readonly PRIMITIVE_LINE_STRIP: _GDNativeEnums.Mesh.PrimitiveType;
+  static readonly PRIMITIVE_LINE_STRIP: Mesh.PrimitiveType;
   /** Render array as triangles (every three vertices a triangle is created). */
-  static readonly PRIMITIVE_TRIANGLES: _GDNativeEnums.Mesh.PrimitiveType;
+  static readonly PRIMITIVE_TRIANGLES: Mesh.PrimitiveType;
   /** Render array as triangle strips. */
-  static readonly PRIMITIVE_TRIANGLE_STRIP: _GDNativeEnums.Mesh.PrimitiveType;
+  static readonly PRIMITIVE_TRIANGLE_STRIP: Mesh.PrimitiveType;
   // enum ArrayType
   /** {@link PackedVector3Array}, {@link PackedVector2Array}, or {@link Array} of vertex positions. */
-  static readonly ARRAY_VERTEX: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_VERTEX: Mesh.ArrayType;
   /**
    * {@link PackedVector3Array} of vertex normals.
    * **Note:** The array has to consist of normal vectors, otherwise they will be normalized by the engine, potentially causing visual discrepancies.
    */
-  static readonly ARRAY_NORMAL: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_NORMAL: Mesh.ArrayType;
   /**
    * {@link PackedFloat32Array} of vertex tangents. Each element in groups of 4 floats, first 3 floats determine the tangent, and the last the binormal direction as -1 or 1.
    */
-  static readonly ARRAY_TANGENT: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_TANGENT: Mesh.ArrayType;
   /** {@link PackedColorArray} of vertex colors. */
-  static readonly ARRAY_COLOR: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_COLOR: Mesh.ArrayType;
   /** {@link PackedVector2Array} for UV coordinates. */
-  static readonly ARRAY_TEX_UV: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_TEX_UV: Mesh.ArrayType;
   /** {@link PackedVector2Array} for second UV coordinates. */
-  static readonly ARRAY_TEX_UV2: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_TEX_UV2: Mesh.ArrayType;
   /**
    * Contains custom color channel 0. {@link PackedByteArray} if `(format >> Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) & Mesh.ARRAY_FORMAT_CUSTOM_MASK` is {@link ARRAY_CUSTOM_RGBA8_UNORM}, {@link ARRAY_CUSTOM_RGBA8_SNORM}, {@link ARRAY_CUSTOM_RG_HALF}, or {@link ARRAY_CUSTOM_RGBA_HALF}. {@link PackedFloat32Array} otherwise.
    */
-  static readonly ARRAY_CUSTOM0: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_CUSTOM0: Mesh.ArrayType;
   /**
    * Contains custom color channel 1. {@link PackedByteArray} if `(format >> Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT) & Mesh.ARRAY_FORMAT_CUSTOM_MASK` is {@link ARRAY_CUSTOM_RGBA8_UNORM}, {@link ARRAY_CUSTOM_RGBA8_SNORM}, {@link ARRAY_CUSTOM_RG_HALF}, or {@link ARRAY_CUSTOM_RGBA_HALF}. {@link PackedFloat32Array} otherwise.
    */
-  static readonly ARRAY_CUSTOM1: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_CUSTOM1: Mesh.ArrayType;
   /**
    * Contains custom color channel 2. {@link PackedByteArray} if `(format >> Mesh.ARRAY_FORMAT_CUSTOM2_SHIFT) & Mesh.ARRAY_FORMAT_CUSTOM_MASK` is {@link ARRAY_CUSTOM_RGBA8_UNORM}, {@link ARRAY_CUSTOM_RGBA8_SNORM}, {@link ARRAY_CUSTOM_RG_HALF}, or {@link ARRAY_CUSTOM_RGBA_HALF}. {@link PackedFloat32Array} otherwise.
    */
-  static readonly ARRAY_CUSTOM2: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_CUSTOM2: Mesh.ArrayType;
   /**
    * Contains custom color channel 3. {@link PackedByteArray} if `(format >> Mesh.ARRAY_FORMAT_CUSTOM3_SHIFT) & Mesh.ARRAY_FORMAT_CUSTOM_MASK` is {@link ARRAY_CUSTOM_RGBA8_UNORM}, {@link ARRAY_CUSTOM_RGBA8_SNORM}, {@link ARRAY_CUSTOM_RG_HALF}, or {@link ARRAY_CUSTOM_RGBA_HALF}. {@link PackedFloat32Array} otherwise.
    */
-  static readonly ARRAY_CUSTOM3: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_CUSTOM3: Mesh.ArrayType;
   /**
    * {@link PackedFloat32Array} or {@link PackedInt32Array} of bone indices. Contains either 4 or 8 numbers per vertex depending on the presence of the {@link ARRAY_FLAG_USE_8_BONE_WEIGHTS} flag.
    */
-  static readonly ARRAY_BONES: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_BONES: Mesh.ArrayType;
   /**
    * {@link PackedFloat32Array} or {@link PackedFloat64Array} of bone weights in the range `0.0` to `1.0` (inclusive). Contains either 4 or 8 numbers per vertex depending on the presence of the {@link ARRAY_FLAG_USE_8_BONE_WEIGHTS} flag.
    */
-  static readonly ARRAY_WEIGHTS: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_WEIGHTS: Mesh.ArrayType;
   /**
    * {@link PackedInt32Array} of integers used as indices referencing vertices, colors, normals, tangents, and textures. All of those arrays must have the same number of elements as the vertex array. No index can be beyond the vertex array size. When this index array is present, it puts the function into "index mode," where the index selects the *i*'th vertex, normal, tangent, color, UV, etc. This means if you want to have different normals or colors along an edge, you have to duplicate the vertices.
    * For triangles, the index array is interpreted as triples, referring to the vertices of each triangle. For lines, the index array is in pairs indicating the start and end of each line.
    */
-  static readonly ARRAY_INDEX: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_INDEX: Mesh.ArrayType;
   /** Represents the size of the {@link ArrayType} enum. */
-  static readonly ARRAY_MAX: _GDNativeEnums.Mesh.ArrayType;
+  static readonly ARRAY_MAX: Mesh.ArrayType;
   // enum ArrayCustomFormat
   /**
    * Indicates this custom channel contains unsigned normalized byte colors from 0 to 1, encoded as {@link PackedByteArray}.
    */
-  static readonly ARRAY_CUSTOM_RGBA8_UNORM: _GDNativeEnums.Mesh.ArrayCustomFormat;
+  static readonly ARRAY_CUSTOM_RGBA8_UNORM: Mesh.ArrayCustomFormat;
   /**
    * Indicates this custom channel contains signed normalized byte colors from -1 to 1, encoded as {@link PackedByteArray}.
    */
-  static readonly ARRAY_CUSTOM_RGBA8_SNORM: _GDNativeEnums.Mesh.ArrayCustomFormat;
+  static readonly ARRAY_CUSTOM_RGBA8_SNORM: Mesh.ArrayCustomFormat;
   /**
    * Indicates this custom channel contains half precision float colors, encoded as {@link PackedByteArray}. Only red and green channels are used.
    */
-  static readonly ARRAY_CUSTOM_RG_HALF: _GDNativeEnums.Mesh.ArrayCustomFormat;
+  static readonly ARRAY_CUSTOM_RG_HALF: Mesh.ArrayCustomFormat;
   /**
    * Indicates this custom channel contains half precision float colors, encoded as {@link PackedByteArray}.
    */
-  static readonly ARRAY_CUSTOM_RGBA_HALF: _GDNativeEnums.Mesh.ArrayCustomFormat;
+  static readonly ARRAY_CUSTOM_RGBA_HALF: Mesh.ArrayCustomFormat;
   /**
    * Indicates this custom channel contains full float colors, in a {@link PackedFloat32Array}. Only the red channel is used.
    */
-  static readonly ARRAY_CUSTOM_R_FLOAT: _GDNativeEnums.Mesh.ArrayCustomFormat;
+  static readonly ARRAY_CUSTOM_R_FLOAT: Mesh.ArrayCustomFormat;
   /**
    * Indicates this custom channel contains full float colors, in a {@link PackedFloat32Array}. Only red and green channels are used.
    */
-  static readonly ARRAY_CUSTOM_RG_FLOAT: _GDNativeEnums.Mesh.ArrayCustomFormat;
+  static readonly ARRAY_CUSTOM_RG_FLOAT: Mesh.ArrayCustomFormat;
   /**
    * Indicates this custom channel contains full float colors, in a {@link PackedFloat32Array}. Only red, green and blue channels are used.
    */
-  static readonly ARRAY_CUSTOM_RGB_FLOAT: _GDNativeEnums.Mesh.ArrayCustomFormat;
+  static readonly ARRAY_CUSTOM_RGB_FLOAT: Mesh.ArrayCustomFormat;
   /** Indicates this custom channel contains full float colors, in a {@link PackedFloat32Array}. */
-  static readonly ARRAY_CUSTOM_RGBA_FLOAT: _GDNativeEnums.Mesh.ArrayCustomFormat;
+  static readonly ARRAY_CUSTOM_RGBA_FLOAT: Mesh.ArrayCustomFormat;
   /** Represents the size of the {@link ArrayCustomFormat} enum. */
-  static readonly ARRAY_CUSTOM_MAX: _GDNativeEnums.Mesh.ArrayCustomFormat;
+  static readonly ARRAY_CUSTOM_MAX: Mesh.ArrayCustomFormat;
   // enum ArrayFormat
   /** Mesh array contains vertices. All meshes require a vertex array so this should always be present. */
   static readonly ARRAY_FORMAT_VERTEX: int;
@@ -253,9 +253,9 @@ declare class Mesh extends Resource {
   static readonly ARRAY_FLAG_USE_STORAGE_BUFFER: int;
   // enum BlendShapeMode
   /** Blend shapes are normalized. */
-  static readonly BLEND_SHAPE_MODE_NORMALIZED: _GDNativeEnums.Mesh.BlendShapeMode;
+  static readonly BLEND_SHAPE_MODE_NORMALIZED: Mesh.BlendShapeMode;
   /** Blend shapes are relative to base weight. */
-  static readonly BLEND_SHAPE_MODE_RELATIVE: _GDNativeEnums.Mesh.BlendShapeMode;
+  static readonly BLEND_SHAPE_MODE_RELATIVE: Mesh.BlendShapeMode;
   static readonly PrimitiveType: typeof _GDNativeEnums.Mesh.PrimitiveType;
   static readonly ArrayType: typeof _GDNativeEnums.Mesh.ArrayType;
   static readonly ArrayCustomFormat: typeof _GDNativeEnums.Mesh.ArrayCustomFormat;

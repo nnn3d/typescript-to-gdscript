@@ -3,7 +3,7 @@
 
 /** A container used for displaying the contents of a {@link SubViewport}. */
 declare class SubViewportContainer extends Container {
-  focus_mode: _GDNativeEnums.Control.FocusMode;
+  focus_mode: Control.FocusMode;
   /**
    * Configure, if either the {@link SubViewportContainer} or alternatively the {@link Control} nodes of its {@link SubViewport} children should be available as targets of mouse-related functionalities, like identifying the drop target in drag-and-drop operations or cursor shape of hovered {@link Control} node.
    * If `false`, the {@link Control} nodes inside its {@link SubViewport} children are considered as targets.

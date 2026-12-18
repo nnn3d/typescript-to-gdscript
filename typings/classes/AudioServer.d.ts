@@ -95,7 +95,7 @@ declare interface AudioServer extends GodotObject {
    */
   get_output_latency(): float;
   /** Returns the speaker configuration. */
-  get_speaker_mode(): _GDNativeEnums.AudioServer.SpeakerMode;
+  get_speaker_mode(): AudioServer.SpeakerMode;
   /** Returns the relative time since the last mix occurred, in seconds. */
   get_time_since_last_mix(): float;
   /** Returns the relative time until the next mix occurs, in seconds. */
@@ -172,28 +172,28 @@ declare interface AudioServer extends GodotObject {
 
   // enum SpeakerMode
   /** Two or fewer speakers were detected. */
-  readonly SPEAKER_MODE_STEREO: _GDNativeEnums.AudioServer.SpeakerMode;
+  readonly SPEAKER_MODE_STEREO: AudioServer.SpeakerMode;
   /** A 3.1 channel surround setup was detected. */
-  readonly SPEAKER_SURROUND_31: _GDNativeEnums.AudioServer.SpeakerMode;
+  readonly SPEAKER_SURROUND_31: AudioServer.SpeakerMode;
   /** A 5.1 channel surround setup was detected. */
-  readonly SPEAKER_SURROUND_51: _GDNativeEnums.AudioServer.SpeakerMode;
+  readonly SPEAKER_SURROUND_51: AudioServer.SpeakerMode;
   /** A 7.1 channel surround setup was detected. */
-  readonly SPEAKER_SURROUND_71: _GDNativeEnums.AudioServer.SpeakerMode;
+  readonly SPEAKER_SURROUND_71: AudioServer.SpeakerMode;
   // enum PlaybackType
   /**
    * The playback will be considered of the type declared at {@link ProjectSettings.audio/general/default_playback_type}.
    */
-  readonly PLAYBACK_TYPE_DEFAULT: _GDNativeEnums.AudioServer.PlaybackType;
+  readonly PLAYBACK_TYPE_DEFAULT: AudioServer.PlaybackType;
   /** Force the playback to be considered as a stream. */
-  readonly PLAYBACK_TYPE_STREAM: _GDNativeEnums.AudioServer.PlaybackType;
+  readonly PLAYBACK_TYPE_STREAM: AudioServer.PlaybackType;
   /**
    * Force the playback to be considered as a sample. This can provide lower latency and more stable playback (with less risk of audio crackling), at the cost of having less flexibility.
    * **Note:** Only currently supported on the web platform.
    * **Note:** {@link AudioEffect}s are not supported when playback is considered as a sample.
    */
-  readonly PLAYBACK_TYPE_SAMPLE: _GDNativeEnums.AudioServer.PlaybackType;
+  readonly PLAYBACK_TYPE_SAMPLE: AudioServer.PlaybackType;
   /** Represents the size of the {@link PlaybackType} enum. */
-  readonly PLAYBACK_TYPE_MAX: _GDNativeEnums.AudioServer.PlaybackType;
+  readonly PLAYBACK_TYPE_MAX: AudioServer.PlaybackType;
 }
 declare const AudioServer: AudioServer & {
   readonly SpeakerMode: typeof _GDNativeEnums.AudioServer.SpeakerMode;

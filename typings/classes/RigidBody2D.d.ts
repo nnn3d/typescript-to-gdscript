@@ -9,7 +9,7 @@ declare class RigidBody2D extends PhysicsBody2D {
    */
   angular_damp: float;
   /** Defines how {@link angular_damp} is applied. */
-  angular_damp_mode: _GDNativeEnums.RigidBody2D.DampMode;
+  angular_damp_mode: RigidBody2D.DampMode;
   /** The body's rotational velocity in *radians* per second. */
   angular_velocity: float;
   /** If `true`, the body can enter sleep mode when there is no movement. See {@link sleeping}. */
@@ -20,7 +20,7 @@ declare class RigidBody2D extends PhysicsBody2D {
    */
   center_of_mass: Vector2;
   /** Defines the way the body's center of mass is set. */
-  center_of_mass_mode: _GDNativeEnums.RigidBody2D.CenterOfMassMode;
+  center_of_mass_mode: RigidBody2D.CenterOfMassMode;
   /**
    * The body's total constant positional forces applied during each physics update.
    * See {@link add_constant_force} and {@link add_constant_central_force}.
@@ -40,7 +40,7 @@ declare class RigidBody2D extends PhysicsBody2D {
    * Continuous collision detection mode.
    * Continuous collision detection tries to predict where a moving body will collide instead of moving it and correcting its movement after collision. Continuous collision detection is slower, but more precise and misses fewer collisions with small, fast-moving objects. Raycasting and shapecasting methods are available.
    */
-  continuous_cd: _GDNativeEnums.RigidBody2D.CCDMode;
+  continuous_cd: RigidBody2D.CCDMode;
   /**
    * If `true`, the standard force integration (like gravity or damping) will be disabled for this body. Other than collision response, the body will only move as determined by the {@link _integrate_forces} method, if that virtual method is overridden.
    * Setting this property will call the method {@link PhysicsServer2D.body_set_omit_force_integration} internally.
@@ -56,7 +56,7 @@ declare class RigidBody2D extends PhysicsBody2D {
    * The body's freeze mode. Determines the body's behavior when {@link freeze} is `true`.
    * **Note:** For a body that is always frozen, use {@link StaticBody2D} or {@link AnimatableBody2D} instead.
    */
-  freeze_mode: _GDNativeEnums.RigidBody2D.FreezeMode;
+  freeze_mode: RigidBody2D.FreezeMode;
   /**
    * Multiplies the gravity applied to the body. The body's gravity is calculated from the {@link ProjectSettings.physics/2d/default_gravity} project setting and/or any additional gravity vector applied by {@link Area2D}s.
    */
@@ -73,7 +73,7 @@ declare class RigidBody2D extends PhysicsBody2D {
    */
   linear_damp: float;
   /** Defines how {@link linear_damp} is applied. */
-  linear_damp_mode: _GDNativeEnums.RigidBody2D.DampMode;
+  linear_damp_mode: RigidBody2D.DampMode;
   /**
    * The body's linear velocity in pixels per second. Can be used sporadically, but **don't set this every frame**, because physics may run in another thread and runs at a different granularity. Use {@link _integrate_forces} as your process loop for precise control of the body state.
    */
@@ -98,38 +98,38 @@ declare class RigidBody2D extends PhysicsBody2D {
   sleeping: boolean;
   set_angular_damp(value: float): void;
   get_angular_damp(): float;
-  set_angular_damp_mode(value: _GDNativeEnums.RigidBody2D.DampMode): void;
-  get_angular_damp_mode(): _GDNativeEnums.RigidBody2D.DampMode;
+  set_angular_damp_mode(value: RigidBody2D.DampMode): void;
+  get_angular_damp_mode(): RigidBody2D.DampMode;
   set_angular_velocity(value: float): void;
   get_angular_velocity(): float;
   set_can_sleep(value: boolean): void;
   is_able_to_sleep(): boolean;
   set_center_of_mass(value: Vector2 | Vector2i): void;
   get_center_of_mass(): Vector2;
-  set_center_of_mass_mode(value: _GDNativeEnums.RigidBody2D.CenterOfMassMode): void;
-  get_center_of_mass_mode(): _GDNativeEnums.RigidBody2D.CenterOfMassMode;
+  set_center_of_mass_mode(value: RigidBody2D.CenterOfMassMode): void;
+  get_center_of_mass_mode(): RigidBody2D.CenterOfMassMode;
   set_constant_force(value: Vector2 | Vector2i): void;
   get_constant_force(): Vector2;
   set_constant_torque(value: float): void;
   get_constant_torque(): float;
   set_contact_monitor(value: boolean): void;
   is_contact_monitor_enabled(): boolean;
-  set_continuous_collision_detection_mode(value: _GDNativeEnums.RigidBody2D.CCDMode): void;
-  get_continuous_collision_detection_mode(): _GDNativeEnums.RigidBody2D.CCDMode;
+  set_continuous_collision_detection_mode(value: RigidBody2D.CCDMode): void;
+  get_continuous_collision_detection_mode(): RigidBody2D.CCDMode;
   set_use_custom_integrator(value: boolean): void;
   is_using_custom_integrator(): boolean;
   set_freeze_enabled(value: boolean): void;
   is_freeze_enabled(): boolean;
-  set_freeze_mode(value: _GDNativeEnums.RigidBody2D.FreezeMode): void;
-  get_freeze_mode(): _GDNativeEnums.RigidBody2D.FreezeMode;
+  set_freeze_mode(value: RigidBody2D.FreezeMode): void;
+  get_freeze_mode(): RigidBody2D.FreezeMode;
   set_gravity_scale(value: float): void;
   get_gravity_scale(): float;
   set_inertia(value: float): void;
   get_inertia(): float;
   set_linear_damp(value: float): void;
   get_linear_damp(): float;
-  set_linear_damp_mode(value: _GDNativeEnums.RigidBody2D.DampMode): void;
-  get_linear_damp_mode(): _GDNativeEnums.RigidBody2D.DampMode;
+  set_linear_damp_mode(value: RigidBody2D.DampMode): void;
+  get_linear_damp_mode(): RigidBody2D.DampMode;
   set_linear_velocity(value: Vector2 | Vector2i): void;
   get_linear_velocity(): Vector2;
   set_lock_rotation_enabled(value: boolean): void;
@@ -257,38 +257,38 @@ declare class RigidBody2D extends PhysicsBody2D {
   /**
    * Static body freeze mode (default). The body is not affected by gravity and forces. It can be only moved by user code and doesn't collide with other bodies along its path.
    */
-  static readonly FREEZE_MODE_STATIC: _GDNativeEnums.RigidBody2D.FreezeMode;
+  static readonly FREEZE_MODE_STATIC: RigidBody2D.FreezeMode;
   /**
    * Kinematic body freeze mode. Similar to {@link FREEZE_MODE_STATIC}, but collides with other bodies along its path when moved. Useful for a frozen body that needs to be animated.
    */
-  static readonly FREEZE_MODE_KINEMATIC: _GDNativeEnums.RigidBody2D.FreezeMode;
+  static readonly FREEZE_MODE_KINEMATIC: RigidBody2D.FreezeMode;
   // enum CenterOfMassMode
   /**
    * In this mode, the body's center of mass is calculated automatically based on its shapes. This assumes that the shapes' origins are also their center of mass.
    */
-  static readonly CENTER_OF_MASS_MODE_AUTO: _GDNativeEnums.RigidBody2D.CenterOfMassMode;
+  static readonly CENTER_OF_MASS_MODE_AUTO: RigidBody2D.CenterOfMassMode;
   /**
    * In this mode, the body's center of mass is set through {@link center_of_mass}. Defaults to the body's origin position.
    */
-  static readonly CENTER_OF_MASS_MODE_CUSTOM: _GDNativeEnums.RigidBody2D.CenterOfMassMode;
+  static readonly CENTER_OF_MASS_MODE_CUSTOM: RigidBody2D.CenterOfMassMode;
   // enum DampMode
   /** In this mode, the body's damping value is added to any value set in areas or the default value. */
-  static readonly DAMP_MODE_COMBINE: _GDNativeEnums.RigidBody2D.DampMode;
+  static readonly DAMP_MODE_COMBINE: RigidBody2D.DampMode;
   /** In this mode, the body's damping value replaces any value set in areas or the default value. */
-  static readonly DAMP_MODE_REPLACE: _GDNativeEnums.RigidBody2D.DampMode;
+  static readonly DAMP_MODE_REPLACE: RigidBody2D.DampMode;
   // enum CCDMode
   /**
    * Continuous collision detection disabled. This is the fastest way to detect body collisions, but can miss small, fast-moving objects.
    */
-  static readonly CCD_MODE_DISABLED: _GDNativeEnums.RigidBody2D.CCDMode;
+  static readonly CCD_MODE_DISABLED: RigidBody2D.CCDMode;
   /**
    * Continuous collision detection enabled using raycasting. This is faster than shapecasting but less precise.
    */
-  static readonly CCD_MODE_CAST_RAY: _GDNativeEnums.RigidBody2D.CCDMode;
+  static readonly CCD_MODE_CAST_RAY: RigidBody2D.CCDMode;
   /**
    * Continuous collision detection enabled using shapecasting. This is the slowest CCD method and the most precise.
    */
-  static readonly CCD_MODE_CAST_SHAPE: _GDNativeEnums.RigidBody2D.CCDMode;
+  static readonly CCD_MODE_CAST_SHAPE: RigidBody2D.CCDMode;
   static readonly FreezeMode: typeof _GDNativeEnums.RigidBody2D.FreezeMode;
   static readonly CenterOfMassMode: typeof _GDNativeEnums.RigidBody2D.CenterOfMassMode;
   static readonly DampMode: typeof _GDNativeEnums.RigidBody2D.DampMode;

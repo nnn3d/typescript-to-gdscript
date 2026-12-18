@@ -27,7 +27,7 @@ declare class SpinBox extends Range {
   /**
    * Auto-translation mode for the {@link format}. Useful when the format has a word that can be translated.
    */
-  format_auto_translate_mode: _GDNativeEnums.Node.AutoTranslateMode;
+  format_auto_translate_mode: Node.AutoTranslateMode;
   /**
    * Plural version of {@link format}. Used only if {@link format} is not empty and {@link format_auto_translate_mode} is not disabled. If either {@link format} or this contain `%s` the other must also use it. See also {@link Object.tr_n}.
    */
@@ -61,8 +61,8 @@ declare class SpinBox extends Range {
   is_editable(): boolean;
   set_format(value: string | NodePath): void;
   get_format(): string;
-  set_format_auto_translate_mode(value: _GDNativeEnums.Node.AutoTranslateMode): void;
-  get_format_auto_translate_mode(): _GDNativeEnums.Node.AutoTranslateMode;
+  set_format_auto_translate_mode(value: Node.AutoTranslateMode): void;
+  get_format_auto_translate_mode(): Node.AutoTranslateMode;
   set_plural_format(value: string | NodePath): void;
   get_plural_format(): string;
   set_prefix(value: string | NodePath): void;

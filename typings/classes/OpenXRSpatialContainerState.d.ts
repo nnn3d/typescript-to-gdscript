@@ -4,7 +4,7 @@
 /** An object representing the state of an OpenXR spatial container. */
 declare class OpenXRSpatialContainerState extends RefCounted {
   /** Returns the current bounds mode of the spatial container. */
-  get_bounds_mode(): _GDNativeEnums.OpenXRSpatialContainerState.BoundsMode;
+  get_bounds_mode(): OpenXRSpatialContainerState.BoundsMode;
   /** Returns the current interactability of the spatial container. */
   is_interactable(): boolean;
   /** Returns the current visibility state of the spatial container. */
@@ -12,9 +12,9 @@ declare class OpenXRSpatialContainerState extends RefCounted {
 
   // enum BoundsMode
   /** The spatial container is in bounded mode. */
-  static readonly BOUNDS_MODE_BOUNDED: _GDNativeEnums.OpenXRSpatialContainerState.BoundsMode;
+  static readonly BOUNDS_MODE_BOUNDED: OpenXRSpatialContainerState.BoundsMode;
   /** The spatial container is in immersive mode. */
-  static readonly BOUNDS_MODE_IMMERSIVE: _GDNativeEnums.OpenXRSpatialContainerState.BoundsMode;
+  static readonly BOUNDS_MODE_IMMERSIVE: OpenXRSpatialContainerState.BoundsMode;
   static readonly BoundsMode: typeof _GDNativeEnums.OpenXRSpatialContainerState.BoundsMode;
   static readonly [__native_enum_qualifiers]: Record<"BoundsMode" | "ConnectFlags", true>;
 }

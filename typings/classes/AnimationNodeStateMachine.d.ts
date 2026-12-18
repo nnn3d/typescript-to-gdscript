@@ -15,13 +15,13 @@ declare class AnimationNodeStateMachine extends AnimationRootNode {
   /**
    * This property can define the process of transitions for different use cases. See also {@link AnimationNodeStateMachine.StateMachineType}.
    */
-  state_machine_type: _GDNativeEnums.AnimationNodeStateMachine.StateMachineType;
+  state_machine_type: AnimationNodeStateMachine.StateMachineType;
   set_allow_transition_to_self(value: boolean): void;
   is_allow_transition_to_self(): boolean;
   set_reset_ends(value: boolean): void;
   are_ends_reset(): boolean;
-  set_state_machine_type(value: _GDNativeEnums.AnimationNodeStateMachine.StateMachineType): void;
-  get_state_machine_type(): _GDNativeEnums.AnimationNodeStateMachine.StateMachineType;
+  set_state_machine_type(value: AnimationNodeStateMachine.StateMachineType): void;
+  get_state_machine_type(): AnimationNodeStateMachine.StateMachineType;
 
   /** Adds a new animation node to the graph. The `position` is used for display in the editor. */
   add_node(name: string, node: AnimationNode, position?: Vector2 | Vector2i): void;
@@ -68,15 +68,15 @@ declare class AnimationNodeStateMachine extends AnimationRootNode {
   /**
    * Seeking to the beginning is treated as playing from the start state. Transition to the end state is treated as exiting the state machine.
    */
-  static readonly STATE_MACHINE_TYPE_ROOT: _GDNativeEnums.AnimationNodeStateMachine.StateMachineType;
+  static readonly STATE_MACHINE_TYPE_ROOT: AnimationNodeStateMachine.StateMachineType;
   /**
    * Seeking to the beginning is treated as seeking to the beginning of the animation in the current state. Transition to the end state, or the absence of transitions in each state, is treated as exiting the state machine.
    */
-  static readonly STATE_MACHINE_TYPE_NESTED: _GDNativeEnums.AnimationNodeStateMachine.StateMachineType;
+  static readonly STATE_MACHINE_TYPE_NESTED: AnimationNodeStateMachine.StateMachineType;
   /**
    * This is a grouped state machine that can be controlled from a parent state machine. It does not work independently. There must be a state machine with {@link state_machine_type} of {@link STATE_MACHINE_TYPE_ROOT} or {@link STATE_MACHINE_TYPE_NESTED} in the parent or ancestor.
    */
-  static readonly STATE_MACHINE_TYPE_GROUPED: _GDNativeEnums.AnimationNodeStateMachine.StateMachineType;
+  static readonly STATE_MACHINE_TYPE_GROUPED: AnimationNodeStateMachine.StateMachineType;
   static readonly StateMachineType: typeof _GDNativeEnums.AnimationNodeStateMachine.StateMachineType;
   static readonly [__native_enum_qualifiers]: Record<"StateMachineType" | "FilterAction" | "DeepDuplicateMode" | "ConnectFlags", true>;
 }
