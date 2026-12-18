@@ -55,7 +55,7 @@ export function publicEnumTypeText(
         let replacement = `${className}.${group}`;
         if (member || query) {
           // Indexed access also works for a single const enum member type.
-          replacement = `(typeof ${className})[${JSON.stringify(group)}]`;
+          replacement = `(typeof ${className})[${JSON.stringify(godotEnumIdentifier(group))}]`;
           if (member) replacement += `[${JSON.stringify(member.right.text)}]`;
         }
         edits.push({

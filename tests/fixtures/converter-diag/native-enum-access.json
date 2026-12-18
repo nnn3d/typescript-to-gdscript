@@ -2,37 +2,32 @@
   {
     "message": "Native enum groups require direct dot access through the class",
     "severity": "error",
-    "line": 21
+    "line": 26
   },
   {
     "message": "Native enum groups require direct dot access through the class",
     "severity": "error",
-    "line": 22
+    "line": 27
   },
   {
     "message": "Native enum groups require direct dot access through the class",
     "severity": "error",
-    "line": 23
+    "line": 28
   },
   {
     "message": "Native enum groups require direct dot access through the class",
     "severity": "error",
-    "line": 24
+    "line": 29
   },
   {
     "message": "Native enum groups require direct dot access through the class",
     "severity": "error",
-    "line": 37
+    "line": 42
   },
   {
     "message": "Native enum groups require direct dot access through the class",
     "severity": "error",
-    "line": 41
-  },
-  {
-    "message": "Native enum groups require direct dot access through the class",
-    "severity": "error",
-    "line": 49
+    "line": 46
   },
   {
     "message": "Native enum groups require direct dot access through the class",
@@ -42,21 +37,56 @@
   {
     "message": "Native enum groups require direct dot access through the class",
     "severity": "error",
-    "line": 55
+    "line": 59
   },
   {
     "message": "Native enum groups require direct dot access through the class",
     "severity": "error",
-    "line": 56
+    "line": 60
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 61
   },
   {
     "message": "Computed key can select",
     "severity": "error",
-    "line": 63
+    "line": 68
   },
   {
     "message": "Computed key can select `AnimationProcessCallback`",
     "severity": "error",
-    "line": 66
+    "line": 71
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 82
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 83
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 84
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 85
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 86
+  },
+  {
+    "message": "Native enum groups require direct dot access through the class",
+    "severity": "error",
+    "line": 87
   }
 ]

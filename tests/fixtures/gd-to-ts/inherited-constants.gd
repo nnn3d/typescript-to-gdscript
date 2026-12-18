@@ -6,8 +6,8 @@ class_name InheritedConstants
 
 signal hit
 
-# An engine class's enum is no TypeScript type — the typings declare only
-# its values, as ints — so an annotation naming one becomes `int`.
+# Engine class enum annotations (including inherited groups) widen to
+# `int` during migration; the numeric enum values remain assignable to `int`.
 var mode: Node.ProcessMode = PROCESS_MODE_INHERIT
 
 

@@ -3,12 +3,17 @@ export namespace EnumAccess {
   export enum Mode {
     IDLE,
   }
+
+  export class Helper extends AnimationPlayer {}
+
+  export const Aliased = Helper;
 }
 
 export class EnumAccess extends AnimationPlayer {
   static direct() {
     print(this.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);
     print(EnumAccess.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);
+    print(this.Helper.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);
   }
 
   player_class() {
@@ -67,5 +72,18 @@ export class EnumAccess extends AnimationPlayer {
 
     const flat = flag ? 'ANIMATION_PROCESS_IDLE' : 'ANIMATION_PROCESS_PHYSICS';
     print(AnimationPlayer[flat]);
+  }
+
+  inner_class(other: typeof EnumAccess) {
+    print(EnumAccess.Helper.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);
+    print(EnumAccess.Aliased.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);
+
+    const localOuter = EnumAccess;
+    print(localOuter.Helper.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);
+    print(EnumAccess['Helper'].AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);
+    print(localOuter.Aliased.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);
+    print(EnumAccess['Aliased'].AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);
+    print(other.Helper.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);
+    print(EnumAccess['Helper'].AnimationProcessCallback['ANIMATION_PROCESS_PHYSICS']);
   }
 }

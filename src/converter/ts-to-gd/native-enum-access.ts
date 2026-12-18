@@ -79,6 +79,13 @@ function isStaticReceiver(
       resolvedDeclarations(checker, callee).some(isAmbient)
     );
   }
+  if (ts.isElementAccessExpression(receiver)) return false;
+  if (
+    ts.isPropertyAccessExpression(receiver) &&
+    !isStaticReceiver(t, receiver.expression, enumFile)
+  ) {
+    return false;
+  }
 
   const declarations = resolvedDeclarations(checker, receiver);
   if (declarations.some(ts.isClassDeclaration)) return true;

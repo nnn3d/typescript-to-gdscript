@@ -240,10 +240,10 @@ export function gdTypeToTs(
           : 'unknown';
         return `Dictionary<${tsKey}, ${tsValue}>`;
       }
-      // An engine class's enum (`Node.ProcessMode`): the typings declare
-      // it only through its values (`static readonly
-      // PROCESS_MODE_INHERIT: int`), never as a type, so the type is what
-      // those values are. `Node.ProcessMode` itself is no TS type (TS2702).
+      // An engine class's enum (`Node.ProcessMode`, or inherited through
+      // a script class like `MyControl.LayoutPreset`): widen migration
+      // annotations to `int` so bitmasks, raw ints, and subclass-qualified
+      // names still check; the numeric enum members remain assignable to `int`.
       if (isEngineClassEnum(gdType, registry, userClasses)) return 'int';
       // Class type or unknown — keep as-is, except an engine class the
       // typings renamed to dodge a JS global: GDScript's `Object` is TS's

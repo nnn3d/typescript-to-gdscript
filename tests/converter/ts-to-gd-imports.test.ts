@@ -24,6 +24,8 @@ import {
 import { dirname, join, resolve } from 'path';
 import { tmpdir } from 'os';
 import { randomBytes } from 'crypto';
+import ts from 'typescript';
+import { fileURLToPath } from 'url';
 import { convertTsToGd } from '../../src/converter/ts-to-gd/index.ts';
 import type { ConvertOptions } from '../../src/converter/ts-to-gd/index.ts';
 import { createTsProgram } from '../../src/parser/typescript/index.ts';
@@ -407,5 +409,86 @@ describe('TS→GD imports — errors', () => {
           d.severity === 'error' && d.message.includes('Namespace imports'),
       ),
     ).toBeDefined();
+  });
+});
+
+describe('TS→GD imports — inner-class native enum access', () => {
+  it('allows imported preload outer class inner-class enum access and rejects bracketed or local alias receivers', () => {
+    const dir = join(
+      tmpdir(),
+      `tstogd-imports-enum-${randomBytes(4).toString('hex')}`,
+    );
+    mkdirSync(dir, { recursive: true });
+    try {
+      const outerPath = join(dir, 'outer.ts');
+      const mainPath = join(dir, 'main.ts');
+      writeFileSync(
+        outerPath,
+        [
+          'export namespace _Outer {',
+          '  export class Helper extends AnimationPlayer {}',
+          '}',
+          'export class _Outer extends Node {}',
+          '',
+        ].join('\n'),
+      );
+      writeFileSync(
+        mainPath,
+        [
+          "import { _Outer } from './outer.ts';",
+          'export class Main extends Node {',
+          '  test() {',
+          '    print(_Outer.Helper.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);',
+          '    const localOuter = _Outer;',
+          '    print(localOuter.Helper.AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);',
+          "    print(_Outer['Helper'].AnimationProcessCallback.ANIMATION_PROCESS_PHYSICS);",
+          '  }',
+          '}',
+          '',
+        ].join('\n'),
+      );
+      const typingsEntry = resolve(
+        dirname(fileURLToPath(import.meta.url)),
+        '..',
+        '..',
+        'typings',
+        'index.d.ts',
+      );
+      const program = ts.createProgram([typingsEntry, outerPath, mainPath], {
+        target: ts.ScriptTarget.ES2022,
+        module: ts.ModuleKind.Node16,
+        moduleResolution: ts.ModuleResolutionKind.Node16,
+        allowImportingTsExtensions: true,
+        strict: true,
+        noEmit: true,
+        noLib: true,
+        types: [],
+      });
+      const result = convertTsToGd({
+        filePath: mainPath,
+        rootDir: dir,
+        tsDir: dir,
+        gdDir: dir,
+        projectRoot: dir,
+        program,
+      });
+      expect(result.code).toContain('const _Outer = preload("res://outer.gd")');
+      expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([
+        expect.objectContaining({
+          line: 6,
+          message: expect.stringContaining(
+            'Native enum groups require direct dot access',
+          ),
+        }),
+        expect.objectContaining({
+          line: 7,
+          message: expect.stringContaining(
+            'Native enum groups require direct dot access',
+          ),
+        }),
+      ]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
