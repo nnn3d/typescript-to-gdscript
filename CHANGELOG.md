@@ -1,3 +1,9 @@
+## [0.2.1](https://github.com/nnn3d/typescript-to-gdscript/compare/v0.2.0...v0.2.1) (2026-12-19)
+
+### Bug Fixes
+
+* **converter:** reject dynamic inner-class native enum access ([8aaeb65](https://github.com/nnn3d/typescript-to-gdscript/commit/8aaeb657b542a736826686663570c69f82e323b9))
+* **typings:** emit public enum names and retain signal and gdscript enums ([123d384](https://github.com/nnn3d/typescript-to-gdscript/commit/123d384e6b6889e8e6e7ca2d3345b4195cc944e1))
 ## [0.2.0](https://github.com/nnn3d/typescript-to-gdscript/compare/v0.1.15...v0.2.0) (2026-12-18)
 
 ### ⚠ BREAKING CHANGES
